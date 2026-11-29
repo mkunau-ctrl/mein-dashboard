@@ -4,6 +4,29 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-11-29 - Obsidian-Zielbild fuer token-sparsame Entwicklungskenntnis festgehalten
+
+**Was:** Marks Ziel fuer eine spaetere, gut gegliederte Obsidian-Wissensbasis wurde in `Documents/Obsidian/Wissen/Projekte/obsidian-system-zielbild.md` festgehalten. Sie soll als dauerhaftes externes Gedaechtnis dienen, Entwicklungsregeln fuer effizienten und wartbaren Code sammeln und grosse Open-Source-Projekte auf GitHub mit Blick auf Architektur, Datenbanken, Backend und Performance analysieren.
+
+**Warum:** Mark moechte dieses System spaeter gruendlich aufbauen und will das Ziel bis dahin im Vault bewahren.
+
+**Entscheidungen:** Jetzt nur das Zielbild dokumentiert; keine umfassende Analyse, kein Vault-Umbau und kein Cloud-Sync. Die Analyse soll Quellen und Grenzen dokumentieren und Muster nicht blind kopieren.
+
+**Stand danach:** Zielbild-Notiz lokal im vorhandenen Obsidian-Vault angelegt. `automatisierung/.env` enthaelt die noetigen Variablen. Obsidian-Sync-Trockenlauf: 30 unveraendert, 0 Schreibaktionen; 9 Hinweise zu Notizen, die im Vault geloescht, im Dashboard aber noch vorhanden sind.
+
+**Offene Punkte / Naechste Schritte:** Spaeter die Vault-Struktur entwerfen, Analyse-Kriterien festlegen und Open-Source-Projekte fuer die erste Runde auswaehlen.
+
+## 2026-11-29 - PC Hub und Obsidian im Dashboard vorbereitet
+
+**Was:** Neues Dashboard-Modul `#/pc-hub` mit Tool-Katalog aus secretfreien Metadaten der PC-Hub-Manifeste, lokalem Startknopf und Obsidian-Einstieg. PC-Hub-Manifeste fuer den Browser liegen in `pc-hub/manifeste/pc-hub-tools.json`. Die PWA-Cache-Version wurde erhoeht. Auf diesem Windows-Konto ist das Protokoll `pc-hub://` auf die lokale PC-Hub-App registriert. Edge-Verknuepfungen fuer das Dashboard wurden im Startmenue und auf dem Desktop erstellt.
+
+**Warum:** Mark moechte PC Hub und Obsidian im Dashboard nutzen und spaeter eine gut strukturierte, token-sparsame Wissensbasis samt Open-Source-Analysen zu Architektur, Datenbanken, Backend und effizientem Code aufbauen.
+
+**Entscheidungen:** Die Web-App zeigt nur Katalognamen und Beschreibungen, keine lokalen Statuswerte oder Pfade. Prozesssteuerung bleibt in der nativen PC-Hub-App, die ein explizites Browser-OK benoetigen kann. Obsidian wird nicht aus dem Browser mit einem Service-Schluessel verbunden; der bestehende lokale Sync bleibt separat.
+
+**Stand danach:** Drei neue PC-Hub-Datentests decken den Katalog und Obsidian-Status ab. Alle sieben Tool-IDs stimmen mit den PC-Hub-Manifesteintraegen ueberein. Die Edge-App-Verknuepfungen zeigen auf die Dashboard-Adresse.
+
+**Offen:** Nach der Veroeffentlichung die installierte Edge-App und den PC-Hub-Protokollstart praktisch pruefen. `Talking`/TalkMe anschliessend weiterbauen.
 ## 2026-11-25 - Vorfuehrungsseite /zeigen/ mit Dropdown
 
 **Was:** Neue eigenstaendige Seite `zeigen/index.html` (`portal-start.vercel.app/zeigen/`, ohne Dashboard-Anmeldung, `noindex`): Dropdown mit allen Webseiten und Unterseiten (gruppiert), darunter die Seite im Rahmen (iframe) mit Knoepfen Neuer Tab, Neu laden, Vollbild. Die Auswahl steht im Hash (Neuladen behaelt sie); es werden nur Adressen aus der eigenen Liste geladen. Daten kommen aus `js/module/webseiten/daten.js` (`praesentation()`), Flags dort: `zeigen:false` (nicht in der Vorfuehrung: Dashboard, Portal-Start, Doener-Express-Admin/Kasse/Warenkorb/Tracker/Drucker, Gelddaten wegen 404), `rahmen:false` (Seite verbietet Einbettung: Schneider Gartenwerk X-Frame-Options DENY, Kotzolt SAMEORIGIN, wd-t06 vorsorglich wegen CSP) und `login:true`. Im Tab Webseiten oben Link "Zum Zeigen oeffnen". `vercel.json`: Weiterleitung `/zeigen` -> `/zeigen/`. 15 Tests, Service-Worker-Cache v16.

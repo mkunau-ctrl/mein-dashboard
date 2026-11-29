@@ -1,0 +1,9 @@
+[
+  { "id": "auto-weiter", "name": "Auto-Weiter", "beschreibung": "Setzt lokale Aufgaben nach einer Unterbrechung fort." },
+  { "id": "autokorrektur", "name": "Autokorrektur", "beschreibung": "Korrigiert Texteingaben nach den lokalen Regeln." },
+  { "id": "energiesparer-modus", "name": "Energiesparer-Modus", "beschreibung": "Steuert Energiespar- und Aufweck-Aufgaben." },
+  { "id": "gespraechs-rekorder", "name": "Gesprächs-Rekorder", "beschreibung": "Lokale Aufnahme und Transkription." },
+  { "id": "mac-look", "name": "Mac Look", "beschreibung": "Windows-Oberfläche im angepassten Look." },
+  { "id": "monitor-focus-follow", "name": "Monitor Focus Follow", "beschreibung": "Folgt dem aktiven Fenster auf mehreren Monitoren." },
+  { "id": "talkme", "name": "TalkMe", "beschreibung": "Offline diktieren und Text am Cursor einfügen." }
+]

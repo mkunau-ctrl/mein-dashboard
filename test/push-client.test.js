@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 test('base64UrlZuBytes: VAPID-Key hat 65 Bytes und beginnt mit 0x04', async () => {
   globalThis.atob ??= (s) => Buffer.from(s, 'base64').toString('binary');
   const src = (await import('node:fs')).readFileSync(new URL('../js/module/einstellungen/push.js', import.meta.url), 'utf8');
-  const fn = src.match(/export function base64UrlZuBytes[\s\S]*?\n}\n/)[0].replace('export ', '');
+  const fn = src.match(/export function base64UrlZuBytes[\s\S]*?\r?\n}\r?\n/)[0].replace('export ', '');
   const base64UrlZuBytes = new Function(`${fn}; return base64UrlZuBytes;`)();
   const key = src.match(/VAPID_PUBLIC = '([^']+)'/)[1];
   const bytes = base64UrlZuBytes(key);
