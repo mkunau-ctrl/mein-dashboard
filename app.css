@@ -9,6 +9,21 @@
    ========================================================================== */
 
 /* ---------- 1  Schrift: auf Apple-Geräten SF, sonst Geist (selbst gehostet) ---------- */
+.ph-intro, .ph-obsidian { padding: 22px; margin-bottom: 16px; }
+.ph-intro h2, .ph-obsidian h2 { margin: 4px 0 8px; }
+.ph-kicker { margin: 0; color: var(--gedaempft); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+.ph-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.ph-tool { margin: 0; min-width: 0; }
+.ph-tool-kopf { display: flex; align-items: center; gap: 9px; }
+.ph-tool-kopf h3 { margin: 0; font-size: 1rem; }
+.ph-status-punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--gedaempft); flex: 0 0 auto; }
+.ph-lokal { color: var(--gedaempft); }
+.ph-meldung { margin-bottom: 0; }
+.ph-obsidian { margin-top: 24px; }
+.ph-obsidian > p { max-width: 760px; }
+
+@media (max-width: 600px) { .ph-intro, .ph-obsidian { padding: 17px; } }
+
 @font-face {
   font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/geist-latin-wght-normal.woff2") format("woff2-variations");

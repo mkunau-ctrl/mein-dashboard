@@ -75,6 +75,10 @@ Migrationen `2026-11-24-agenten.sql` + `-seed.sql`. Tests: `test/agenten-*.test.
 ## Webseiten-Tab (2026-11-25)
 
 Modul `js/module/webseiten/` (`#/webseiten`, Gruppe Ablage): Link-Liste aller Webseiten und Web-Apps mit Suche. Die Daten stehen fest in `daten.js` (`WEBSEITEN`, Gruppen `apps`/`vorschauen`/`kunden`/`weitere`); neue Seite = Eintrag + `npm test`. Pro Eintrag optional `unterseiten` (`{name, pfad}`, nur live geprueft eintragen); die Suche findet auch Unterseiten. **Vorfuehrung:** `zeigen/index.html` (`/zeigen/`, ohne Anmeldung) zeigt dieselbe Liste als Dropdown mit Rahmen; Flags `zeigen`/`rahmen`/`login` in `daten.js`, `praesentation()` im Test. Test: `test/webseiten-daten.test.js`. Details: `docs/PROJEKT-LOG.md` (2026-11-25).
+
+## PC Hub im Dashboard (2026-11-29, lokal vorbereitet)
+
+Modul `js/module/pc-hub/` (`#/pc-hub`, Gruppe Überblick): secretfreier Katalog aus `pc-hub/manifeste/pc-hub-tools.json`; der Browser steuert keine Prozesse und liest keine lokalen Tool-Statusdaten. `pc-hub://` ist auf diesem Windows-Konto auf die PC-Hub-App registriert. Edge-App-Verknüpfung erstellt; sie zeigt auf die gehostete Dashboard-Adresse. Das Dashboard-Modul ist lokal, noch nicht deployed. Obsidian-Vault: `C:\Users\PC\Documents\Obsidian\Wissen`; Zielbild: `Projekte/obsidian-system-zielbild.md`. Vorhandener Agenten-Sync ist ein separates lokales Node-Skript und wurde nicht ausgeführt. Details/offene Schritte: `docs/PROJEKT-LOG.md` (2026-11-29).
 ## Push-Benachrichtigungen (2026-10-03, Prototyp)
 
 Web-Push aufs iPhone (nur als Home-Bildschirm-App). Tabellen `push_abos`/

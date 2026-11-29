@@ -4,6 +4,29 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-11-29 - Obsidian-Zielbild fuer token-sparsame Entwicklungskenntnis festgehalten
+
+**Was:** Marks Ziel fuer eine spaetere, gut gegliederte Obsidian-Wissensbasis wurde in `Documents/Obsidian/Wissen/Projekte/obsidian-system-zielbild.md` festgehalten. Sie soll als dauerhaftes externes Gedaechtnis dienen, Entwicklungsregeln fuer effizienten und wartbaren Code sammeln und grosse Open-Source-Projekte auf GitHub mit Blick auf Architektur, Datenbanken, Backend und Performance analysieren.
+
+**Warum:** Mark moechte dieses System spaeter gruendlich aufbauen und will das Ziel bis dahin im Vault bewahren.
+
+**Entscheidungen:** Jetzt nur das Zielbild dokumentiert; keine umfassende Analyse, kein Vault-Umbau und kein Cloud-Sync. Die Analyse soll Quellen und Grenzen dokumentieren und Muster nicht blind kopieren.
+
+**Stand danach:** Zielbild-Notiz lokal im vorhandenen Obsidian-Vault angelegt. `automatisierung/.env` enthaelt die noetigen Variablen. Obsidian-Sync-Trockenlauf: 30 unveraendert, 0 Schreibaktionen; 9 Hinweise zu Notizen, die im Vault geloescht, im Dashboard aber noch vorhanden sind.
+
+**Offene Punkte / Naechste Schritte:** Spaeter die Vault-Struktur entwerfen, Analyse-Kriterien festlegen und Open-Source-Projekte fuer die erste Runde auswaehlen.
+
+## 2026-11-29 - PC Hub und Obsidian im Dashboard vorbereitet
+
+**Was:** Neues Dashboard-Modul `#/pc-hub` mit Tool-Katalog aus secretfreien Metadaten der PC-Hub-Manifeste, lokalem Startknopf und Obsidian-Einstieg. PC-Hub-Manifeste fuer den Browser liegen in `pc-hub/manifeste/pc-hub-tools.json`. Die PWA-Cache-Version wurde erhoeht. Auf diesem Windows-Konto ist das Protokoll `pc-hub://` auf die lokale PC-Hub-App registriert. Edge-Verknuepfungen fuer das Dashboard wurden im Startmenue und auf dem Desktop erstellt.
+
+**Warum:** Mark moechte PC Hub und Obsidian im Dashboard nutzen und spaeter eine gut strukturierte, token-sparsame Wissensbasis samt Open-Source-Analysen zu Architektur, Datenbanken, Backend und effizientem Code aufbauen.
+
+**Entscheidungen:** Die Web-App zeigt nur Katalognamen und Beschreibungen, keine lokalen Statuswerte oder Pfade. Prozesssteuerung bleibt in der nativen PC-Hub-App, die ein explizites Browser-OK benoetigen kann. Obsidian wird nicht aus dem Browser mit einem Service-Schluessel verbunden; der bestehende lokale Sync bleibt separat.
+
+**Stand danach:** Drei neue PC-Hub-Datentests decken den Katalog und Obsidian-Status ab. Alle sieben Tool-IDs stimmen mit den PC-Hub-Manifesteintraegen ueberein. Die Edge-App-Verknuepfungen zeigen auf die Dashboard-Adresse.
+
+**Offen:** Nach der Veroeffentlichung die installierte Edge-App und den PC-Hub-Protokollstart praktisch pruefen. `Talking`/TalkMe anschliessend weiterbauen.
 ## 2026-11-25 - Vercel-Anmeldeschutz bei K und K und Sportbodenbau abgeschaltet
 
 **Was:** Auf Marks ausdruecklichen Wunsch (Vorschauen ohne Vercel-Login zeigen) wurde `ssoProtection` (Vercel Authentication) bei zwei Vercel-Projekten auf `null` gesetzt: `k-und-k-website` (vorher `all_except_custom_domains`) und `sportbodenbau-moeller-3d` (vorher `all`). Per Vercel-CLI (`vercel api ... PATCH`, angemeldet als mkunau-ctrl), weil die MCP-Verbindung mit 403 keine Schreibrechte hatte. Folge: alle Deployment- und Branch-Vorschau-Adressen dieser zwei Projekte sind ohne Login per Link erreichbar. Die Seiten sind weiter per `X-Robots-Tag: noindex` fuer Suchmaschinen gesperrt, aber nicht mehr geheim. Live geprueft ohne Anmeldung: alle 6 K-und-K-Vorschauen antworten 200. Sportbodenbau liegt unter `/design/prototyp-3d/` (Wurzel `/` ist 404); die Adresse in `daten.js` wurde darauf geaendert. Das `login`-Flag wurde bei diesen Eintraegen entfernt; Entwurf "funny" verbietet die Einbettung (X-Frame-Options DENY, Platzhalterseite von Vercel) und oeffnet in neuem Tab. Tests (15), Cache v17.
