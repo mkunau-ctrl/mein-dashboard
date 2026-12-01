@@ -30,9 +30,11 @@ import './module/ki/index.js';
 import './module/agenten/index.js';
 import './module/webseiten/index.js';
 import './module/pc-hub/index.js';
+import './module/akquise/index.js';
 
 // Untere Leiste am Handy: vier feste Seiten (Home in der Mitte) plus ganz rechts "Profil" (Seite "Mein Profil", dort sind alle Bereiche auswählbar).
-const NAV_MODULE = ['ki', 'finanzen', 'home', 'todos'];
+// Seit 2026-12-01 steht dort "Akquise" statt "To-dos" (Marks Hauptplatz); die To-dos stehen dafür komplett auf Home.
+const NAV_MODULE = ['ki', 'finanzen', 'home', 'akquise'];
 
 const loginAnsicht = document.getElementById('login-ansicht');
 const dashboardAnsicht = document.getElementById('dashboard-ansicht');

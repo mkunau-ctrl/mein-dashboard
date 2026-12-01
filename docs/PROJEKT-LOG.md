@@ -4,6 +4,23 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-01 - Akquise-Bereich: Anrufliste für KI-Automationen, Skript, Angebot; To-dos auf Home
+
+**Was:** Neues Modul `#/akquise` (`js/module/akquise/`) mit drei Reitern. **Anrufliste:** Zahlen zum Ziel „1 Termin auf 100 Anrufe“ (Anrufe, heute, Chef erreicht, Termine, Fortschrittsbalken), Filter (Jetzt anrufen, Später, Termine, Erledigt, Alle) und je Firma ein Steckbrief: Chef, großer Anruf-Knopf (`tel:`), Problem, KI-Lösung, Nutzen, Vorsicht, ein persönlicher Spickzettel (Einstieg mit Anrede, „Problem, das viele haben“, Termin-Satz), Fragen, Beleg und Verlauf. Knopf „Ergebnis eintragen“ speichert Ergebnis, Gesprächspartner, Name am Empfang, Notiz, nächsten Schritt und Wiedervorlage und springt danach direkt zur nächsten fälligen Firma. **Skript** und **Mein Angebot** zeigen Markdown-Texte als Karten (Laptop zweispaltig, Tabellen über die volle Breite, Sprungleiste). Home zeigt ganz oben die Karte „Akquise: noch anrufen“ (nächste fünf Firmen mit Anruf-Knopf, nächster Termin, „Was dabei herauskam“) und daneben bzw. darunter die **kompletten offenen To-dos** (statt der drei neuesten). In der unteren Leiste steht „Akquise“ jetzt an der Stelle von „To-dos“, in der Seitenleiste direkt unter Home; die Suche hat Schnelleinstiege für Akquise und To-dos.
+
+**Warum:** Mark will Betriebe in Lemgo, Detmold und Lage kalt anrufen und ihnen KI-Automationen verkaufen. Er wollte die ersten 20 lohnenden Firmen mit Chef-Namen, bekanntem Problem und passender Lösung, das erweiterte Skript (Vorzimmer, Einwände, Formulierungen) und einen Infotext zu seinem Angebot direkt im Dashboard sehen, ohne Datei zu suchen. Akquise wird sein Hauptplatz, deshalb ersetzt sie die To-dos in der Leiste, und die To-dos wandern komplett auf Home (Marks Entscheidung).
+
+**Entscheidungen:**
+- **Daten und Texte nur in Supabase**, nicht im Repo, weil das Repo öffentlich ist: Tabellen `akquise_firmen`, `akquise_anrufe`, `akquise_texte` (Migration `supabase/migrations/2026-12-01-akquise.sql`, RLS + `kein_ranglisten_konto`). Quelle der Wahrheit für Firmen und Texte ist Marks privater Ordner `Projekte/kaltakquise/_technik/dashboard/` (`leads.json`, `skript.md`, `angebot.md`, `spickzettel.md`), eingespielt mit `nach_supabase.py`. Das Skript überschreibt nur Steckbrief-Felder, nie Status, Versuche oder Notizen.
+- **Anruf-Ablauf nach Marks Vorgabe:** Einstieg „Kann ich Sie grundsätzlich als Kunden gewinnen, oder sind Sie verschlossen?“, dann das Problem, das viele in seiner Branche haben, die erwartete Antwort „Bei uns läuft alles“ aufgreifen und erzählen lassen, am Ende einen 15-Minuten-Termin vorschlagen. Ehrliche Pilot-Variante für Anfänger.
+- **Status-Logik** rein in `logik.js` (getestet): Wiedervorlage-Vorschläge (2 Tage, nach drei Versuchen 4 Wochen, nie am Wochenende), „kein Interesse“ kommt nur mit Wiedervorlage zurück, gesperrte Firmen nie.
+- Eigener kleiner Markdown-Wandler (`markdown.js`, maskiert jedes HTML) statt des Projekte-Renderers, weil Tabellen, „Das sagst du“-Kästen und Abschnittskarten nötig waren.
+- Bewusst **nicht** gebaut: Firmen im Dashboard anlegen oder bearbeiten (macht Claude über die Quelldateien), Auswertung nach Branche (erst nach ca. 20 Anrufen sinnvoll).
+
+**Stand danach:** 20 Firmen und 3 Texte liegen in Supabase. 18 neue Tests (`test/akquise-logik.test.js`, `test/akquise-markdown.test.js`), gesamt 343 grün. Mock-Harness `test/akquise-harness.html` (Import-Map ersetzt `js/supabase.js`; liest `test/akquise-daten.local`, die per `.gitignore` nie ins Repo geht) im Browser geprüft: Laptop 1366 px zweispaltig, Handy 375 px ohne Überlauf, Ergebnis eintragen mit Sprung zur nächsten Firma, keine Konsolenfehler. Das echte Dashboard lädt das Modul fehlerfrei; ein Test mit echtem Login am Gerät steht aus.
+
+**Offene Punkte / Nächste Schritte:** Mark testet am Laptop mit echtem Login. Nach etwa 20 Anrufen die Tabelle `akquise_anrufe` auswerten (wo bricht es ab: Einstieg, Erzählen, Termin). Weitere Firmen nach demselben Muster in `leads.json` nachlegen und `nach_supabase.py` laufen lassen.
+
 ## 2026-11-29 - Obsidian-Zielbild fuer token-sparsame Entwicklungskenntnis festgehalten
 
 **Was:** Marks Ziel fuer eine spaetere, gut gegliederte Obsidian-Wissensbasis wurde in `Documents/Obsidian/Wissen/Projekte/obsidian-system-zielbild.md` festgehalten. Sie soll als dauerhaftes externes Gedaechtnis dienen, Entwicklungsregeln fuer effizienten und wartbaren Code sammeln und grosse Open-Source-Projekte auf GitHub mit Blick auf Architektur, Datenbanken, Backend und Performance analysieren.
