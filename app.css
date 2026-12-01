@@ -704,3 +704,140 @@ button:disabled { opacity: .45; cursor: default; transform: none; filter: none; 
   font-weight: 600; cursor: pointer; }
 .ki-schalter[aria-pressed="true"] { background: var(--akzent); color: var(--bg); border-color: var(--akzent); }
 .ki-chat-mehr { display: block; margin-top: 4px; min-height: 44px; }
+
+/* ---------- Akquise (2026-12-01): Anrufliste, Steckbrief, Skript, Angebot, Home-Karte ---------- */
+.akq-karte { position: relative; border-radius: var(--r-m); padding: 20px 22px; margin: 0 0 14px;
+  background: var(--glas); -webkit-backdrop-filter: var(--glas-blur); backdrop-filter: var(--glas-blur);
+  border: 1px solid var(--glas-rand); box-shadow: var(--glas-schatten); }
+.akq-karte h2 { font-size: 1.08rem; margin: 0 0 10px; }
+.akq-karte h3 { font-size: .95rem; margin: 16px 0 6px; color: var(--text); }
+.akq-karte p { margin: 0 0 8px; }
+.akq-karte p:last-child { margin-bottom: 0; }
+.akq-karte ul, .akq-karte ol { margin: 4px 0 8px; padding-left: 20px; }
+.akq-karte li { margin: 4px 0; }
+.akq-sag { background: var(--akzent-bg); border: 1px solid var(--glas-linie); border-left: 3px solid var(--akzent-fill);
+  border-radius: var(--r-s); padding: 10px 14px; margin: 8px 0; font-size: 1.02rem; line-height: 1.45; }
+.akq-check { list-style: none; padding-left: 2px !important; }
+.akq-check li::before { content: '☐'; margin-right: 8px; color: var(--text-2); }
+.akq-check li.erledigt::before { content: '☑'; }
+.akq-tabelle { overflow-x: auto; margin: 6px 0 4px; }
+.akq-tabelle table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.akq-tabelle th, .akq-tabelle td { text-align: left; vertical-align: top; padding: 9px 10px; border-top: 1px solid var(--glas-linie); }
+.akq-tabelle th { color: var(--text-2); font-weight: 600; border-top: none; font-size: .82rem; }
+.akq-tabelle td:first-child { width: 34%; }
+.akq-klein { font-size: .84rem; color: var(--text-2); }
+.akq-anzahl { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 4px; border-radius: 999px; font-size: .78rem;
+  font-weight: 650; text-align: center; background: var(--glas-feld); border: 1px solid var(--glas-linie); color: var(--text-2); }
+.chip.aktiv .akq-anzahl { background: rgba(255,255,255,.22); color: #fff; border-color: transparent; }
+
+/* Zahlen zum Ziel "1 Termin auf 100 Anrufe" */
+.akq-kopf { padding: 16px 20px; }
+.akq-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.akq-zahlen div { display: flex; flex-direction: column; min-width: 0; }
+.akq-zahlen strong { font-size: 1.5rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+.akq-zahlen span { font-size: .78rem; color: var(--text-2); }
+.akq-fortschritt { height: 6px; margin-top: 12px; border-radius: 999px; background: var(--glas-feld); overflow: hidden; }
+.akq-fortschritt span { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--akzent-fill); }
+
+/* Anrufliste: links Liste, rechts Steckbrief (Laptop), am Handy nacheinander */
+.akq-filter { margin: 4px 0 14px; }
+.akq-zweispaltig { display: block; }
+.akq-liste { padding: 6px; }
+.akq-zeile { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 12px 12px; border-radius: var(--r-s);
+  background: transparent; color: var(--text); border: 1px solid transparent; box-shadow: none; font-weight: 400; min-height: 0; }
+.akq-zeile + .akq-zeile { margin-top: 2px; }
+.akq-zeile:hover { background: var(--glas-hover); filter: none; }
+.akq-zeile:active { transform: none; }
+.akq-zeile.aktiv { background: var(--glas-stark); border-color: var(--glas-rand); }
+.akq-rang { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 650;
+  background: var(--icon-bg); border: 1px solid var(--glas-linie); }
+.akq-zeile-text { flex: 1; display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.akq-zeile-text strong { font-weight: 620; font-size: .97rem; }
+.akq-zeile-text small { color: var(--gedaempft); font-size: .8rem; }
+.akq-zeile-status { color: var(--text-2) !important; }
+.akq-zeile-problem { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.akq-prio { flex: none; font-size: .7rem; font-weight: 650; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--glas-rand); color: var(--text-2); }
+.akq-leer { padding: 14px; }
+.akq-zurueck { display: inline-block; margin: 0 0 10px 4px; }
+.akq-zweispaltig.hat-auswahl .akq-liste { display: none; }
+.akq-zweispaltig:not(.hat-auswahl) .akq-detail { display: none; }
+@media (min-width: 1000px) {
+  .akq-zweispaltig, .akq-zweispaltig.hat-auswahl { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .akq-zweispaltig .akq-liste, .akq-zweispaltig.hat-auswahl .akq-liste { display: block; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .akq-zweispaltig .akq-detail, .akq-zweispaltig:not(.hat-auswahl) .akq-detail { display: block; }
+  .akq-zurueck { display: none; }
+}
+
+/* Steckbrief */
+.akq-steckbrief { min-width: 0; }
+.akq-sb-kopf h2 { font-size: 1.45rem; letter-spacing: -.03em; margin: 2px 0 2px; }
+.akq-oberzeile { font-size: .8rem; color: var(--text-2); }
+.akq-branche { color: var(--text-2); font-size: .9rem; }
+.akq-chef { margin-top: 8px !important; }
+.akq-chef small { color: var(--text-2); }
+.akq-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 6px; }
+.akq-anrufen { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 999px; text-decoration: none; font-weight: 650;
+  color: var(--akzent-text); border: 1px solid rgba(255,255,255,.28);
+  background: linear-gradient(180deg, rgba(70,160,255,.98) 0%, rgba(10,120,255,.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 22px -8px rgba(10,132,255,.7); }
+.akq-anrufen svg { width: 18px; height: 18px; }
+.akq-aktionen .chip { text-decoration: none; display: inline-flex; align-items: center; }
+.akq-status { margin-top: 10px !important; font-size: .9rem; }
+.akq-status span { color: var(--text-2); }
+.akq-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.akq-knoepfe .knopf-neutral { width: auto; }
+.akq-gespeichert { margin-top: 12px !important; padding: 10px 14px; border-radius: var(--r-s); background: var(--akzent-bg); border: 1px solid var(--glas-linie); }
+.akq-vorsicht { border-left: 3px solid var(--text-2); }
+.akq-verlauf { list-style: none; padding: 0 !important; margin: 0 !important; }
+.akq-verlauf li { padding: 10px 0; margin: 0 !important; }
+.akq-verlauf li + li { border-top: 1px solid var(--glas-linie); }
+.akq-verlauf small { color: var(--gedaempft); margin-left: 6px; }
+.akq-verlauf p { margin: 4px 0 0 !important; font-size: .92rem; }
+.akq-naechst { color: var(--text-2); }
+
+/* Ergebnis-Formular */
+.akq-formular fieldset { border: none; padding: 0; margin: 0 0 14px; min-width: 0; }
+.akq-formular legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
+.akq-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.akq-wahl-chip { display: inline-flex; align-items: center; cursor: pointer; position: relative; }
+.akq-wahl-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.akq-wahl-chip:has(input:checked) { background: var(--akzent-fill); color: #fff; border-color: rgba(255,255,255,.35); }
+.akq-wahl-chip:has(input:focus-visible) { box-shadow: var(--fokus); }
+.akq-feld { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+.akq-feld span { font-size: .85rem; color: var(--text-2); }
+.akq-feld input, .akq-feld textarea { width: 100%; }
+.akq-meldung { min-height: 1.2em; color: var(--text-2); font-size: .88rem; }
+
+/* Skript und Angebot */
+.akq-sprung { flex-wrap: nowrap; margin: 0 0 14px; }
+.akq-text { display: grid; gap: 0 14px; align-items: start; }
+.akq-stand { margin: 4px 4px 0; }
+@media (min-width: 1100px) {
+  .akq-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .akq-text > .akq-karte:has(.akq-tabelle) { grid-column: 1 / -1; }
+}
+
+/* Home: Akquise ganz oben, daneben (Laptop) bzw. darunter (Handy) alle To-dos */
+.home-oben { display: block; }
+.home-oben > section > .section-head:first-child { margin-top: 8px; }
+@media (min-width: 1100px) {
+  .home-oben { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 22px; align-items: start; }
+}
+.akq-home { padding: 16px 18px; }
+.akq-home-termin { margin: 12px 0 0 !important; padding: 8px 12px; border-radius: var(--r-s); background: var(--akzent-bg); font-size: .9rem; }
+.akq-home-liste { margin-top: 12px; }
+.akq-home-zeile { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: var(--r-s); cursor: pointer; }
+.akq-home-zeile + .akq-home-zeile { border-top: 1px solid var(--glas-linie); }
+.akq-home-zeile:hover { background: var(--glas-hover); }
+.akq-home-zeile:focus-visible { box-shadow: var(--fokus); }
+.akq-tel-mini { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--akzent-text);
+  background: linear-gradient(180deg, rgba(70,160,255,.98) 0%, rgba(10,120,255,.92) 100%); border: 1px solid rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.akq-tel-mini svg { width: 17px; height: 17px; }
+.akq-mehr { display: inline-block; margin: 8px 6px 0; }
+.akq-ergebnisse .punkt-zeile { cursor: pointer; }
+@media (max-width: 560px) {
+  .akq-zahlen strong { font-size: 1.25rem; }
+  .akq-karte { padding: 16px 16px; }
+  .akq-tabelle td:first-child { width: 40%; }
+}

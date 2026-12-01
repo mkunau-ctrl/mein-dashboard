@@ -1,6 +1,7 @@
 import { registriere } from '../../registry.js';
 import { ladeAlles } from './daten.js';
 import { sucheAlles } from './berechnung.js';
+import { ICONS } from '../../icons.js';
 
 const SUCHE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
 const CASH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -17,6 +18,8 @@ const CHEVRON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const TYP_ICON = { expense: RECEIPT_ICON, todo: TODO_ICON, sendung: BOX_ICON, termin: KALENDER_ICON, notiz: DOC_ICON };
 
 const SCHNELLEINSTIEGE = [
+  { label: 'Akquise', icon: ICONS.akquise, ziel: '#/akquise' },
+  { label: 'To-dos', icon: TODO_ICON, ziel: '#/todos' },
   { label: 'Kontostand', icon: CASH_ICON, ziel: '#/finanzen' },
   { label: 'Rechnungen', icon: RECEIPT_ICON, ziel: '#/rechnungen' },
   { label: 'Sendungen', icon: BOX_ICON, ziel: '#/sendungen' },

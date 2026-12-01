@@ -3,9 +3,10 @@ import { parseHash } from '../../router.js';
 import { ladeAlles } from './daten.js';
 import { zeigeSucheIn } from '../suche/index.js';
 import { gesamtKontostand, summeProMonat, warenwert, erwarteterWarenwert, schuldenSumme } from '../finanzen/berechnung.js';
-import { sortiereOffeneTodos } from '../todos/planung.js';
 import { sortiereSendungen, sortiereTermine } from '../sendungen/berechnung.js';
 import { hakeTerminAb } from '../sendungen/daten.js';
+import { zeigeOffen } from '../todos/offen.js';
+import { zeigeAkquiseKarte } from '../akquise/home-karte.js';
 import { zeigeWetter } from './wetter.js';
 
 const HOME_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
@@ -13,7 +14,6 @@ const WALLET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const BOX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>';
 const AUSGABE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M8 8h8M8 12h8"/></svg>';
 const KALENDER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
-const TODO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h10M9 12h10M9 18h10"/><path d="m4 6 1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>';
 
 function zuletztGesehen(schluessel) {
   try {
@@ -87,7 +87,6 @@ function renderHome(container) {
 
   const termineListe = sortiereTermine(sendungen.termine).slice(0, 3);
   const sendungenListe = sortiereSendungen(sendungen.sendungen).filter((s) => s.status !== 'zugestellt').slice(0, 3);
-  const todosListe = sortiereOffeneTodos(todos.offen, heute()).slice(0, 3);
 
   const termineHtml = termineListe
     .map((t) => `<div class="punkt-zeile"><div class="icon-badge">${KALENDER_ICON}</div><div class="punkt-info"><strong>${esc(t.titel)}</strong><small>fällig ${t.faellig_am}${t.uhrzeit ? ` · ${esc(t.uhrzeit)} Uhr` : ''}${t.ort ? ` · ${esc(t.ort)}` : ''}</small></div>${istNeu(t, 'termine') ? '<span class="dot"></span>' : ''}<div class="punkt-aktionen"><button type="button" data-termin-ab="${t.id}" title="Abhaken">✓</button></div></div>`)
@@ -95,16 +94,19 @@ function renderHome(container) {
   const sendungenHtml = sendungenListe
     .map((s) => `<div class="punkt-zeile"><div class="icon-badge">${BOX_ICON}</div><div class="punkt-info"><strong>${esc(s.haendler)}</strong><small>${esc(s.status)}</small></div>${istNeu(s, 'sendungen') ? '<span class="dot"></span>' : ''}</div>`)
     .join('');
-  const todosHtml = todosListe
-    .map((t) => `<div class="punkt-zeile"><div class="icon-badge">${TODO_ICON}</div><div class="punkt-info"><strong>${esc(t.text)}</strong></div>${istNeu(t, 'todos') ? '<span class="dot"></span>' : ''}</div>`)
-    .join('');
-
   container.innerHTML = `
     <div id="home-suche"></div>
     <div class="home-begruessung">
       <p class="greeting">${begruessung()},</p>
       <h1>Mark</h1>
       <p class="date">${heutigesDatum()}</p>
+    </div>
+    <div class="home-oben">
+      <section id="home-akquise" class="home-akquise"></section>
+      <section class="home-todos">
+        <div class="section-head"><h2>To-dos <span class="akq-anzahl">${todos.offen.length}</span></h2><a href="#/todos/erledigt" class="link-muted">Erledigte</a></div>
+        <div id="home-todo-liste"></div>
+      </section>
     </div>
     <div class="stat-karte gross" id="home-kontostand" style="cursor:pointer;">
       <small>Kontostand</small>
@@ -132,11 +134,16 @@ function renderHome(container) {
     </div>
     <section>${abschnitt('Nächste Termine', '#/sendungen/termine', termineHtml)}</section>
     <section>${abschnitt('Aktuelle Sendungen', '#/sendungen/pakete', sendungenHtml)}</section>
-    <section>${abschnitt('Offene To-dos', '#/todos', todosHtml)}</section>
     <section><div class="section-head"><h2>Wetter Lemgo</h2></div><div id="home-wetter"><p class="lade">Lade Wetter …</p></div></section>`;
 
   zeigeSucheIn(container.querySelector('#home-suche'));
   zeigeWetter(container.querySelector('#home-wetter'));
+  // Seit 2026-12-01: Akquise ganz oben, daneben bzw. darunter die kompletten offenen To-dos (statt der drei neuesten).
+  zeigeAkquiseKarte(container.querySelector('#home-akquise'), zustand.akquise);
+  zeigeOffen(container.querySelector('#home-todo-liste'), todos, async () => {
+    await ladeZustand();
+    if (containerRef === container && container.isConnected) renderHome(container);
+  }).catch((e) => { container.querySelector('#home-todo-liste').textContent = `To-dos konnten nicht angezeigt werden: ${e.message}`; });
 
   container.querySelectorAll('[data-termin-ab]').forEach((b) => {
     b.addEventListener('click', async () => {

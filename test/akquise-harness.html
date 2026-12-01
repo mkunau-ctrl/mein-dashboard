@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Akquise – Mock-Harness</title>
+  <!-- js/supabase.js wird durch eine Attrappe ersetzt: kein Netz zu Supabase, keine Anmeldung nötig. -->
+  <script type="importmap">{ "imports": { "/js/supabase.js": "/test/akquise-mock-supabase.js" } }</script>
+  <link rel="stylesheet" href="../app.css" />
+  <style>
+    .harness-leiste { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 0; }
+    .harness-leiste a { min-height: 36px; display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--glas-feld); text-decoration: none; }
+    .harness-hinweis { color: var(--gedaempft); font-size: .82rem; padding: 6px 18px 0; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <nav class="harness-leiste">
+      <a href="#/home">Home</a>
+      <a href="#/akquise/liste">Anrufliste</a>
+      <a href="#/akquise/skript">Skript</a>
+      <a href="#/akquise/angebot">Mein Angebot</a>
+    </nav>
+    <p class="harness-hinweis">Harness: Attrappe statt Supabase. Mit test/akquise-daten.local echte Daten (lokal, nie im Repo), sonst Demo-Firmen.</p>
+    <section id="modul-detail"></section>
+  </main>
+  <script type="module">
+    import { parseHash } from '../js/router.js';
+    import { holeModul } from '../js/registry.js';
+    import '../js/module/todos/index.js';
+    import '../js/module/akquise/index.js';
+    import '../js/module/home/index.js';
+
+    const detail = document.getElementById('modul-detail');
+    let aktiv = null;
+    async function route() {
+      const { modul } = parseHash(location.hash);
+      const m = holeModul(modul || 'home');
+      if (!m || m.id === aktiv) return;
+      aktiv = m.id;
+      detail.innerHTML = '';
+      await m.init(detail);
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>

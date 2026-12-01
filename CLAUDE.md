@@ -76,6 +76,10 @@ Migrationen `2026-11-24-agenten.sql` + `-seed.sql`. Tests: `test/agenten-*.test.
 
 Modul `js/module/webseiten/` (`#/webseiten`, Gruppe Ablage): Link-Liste aller Webseiten und Web-Apps mit Suche. Die Daten stehen fest in `daten.js` (`WEBSEITEN`, Gruppen `apps`/`vorschauen`/`kunden`/`weitere`); neue Seite = Eintrag + `npm test`. Pro Eintrag optional `unterseiten` (`{name, pfad}`, nur live geprueft eintragen); die Suche findet auch Unterseiten. **Vorfuehrung:** `zeigen/index.html` (`/zeigen/`, ohne Anmeldung) zeigt dieselbe Liste als Dropdown mit Rahmen; Flags `zeigen`/`rahmen`/`login` in `daten.js`, `praesentation()` im Test. Test: `test/webseiten-daten.test.js`. Details: `docs/PROJEKT-LOG.md` (2026-11-25).
 
+## Akquise (2026-12-01) – Marks Hauptplatz
+
+Modul `js/module/akquise/` (`#/akquise`, Reiter `liste`/`skript`/`angebot`, Steckbrief `#/akquise/firma/<id>`). Untere Leiste seit 2026-12-01: KI, Finanzen, Home, **Akquise**, Profil (Akquise ersetzt To-dos); Home zeigt oben die Akquise-Karte (`home-karte.js`) und daneben/darunter **alle** offenen To-dos (`todos/offen.js` wiederverwendet). Daten **nur in Supabase**, weil das Repo öffentlich ist: `akquise_firmen` (Steckbrief + Stand), `akquise_anrufe` (jedes Telefonat), `akquise_texte` (Markdown für `spickzettel`, `skript`, `angebot`; Platzhalter `{anrede}`, `{anrede_dativ}`, `{einstieg}`, `{firma}`, `{chef}`). **Firmen oder Texte ändern:** nicht hier, sondern in Marks privatem Ordner `C:\Users\PC\Projekte\kaltakquise\_technik\dashboard\` (`leads.json`, `*.md`) und dort `python -I -X utf8 nach_supabase.py` (aktualisiert nur Steckbrief-Felder, Status/Notizen bleiben). Logik (Status, Wiedervorlage, Kennzahlen, `tel:`) in `logik.js`, Markdown in `markdown.js`, beide getestet (`test/akquise-*.test.js`). Oberfläche ohne Login prüfen: `test/akquise-harness.html` per `python -m http.server` (liest `test/akquise-daten.local`, per `.gitignore` nie im Repo, sonst Demo-Firmen). Details: `docs/PROJEKT-LOG.md` (2026-12-01).
+
 ## PC Hub im Dashboard (2026-11-29, lokal vorbereitet)
 
 Modul `js/module/pc-hub/` (`#/pc-hub`, Gruppe Überblick): secretfreier Katalog aus `pc-hub/manifeste/pc-hub-tools.json`; der Browser steuert keine Prozesse und liest keine lokalen Tool-Statusdaten. `pc-hub://` ist auf diesem Windows-Konto auf die PC-Hub-App registriert. Edge-App-Verknüpfung erstellt; sie zeigt auf die gehostete Dashboard-Adresse. Das Dashboard-Modul ist lokal, noch nicht deployed. Obsidian-Vault: `C:\Users\PC\Documents\Obsidian\Wissen`; Zielbild: `Projekte/obsidian-system-zielbild.md`. Vorhandener Agenten-Sync ist ein separates lokales Node-Skript und wurde nicht ausgeführt. Details/offene Schritte: `docs/PROJEKT-LOG.md` (2026-11-29).
@@ -983,7 +987,7 @@ nicht der Nutzer). Nach jeder fertigen (Sub-)Etappe: `docs/PROJEKT-LOG.md`
 
 ## Nav (Bottom-Nav-Struktur, seit Etappe 8 v2)
 
-**AKTUELL (2026-11-24, überschreibt die Beschreibung darunter):** Die Handy-Leiste unten zeigt `NAV_MODULE = ['ki', 'finanzen', 'home', 'todos']`
+**AKTUELL (2026-12-01, überschreibt die Beschreibung darunter):** Die Handy-Leiste unten zeigt `NAV_MODULE = ['ki', 'finanzen', 'home', 'akquise']` (bis 2026-11-30 stand dort `todos`; die To-dos stehen jetzt komplett auf Home)
 plus ganz rechts **„Profil“** (`js/app.js` `rendereTabLeiste`, öffnet `#/profil`, aktiv auf allen Seiten ohne eigenen Tab). Die Seite „Mein Profil“
 (`js/module/profil/index.js`) listet **alle Bereiche gruppiert wie die Seitenleiste** (`NAV_GRUPPEN` in `js/icons.js`: Überblick inkl. Agenten, Geld, Handel,
 Organisation, Ablage inkl. Videos, Leben), dazu Einstellungen und Abmelden; die früheren Platzhalterzeilen sind entfernt. Neue Module: in `js/icons.js`
