@@ -4,6 +4,23 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-02 - Akquise: Gesprächsmodus am Laptop, volle Breite, Scroll bleibt stehen
+
+**Was:** Im Steckbrief gibt es ab 1000 px Breite den Knopf „Gesprächsmodus“. Er öffnet ein Vollbild mit drei Spalten (`js/module/akquise/gespraech.js`):
+- **links groß:** Firma, Chef, Nummer, Problem, Vorsicht, „Ergebnis eintragen“ und „Nächste Firma“
+- **Mitte:** der Anruf in fünf Schritten mit eingesetztem Namen, Problem und den Fragen der Firma
+- **rechts:** Antworten auf jede Ablehnung (zuerst das Nein auf die Einstiegsfrage), ein ausführlicheres Vorzimmer und „Warum ich überzeugt bin“, mit Sprungknöpfen
+
+Nach dem Speichern bleibt der Modus offen und zeigt die nächste fällige Firma. Esc oder „Schließen“ beendet ihn. Die Anrufliste nutzt am Laptop die volle Breite. Beim Antippen einer Firma bleibt die Liste an ihrer Stelle; am Handy kommt man beim Zurück zur Liste an dieselbe Stelle. Das Ergebnis-Formular liegt jetzt in `formular.js` und wird von Steckbrief und Gesprächsmodus geteilt. Neue reine Funktionen `teileGespraech`, `naechsteFaellige` und der Platzhalter `{fragen}` (Tests in `test/akquise-logik.test.js`, 347 grün). Service-Worker-Cache v20.
+
+**Warum:** Mark telefoniert am Laptop und wollte alles auf einen Blick: Formulierungen, Fragen, warum er überzeugt ist, ein ausführlicheres Vorzimmer und eine Antwort auf jede Ablehnung. Die Seite nutzte nur 1.040 px, der Steckbrief war 2,5 Bildschirme lang, Einwände standen nur im Reiter „Skript“. Außerdem sprang die Liste nach oben, sobald er nach dem Scrollen etwas antippte (die Liste wurde komplett neu aufgebaut).
+
+**Entscheidungen:** Eigenes Vollbild statt nur breiterem Steckbrief (Texte wären weiter auf drei Reiter verteilt). Texte kommen als neuer Text `gespraech` aus Supabase; Quelle ist Marks privater Ordner (`kaltakquise/_technik/dashboard/gespraech.md`), im Repo stehen keine Gesprächstexte oder Firmendaten. Fehlt der Text, zeigt die Mitte den Spickzettel. Kein Gesprächsmodus am Handy. Design: `docs/superpowers/specs/2026-12-02-akquise-gespraechsmodus-design.md`, Plan: `docs/superpowers/plans/2026-12-02-akquise-gespraechsmodus.md`.
+
+**Stand danach:** Im Harness bei 1366×768 und 375×812 geprüft (Liste bleibt stehen, Modus öffnen, speichern, nächste Firma, Esc), keine Konsolenfehler. Branch `claude/akquise-gespraechsmodus`, noch nicht live.
+
+**Offene Punkte / Nächste Schritte:** Live schalten nach Marks Freigabe. Test mit echtem Login am Laptop. Bei 1366×768 ist die Mitte noch etwa zwei Bildschirmhöhen lang (Schritte 1 und 2 sind sofort sichtbar).
+
 ## 2026-12-02 - Akquise: Warmwerden-Hinweis rechnet mit der Liste
 
 **Was:** Auf Home stand fest „Zum Warmwerden: Platz 18 bis 20“. Jetzt berechnet `aufwaermPlaetze()` in `logik.js` die letzten drei noch offenen Plätze der Anrufliste, und die Home-Karte zeigt diese Plätze (erst ab fünf offenen Firmen). Test in `test/akquise-logik.test.js`, Service-Worker-Cache auf v19.
@@ -12,7 +29,7 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 **Entscheidungen:** Die Punkte und die Sortierung entstehen außerhalb des Repos in Marks privatem Ordner (`kaltakquise/_technik/lippe/`, Skripte `kandidaten.py`, `scan.py`, `bewerten.py`, `zusammenfuehren.py`); im Dashboard kommt nur der Platz (`rang`) an. Keine neue Spalte für Punkte: die Begründung steht im Steckbrief unter „Woher du das weißt“.
 
-**Stand danach:** Tests grün, über PR nach `main`.
+**Stand danach:** Tests grün, über PR #34 nach `main`, live seit 2026-12-02.
 
 **Offene Punkte / Nächste Schritte:** Test mit echtem Login am Laptop steht weiter aus.
 

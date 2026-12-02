@@ -5,6 +5,10 @@ import { zeigeSteckbrief } from './steckbrief.js';
 import { zahlenHtml } from './teile.js';
 
 const FILTER_SCHLUESSEL = 'akquise-filter';
+const SCHMAL = '(max-width: 999px)';
+
+// Scroll-Positionen über den Neuaufbau hinweg merken: Antippen einer Firma darf die Liste nicht nach oben werfen.
+const scroll = { filter: null, liste: 0, fenster: 0 };
 
 function gewaehlterFilter() {
   try { return localStorage.getItem(FILTER_SCHLUESSEL) || 'jetzt'; } catch { return 'jetzt'; }
@@ -22,6 +26,13 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
   const liste = filtere(zustand.firmen, filter, heute);
   const ausgewaehlt = zustand.firmen.find((f) => f.id === auswahlId) || null;
   const imDetail = ausgewaehlt || liste[0] || null;
+  const schmal = window.matchMedia(SCHMAL).matches;
+
+  const alteListe = container.querySelector('.akq-liste');
+  const listeWarSichtbar = alteListe && alteListe.offsetParent !== null;
+  if (alteListe && scroll.filter === filter) scroll.liste = alteListe.scrollTop;
+  if (schmal && listeWarSichtbar) scroll.fenster = window.scrollY;
+  if (scroll.filter !== filter) { scroll.liste = 0; scroll.fenster = 0; scroll.filter = filter; }
 
   container.innerHTML = `
     <section class="akq-karte akq-kopf">${zahlenHtml(kennzahlen(zustand.anrufe, heute))}</section>
@@ -53,5 +64,16 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
     location.hash = `#/akquise/firma/${b.dataset.id}`;
   }));
   if (imDetail) zeigeSteckbrief(container.querySelector('#akq-detail'), imDetail, zustand, neuLaden);
-  if (ausgewaehlt && window.matchMedia('(max-width: 999px)').matches) window.scrollTo({ top: 0 });
+
+  const neueListe = container.querySelector('.akq-liste');
+  if (neueListe) neueListe.scrollTop = scroll.liste;
+  if (schmal) {
+    // Handy: Steckbrief von oben zeigen, zurück zur Liste an die alte Stelle.
+    window.scrollTo({ top: ausgewaehlt ? 0 : scroll.fenster });
+  } else if (ausgewaehlt) {
+    // Laptop: nur scrollen, wenn der Anfang des Steckbriefs gerade oben aus dem Bild ist.
+    const detail = container.querySelector('#akq-detail');
+    const oben = detail.getBoundingClientRect().top;
+    if (oben < 0) window.scrollBy({ top: oben - 16 });
+  }
 }

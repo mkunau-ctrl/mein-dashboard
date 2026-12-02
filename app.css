@@ -841,3 +841,68 @@ button:disabled { opacity: .45; cursor: default; transform: none; filter: none; 
   .akq-karte { padding: 16px 16px; }
   .akq-tabelle td:first-child { width: 40%; }
 }
+
+/* Akquise am Laptop: volle Breite für die Anrufliste */
+@media (min-width: 900px) { #modul-detail:has(.akq-zweispaltig) { max-width: none; padding-right: 24px; } }
+@media (min-width: 1000px) {
+  .akq-zweispaltig, .akq-zweispaltig.hat-auswahl { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+}
+.akq-text { max-width: 900px; }
+.nur-breit { display: none !important; }
+@media (min-width: 1000px) { .nur-breit { display: inline-flex !important; } }
+
+/* Gesprächsmodus: Vollbild, drei Spalten, jede scrollt für sich */
+body.akq-gespraech-offen { overflow: hidden; }
+.akq-gespraech { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+.akq-gs-leiste { display: flex; align-items: center; gap: 14px; padding: 8px 18px; border-bottom: 1px solid var(--glas-linie); }
+.akq-gs-leiste .knopf-neutral { margin-left: auto; width: auto; min-height: 34px; padding: 6px 14px; }
+.akq-gs-raster { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.5fr) minmax(0, 1.15fr); }
+.akq-gs-spalte { min-height: 0; overflow-y: auto; padding: 16px 20px 28px; }
+.akq-gs-spalte + .akq-gs-spalte { border-left: 1px solid var(--glas-linie); }
+.akq-gs-spalte h2 { font-size: 1rem; margin: 16px 0 6px; }
+.akq-gs-spalte h3 { font-size: .92rem; margin: 12px 0 4px; }
+.akq-gs-spalte p { margin: 0 0 8px; }
+.akq-gs-firma h1 { font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: -.03em; line-height: 1.15; margin: 2px 0 6px; }
+.akq-gs-anrede { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 650; margin: 0 0 2px !important; }
+.akq-gs-nummer { display: inline-flex; align-items: center; gap: 10px; margin: 10px 0 8px; padding: 10px 18px; border-radius: 999px; text-decoration: none;
+  font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: .01em; color: var(--akzent-text);
+  background: linear-gradient(180deg, rgba(70,160,255,.98) 0%, rgba(10,120,255,.92) 100%); }
+.akq-gs-nummer svg { width: 22px; height: 22px; }
+.akq-gs-firma .akq-knoepfe { margin: 10px 0 6px; }
+.akq-gs-firma .akq-knoepfe button { width: auto; }
+.akq-gs-vorsicht { border-left: 3px solid var(--hm-gelb, var(--text-2)); padding-left: 10px; margin-top: 12px; }
+.akq-gs-vorsicht h2 { margin-top: 0; }
+/* Mitte: die Sätze zum Sagen groß */
+.akq-gs-anruf { font-size: clamp(1rem, 1.15vw, 1.12rem); }
+.akq-gs-anruf h2 { font-size: 1.1rem; margin-top: 0; }
+.akq-gs-anruf h3 { font-size: 1rem; margin-top: 16px; color: var(--text-2); }
+.akq-gs-anruf .akq-sag { font-size: clamp(1.08rem, 1.35vw, 1.3rem); line-height: 1.45; }
+/* Rechts: nachschlagen, kompakt */
+.akq-gs-hilfe { font-size: .88rem; }
+.akq-gs-hilfe h2 { font-size: .98rem; position: sticky; top: -16px; padding: 6px 0; background: var(--bg); }
+.akq-gs-hilfe .akq-tabelle table { font-size: .85rem; }
+.akq-gs-hilfe .akq-tabelle th, .akq-gs-hilfe .akq-tabelle td { padding: 6px 8px; }
+.akq-gs-hilfe .akq-sag { font-size: .9rem; }
+.akq-gs-hilfe .akq-tabelle td:first-child { width: 38%; }
+@media (max-width: 999px) {
+  .akq-gs-raster { grid-template-columns: 1fr; overflow-y: auto; }
+  .akq-gs-spalte { overflow: visible; }
+  .akq-gs-spalte + .akq-gs-spalte { border-left: none; border-top: 1px solid var(--glas-linie); }
+}
+/* Gesprächsmodus kompakter: Mitte ab breiten Bildschirmen zweispaltig, rechts Tabellen als Liste */
+.akq-gs-anruf .akq-sag { padding: 8px 12px; margin-bottom: 6px; font-size: clamp(1rem, 1.12vw, 1.18rem); line-height: 1.4; }
+.akq-gs-anruf h3 { margin-top: 10px; }
+@media (min-width: 1600px) {
+  .akq-gs-anruf > section { column-count: 2; column-gap: 24px; }
+  .akq-gs-anruf h2 { column-span: all; }
+  .akq-gs-anruf .akq-sag, .akq-gs-anruf ul, .akq-gs-anruf h3 { break-inside: avoid; }
+  .akq-gs-anruf h3 { break-after: avoid; }
+}
+.akq-gs-hilfe .akq-tabelle table, .akq-gs-hilfe .akq-tabelle tbody, .akq-gs-hilfe .akq-tabelle tr, .akq-gs-hilfe .akq-tabelle td { display: block; width: auto !important; }
+.akq-gs-hilfe .akq-tabelle thead { display: none; }
+.akq-gs-hilfe .akq-tabelle tr { padding: 7px 0; border-top: 1px solid var(--glas-linie); }
+.akq-gs-hilfe .akq-tabelle td { padding: 0 !important; border: none !important; }
+.akq-gs-hilfe .akq-tabelle td:first-child { font-weight: 600; margin-bottom: 2px; }
+.akq-gs-sprung { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; position: sticky; top: -16px; z-index: 2; padding: 6px 0; background: var(--bg); }
+.akq-gs-sprung .chip { min-height: 30px; padding: 4px 12px; font-size: .82rem; }
+.akq-gs-hilfe h2 { top: 26px; }

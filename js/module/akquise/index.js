@@ -29,8 +29,9 @@ function baueRahmen(container) {
 // Lädt neu und zeigt dann entweder die Zielseite (z. B. die nächste Firma nach "Speichern") oder die aktuelle.
 async function neuLaden(zielHash) {
   await ladeZustand();
-  if (zielHash && zielHash !== location.hash) { location.hash = zielHash; return; }
+  if (zielHash && zielHash !== location.hash) { location.hash = zielHash; return zustand; }
   if (containerRef && containerRef.isConnected) zeigeAktuelleAnsicht();
+  return zustand;
 }
 
 function zeigeAktuelleAnsicht() {
