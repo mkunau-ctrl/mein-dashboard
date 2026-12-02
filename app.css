@@ -934,6 +934,15 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-live-abschrift p { margin: 0 0 6px; }
 .akq-live-abschrift time { font-variant-numeric: tabular-nums; opacity: .6; margin-right: 6px; font-size: .78rem; }
 .akq-live-partial { opacity: .65; font-style: italic; }
+.akq-live-karte { margin-top: 2px; }
+.akq-live-bericht { flex: none; margin: 0 0 6px; min-height: 0; }
+.akq-live-bericht:empty { display: none; }
+/* Bericht vom letzten Anruf (Startseite) */
+.akq-bericht p { margin: 0 0 6px; }
+.akq-bericht-kopf { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.akq-bericht-kopf small { color: var(--text-2); }
+.akq-bericht-text { line-height: 1.45; }
+.akq-bericht p > span { font-weight: 650; color: var(--text-2); }
 @media (prefers-reduced-motion: reduce) { .akq-live-pin.neu { animation: none; } }
 @media (max-width: 999px) { .akq-gs-hilfe { overflow: visible; } .akq-gs-pane { overflow: visible; } .akq-live { height: 70vh; } }
 

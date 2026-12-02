@@ -43,6 +43,90 @@ class Logik(unittest.TestCase):
         z.segment("   ")
         self.assertEqual([s["text"] for s in z.ausschnitt()["segmente"]], ["hallo"])
 
+KARTEN = [
+    {"id": "EW-06", "gruppe": "EW", "status": "vorschlag", "titel": "Haben wir schon / Machen wir selbst",
+     "antwort": "Super. Was nutzen Sie da?", "folgefrage": "Werkzeug notieren.", "trigger_woerter": [], "trigger_beispiele": []},
+    {"id": "TE-02", "gruppe": "TE", "status": "aktiv", "titel": "Terminvorschlag Donnerstag",
+     "antwort": "Passt Ihnen Donnerstag um zehn?", "trigger_woerter": ["Donnerstag"], "trigger_beispiele": []},
+    {"id": "RE-01", "gruppe": "RE", "status": "archiv", "titel": "Alte Karte Donnerstag", "antwort": "weg"},
+]
+
+
+class Wissen(unittest.TestCase):
+    def test_kartenauswahl_treffer_zuerst_und_archiv_fehlt(self):
+        seg = [{"t": 10, "text": "also Donnerstag wuerde gehen"}]
+        ids = [k["id"] for k in a.kartenauswahl(KARTEN, seg)]
+        self.assertEqual(ids[0], "TE-02")
+        self.assertNotIn("RE-01", ids)
+
+    def test_prompt_enthaelt_karten_mit_text_und_id(self):
+        p = a.baue_prompt({}, [{"t": 3, "text": "wir haben schon einen Steuerberater"}], KARTEN)
+        self.assertIn("[EW-06]", p)
+        self.assertIn("Sag: Super. Was nutzen Sie da?", p)
+        self.assertNotIn("Alte Karte", p)
+
+    def test_prompt_ohne_karten_sagt_das(self):
+        self.assertIn("(keine Karten geladen)", a.baue_prompt({}, [{"t": 1, "text": "hallo"}]))
+
+    def test_parse_vorschlag_kartenid_nur_gueltige_form(self):
+        self.assertEqual(a.parse_vorschlag('{"sag":"x","karte":"EW-06"}')["karte"], "EW-06")
+        self.assertIsNone(a.parse_vorschlag('{"sag":"x","karte":"EW 06; drop"}')["karte"])
+        self.assertIsNone(a.parse_vorschlag('{"sag":"x","karte":5}')["karte"])
+
+    def test_karten_bereinigen_laesst_nur_bekanntes_durch(self):
+        k = a.karten_bereinigen({"karten": [{"id": "EW-01", "titel": "T", "boese": "x", "trigger_woerter": ["a", 5]},
+                                            {"id": "kaputt id!"}, "muell"]})
+        self.assertEqual(len(k), 1)
+        self.assertEqual(k[0]["trigger_woerter"], ["a"])
+        self.assertNotIn("boese", k[0])
+
+    def test_kontext_nimmt_gueltige_firma_id(self):
+        gut = a.kontext_bereinigen({"firma": {"firma": "X"}, "firma_id": "0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"})
+        self.assertIn("firma_id", gut)
+        self.assertNotIn("firma_id", a.kontext_bereinigen({"firma": {"firma": "X"}, "firma_id": "x'; --"}))
+
+    def test_parse_bericht_kuerzt_und_filtert(self):
+        b = a.parse_bericht(a.TEST_BERICHT)
+        self.assertEqual(b["ergebnis"], "kein_interesse")
+        self.assertEqual(b["neue_karten"][0]["gruppe"], "EW")
+        b2 = a.parse_bericht('{"zusammenfassung":"ok","ergebnis":"quatsch","neue_karten":[{"gruppe":"XX","titel":"t","antwort":"a"},{"titel":"ohne antwort"}]}')
+        self.assertIsNone(b2["ergebnis"])
+        self.assertEqual([k["gruppe"] for k in b2["neue_karten"]], ["NA"])
+        for roh in [None, "", "kein json", '{"zusammenfassung":""}', '{"x":1}']:
+            self.assertIsNone(a.parse_bericht(roh))
+
+    def test_bericht_zu_kurz_und_fertig(self):
+        kurz = {"segmente": [{"t": 1, "text": "hallo"}], "kontext": {}, "karten": [], "genutzte": [], "dauer_s": 5}
+        self.assertEqual(a.bericht_erstellen(kurz), (None, "zu_kurz"))
+        text = " ".join(["wort"] * 30)
+        lang = {"segmente": [{"t": 1, "text": text}], "kontext": {"firma_id": "0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"},
+                "karten": KARTEN, "genutzte": ["EW-06", "ERFUNDEN-1"], "dauer_s": 62}
+        b, stand = a.bericht_erstellen(lang)
+        self.assertEqual(stand, "fertig")
+        self.assertEqual(b["karten_genutzt"], ["EW-06"])
+        self.assertEqual(b["beispiele"], [{"karte": "EW-06", "satz": "das haben wir alles im Griff"}])  # NIX-99 gibt es nicht
+        self.assertEqual(b["dauer_s"], 62)
+        self.assertTrue(b["firma_id"].startswith("0f0f"))
+
+    def test_parse_bericht_beispiele_nur_mit_gueltiger_karte(self):
+        b = a.parse_bericht('{"zusammenfassung":"ok","beispiele":[{"karte":"EW-06","satz":"zu teuer"},{"karte":"bad id!","satz":"x"},{"karte":"EW-02","satz":""},"x"]}')
+        self.assertEqual(b["beispiele"], [{"karte": "EW-06", "satz": "zu teuer"}])
+
+    def test_bericht_prompt_enthaelt_abschrift_und_katalog(self):
+        p = a.baue_bericht_prompt({"firma": {"firma": "Muster"}}, [{"t": 4, "text": "Guten Tag"}], KARTEN, ["EW-06"], 62)
+        self.assertIn("[00:04] Guten Tag", p)
+        self.assertIn("[EW-06] Haben wir schon", p)
+        self.assertNotIn("Alte Karte", p)
+        self.assertIn("01:02", p)
+
+    def test_bericht_quittieren_nur_mit_richtiger_nummer(self):
+        z = a.Zustand()
+        z.bericht_fertig({"zusammenfassung": "x"}, "fertig")
+        self.assertFalse(z.bericht_quittieren(99))
+        self.assertTrue(z.bericht_quittieren(1))
+        self.assertEqual(z.ausschnitt()["bericht_stand"], "keiner")
+        self.assertIsNone(z.ausschnitt()["bericht"])
+
 
 class Server(unittest.TestCase):
     @classmethod
@@ -82,6 +166,19 @@ class Server(unittest.TestCase):
         self.assertEqual(h["Access-Control-Allow-Origin"], "https://mkunau-ctrl.github.io")
         self.assertEqual(self.req("/kontext", daten={"firma": {"firma": "X GmbH"}})[0], 200)
         self.assertEqual(a.ZUSTAND.kontext["firma"]["firma"], "X GmbH")
+
+    def test_karten_und_bericht_ueber_http(self):
+        code, antwort, _ = self.req("/karten", daten={"karten": KARTEN})
+        self.assertEqual((code, antwort["anzahl"]), (200, 3))
+        self.assertEqual(self.req("/status")[1]["karten_anzahl"], 3)
+        a.ZUSTAND.bericht_fertig({"zusammenfassung": "x"}, "fertig")
+        status = self.req("/status")[1]
+        self.assertEqual(status["bericht_stand"], "fertig")
+        nr = status["bericht_nr"]
+        self.assertFalse(self.req("/bericht-erhalten", daten={"nr": nr + 5})[1]["ok"])
+        self.assertTrue(self.req("/bericht-erhalten", daten={"nr": nr})[1]["ok"])
+        self.assertIsNone(self.req("/status")[1]["bericht"])
+        self.assertEqual(self.req("/karten", token="f" * 32, daten={"karten": []})[0], 401)
 
     def test_fake_llm_liefert_vorschlag(self):
         text, fehler = a.frage_claude("egal")

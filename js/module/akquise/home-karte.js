@@ -2,8 +2,60 @@
 import { anrufListe, aufwaermPlaetze, kennzahlen, heuteIso, telLink, ergebnisLabel, zeitpunktText, kurz, statusText, datumKurz } from './logik.js';
 import { esc } from './markdown.js';
 import { zahlenHtml, TEL_ICON } from './teile.js';
+import { neuesterBericht, dauerKurz, berichtHinweis } from './bericht.js';
+import { pruefeBerichtImDienst } from './bericht-dienst.js';
+import { ladeBerichte } from './daten.js';
+import { gespeichertesToken } from './aufnahme.js';
 
 const SICHTBAR = 5;
+
+const WARTE_MS = 5000;
+const WARTE_MAX_MS = 180000;
+
+// Der neueste Anruf-Bericht ganz oben: Zusammenfassung, was gut lief, was besser geht, nächster Schritt, neue Karten.
+function berichtHtml(b, namen, hinweis) {
+  if (!b && !hinweis) return '';
+  if (!b) return `<div class="akq-bericht"><p class="akq-klein">${esc(hinweis)}</p></div>`;
+  const firma = b.firma_id && namen.get(b.firma_id) ? namen.get(b.firma_id) : 'Letzter Anruf';
+  const neue = Array.isArray(b.neue_karten) ? b.neue_karten.length : 0;
+  const genutzt = Array.isArray(b.karten_genutzt) ? b.karten_genutzt.length : 0;
+  const zeile = (label, wert) => (wert ? `<p><span>${label}</span> ${esc(wert)}</p>` : '');
+  return `
+    <div class="section-head"><h2>Bericht vom letzten Anruf</h2><a href="${b.firma_id ? `#/akquise/firma/${esc(b.firma_id)}` : '#/akquise'}" class="link-muted">Öffnen</a></div>
+    <div class="akq-karte akq-bericht">
+      <p class="akq-bericht-kopf"><strong>${esc(firma)}</strong><small>${esc(zeitpunktText(b.erstellt_am))}${b.dauer_s ? ` · ${esc(dauerKurz(b.dauer_s))}` : ''}${b.ergebnis ? ` · ${esc(ergebnisLabel(b.ergebnis))}` : ''}</small></p>
+      <p class="akq-bericht-text">${esc(b.zusammenfassung)}</p>
+      ${zeile('Gut:', b.gut)}${zeile('Besser:', b.besser)}${zeile('Als Nächstes:', b.naechster_schritt)}
+      <p class="akq-klein">${genutzt ? `${genutzt} Karte${genutzt === 1 ? '' : 'n'} genutzt` : 'Keine Karte genutzt'}${neue ? ` · ${neue} neue Karte${neue === 1 ? '' : 'n'} als Vorschlag gelernt` : ''}</p>
+      ${hinweis ? `<p class="akq-klein">${esc(hinweis)}</p>` : ''}
+    </div>`;
+}
+
+// Zeigt den neuesten Bericht und holt, falls der Live-Assistent gerade einen geschrieben hat oder noch schreibt, ihn selbst ab.
+function beobachteBericht(el, daten, namen) {
+  const ziel = el.querySelector('[data-bericht]');
+  if (!ziel) return;
+  let berichte = Array.isArray(daten.berichte) ? daten.berichte : [];
+  const zeige = (hinweis = '') => { ziel.innerHTML = berichtHtml(neuesterBericht(berichte), namen, hinweis); };
+  zeige();
+  if (!gespeichertesToken()) return;  // ohne Kürzel (z. B. am Handy) gibt es keinen Dienst zum Fragen
+  const start = Date.now();
+  const pruefe = async () => {
+    if (!el.isConnected) return;
+    const { status, ergebnis } = await pruefeBerichtImDienst();
+    if (!el.isConnected) return;
+    if (ergebnis && ergebnis.gespeichert) {
+      berichte = await ladeBerichte();
+      daten.berichte = berichte;
+      zeige();
+      return;
+    }
+    const stand = status ? status.berichtStand : 'keiner';
+    zeige(stand === 'schreibt' || stand === 'zu_kurz' || stand === 'fehler' ? berichtHinweis(stand) : '');
+    if (stand === 'schreibt' && Date.now() - start < WARTE_MAX_MS) setTimeout(pruefe, WARTE_MS);
+  };
+  pruefe();
+}
 
 export function zeigeAkquiseKarte(el, daten) {
   if (!el) return;
@@ -23,6 +75,7 @@ export function zeigeAkquiseKarte(el, daten) {
   const warmText = warm ? ` Zum Warmwerden: Platz ${Number(warm.von)} bis ${Number(warm.bis)} (ganz unten in der Liste).` : '';
 
   el.innerHTML = `
+    <div data-bericht></div>
     <div class="section-head"><h2>Akquise: noch anrufen <span class="akq-anzahl">${dran.length}</span></h2><a href="#/akquise" class="link-muted">Alle anzeigen</a></div>
     <div class="akq-karte akq-home">
       ${zahlenHtml(kennzahlen(daten.anrufe, heute))}
@@ -44,6 +97,7 @@ export function zeigeAkquiseKarte(el, daten) {
       </div>`).join('') : `<p class="lade">Noch keine Anrufe eingetragen.${warmText}</p>`}
     </div>`;
 
+  beobachteBericht(el, daten, namen);
   el.querySelectorAll('[data-id]').forEach((zeile) => {
     const oeffne = () => { location.hash = `#/akquise/firma/${zeile.dataset.id}`; };
     zeile.addEventListener('click', oeffne);
