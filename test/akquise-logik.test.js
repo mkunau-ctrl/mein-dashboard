@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   istFaellig, anrufListe, filtere, zaehleFilter, statusNachErgebnis, vorschlagWiedervorlage,
   vorschlagMitWem, aenderungNachAnruf, kennzahlen, telLink, alsDativ, fuelleVorlage, fragenListe,
-  plusTage, werktag, statusText, kurz,
+  plusTage, werktag, statusText, kurz, aufwaermPlaetze,
 } from '../js/module/akquise/logik.js';
 
 const HEUTE = '2026-12-01'; // ein Dienstag
@@ -36,6 +36,14 @@ test('anrufListe: Rückrufe zuerst, dann neue Firmen nach Rang, dann nicht Errei
     firma({ firma: 'gesperrt', rang: 4, status: 'gesperrt' }),
   ], HEUTE);
   assert.deepEqual(liste.map((f) => f.firma), ['rueckruf9', 'neu2', 'neu5', 'nichtErreicht1']);
+});
+
+test('aufwaermPlaetze: die letzten drei offenen Plätze, erst ab fünf offenen Firmen', () => {
+  const firmen = [1, 2, 3, 4, 5, 6].map((r) => firma({ firma: `F${r}`, rang: r }));
+  firmen[5].status = 'termin';
+  assert.deepEqual(aufwaermPlaetze(firmen), { von: 3, bis: 5 });
+  assert.equal(aufwaermPlaetze(firmen.slice(0, 3)), null);
+  assert.equal(aufwaermPlaetze([...firmen.slice(0, 4), firma({ firma: 'ohne', rang: null })]), null);
 });
 
 test('filtere und zaehleFilter: jede Firma landet sinnvoll in einer Gruppe', () => {
