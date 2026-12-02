@@ -12,15 +12,20 @@ export const STATUS = {
   kunde: 'Kunde',
 };
 
+// Elf Ergebnisse. Neu seit Formular v2: unterlagen (Mail an den Entscheider vereinbart), spaeter (in Wochen oder
+// Monaten wieder melden), ungueltig (Nummer oder Firma stimmt nicht).
 export const ERGEBNISSE = [
   { id: 'nicht_erreicht', label: 'Nicht erreicht' },
   { id: 'mailbox', label: 'Mailbox' },
   { id: 'vorzimmer', label: 'Nur Vorzimmer' },
   { id: 'rueckruf', label: 'Rückruf vereinbart' },
+  { id: 'unterlagen', label: 'Unterlagen per Mail' },
   { id: 'gespraech', label: 'Gespräch geführt' },
   { id: 'termin', label: 'Termin vereinbart' },
+  { id: 'spaeter', label: 'Später melden' },
   { id: 'kein_interesse', label: 'Kein Interesse' },
   { id: 'gesperrt', label: 'Nicht mehr anrufen' },
+  { id: 'ungueltig', label: 'Nummer oder Firma falsch' },
 ];
 
 export const MIT_WEM = [
@@ -78,6 +83,17 @@ export function zeitpunktText(isoZeit, jetzt = new Date()) {
   if (tag === heute) return `heute ${uhr}`;
   if (tag === plusTage(heute, -1)) return `gestern ${uhr}`;
   return `${datumKurz(tag)} ${uhr}`;
+}
+
+// Uhrzeit und Datum immer in deutscher Zeit, egal wo der Browser läuft.
+export function uhrBerlin(isoZeit) {
+  if (!isoZeit) return '';
+  return new Date(isoZeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+}
+
+export function datumBerlin(isoZeit) {
+  if (!isoZeit) return '';
+  return new Date(isoZeit).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
 }
 
 // ---------- Wer ist jetzt dran? ----------
@@ -141,7 +157,11 @@ export function statusNachErgebnis(ergebnis, wiedervorlage) {
     case 'termin': return 'termin';
     case 'kein_interesse': return 'kein_interesse';
     case 'gesperrt': return 'gesperrt';
-    case 'rueckruf': return 'rueckruf';
+    case 'rueckruf':
+    case 'unterlagen':
+    case 'spaeter':
+      return 'rueckruf';
+    case 'ungueltig': return 'gesperrt';
     case 'gespraech': return wiedervorlage ? 'rueckruf' : 'gespraech';
     default: return 'nicht_erreicht';
   }
@@ -156,8 +176,12 @@ export function vorschlagWiedervorlage(ergebnis, versucheNachher, heute) {
     case 'vorzimmer':
     case 'rueckruf':
       return werktag(plusTage(heute, 1));
+    case 'unterlagen':
+      return werktag(plusTage(heute, 2));
     case 'gespraech':
       return werktag(plusTage(heute, 14));
+    case 'spaeter':
+      return werktag(plusTage(heute, 28));
     case 'kein_interesse':
       return werktag(plusTage(heute, 182));
     default:
@@ -166,7 +190,7 @@ export function vorschlagWiedervorlage(ergebnis, versucheNachher, heute) {
 }
 
 export function vorschlagMitWem(ergebnis) {
-  if (ergebnis === 'mailbox' || ergebnis === 'nicht_erreicht') return 'niemand';
+  if (ergebnis === 'mailbox' || ergebnis === 'nicht_erreicht' || ergebnis === 'ungueltig') return 'niemand';
   if (ergebnis === 'vorzimmer') return 'vorzimmer';
   if (ergebnis === 'gespraech' || ergebnis === 'termin' || ergebnis === 'kein_interesse') return 'chef';
   return '';
@@ -174,13 +198,21 @@ export function vorschlagMitWem(ergebnis) {
 
 export function aenderungNachAnruf(firma, eingabe, jetztIso) {
   const empfang = (eingabe.empfang_name ?? '').trim() || firma.empfang_name || null;
+  // "Später" und "Unterlagen" ohne Datum wären sofort wieder fällig: dann gilt der Vorschlag.
+  let wiedervorlage = eingabe.wiedervorlage || null;
+  if (!wiedervorlage && (eingabe.ergebnis === 'spaeter' || eingabe.ergebnis === 'unterlagen')) {
+    wiedervorlage = vorschlagWiedervorlage(eingabe.ergebnis, (firma.versuche || 0) + 1, heuteIso(new Date(jetztIso))) || null;
+  }
   return {
-    status: statusNachErgebnis(eingabe.ergebnis, eingabe.wiedervorlage),
+    status: statusNachErgebnis(eingabe.ergebnis, wiedervorlage),
     versuche: (firma.versuche || 0) + 1,
     letzter_kontakt: jetztIso,
-    wiedervorlage: eingabe.wiedervorlage || null,
+    wiedervorlage,
+    rueckruf_um: wiedervorlage ? (eingabe.rueckruf_um || null) : null,
     naechster_schritt: (eingabe.naechster_schritt || '').trim() || null,
     empfang_name: empfang,
+    kontakt_mail: (eingabe.kontakt_mail ?? '').trim() || firma.kontakt_mail || null,
+    durchwahl: (eingabe.durchwahl ?? '').trim() || firma.durchwahl || null,
     aktualisiert_am: jetztIso,
   };
 }
@@ -200,11 +232,21 @@ export function kennzahlen(anrufe, heute) {
 export function statusText(firma, heute) {
   const teile = [STATUS[firma.status] ?? firma.status];
   if (firma.versuche) teile.push(`${firma.versuche} ${firma.versuche === 1 ? 'Versuch' : 'Versuche'}`);
+  // Die Uhrzeit gilt nur, wenn sie zum gespeicherten Tag passt (sonst stammt sie aus einem älteren Anruf).
+  const uhr = firma.rueckruf_um && datumBerlin(firma.rueckruf_um) === firma.wiedervorlage ? ` ${uhrBerlin(firma.rueckruf_um)}` : '';
   if (firma.wiedervorlage && firma.status !== 'termin') {
-    teile.push(firma.wiedervorlage > heute ? `wieder ab ${datumKurz(firma.wiedervorlage)}` : `fällig seit ${datumKurz(firma.wiedervorlage)}`);
+    teile.push((firma.wiedervorlage > heute ? `wieder ab ${datumKurz(firma.wiedervorlage)}` : `fällig seit ${datumKurz(firma.wiedervorlage)}`) + uhr);
   }
-  if (firma.status === 'termin' && firma.wiedervorlage) teile.push(`am ${datumKurz(firma.wiedervorlage)}`);
+  if (firma.status === 'termin' && firma.wiedervorlage) teile.push(`am ${datumKurz(firma.wiedervorlage)}${uhr}`);
   return teile.join(' · ');
+}
+
+// "Versuch 2 von höchstens 3": die Regel aus dem Skript (drei Versuche, dann vier Wochen Pause), vom System gezählt.
+export function versuchText(versuche) {
+  const n = (Number(versuche) || 0) + 1;
+  if (n <= 2) return `Versuch ${n} von höchstens 3`;
+  if (n === 3) return 'Versuch 3 von höchstens 3: danach vier Wochen Pause';
+  return `Versuch ${n}: mehr als drei Versuche, besser vier Wochen warten`;
 }
 
 // ---------- Telefon, Anrede, Vorlagen ----------
@@ -222,7 +264,20 @@ export function alsDativ(anrede) {
   return a.startsWith('Herr ') ? `Herrn ${a.slice(5)}` : a;
 }
 
+// Erster Satz eines Textes (für Anlass und Beispiel aus dem Steckbrief). Schneidet nicht bei "z. B." o. Ä.
+export function ersterSatz(text, max = 200) {
+  const t = String(text || '').trim().replace(/\s+/g, ' ');
+  if (!t) return '';
+  const treffer = /^(.+?[a-zäöüß0-9)"“][.!?])\s+(?=[A-ZÄÖÜ][a-zäöüß]{2})/.exec(t);
+  return kurz(treffer ? treffer[1] : t, max);
+}
+
+const ohneSchlusspunkt = (t) => String(t || '').replace(/[.!?]+\s*$/, '').trim();
+
+// Platzhalter in Texten und Karten. Nicht bekannte Platzhalter (z. B. {Name}, {Uhrzeit}) bleiben stehen:
+// das sind Stellen, die du im Gespräch selbst ausfüllst.
 export function fuelleVorlage(vorlage, firma) {
+  const frage1 = fragenListe(firma.fragen)[0] || '';
   const werte = {
     anrede: firma.anrede || 'den Chef',
     anrede_dativ: firma.anrede ? alsDativ(firma.anrede) : 'dem Chef',
@@ -230,8 +285,14 @@ export function fuelleVorlage(vorlage, firma) {
     firma: firma.firma || '',
     chef: firma.chef || '',
     fragen: fragenListe(firma.fragen).map((f) => `- ${f}`).join('\n'),
+    // Ein belegbarer Satz für den Anruf; fehlt er, dient der erste Satz des Befunds, sonst bleibt eine sichtbare Lücke.
+    anlass: ohneSchlusspunkt(firma.anlass) || ohneSchlusspunkt(ersterSatz(firma.befund)) || '[Anlass fehlt]',
+    beispiel: ohneSchlusspunkt(ersterSatz(firma.loesung)),
+    frage1,
+    einstieg_frage: String(firma.einstieg_frage || '').trim() || frage1,
   };
-  return String(vorlage || '').replace(/\{(anrede_dativ|anrede|einstieg|firma|chef|fragen)\}/g, (_, k) => werte[k]);
+  return String(vorlage || '')
+    .replace(/\{(anrede_dativ|anrede|einstieg_frage|einstieg|firma|chef|fragen|anlass|beispiel|frage1)\}/g, (_, k) => werte[k]);
 }
 
 // Gesprächsmodus: der erste "## "-Abschnitt ist der Anruf (Mitte), alle weiteren kommen nach rechts.

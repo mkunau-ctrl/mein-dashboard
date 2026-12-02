@@ -1,7 +1,7 @@
 // Steckbrief einer Firma: Kopf mit Anruf-Knopf, Ergebnis-Formular, Spickzettel, Problem/Lösung, Verlauf.
 import { setzeStatus } from './daten.js';
 import {
-  statusText, telLink, fuelleVorlage, fragenListe, ergebnisLabel, mitWemLabel, zeitpunktText, datumKurz, heuteIso,
+  statusText, telLink, fuelleVorlage, fragenListe, ergebnisLabel, mitWemLabel, zeitpunktText, datumKurz, heuteIso, uhrBerlin,
 } from './logik.js';
 import { formularHtml, verbindeFormular } from './formular.js';
 import { oeffneGespraech } from './gespraech.js';
@@ -12,13 +12,24 @@ function sichereUrl(url) {
   return /^https?:\/\//i.test(String(url || '')) ? url : '';
 }
 
+// Neue Angaben aus Formular v2 (alle optional, ältere Anrufe haben sie nicht).
+function anrufDetails(a) {
+  return [
+    a.interesse !== null && a.interesse !== undefined ? `Interesse ${a.interesse} von 3` : '',
+    a.dauer_s ? `${Math.max(1, Math.round(a.dauer_s / 60))} Min` : '',
+    a.variante ? `Einstieg ${a.variante}` : '',
+    a.einwaende?.length ? `Karten: ${a.einwaende.join(', ')}` : '',
+  ].filter(Boolean).join(' · ');
+}
+
 function verlaufHtml(anrufe) {
   if (!anrufe.length) return '<p class="lade">Noch kein Anruf eingetragen.</p>';
   return `<ol class="akq-verlauf">${anrufe.map((a) => `
     <li><strong>${esc(ergebnisLabel(a.ergebnis))}</strong>${a.mit_wem ? ` · ${esc(mitWemLabel(a.mit_wem))}` : ''}
       <small>${esc(zeitpunktText(a.erstellt_am))}</small>
       ${a.notiz ? `<p>${esc(a.notiz)}</p>` : ''}
-      ${a.naechster_schritt || a.wiedervorlage ? `<p class="akq-naechst">Nächster Schritt: ${esc(a.naechster_schritt || '')}${a.wiedervorlage ? ` (${esc(datumKurz(a.wiedervorlage))})` : ''}</p>` : ''}
+      ${a.naechster_schritt || a.wiedervorlage ? `<p class="akq-naechst">Nächster Schritt: ${esc(a.naechster_schritt || '')}${a.wiedervorlage ? ` (${esc(datumKurz(a.wiedervorlage))}${a.rueckruf_um ? ` ${esc(uhrBerlin(a.rueckruf_um))}` : ''})` : ''}</p>` : ''}
+      ${anrufDetails(a) ? `<p class="akq-klein">${esc(anrufDetails(a))}</p>` : ''}
     </li>`).join('')}</ol>`;
 }
 

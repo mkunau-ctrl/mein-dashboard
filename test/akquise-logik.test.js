@@ -4,6 +4,7 @@ import {
   istFaellig, anrufListe, filtere, zaehleFilter, statusNachErgebnis, vorschlagWiedervorlage,
   vorschlagMitWem, aenderungNachAnruf, kennzahlen, telLink, alsDativ, fuelleVorlage, fragenListe,
   plusTage, werktag, statusText, kurz, aufwaermPlaetze, teileGespraech, naechsteFaellige,
+  ERGEBNISSE, ergebnisLabel, versuchText, ersterSatz,
 } from '../js/module/akquise/logik.js';
 
 const HEUTE = '2026-12-01'; // ein Dienstag
@@ -162,4 +163,98 @@ test('naechsteFaellige: überspringt die aktuelle Firma, null wenn keiner dran i
   const firmen = [firma({ firma: 'a', rang: 1 }), firma({ firma: 'b', rang: 2 }), firma({ firma: 'c', rang: 3, status: 'gesperrt' })];
   assert.equal(naechsteFaellige(firmen, 'a', HEUTE).id, 'b');
   assert.equal(naechsteFaellige([firmen[0], firmen[2]], 'a', HEUTE), null);
+});
+
+// ---------- Formular v2: neue Ergebnisse, Uhrzeit, Anlass-Platzhalter ----------
+test('ERGEBNISSE: elf Ergebnisse, auch Unterlagen, Später und Ungültig', () => {
+  assert.deepEqual(ERGEBNISSE.map((e) => e.id), [
+    'nicht_erreicht', 'mailbox', 'vorzimmer', 'rueckruf', 'unterlagen', 'gespraech', 'termin', 'spaeter',
+    'kein_interesse', 'gesperrt', 'ungueltig',
+  ]);
+  assert.equal(ergebnisLabel('unterlagen'), 'Unterlagen per Mail');
+  assert.equal(ergebnisLabel('spaeter'), 'Später melden');
+  assert.equal(ergebnisLabel('ungueltig'), 'Nummer oder Firma falsch');
+});
+
+test('statusNachErgebnis: Unterlagen und Später bleiben im Rückruf, Ungültig sperrt die Firma', () => {
+  assert.equal(statusNachErgebnis('unterlagen', '2026-12-03'), 'rueckruf');
+  assert.equal(statusNachErgebnis('spaeter', '2027-01-05'), 'rueckruf');
+  assert.equal(statusNachErgebnis('ungueltig', null), 'gesperrt');
+});
+
+test('vorschlagWiedervorlage: Unterlagen in zwei Tagen, Später in vier Wochen, Ungültig keine', () => {
+  assert.equal(vorschlagWiedervorlage('unterlagen', 1, HEUTE), '2026-12-03');
+  assert.equal(vorschlagWiedervorlage('spaeter', 1, HEUTE), '2026-12-29');
+  assert.equal(vorschlagWiedervorlage('ungueltig', 1, HEUTE), '');
+});
+
+test('vorschlagMitWem: Ungültig heißt niemand, Unterlagen bleibt offen', () => {
+  assert.equal(vorschlagMitWem('ungueltig'), 'niemand');
+  assert.equal(vorschlagMitWem('unterlagen'), '');
+  assert.equal(vorschlagMitWem('spaeter'), '');
+});
+
+test('aenderungNachAnruf: Rückruf mit Uhrzeit, Kontakt und Standard-Datum für Später und Unterlagen', () => {
+  const f = firma({ firma: 'X', versuche: 0, kontakt_mail: 'alt@beispiel.test' });
+  const jetzt = '2026-12-01T09:00:00Z';
+  const neu = aenderungNachAnruf(f, {
+    ergebnis: 'rueckruf', wiedervorlage: '2026-12-04', rueckruf_um: '2026-12-04T15:00:00.000Z',
+    kontakt_mail: ' chef@beispiel.test ', durchwahl: ' 12 ',
+  }, jetzt);
+  assert.equal(neu.rueckruf_um, '2026-12-04T15:00:00.000Z');
+  assert.equal(neu.kontakt_mail, 'chef@beispiel.test');
+  assert.equal(neu.durchwahl, '12');
+  const ohne = aenderungNachAnruf(f, { ergebnis: 'mailbox', wiedervorlage: '2026-12-03' }, jetzt);
+  assert.equal(ohne.rueckruf_um, null);
+  assert.equal(ohne.kontakt_mail, 'alt@beispiel.test');
+  assert.equal(ohne.durchwahl, null);
+  assert.equal(aenderungNachAnruf(f, { ergebnis: 'spaeter' }, jetzt).wiedervorlage, '2026-12-29');
+  assert.equal(aenderungNachAnruf(f, { ergebnis: 'unterlagen' }, jetzt).wiedervorlage, '2026-12-03');
+  const ungueltig = aenderungNachAnruf(f, { ergebnis: 'ungueltig' }, jetzt);
+  assert.equal(ungueltig.status, 'gesperrt');
+  assert.equal(ungueltig.wiedervorlage, null);
+});
+
+test('statusText: nennt bei einem Rückruf die Uhrzeit', () => {
+  const f = firma({ firma: 'U', status: 'rueckruf', versuche: 1, wiedervorlage: '2026-12-04', rueckruf_um: '2026-12-04T15:00:00.000Z' });
+  assert.match(statusText(f, HEUTE), /wieder ab .*04\.12\. 16:00$/);
+  const ohneUhr = firma({ firma: 'V', status: 'rueckruf', versuche: 1, wiedervorlage: '2026-12-04' });
+  assert.doesNotMatch(statusText(ohneUhr, HEUTE), /\d\d:\d\d$/);
+});
+
+test('ersterSatz: schneidet am Satzende, nicht bei Abkürzungen', () => {
+  assert.equal(ersterSatz('Stellenanzeige Bürokraft. Drei Nummern auf der Website.'), 'Stellenanzeige Bürokraft.');
+  assert.equal(ersterSatz('Elektrobetrieb, z. B. mit Notdienst. Weitere Details.'), 'Elektrobetrieb, z. B. mit Notdienst.');
+  assert.equal(ersterSatz('Nur ein Satz ohne Punkt'), 'Nur ein Satz ohne Punkt');
+  assert.equal(ersterSatz(''), '');
+  assert.equal(ersterSatz(`${'a'.repeat(300)}.`, 50).length <= 50, true);
+});
+
+test('fuelleVorlage: Anlass, Beispiel, erste Frage und Einstiegsfrage', () => {
+  const f = {
+    anlass: 'Auf Ihrer Website steht, dass Sie Büropersonal suchen.',
+    loesung: 'Ein Assistent sortiert Anfragen. Danach schreibt er Entwürfe.',
+    fragen: 'Wie kommen Anfragen rein?\nWer macht Angebote?',
+  };
+  assert.equal(
+    fuelleVorlage('Anlass: {anlass}. Beispiel: {beispiel}. Frage: {frage1} / {einstieg_frage}', f),
+    'Anlass: Auf Ihrer Website steht, dass Sie Büropersonal suchen. Beispiel: Ein Assistent sortiert Anfragen. '
+      + 'Frage: Wie kommen Anfragen rein? / Wie kommen Anfragen rein?',
+  );
+});
+
+test('fuelleVorlage: Rückfälle für fehlenden Anlass, Beispiel und Fragen', () => {
+  assert.equal(fuelleVorlage('{anlass}', { befund: 'Stellenanzeige Bürokraft. Drei Nummern auf der Website.' }), 'Stellenanzeige Bürokraft');
+  assert.equal(fuelleVorlage('{anlass}', {}), '[Anlass fehlt]');
+  assert.equal(fuelleVorlage('{einstieg_frage}', { einstieg_frage: 'Wie läuft das bei Ihnen?', fragen: 'Andere?' }), 'Wie läuft das bei Ihnen?');
+  assert.equal(fuelleVorlage('{frage1}', {}), '');
+  assert.equal(fuelleVorlage('[{beispiel}]', {}), '[]');
+  assert.equal(fuelleVorlage('{Name} {Uhrzeit}', {}), '{Name} {Uhrzeit}');
+});
+
+test('versuchText: zählt Versuche, ab dem dritten kommt die Pause', () => {
+  assert.equal(versuchText(0), 'Versuch 1 von höchstens 3');
+  assert.equal(versuchText(1), 'Versuch 2 von höchstens 3');
+  assert.equal(versuchText(2), 'Versuch 3 von höchstens 3: danach vier Wochen Pause');
+  assert.equal(versuchText(4), 'Versuch 5: mehr als drei Versuche, besser vier Wochen warten');
 });
