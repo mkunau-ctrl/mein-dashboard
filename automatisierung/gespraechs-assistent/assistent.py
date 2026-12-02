@@ -316,6 +316,12 @@ def woerter(text):
     return {w for w in re.findall(r"[a-zäöüß]{4,}", (text or "").lower())} - STOPPWOERTER
 
 
+def ist_freigegeben(k):
+    """Vom Gespraech gelernte Karten (quelle 'gelernt') enthalten Text, der urspruenglich von der Gegenseite stammt.
+    Sie kommen erst in die Live-Vorschlaege, wenn Mark sie auf 'aktiv' gesetzt hat (sonst Prompt-Injection-Schleife)."""
+    return not (k.get("quelle") == "gelernt" and k.get("status") != "aktiv")
+
+
 def kartenauswahl(karten, segmente, n=KARTEN_MAX_PROMPT):
     """Waehlt die Karten, die die KI sieht: Treffer mit dem zuletzt Gesagten zuerst, Einwaende und Fragen
     (EW, FR) immer mit dabei. Karten im Archiv fehlen. Reihenfolge sonst wie im Katalog."""
@@ -323,7 +329,7 @@ def kartenauswahl(karten, segmente, n=KARTEN_MAX_PROMPT):
     gesagt = woerter(" ".join(s["text"] for s in segmente if jetzt - s["t"] <= 45))
     bewertet = []
     for k in karten:
-        if k.get("status") == "archiv":
+        if k.get("status") == "archiv" or not ist_freigegeben(k):
             continue
         basis = " ".join([k.get("titel") or "", " ".join(k.get("trigger_woerter") or []),
                           " ".join(k.get("trigger_beispiele") or []), k.get("kurz") or "", k.get("bedeutung") or ""])
@@ -459,7 +465,7 @@ def vorschlags_schleife():
         letzte = time.time()
         text, fehler = frage_claude(baue_prompt(kontext, segmente, karten))
         v = parse_vorschlag(text) if text else None
-        if v and v.get("karte") and v["karte"] not in {k["id"] for k in karten}:
+        if v and v.get("karte") and v["karte"] not in {k["id"] for k in karten if ist_freigegeben(k)}:
             v["karte"] = None  # erfundene ID nie anzeigen
         ZUSTAND.merke_karte(v.get("karte") if v else None)
         with ZUSTAND.lock:
@@ -615,7 +621,13 @@ def karten_bereinigen(daten):
         if not isinstance(k, dict) or not isinstance(k.get("id"), str) or not KARTEN_ID.match(k["id"]):
             continue
         status = k.get("status") if k.get("status") in ("aktiv", "vorschlag", "archiv") else "vorschlag"
-        aus.append({"id": k["id"], "gruppe": kuerze(k.get("gruppe"), 4) or "", "status": status,
+        quelle = "gelernt" if k.get("quelle") == "gelernt" else None
+        if quelle and status != "aktiv":  # nicht freigegeben: nur der Titel (fuer die Doppelt-Pruefung im Bericht), kein Text
+            aus.append({"id": k["id"], "gruppe": kuerze(k.get("gruppe"), 4) or "", "status": status, "quelle": quelle,
+                        "titel": kuerze(k.get("titel"), 160) or "", "kurz": None, "bedeutung": None, "antwort": None,
+                        "folgefrage": None, "nicht_sagen": None, "trigger_woerter": [], "trigger_beispiele": []})
+            continue
+        aus.append({"id": k["id"], "gruppe": kuerze(k.get("gruppe"), 4) or "", "status": status, "quelle": quelle,
                     "titel": kuerze(k.get("titel"), 160) or "", "kurz": kuerze(k.get("kurz"), 200),
                     "bedeutung": kuerze(k.get("bedeutung"), 200), "antwort": kuerze(k.get("antwort"), 260),
                     "folgefrage": kuerze(k.get("folgefrage"), 160), "nicht_sagen": kuerze(k.get("nicht_sagen"), 160),

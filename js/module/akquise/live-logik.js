@@ -75,11 +75,18 @@ export function kartenFuerDienst(karten) {
     karten: (Array.isArray(karten) ? karten : [])
       .filter((k) => k && typeof k.id === 'string' && KARTEN_ID.test(k.id) && k.status !== 'archiv')
       .slice(0, 400)
-      .map((k) => ({
-        id: k.id, gruppe: text(k.gruppe, 4), status: k.status === 'aktiv' ? 'aktiv' : 'vorschlag',
-        titel: text(k.titel, 160), kurz: text(k.kurz, 200), bedeutung: text(k.bedeutung, 200),
-        antwort: text(k.antwort, 260), folgefrage: text(k.folgefrage, 160), nicht_sagen: text(k.nicht_sagen, 160),
-        trigger_woerter: liste(k.trigger_woerter, 8, 40), trigger_beispiele: liste(k.trigger_beispiele, 4, 120),
-      })),
+      .map((k) => {
+        const status = k.status === 'aktiv' ? 'aktiv' : 'vorschlag';
+        const quelle = k.quelle === 'gelernt' ? 'gelernt' : null;
+        // Vom Gespräch gelernte Karten enthalten Text, der ursprünglich von der Gegenseite stammt. Bis Mark sie auf
+        // "aktiv" setzt, geht nur der Titel an den Dienst (für die Doppelt-Prüfung), nie der Text für die Live-Vorschläge.
+        if (quelle && status !== 'aktiv') return { id: k.id, gruppe: text(k.gruppe, 4), status, quelle, titel: text(k.titel, 160) };
+        return {
+          id: k.id, gruppe: text(k.gruppe, 4), status, quelle,
+          titel: text(k.titel, 160), kurz: text(k.kurz, 200), bedeutung: text(k.bedeutung, 200),
+          antwort: text(k.antwort, 260), folgefrage: text(k.folgefrage, 160), nicht_sagen: text(k.nicht_sagen, 160),
+          trigger_woerter: liste(k.trigger_woerter, 8, 40), trigger_beispiele: liste(k.trigger_beispiele, 4, 120),
+        };
+      }),
   };
 }
