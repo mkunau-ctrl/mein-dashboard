@@ -117,7 +117,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
   overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
   overlay.querySelector('[data-aufnahme]').addEventListener('click', () => {
     if (!gespeichertesToken()) {
-      const eingabe = window.prompt('Rekorder-Kürzel einfügen (liegt nach registrieren.ps1 in der Zwischenablage, sonst in %APPDATA%\\gespraechs-rekorder\\link-token.txt):');
+      const eingabe = window.prompt('Einmalige Einrichtung der Aufnahme: Bitte das Kürzel hier einfügen (Strg+V) und mit OK bestätigen. Du findest es in der Datei link-token.txt im Ordner %APPDATA%\\gespraechs-rekorder. Einfacher: Auf dem PC registrieren.ps1 mit -Verbinden ausführen, dann ist es automatisch drin.');
       if (eingabe === null) return;
       if (!speichereToken(eingabe)) { window.alert('Das Kürzel ist ungültig (32 Zeichen, 0-9 und a-f).'); return; }
     }

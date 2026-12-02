@@ -20,6 +20,26 @@ export function rekorderLink(aktion, token) {
   return `${REKORDER_SCHEMA}://${aktion}?t=${token}`;
 }
 
+// Findet in einem Adress-Anhang wie "#/akquise?rekorder=<32 Hex>" das Kürzel (sonst null).
+export function tokenAusHash(hash) {
+  const m = /[?&#]rekorder=([0-9a-fA-F]{32})(?![0-9a-fA-F])/.exec(String(hash || ''));
+  return m ? m[1].toLowerCase() : null;
+}
+
+// Beim App-Start: kommt das Kürzel in der Adresse (registrieren.ps1 öffnet das Dashboard so), speichern und
+// sofort aus der Adresse entfernen. Der Anhang nach # geht nie an einen Server.
+export function uebernimmTokenAusAdresse() {
+  try {
+    const t = tokenAusHash(location.hash);
+    if (!t) return false;
+    history.replaceState(null, '', `${location.pathname}${location.search}#/akquise`);
+    // Ein schon gespeichertes Kürzel wird nie von einem Link überschrieben (sonst könnte ein fremder Link es austauschen).
+    // Nach registrieren.ps1 -NeuesKuerzel das alte im Browser löschen: localStorage.removeItem('akq-rekorder-token').
+    if (gespeichertesToken()) return false;
+    return speichereToken(t);
+  } catch { return false; }
+}
+
 export function gespeichertesToken() {
   try {
     const t = (localStorage.getItem(TOKEN_SPEICHER) || '').trim().toLowerCase();

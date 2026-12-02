@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rekorderLink, tokenGueltig, dauerText, laeuftNoch, MAX_SEKUNDEN } from '../js/module/akquise/aufnahme.js';
+import { rekorderLink, tokenGueltig, tokenAusHash, dauerText, laeuftNoch, MAX_SEKUNDEN } from '../js/module/akquise/aufnahme.js';
 
 const TOKEN = '0123456789abcdef0123456789abcdef';
 
@@ -37,4 +37,13 @@ test('laeuftNoch: bis 90 Minuten ja, danach hat der Rekorder selbst gestoppt', (
   assert.equal(laeuftNoch(start, start + MAX_SEKUNDEN * 1000), false);
   assert.equal(laeuftNoch(NaN, start), false);
   assert.equal(laeuftNoch(start, start - 1), false);
+});
+
+test('tokenAusHash: Kuerzel aus dem Einrichtungs-Link, sonst null', () => {
+  assert.equal(tokenAusHash(`#/akquise?rekorder=${TOKEN}`), TOKEN);
+  assert.equal(tokenAusHash(`#/akquise?rekorder=${TOKEN.toUpperCase()}`), TOKEN);
+  assert.equal(tokenAusHash('#/akquise'), null);
+  assert.equal(tokenAusHash('#/akquise?rekorder=zuKurz'), null);
+  assert.equal(tokenAusHash(`#/akquise?rekorder=${TOKEN}00`), null);
+  assert.equal(tokenAusHash(undefined), null);
 });

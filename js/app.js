@@ -31,6 +31,9 @@ import './module/agenten/index.js';
 import './module/webseiten/index.js';
 import './module/pc-hub/index.js';
 import './module/akquise/index.js';
+import { uebernimmTokenAusAdresse } from './module/akquise/aufnahme.js';
+
+uebernimmTokenAusAdresse(); // Aufnahme-Knopf: Kürzel aus dem Einrichtungs-Link übernehmen (vor dem Routing)
 
 // Untere Leiste am Handy: vier feste Seiten (Home in der Mitte) plus ganz rechts "Profil" (Seite "Mein Profil", dort sind alle Bereiche auswählbar).
 // Seit 2026-12-01 steht dort "Akquise" statt "To-dos" (Marks Hauptplatz); die To-dos stehen dafür komplett auf Home.
