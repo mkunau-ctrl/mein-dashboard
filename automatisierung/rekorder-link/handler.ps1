@@ -30,4 +30,12 @@ if (-not (Test-Path $Rekorder)) {
 }
 
 Add-Content -Path $Log -Value ("{0:yyyy-MM-dd HH:mm:ss} {1}" -f (Get-Date), $aktion) -Encoding UTF8
+if ($aktion -eq 'start') {
+    # Der Live-Assistent soll mithoeren: laeuft er nicht (Absturz, noch nicht gestartet), jetzt starten.
+    # Er liest die Aufnahme von Anfang an, es geht also kein Ton verloren. starten.ps1 startet nichts doppelt.
+    $Assistent = Join-Path $PSScriptRoot '..\gespraechs-assistent\starten.ps1'
+    if (Test-Path $Assistent) {
+        try { & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $Assistent | Out-Null } catch { }
+    }
+}
 & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $Rekorder -Aktion $aktion
