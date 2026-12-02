@@ -1,5 +1,5 @@
 // Akquise-Karte ganz oben auf Home: wer noch anzurufen ist, was dabei herauskam, Zahlen zum Ziel "1 von 100".
-import { anrufListe, kennzahlen, heuteIso, telLink, ergebnisLabel, zeitpunktText, kurz, statusText, datumKurz } from './logik.js';
+import { anrufListe, aufwaermPlaetze, kennzahlen, heuteIso, telLink, ergebnisLabel, zeitpunktText, kurz, statusText, datumKurz } from './logik.js';
 import { esc } from './markdown.js';
 import { zahlenHtml, TEL_ICON } from './teile.js';
 
@@ -19,6 +19,8 @@ export function zeigeAkquiseKarte(el, daten) {
     .sort((a, b) => a.wiedervorlage.localeCompare(b.wiedervorlage));
   const namen = new Map(daten.firmen.map((f) => [f.id, f.firma]));
   const zuletzt = daten.anrufe.slice(0, 3);
+  const warm = aufwaermPlaetze(daten.firmen);
+  const warmText = warm ? ` Zum Warmwerden: Platz ${Number(warm.von)} bis ${Number(warm.bis)} (ganz unten in der Liste).` : '';
 
   el.innerHTML = `
     <div class="section-head"><h2>Akquise: noch anrufen <span class="akq-anzahl">${dran.length}</span></h2><a href="#/akquise" class="link-muted">Alle anzeigen</a></div>
@@ -39,7 +41,7 @@ export function zeigeAkquiseKarte(el, daten) {
       <div class="punkt-zeile" data-id="${esc(a.firma_id)}" role="link" tabindex="0">
         <div class="punkt-info"><strong>${esc(namen.get(a.firma_id) || 'Firma')}: ${esc(ergebnisLabel(a.ergebnis))}</strong>
           <small>${esc(zeitpunktText(a.erstellt_am))}${a.notiz ? ` · ${esc(kurz(a.notiz, 90))}` : ''}</small></div>
-      </div>`).join('') : '<p class="lade">Noch keine Anrufe eingetragen. Zum Warmwerden: Platz 18 bis 20.</p>'}
+      </div>`).join('') : `<p class="lade">Noch keine Anrufe eingetragen.${warmText}</p>`}
     </div>`;
 
   el.querySelectorAll('[data-id]').forEach((zeile) => {

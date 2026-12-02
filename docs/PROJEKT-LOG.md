@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-02 - Akquise: Warmwerden-Hinweis rechnet mit der Liste
+
+**Was:** Auf Home stand fest „Zum Warmwerden: Platz 18 bis 20“. Jetzt berechnet `aufwaermPlaetze()` in `logik.js` die letzten drei noch offenen Plätze der Anrufliste, und die Home-Karte zeigt diese Plätze (erst ab fünf offenen Firmen). Test in `test/akquise-logik.test.js`, Service-Worker-Cache auf v19.
+
+**Warum:** Mark hat die Suche auf ganz Lippe erweitern lassen; die Anrufliste wächst von 20 auf rund 100 Firmen und ist nach Punkten sortiert (beste oben). Platz 18 bis 20 wären jetzt gute Firmen, die man nicht zum Üben verbrennen sollte.
+
+**Entscheidungen:** Die Punkte und die Sortierung entstehen außerhalb des Repos in Marks privatem Ordner (`kaltakquise/_technik/lippe/`, Skripte `kandidaten.py`, `scan.py`, `bewerten.py`, `zusammenfuehren.py`); im Dashboard kommt nur der Platz (`rang`) an. Keine neue Spalte für Punkte: die Begründung steht im Steckbrief unter „Woher du das weißt“.
+
+**Stand danach:** Tests grün, über PR nach `main`.
+
+**Offene Punkte / Nächste Schritte:** Test mit echtem Login am Laptop steht weiter aus.
+
 ## 2026-12-01 - Akquise-Bereich: Anrufliste für KI-Automationen, Skript, Angebot; To-dos auf Home
 
 **Was:** Neues Modul `#/akquise` (`js/module/akquise/`) mit drei Reitern. **Anrufliste:** Zahlen zum Ziel „1 Termin auf 100 Anrufe“ (Anrufe, heute, Chef erreicht, Termine, Fortschrittsbalken), Filter (Jetzt anrufen, Später, Termine, Erledigt, Alle) und je Firma ein Steckbrief: Chef, großer Anruf-Knopf (`tel:`), Problem, KI-Lösung, Nutzen, Vorsicht, ein persönlicher Spickzettel (Einstieg mit Anrede, „Problem, das viele haben“, Termin-Satz), Fragen, Beleg und Verlauf. Knopf „Ergebnis eintragen“ speichert Ergebnis, Gesprächspartner, Name am Empfang, Notiz, nächsten Schritt und Wiedervorlage und springt danach direkt zur nächsten fälligen Firma. **Skript** und **Mein Angebot** zeigen Markdown-Texte als Karten (Laptop zweispaltig, Tabellen über die volle Breite, Sprungleiste). Home zeigt ganz oben die Karte „Akquise: noch anrufen“ (nächste fünf Firmen mit Anruf-Knopf, nächster Termin, „Was dabei herauskam“) und daneben bzw. darunter die **kompletten offenen To-dos** (statt der drei neuesten). In der unteren Leiste steht „Akquise“ jetzt an der Stelle von „To-dos“, in der Seitenleiste direkt unter Home; die Suche hat Schnelleinstiege für Akquise und To-dos.

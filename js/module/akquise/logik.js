@@ -102,6 +102,18 @@ export function anrufListe(firmen, heute) {
       || (a.rang ?? 999) - (b.rang ?? 999));
 }
 
+// Zum Warmwerden die letzten noch offenen Plätze der Liste (die schwächsten Firmen), damit die besten
+// nicht für die ersten, holprigen Anrufe draufgehen. Erst ab fünf offenen Firmen sinnvoll.
+export function aufwaermPlaetze(firmen, anzahl = 3) {
+  const raenge = firmen
+    .filter((f) => f.status === 'offen' && f.rang != null && Number.isFinite(Number(f.rang)))
+    .map((f) => Number(f.rang))
+    .sort((a, b) => a - b);
+  if (raenge.length < anzahl + 2) return null;
+  const letzte = raenge.slice(-anzahl);
+  return { von: letzte[0], bis: letzte[letzte.length - 1] };
+}
+
 export const FILTER = [
   { id: 'jetzt', label: 'Jetzt anrufen' },
   { id: 'spaeter', label: 'Später' },
