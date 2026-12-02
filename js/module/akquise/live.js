@@ -1,6 +1,6 @@
 // Live-Spalte im Gesprächsmodus: zeigt oben angepinnt den aktuellen KI-Vorschlag, darunter mitlaufend die Abschrift.
 // Holt alles von automatisierung/gespraechs-assistent/assistent.py auf Marks PC (nur 127.0.0.1, nur mit dem Rekorder-Kürzel).
-// Gesprächstext wird hier nur angezeigt, nie gespeichert oder irgendwohin gesendet.
+// Gesprächstext wird hier nur angezeigt, nicht gespeichert. Der Dienst schickt die Abschrift zur Auswertung an Claude (Anthropic); Gesprächspartner muss einverstanden sein.
 import { esc } from './markdown.js';
 import { gespeichertesToken } from './aufnahme.js';
 import {

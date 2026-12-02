@@ -7,8 +7,8 @@ Nimmt der Rekorder auf (Mutex `Local\\GespraechsRekorder.Aufnahme`), liest diese
 naechsten Satz, einer Frage und einer Antwort auf Einwaende.
 
 Das Dashboard holt alles ueber http://127.0.0.1:47831 (nur mit dem Rekorder-Kuerzel im Header X-Rekorder und
-nur von der Dashboard-Adresse). Gespraechstext liegt NUR im Arbeitsspeicher dieses Prozesses, nie in einer
-Datei oder im Log (das Log nennt nur Laengen und Zustaende).
+nur von der Dashboard-Adresse). Gespraechstext liegt in diesem Prozess nur im Arbeitsspeicher (nie Datei, nie Log). ACHTUNG: Die Abschrift
+geht zur Auswertung an Claude (Anthropic) und verlaesst damit den PC; der Gespraechspartner muss einverstanden sein.
 
 Aufruf: python -I assistent.py
 Umgebung (nur fuer Tests): ASSISTENT_ANRUFE, ASSISTENT_MUTEX, ASSISTENT_PORT, ASSISTENT_LLM=test
@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections import deque
@@ -309,9 +310,10 @@ def frage_claude(prompt):
     try:
         p = subprocess.run(
             ["cmd.exe", "/c", "claude", "-p", AUSLOESER, "--system-prompt", SYSTEM_PROMPT, "--model", "haiku",
-             "--restricted", "--strict-mcp-config", "--disable-slash-commands"],
+             "--restricted", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+             "--disallowedTools", "Bash Read Edit Write NotebookEdit WebFetch WebSearch Glob Grep Task"],
             input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=LLM_TIMEOUT_S,
-            creationflags=0x08000000)  # CREATE_NO_WINDOW
+            cwd=tempfile.gettempdir(), creationflags=0x08000000)  # CREATE_NO_WINDOW
     except (subprocess.TimeoutExpired, OSError):
         return None, "fehler"
     ausgabe = (p.stdout or "") + (p.stderr or "")
