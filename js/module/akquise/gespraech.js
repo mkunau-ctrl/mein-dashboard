@@ -9,9 +9,13 @@ import { formularHtml, verbindeFormular } from './formular.js';
 import { TEL_ICON } from './teile.js';
 import { aufnahmeSeit, starteAufnahme, stoppeAufnahme, dauerText, gespeichertesToken, speichereToken } from './aufnahme.js';
 
+import { starteLive } from './live.js';
+
 let overlay = null;
 let imVollbild = false;
 let zeitgeber = null;
+let stoppeLive = () => {};
+let aktuelleFirma = null;
 
 // Aufnahme-Knopf (Text, Laufzeit, Zustand) nach dem aktuellen Stand aktualisieren.
 function zeigeAufnahme() {
@@ -38,6 +42,8 @@ export function schliesseGespraech() {
   if (!overlay) return;
   clearInterval(zeitgeber);
   zeitgeber = null;
+  stoppeLive();
+  stoppeLive = () => {};
   overlay.remove();
   overlay = null;
   document.body.classList.remove('akq-gespraech-offen');
@@ -109,10 +115,28 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
         ${firma.loesung ? `<h3>Deine KI-Lösung</h3><p class="akq-klein">${esc(firma.loesung)}</p>` : ''}
       </section>
       <section class="akq-gs-spalte akq-gs-anruf" aria-label="Dein Anruf">${zuHtml(mitte)}</section>
-      <section class="akq-gs-spalte akq-gs-hilfe" aria-label="Ablehnungen und Vorzimmer">${rechts
+      <section class="akq-gs-spalte akq-gs-hilfe" aria-label="Live-Assistent und Ablehnungen">
+        <nav class="akq-gs-reiter" aria-label="Rechte Spalte">
+          <button type="button" class="chip aktiv" data-reiter="live">Live</button>
+          <button type="button" class="chip" data-reiter="texte">Texte</button>
+        </nav>
+        <div class="akq-gs-pane akq-live" data-pane="live" aria-live="polite">
+          <div class="akq-live-pin" data-live-pin></div>
+          <div class="akq-live-abschrift" data-live-text></div>
+        </div>
+        <div class="akq-gs-pane" data-pane="texte" hidden>${rechts
     ? `<nav class="akq-gs-sprung" aria-label="Springen zu">${abschnitte(rechts).map((a) => `<button type="button" class="chip" data-ziel="${esc(a.id)}">${esc(a.titel)}</button>`).join('')}</nav>${zuHtml(rechts)}`
-    : '<p class="lade">Der Text „Gesprächsmodus“ fehlt noch. Bis dahin stehen Einwände und Vorzimmer im Reiter „Skript“.</p>'}</section>
+    : '<p class="lade">Der Text „Gesprächsmodus“ fehlt noch. Bis dahin stehen Einwände und Vorzimmer im Reiter „Skript“.</p>'}</div>
+      </section>
     </div>`;
+
+  overlay.querySelectorAll('[data-reiter]').forEach((b) => b.addEventListener('click', () => {
+    overlay.querySelectorAll('[data-reiter]').forEach((x) => x.classList.toggle('aktiv', x === b));
+    overlay.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.reiter; });
+  }));
+  stoppeLive();
+  stoppeLive = starteLive(overlay.querySelector('[data-pane="live"]'), () => aktuelleFirma);
+  aktuelleFirma = firma;
 
   overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
   overlay.querySelector('[data-aufnahme]').addEventListener('click', () => {

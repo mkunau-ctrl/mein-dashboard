@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-02 - Akquise: Live-Assistent im Gesprächsmodus (Branch `claude/akquise-assistent`)
+
+**Was:** Rechte Spalte des Gesprächsmodus hat jetzt die Reiter „Live“ und „Texte“. Live zeigt oben angepinnt den aktuellen KI-Vorschlag (Lage, „Sag“, „Frag“, Einwand-Antwort, „unklar“-Markierung) und darunter mitlaufend die Abschrift des Gesprächs. Die KI schreibt nur, sie spricht nicht.
+
+**Wie:** `automatisierung/gespraechs-assistent/assistent.py` läuft dauerhaft im Hintergrund (Marks PC), tut aber nichts, solange der Rekorder nicht aufnimmt (Mutex `Local\GespraechsRekorder.Aufnahme`). Bei Aufnahme liest er die wachsende `aufnahme.wav` mit (kein zweiter Mikrofonzugriff), erkennt Deutsch live mit dem Kroko-Streaming-Modell aus TalkMe (sherpa-onnx, mit Pegelanhebung für leise Handy-Lautsprecher) und fragt alle ≥8 s `claude -p --model haiku` (über Marks Nutzungslimit, Inhalt nur per stdin) nach einem JSON-Vorschlag. Antwort wird geparst und gekürzt. Server nur auf `127.0.0.1:47831`, Host-Prüfung, Rekorder-Kürzel im Header `X-Rekorder`, CORS nur für die Dashboard-Adresse. Gesprächstext liegt nur im Arbeitsspeicher (nie Datei, nie Log). Dashboard: `live.js`, `live-logik.js`, Tests `test/akquise-live.test.js` und `automatisierung/gespraechs-assistent/test_assistent.py` (9 Tests; Ablauf mit echter Spracherkennung gegen eine Testaufnahme geprüft, KI dabei per `ASSISTENT_LLM=test` ersetzt).
+
+**Bewusst anders als „hört immer zu“:** Der Dienst läuft immer, hört aber nur bei gedrückter Aufnahme zu (Datenschutz, §201 StGB, Nutzungslimit).
+
+**Noch offen:** Einmal `claude /login` im Terminal (CLI war nicht angemeldet, Vorschläge zeigen dann den Hinweis). Starten: `starten.ps1`, dauerhaft: `starten.ps1 -Autostart`. Echter Klick-/Anruftest steht aus. Kurzfassung ins Ergebnis-Formular noch nicht gebaut.
+
+---
+
 ## 2026-12-02 - Akquise: Aufnahme-Knopf im Gesprächsmodus (Branch `claude/akquise-aufnahme-knopf`)
 
 **Was:** Im Kopf des Gesprächsmodus sitzt ein Knopf „Aufnahme starten“. Klick startet den lokalen Gesprächs-Rekorder (`C:\Users\PC\Projekte\gespraechs-rekorder`, ffmpeg + Parakeet), erneuter Klick stoppt und löst die Abschrift aus. Während der Aufnahme zeigt der Knopf einen roten Punkt und die Laufzeit. Der Zustand überlebt Schließen/Neuladen (`localStorage` `akq-aufnahme-seit`, nach 90 Minuten verworfen, weil der Rekorder sich dann selbst beendet). Code: `js/module/akquise/aufnahme.js` (reine Funktionen `rekorderLink`, `dauerText`, `laeuftNoch`, Test `test/akquise-aufnahme.test.js`, 350 grün), Knopf in `gespraech.js`, Stil `.akq-aufnahme` in `app.css`, Service-Worker-Cache v21.
