@@ -912,3 +912,27 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-gs-sprung { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; position: sticky; top: -16px; z-index: 2; padding: 6px 0; background: var(--bg); }
 .akq-gs-sprung .chip { min-height: 30px; padding: 4px 12px; font-size: .82rem; }
 .akq-gs-hilfe h2 { top: 26px; }
+/* Rechte Spalte: Reiter Live (Vorschlag angepinnt + Abschrift) und Texte */
+.akq-gs-hilfe { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.akq-gs-reiter { display: flex; gap: 6px; padding: 0 0 8px; }
+.akq-gs-reiter .chip { min-height: 30px; padding: 4px 14px; font-size: .84rem; }
+.akq-gs-pane { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 28px; }
+.akq-gs-pane[hidden] { display: none; }
+.akq-gs-pane .akq-gs-sprung { top: 0; }
+.akq-gs-pane h2 { top: 42px; }
+.akq-live { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.akq-live-pin { flex: none; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--glas-rand); border-radius: var(--radius); background: var(--glas-feld); max-height: 46%; overflow-y: auto; }
+.akq-live-pin.neu { border-left: 3px solid var(--akzent-text, var(--text)); animation: akq-neu .9s ease-out; }
+@keyframes akq-neu { from { background: var(--glas-hover); } }
+.akq-live-pin p { margin: 0 0 6px; }
+.akq-live-pin span { font-weight: 650; color: var(--text-2); }
+.akq-live-lage { font-size: .8rem; color: var(--text-2); }
+.akq-live-sag { font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.4; font-weight: 600; }
+.akq-live-frage { font-size: .98rem; }
+.akq-live-einwand { font-size: .92rem; }
+.akq-live-abschrift { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 20px; font-size: .88rem; color: var(--text-2); }
+.akq-live-abschrift p { margin: 0 0 6px; }
+.akq-live-abschrift time { font-variant-numeric: tabular-nums; opacity: .6; margin-right: 6px; font-size: .78rem; }
+.akq-live-partial { opacity: .65; font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .akq-live-pin.neu { animation: none; } }
+@media (max-width: 999px) { .akq-gs-hilfe { overflow: visible; } .akq-gs-pane { overflow: visible; } .akq-live { height: 70vh; } }
