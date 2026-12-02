@@ -10,8 +10,29 @@ const DEMO_FIRMEN = [
 const DEMO_TEXTE = [
   { schluessel: 'spickzettel', titel: 'Spickzettel', inhalt: '## Dein Anruf\n### 1. Einstieg\n> Spreche ich mit {anrede_dativ}?\n### 2. Problem\n> {einstieg} Wie ist das bei Ihnen?', aktualisiert_am: '2026-12-01T10:00:00Z' },
   { schluessel: 'skript', titel: 'Gesprächsskript', inhalt: '## Ablauf\n> Demo-Satz.\n## Einwände\n| Er sagt | Du sagst |\n|---|---|\n| „Kein Interesse.“ | „Verstanden.“ |', aktualisiert_am: '2026-12-01T10:00:00Z' },
+  { schluessel: 'bestaetigung', titel: 'Terminbestätigung', inhalt: 'Betreff: Unser Termin am {termin_datum}\n\nGuten Tag {anrede},\n\n{termin_datum}, {termin_uhrzeit} Uhr, {termin_ort}\n\nViele Grüße\nMark', aktualisiert_am: '2026-12-01T10:00:00Z' },
+  { schluessel: 'nicht_sagen', titel: 'Nicht sagen', inhalt: '| Nicht sagen | Besser |\n|---|---|\n| „Ich will Ihnen etwas verkaufen.“ | „Ich habe eine Frage.“ |', aktualisiert_am: '2026-12-01T10:00:00Z' },
   { schluessel: 'angebot', titel: 'Mein Angebot', inhalt: '## Was ich verkaufe\nDemo-Text.\n## Bevor du loslegst\n- [ ] Preise festlegen', aktualisiert_am: '2026-12-01T10:00:00Z' },
 ];
+
+// Erfundene Demo-Karten (die echten stehen nur in Supabase bzw. in akquise-daten.local).
+const karte = (id, titel, extra = {}) => ({
+  id, gruppe: id.slice(0, 2), nr: Number(id.slice(3)), titel, kurz: '', phase: null, taste: null, status: 'aktiv',
+  trigger_woerter: [], trigger_beispiele: [], bedeutung: '', antwort: '', folgefrage: '', eintrag: '', warum: '', nicht_sagen: '',
+  ergebnis_code: null, mit_wem_code: null, ...extra,
+});
+const DEMO_KARTEN = [
+  karte('WE-01', 'Der Chef selbst', { phase: 'wer', mit_wem_code: 'chef', antwort: 'Guten Tag {anrede}, ich bin Mark. Haben Sie eine Minute?' }),
+  karte('WE-02', 'Empfang meldet sich', { phase: 'wer', taste: '1', ergebnis_code: 'vorzimmer', mit_wem_code: 'vorzimmer', trigger_beispiele: ['Firma Muster, guten Tag.'], antwort: 'Guten Tag, ich möchte {anrede_dativ} kurz sprechen. Ist er da?', folgefrage: 'Wann erreiche ich ihn am besten?', eintrag: 'Name am Empfang notieren.' }),
+  karte('WE-03', 'Ein Kollege geht ran', { phase: 'wer', mit_wem_code: 'mitarbeiter' }),
+  karte('LT-01', 'Es geht niemand ran', { phase: 'wer', mit_wem_code: 'niemand', ergebnis_code: 'nicht_erreicht' }),
+  karte('LT-03', 'Mailbox', { phase: 'wer', mit_wem_code: 'niemand', ergebnis_code: 'mailbox', antwort: 'Keine Nachricht hinterlassen, später noch einmal versuchen. Siehe auch ST-01.' }),
+  karte('LT-05', 'Warteschleife', { phase: 'wer', mit_wem_code: 'niemand' }),
+  karte('ST-01', 'Einstieg mit Problem', { phase: 'start', antwort: '{anlass}. Wie ist das bei Ihnen?' }),
+  karte('VZ-06', 'Bitte schriftlich', { taste: '2', status: 'vorschlag', trigger_woerter: ['schriftlich', 'per post'], trigger_beispiele: ['Schicken Sie uns das schriftlich.'], antwort: 'Gern. Darf ich fragen, an wen genau?', nicht_sagen: 'Nicht sofort eine Mail anbieten.' }),
+  karte('EW-02', 'Bei uns läuft alles', { taste: '8', trigger_woerter: ['läuft alles', 'zufrieden'], trigger_beispiele: ['Bei uns läuft alles.'], bedeutung: 'Kein Leidensdruck sichtbar.', antwort: 'Das freut mich. Wie ist es, wenn alle auf der Baustelle sind?', warum: 'Erst Bild, dann Frage.' }),
+];
+const DEMO_BEHAUPTUNGEN = [{ nr: 1, satz: 'Demo-Behauptung', wo: 'Demo', stand: 'ungeprueft', stand_text: '', empfehlung: '' }];
 
 const heute = new Date().toISOString().slice(0, 10);
 const DEMO_TODOS = [
@@ -30,6 +51,9 @@ const tabellen = {
   akquise_firmen: lokal?.firmen ?? DEMO_FIRMEN,
   akquise_anrufe: lokal?.anrufe ?? [],
   akquise_texte: lokal?.texte ?? DEMO_TEXTE,
+  akquise_situationen: lokal?.situationen ?? DEMO_KARTEN,
+  akquise_behauptungen: lokal?.behauptungen ?? DEMO_BEHAUPTUNGEN,
+  termine: [],
   todos: DEMO_TODOS,
 };
 

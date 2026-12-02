@@ -936,3 +936,50 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-live-partial { opacity: .65; font-style: italic; }
 @media (prefers-reduced-motion: reduce) { .akq-live-pin.neu { animation: none; } }
 @media (max-width: 999px) { .akq-gs-hilfe { overflow: visible; } .akq-gs-pane { overflow: visible; } .akq-live { height: 70vh; } }
+
+/* ---------- Akquise: Situationskarten, Weiche, Formular v2 (2026-12-02) ---------- */
+.akq-uhr { margin-left: auto; font-variant-numeric: tabular-nums; cursor: pointer; }
+.akq-uhr + .akq-aufnahme { margin-left: 0; }
+.akq-weiche { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.akq-weiche .akq-klein { margin-right: 4px; }
+.akq-weiche-knopf, .akq-phase, .akq-schnell { display: inline-flex; align-items: center; gap: 6px; }
+.akq-phasen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.akq-phase span { font-size: .72rem; opacity: .7; }
+.akq-schnellwahl { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.akq-schnell { font-size: .8rem; padding: 5px 11px; }
+.akq-karte-offen { margin: 0 0 16px; padding: 16px 18px; border-radius: var(--r-m); background: var(--glas);
+  -webkit-backdrop-filter: var(--glas-blur); backdrop-filter: var(--glas-blur); border: 1px solid var(--glas-rand); box-shadow: var(--glas-schatten); }
+.akq-karte-offen[hidden] { display: none; }
+.akq-karte-offen h2 { font-size: clamp(1.1rem, 1.5vw, 1.4rem); margin: 6px 0 4px; letter-spacing: -.02em; }
+.akq-kb-kopf { display: flex; align-items: center; gap: 10px; }
+.akq-kb-kopf .akq-kb-zu { margin-left: auto; width: auto; min-height: 32px; padding: 4px 12px; font-size: .8rem; }
+.akq-kb-id { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 650;
+  background: var(--akzent-bg); border: 1px solid var(--glas-linie); font-variant-numeric: tabular-nums; }
+.akq-kb-vorschlag { padding: 2px 9px; border-radius: 999px; font-size: .74rem; color: var(--text-2); border: 1px dashed var(--glas-rand); }
+.akq-kb h3 { font-size: .8rem; margin: 12px 0 4px; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.akq-kb p, .akq-kb ul { margin: 0 0 6px; }
+.akq-kb ul { padding-left: 18px; }
+.akq-kb-sag blockquote, .akq-kb-sag .akq-sag { font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
+.akq-kb-nicht { border-left: 3px solid var(--hm-gelb, var(--text-2)); padding-left: 10px; }
+.akq-kartenlink { display: inline; width: auto; min-height: 0; padding: 0 7px; margin: 0 1px; border-radius: 999px; font-size: .82rem;
+  font-weight: 650; background: var(--akzent-bg); color: var(--text); border: 1px solid var(--glas-linie); cursor: pointer; }
+.akq-ksuche { width: 100%; margin: 0 0 8px; }
+.akq-kfilter { margin: 0 0 8px; gap: 6px; }
+.akq-kartenliste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.akq-kartenliste button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 0; padding: 7px 10px; text-align: left;
+  background: var(--glas-feld); color: var(--text); border: 1px solid var(--glas-linie); border-radius: var(--r-s); font-weight: 500; }
+.akq-kartenliste button:hover { background: var(--glas-hover); }
+.akq-kb-regel { margin: 14px 0 0; }
+.akq-kb-regel summary { cursor: pointer; font-weight: 600; }
+.akq-zeitzeile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.akq-genutzt { margin: 0 0 12px; }
+.akq-genutzt-chip button { width: auto; min-height: 0; padding: 0 4px; margin-left: 4px; background: none; border: none; color: inherit; cursor: pointer; }
+.akq-mehr { margin: 0 0 12px; }
+.akq-mehr summary { cursor: pointer; font-weight: 600; margin-bottom: 10px; }
+.akq-bestaetigung textarea { font-family: inherit; }
+.akq-bestaetigung .chip { text-decoration: none; display: inline-flex; align-items: center; }
+.akq-weiche .chip, .akq-phasen .chip { font-size: .78rem; padding: 4px 10px; }
+.akq-weiche { gap: 5px; margin-bottom: 6px; }
+.akq-phasen { gap: 5px; margin-bottom: 6px; }
+.akq-schnell { padding: 4px 9px; }
+.akq-schnellwahl { gap: 5px; }
