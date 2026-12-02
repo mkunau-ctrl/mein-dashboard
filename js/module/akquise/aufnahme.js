@@ -6,10 +6,32 @@
 export const REKORDER_SCHEMA = 'gespraech-rekorder';
 export const MAX_SEKUNDEN = 5400; // der Rekorder beendet sich nach 90 Minuten von selbst
 const SPEICHER = 'akq-aufnahme-seit';
+const TOKEN_SPEICHER = 'akq-rekorder-token';
 
-export function rekorderLink(aktion) {
+// Das Kürzel (32 Hex-Zeichen) liegt nur lokal: auf dem PC in %APPDATA%\gespraechs-rekorder\link-token.txt und
+// im Browser in localStorage. Ohne es lehnt der Handler jeden Link ab, so kann keine fremde Webseite die Aufnahme starten.
+export function tokenGueltig(token) {
+  return typeof token === 'string' && /^[0-9a-f]{32}$/.test(token);
+}
+
+export function rekorderLink(aktion, token) {
   if (aktion !== 'start' && aktion !== 'stopp') throw new Error(`Unbekannte Aufnahme-Aktion: ${aktion}`);
-  return `${REKORDER_SCHEMA}://${aktion}`;
+  if (!tokenGueltig(token)) throw new Error('Rekorder-Kürzel fehlt oder ist ungültig');
+  return `${REKORDER_SCHEMA}://${aktion}?t=${token}`;
+}
+
+export function gespeichertesToken() {
+  try {
+    const t = (localStorage.getItem(TOKEN_SPEICHER) || '').trim().toLowerCase();
+    return tokenGueltig(t) ? t : null;
+  } catch { return null; }
+}
+
+export function speichereToken(eingabe) {
+  const t = String(eingabe || '').trim().toLowerCase();
+  if (!tokenGueltig(t)) return false;
+  try { localStorage.setItem(TOKEN_SPEICHER, t); } catch { return false; }
+  return true;
 }
 
 // 75 Sekunden -> "1:15", 3725 Sekunden -> "1:02:05"
@@ -47,12 +69,12 @@ export function aufnahmeSeit(jetzt = Date.now()) {
 }
 
 export function starteAufnahme(jetzt = Date.now()) {
-  ausloesen(rekorderLink('start'));
+  ausloesen(rekorderLink('start', gespeichertesToken()));
   try { localStorage.setItem(SPEICHER, String(jetzt)); } catch { /* ohne Speicher: Knopf zeigt nur diese Sitzung */ }
   return jetzt;
 }
 
 export function stoppeAufnahme() {
-  ausloesen(rekorderLink('stopp'));
+  ausloesen(rekorderLink('stopp', gespeichertesToken()));
   try { localStorage.removeItem(SPEICHER); } catch { /* egal */ }
 }

@@ -8,11 +8,20 @@ $AppDaten = Join-Path $env:APPDATA 'gespraechs-rekorder'
 New-Item -ItemType Directory -Force $AppDaten | Out-Null
 $Log = Join-Path $AppDaten 'link-handler.log'
 
+# Zusaetzlich muss der Link das geheime Kuerzel tragen (?t=<32 Hex>), das registrieren.ps1 lokal in
+# link-token.txt ablegt. Fremde Webseiten kennen es nicht. Das Kuerzel kommt nie ins Log.
+$TokenDatei = Join-Path $AppDaten 'link-token.txt'
 $aktion = $null
-if ($Link -match '^gespraech-rekorder://(start|stopp)/?$') { $aktion = $Matches[1] }
+if ($Link -match '^gespraech-rekorder://(start|stopp)/?\?t=([0-9a-fA-F]{32})$') {
+    $gesendet = $Matches[2].ToLower()
+    $erwartet = $null
+    if (Test-Path $TokenDatei) { $erwartet = (Get-Content -Path $TokenDatei -Raw).Trim().ToLower() }
+    if ($erwartet -and $erwartet.Length -eq 32 -and $gesendet -ceq $erwartet) { $aktion = $Matches[1] }
+}
 
 if (-not $aktion) {
-    Add-Content -Path $Log -Value ("{0:yyyy-MM-dd HH:mm:ss} abgelehnt: {1}" -f (Get-Date), $Link) -Encoding UTF8
+    $kurz = ($Link -replace '\?.*$', '')
+    Add-Content -Path $Log -Value ("{0:yyyy-MM-dd HH:mm:ss} abgelehnt: {1} (Kuerzel fehlt oder falsch)" -f (Get-Date), $kurz) -Encoding UTF8
     return
 }
 if (-not (Test-Path $Rekorder)) {

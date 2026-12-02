@@ -7,7 +7,7 @@ import {
 import { esc, zuHtml, abschnitte } from './markdown.js';
 import { formularHtml, verbindeFormular } from './formular.js';
 import { TEL_ICON } from './teile.js';
-import { aufnahmeSeit, starteAufnahme, stoppeAufnahme, dauerText } from './aufnahme.js';
+import { aufnahmeSeit, starteAufnahme, stoppeAufnahme, dauerText, gespeichertesToken, speichereToken } from './aufnahme.js';
 
 let overlay = null;
 let imVollbild = false;
@@ -116,6 +116,11 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
 
   overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
   overlay.querySelector('[data-aufnahme]').addEventListener('click', () => {
+    if (!gespeichertesToken()) {
+      const eingabe = window.prompt('Rekorder-Kürzel einfügen (liegt nach registrieren.ps1 in der Zwischenablage, sonst in %APPDATA%\\gespraechs-rekorder\\link-token.txt):');
+      if (eingabe === null) return;
+      if (!speichereToken(eingabe)) { window.alert('Das Kürzel ist ungültig (32 Zeichen, 0-9 und a-f).'); return; }
+    }
     if (aufnahmeSeit() !== null) stoppeAufnahme(); else starteAufnahme();
     zeigeAufnahme();
   });

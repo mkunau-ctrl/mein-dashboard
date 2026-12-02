@@ -1,12 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rekorderLink, dauerText, laeuftNoch, MAX_SEKUNDEN } from '../js/module/akquise/aufnahme.js';
+import { rekorderLink, tokenGueltig, dauerText, laeuftNoch, MAX_SEKUNDEN } from '../js/module/akquise/aufnahme.js';
 
-test('rekorderLink: nur start und stopp, sonst Fehler', () => {
-  assert.equal(rekorderLink('start'), 'gespraech-rekorder://start');
-  assert.equal(rekorderLink('stopp'), 'gespraech-rekorder://stopp');
-  assert.throws(() => rekorderLink('loeschen'));
-  assert.throws(() => rekorderLink(''));
+const TOKEN = '0123456789abcdef0123456789abcdef';
+
+test('tokenGueltig: genau 32 Hex-Zeichen klein', () => {
+  assert.equal(tokenGueltig(TOKEN), true);
+  assert.equal(tokenGueltig(TOKEN.toUpperCase()), false);
+  assert.equal(tokenGueltig(TOKEN.slice(1)), false);
+  assert.equal(tokenGueltig(`${TOKEN}x`), false);
+  assert.equal(tokenGueltig(null), false);
+  assert.equal(tokenGueltig('../../x'), false);
+});
+
+test('rekorderLink: nur start und stopp, immer mit Kuerzel, sonst Fehler', () => {
+  assert.equal(rekorderLink('start', TOKEN), `gespraech-rekorder://start?t=${TOKEN}`);
+  assert.equal(rekorderLink('stopp', TOKEN), `gespraech-rekorder://stopp?t=${TOKEN}`);
+  assert.throws(() => rekorderLink('loeschen', TOKEN));
+  assert.throws(() => rekorderLink('start'));
+  assert.throws(() => rekorderLink('start', 'kurz'));
 });
 
 test('dauerText: Minuten:Sekunden, ab einer Stunde mit Stunden', () => {
