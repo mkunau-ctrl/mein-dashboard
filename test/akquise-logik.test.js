@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   istFaellig, anrufListe, filtere, zaehleFilter, statusNachErgebnis, vorschlagWiedervorlage,
   vorschlagMitWem, aenderungNachAnruf, kennzahlen, telLink, alsDativ, fuelleVorlage, fragenListe,
-  plusTage, werktag, statusText, kurz, aufwaermPlaetze,
+  plusTage, werktag, statusText, kurz, aufwaermPlaetze, teileGespraech, naechsteFaellige,
 } from '../js/module/akquise/logik.js';
 
 const HEUTE = '2026-12-01'; // ein Dienstag
@@ -143,4 +143,23 @@ test('fragenListe, statusText und kurz', () => {
   assert.match(statusText(firma({ firma: 'B', status: 'nicht_erreicht', versuche: 2, wiedervorlage: '2026-12-03' }), HEUTE), /^Nicht erreicht · 2 Versuche · wieder ab /);
   assert.equal(kurz('abc', 10), 'abc');
   assert.equal(kurz('abcdefghijkl', 6), 'abcde…');
+});
+
+test('fuelleVorlage: {fragen} wird zur Markdown-Liste, leer ohne Fragen', () => {
+  assert.equal(fuelleVorlage('{fragen}', { fragen: 'A\nB' }), '- A\n- B');
+  assert.equal(fuelleVorlage('x{fragen}', {}), 'x');
+});
+
+test('teileGespraech: erster Abschnitt in die Mitte, der Rest nach rechts', () => {
+  const t = teileGespraech('x\n## Eins\na\n## Zwei\nb\n## Drei\nc');
+  assert.equal(t.mitte, '## Eins\na');
+  assert.ok(t.rechts.includes('## Zwei') && t.rechts.includes('## Drei'));
+  assert.ok(!t.rechts.includes('## Eins'));
+  assert.deepEqual(teileGespraech('nur Text'), { mitte: 'nur Text', rechts: '' });
+});
+
+test('naechsteFaellige: überspringt die aktuelle Firma, null wenn keiner dran ist', () => {
+  const firmen = [firma({ firma: 'a', rang: 1 }), firma({ firma: 'b', rang: 2 }), firma({ firma: 'c', rang: 3, status: 'gesperrt' })];
+  assert.equal(naechsteFaellige(firmen, 'a', HEUTE).id, 'b');
+  assert.equal(naechsteFaellige([firmen[0], firmen[2]], 'a', HEUTE), null);
 });

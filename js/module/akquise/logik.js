@@ -229,8 +229,26 @@ export function fuelleVorlage(vorlage, firma) {
     einstieg: firma.einstieg || '',
     firma: firma.firma || '',
     chef: firma.chef || '',
+    fragen: fragenListe(firma.fragen).map((f) => `- ${f}`).join('\n'),
   };
-  return String(vorlage || '').replace(/\{(anrede_dativ|anrede|einstieg|firma|chef)\}/g, (_, k) => werte[k]);
+  return String(vorlage || '').replace(/\{(anrede_dativ|anrede|einstieg|firma|chef|fragen)\}/g, (_, k) => werte[k]);
+}
+
+// Gesprächsmodus: der erste "## "-Abschnitt ist der Anruf (Mitte), alle weiteren kommen nach rechts.
+export function teileGespraech(markdown) {
+  const zeilen = String(markdown ?? '').split(/\r?\n/);
+  const starts = zeilen.map((z, i) => (z.trim().startsWith('## ') ? i : -1)).filter((i) => i >= 0);
+  if (!starts.length) return { mitte: zeilen.join('\n').trim(), rechts: '' };
+  const ende = starts[1] ?? zeilen.length;
+  return {
+    mitte: zeilen.slice(starts[0], ende).join('\n').trim(),
+    rechts: starts.length > 1 ? zeilen.slice(starts[1]).join('\n').trim() : '',
+  };
+}
+
+// Wer ist nach dieser Firma dran? Gleiche Reihenfolge wie "Jetzt anrufen".
+export function naechsteFaellige(firmen, aktuelleId, heute) {
+  return anrufListe(firmen.filter((f) => f.id !== aktuelleId), heute)[0] || null;
 }
 
 export function fragenListe(text) {

@@ -1,31 +1,15 @@
 // Steckbrief einer Firma: Kopf mit Anruf-Knopf, Ergebnis-Formular, Spickzettel, Problem/Lösung, Verlauf.
-import { trageErgebnisEin, setzeStatus } from './daten.js';
+import { setzeStatus } from './daten.js';
 import {
-  ERGEBNISSE, MIT_WEM, statusText, telLink, fuelleVorlage, fragenListe, ergebnisLabel,
-  mitWemLabel, vorschlagWiedervorlage, vorschlagMitWem, zeitpunktText, datumKurz, heuteIso, anrufListe,
+  statusText, telLink, fuelleVorlage, fragenListe, ergebnisLabel, mitWemLabel, zeitpunktText, datumKurz, heuteIso,
 } from './logik.js';
+import { formularHtml, verbindeFormular } from './formular.js';
+import { oeffneGespraech } from './gespraech.js';
 import { esc, zuHtml } from './markdown.js';
 import { TEL_ICON } from './teile.js';
 
 function sichereUrl(url) {
   return /^https?:\/\//i.test(String(url || '')) ? url : '';
-}
-
-function formularHtml(firma, heute) {
-  const wahl = (name, liste) => liste.map((e) => `
-    <label class="chip akq-wahl-chip"><input type="radio" name="${name}" value="${e.id}"><span>${esc(e.label)}</span></label>`).join('');
-  return `
-    <form class="akq-karte akq-formular" id="akq-formular" hidden>
-      <h2>Ergebnis eintragen</h2>
-      <fieldset><legend>Was ist passiert?</legend><div class="akq-wahl">${wahl('ergebnis', ERGEBNISSE)}</div></fieldset>
-      <fieldset><legend>Mit wem hast du gesprochen?</legend><div class="akq-wahl">${wahl('mit_wem', MIT_WEM)}</div></fieldset>
-      <label class="akq-feld"><span>Name am Empfang</span><input name="empfang_name" value="${esc(firma.empfang_name || '')}" placeholder="z. B. Frau Schmidt" autocomplete="off"></label>
-      <label class="akq-feld"><span>Notiz: sein Ärger in seinen Worten</span><textarea name="notiz" rows="3" placeholder="Was hat er erzählt? Was hat gezogen?"></textarea></label>
-      <label class="akq-feld"><span>Nächster Schritt</span><input name="naechster_schritt" value="" placeholder="z. B. Donnerstag 14 Uhr noch mal anrufen" autocomplete="off"></label>
-      <label class="akq-feld"><span data-wv-label>Wiedervorlage</span><input type="date" name="wiedervorlage" min="${heute}"></label>
-      <p class="akq-meldung" role="status"></p>
-      <div class="akq-knoepfe"><button type="submit">Speichern</button><button type="button" class="knopf-neutral" data-abbrechen>Abbrechen</button></div>
-    </form>`;
 }
 
 function verlaufHtml(anrufe) {
@@ -64,6 +48,7 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
         <p class="akq-gespeichert" role="status" hidden></p>
         <div class="akq-knoepfe">
           <button type="button" data-ergebnis-oeffnen>Ergebnis eintragen</button>
+          <button type="button" class="knopf-neutral nur-breit" data-gespraech title="Alles für den Anruf auf einem Bildschirm">Gesprächsmodus</button>
           ${firma.status === 'termin' ? '<button type="button" class="knopf-neutral" data-kunde>Als Kunde markieren</button>' : ''}
         </div>
       </header>
@@ -83,56 +68,19 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
     </article>`;
 
   const form = el.querySelector('#akq-formular');
-  const meldung = form.querySelector('.akq-meldung');
-  const wvFeld = form.elements.wiedervorlage;
-  const wvLabel = form.querySelector('[data-wv-label]');
-  let wvVonHand = false;
-
   el.querySelector('[data-ergebnis-oeffnen]').addEventListener('click', () => {
     form.hidden = false;
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  form.querySelector('[data-abbrechen]').addEventListener('click', () => { form.hidden = true; form.reset(); wvVonHand = false; });
-  wvFeld.addEventListener('input', () => { wvVonHand = true; });
-  form.querySelectorAll('input[name="ergebnis"]').forEach((r) => r.addEventListener('change', () => {
-    const ergebnis = r.value;
-    wvLabel.textContent = ergebnis === 'termin' ? 'Termin am' : 'Wiedervorlage';
-    if (!wvVonHand) wvFeld.value = vorschlagWiedervorlage(ergebnis, (firma.versuche || 0) + 1, heute);
-    const wer = vorschlagMitWem(ergebnis);
-    if (wer && !form.querySelector('input[name="mit_wem"]:checked')) {
-      const ziel = form.querySelector(`input[name="mit_wem"][value="${wer}"]`);
-      if (ziel) ziel.checked = true;
-    }
-  }));
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const daten = new FormData(form);
-    if (!daten.get('ergebnis')) { meldung.textContent = 'Bitte wähle, was passiert ist.'; return; }
-    const knopf = form.querySelector('button[type="submit"]');
-    knopf.disabled = true;
-    meldung.textContent = 'Speichere …';
+  el.querySelector('[data-gespraech]').addEventListener('click', () => oeffneGespraech(firma, zustand, neuLaden));
+  verbindeFormular(form, firma, zustand, heute, async (eingabe, naechste) => {
+    // Danach geht es direkt mit der nächsten fälligen Firma weiter (flüssig durchtelefonieren).
     try {
-      await trageErgebnisEin(firma, {
-        ergebnis: daten.get('ergebnis'),
-        mit_wem: daten.get('mit_wem'),
-        notiz: daten.get('notiz'),
-        naechster_schritt: daten.get('naechster_schritt'),
-        wiedervorlage: daten.get('wiedervorlage'),
-        empfang_name: daten.get('empfang_name'),
-      });
-      // Danach geht es direkt mit der nächsten fälligen Firma weiter (flüssig durchtelefonieren).
-      const naechste = anrufListe(zustand.firmen.filter((f) => f.id !== firma.id), heute)[0];
-      try {
-        sessionStorage.setItem('akq-gespeichert', JSON.stringify({
-          firma: firma.firma, ergebnis: ergebnisLabel(daten.get('ergebnis')), wiedervorlage: daten.get('wiedervorlage') || '', weiter: Boolean(naechste),
-        }));
-      } catch { /* ohne sessionStorage keine Bestätigung */ }
-      await neuLaden(`#/akquise/firma/${naechste ? naechste.id : firma.id}`);
-    } catch (err) {
-      meldung.textContent = `Fehler: ${err.message}`;
-      knopf.disabled = false;
-    }
+      sessionStorage.setItem('akq-gespeichert', JSON.stringify({
+        firma: firma.firma, ergebnis: ergebnisLabel(eingabe.ergebnis), wiedervorlage: eingabe.wiedervorlage || '', weiter: Boolean(naechste),
+      }));
+    } catch { /* ohne sessionStorage keine Bestätigung */ }
+    await neuLaden(`#/akquise/firma/${naechste ? naechste.id : firma.id}`);
   });
 
   const kundeKnopf = el.querySelector('[data-kunde]');
