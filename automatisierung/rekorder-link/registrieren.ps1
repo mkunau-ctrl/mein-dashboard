@@ -1,4 +1,6 @@
-param([switch]$Entfernen, [switch]$NeuesKuerzel)
+param([switch]$Entfernen, [switch]$NeuesKuerzel, [switch]$Verbinden)
+# -Verbinden: oeffnet das Dashboard im Standardbrowser mit dem Kuerzel im Adress-Anhang (#), die App speichert es
+# und entfernt es sofort aus der Adresse. Danach fragt der Aufnahme-Knopf nicht mehr nach.
 # Meldet gespraech-rekorder:// fuer den aktuellen Windows-Benutzer an (nur HKCU, keine Admin-Rechte).
 # Aufruf: powershell -NoProfile -ExecutionPolicy Bypass -File registrieren.ps1
 # Wieder entfernen: ... -File registrieren.ps1 -Entfernen
@@ -23,7 +25,11 @@ if ($NeuesKuerzel -or -not (Test-Path $TokenDatei)) {
 }
 $token = (Get-Content -Path $TokenDatei -Raw).Trim()
 Set-Clipboard -Value $token
-Write-Output "Kuerzel liegt in der Zwischenablage (und in $TokenDatei). Im Dashboard beim ersten Klick auf 'Aufnahme starten' einfuegen."
+Write-Output "Kuerzel liegt in der Zwischenablage (und in $TokenDatei)."
+if ($Verbinden) {
+    Start-Process ('https://mkunau-ctrl.github.io/mein-dashboard/#/akquise?rekorder=' + $token)
+    Write-Output 'Dashboard geoeffnet: Kuerzel wird automatisch uebernommen.'
+}
 
 $Handler = Join-Path $PSScriptRoot 'handler.ps1'
 $Befehl = 'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $Handler + '" "%1"'

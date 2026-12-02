@@ -14,6 +14,8 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 **Fallstricke:** Der Handler zeigt auf den Ordner, aus dem `registrieren.ps1` lief. Nach dem Merge oder wenn der Arbeitsordner verschwindet, `registrieren.ps1` aus dem endgültigen Checkout neu ausführen. Beim ersten Klick fragt der Browser einmalig, ob er den Link öffnen darf („Immer erlauben“ ankreuzen). Mikrofon-Zugriff hat der Rekorder, nicht der Browser.
 
+**Einrichtung des Kuerzels (Nachbesserung):** Die erste Version fragte beim ersten Klick per Eingabefenster nach dem Kuerzel, das hat Mark nicht verstanden. Jetzt oeffnet `registrieren.ps1 -Verbinden` das Dashboard mit `#/akquise?rekorder=<Kuerzel>`; `uebernimmTokenAusAdresse()` (`aufnahme.js`, Aufruf in `js/app.js` vor dem Routing) speichert es und entfernt es aus der Adresse. Das Eingabefenster bleibt als Rueckfall. Service-Worker-Cache v22, 352 Tests gruen.
+
 **Mikrofon (Messung 2026-12-02):** Der Rekorder nimmt „Mikrofonarray (Realtek(R) Audio)“ auf, also das Laptop-Mikro; Handy auf Lautsprecher daneben, so hört es beide Seiten. Pegel im ruhigen Raum: Mittel -51 dB, Spitze -35,6 dB. Das ist leise: Windows-Mikrofonpegel auf 100 % und Verstärkung prüfen und einen Probeanruf machen. Eine automatische Lautstärke-Anhebung in `gespraechs-rekorder\schnell\aufnahme.ps1` (ffmpeg `dynaudnorm`) wäre möglich, liegt aber in einem anderen Projekt und ist nicht gemacht.
 
 **Offen:** Klick-Test am echten Browser (Start, Stopp, Abschrift im Ordner `anrufe`), Kurzfassung ins Dashboard.
