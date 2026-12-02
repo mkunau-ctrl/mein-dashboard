@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-02 - Akquise: Aufnahme-Knopf im Gesprächsmodus (Branch `claude/akquise-aufnahme-knopf`)
+
+**Was:** Im Kopf des Gesprächsmodus sitzt ein Knopf „Aufnahme starten“. Klick startet den lokalen Gesprächs-Rekorder (`C:\Users\PC\Projekte\gespraechs-rekorder`, ffmpeg + Parakeet), erneuter Klick stoppt und löst die Abschrift aus. Während der Aufnahme zeigt der Knopf einen roten Punkt und die Laufzeit. Der Zustand überlebt Schließen/Neuladen (`localStorage` `akq-aufnahme-seit`, nach 90 Minuten verworfen, weil der Rekorder sich dann selbst beendet). Code: `js/module/akquise/aufnahme.js` (reine Funktionen `rekorderLink`, `dauerText`, `laeuftNoch`, Test `test/akquise-aufnahme.test.js`, 350 grün), Knopf in `gespraech.js`, Stil `.akq-aufnahme` in `app.css`, Service-Worker-Cache v21.
+
+**Wie es technisch geht:** Ein Browser startet keine Programme. Das Dashboard öffnet den Link `gespraech-rekorder://start` bzw. `://stopp`. Windows reicht ihn an `automatisierung/rekorder-link/handler.ps1` weiter (angemeldet mit `registrieren.ps1`, nur `HKCU`, entfernbar mit `-Entfernen`). Der Handler lässt ausschließlich diese zwei Links durch (jede Webseite könnte den Link auslösen), protokolliert in `%APPDATA%\gespraechs-rekorder\link-handler.log` und ruft `aufnahme.ps1 -Aktion start|stopp` auf.
+
+**Entscheidungen (Mark, 2026-12-02):** Start per Knopf, nicht automatisch. Ton und Abschrift bleiben lokal (fremde personenbezogene Daten, nicht ins Netz). Der Browser kann nicht prüfen, ob der Rekorder wirklich läuft; der Knopf rechnet nur mit der Startzeit. Eine Kurzfassung ins Dashboard (Supabase) wünscht Mark, ist aber noch NICHT gebaut: es fehlt die Wahl der KI für die Zusammenfassung und wo der Schlüssel liegt.
+
+**Fallstricke:** Der Handler zeigt auf den Ordner, aus dem `registrieren.ps1` lief. Nach dem Merge oder wenn der Arbeitsordner verschwindet, `registrieren.ps1` aus dem endgültigen Checkout neu ausführen. Beim ersten Klick fragt der Browser einmalig, ob er den Link öffnen darf („Immer erlauben“ ankreuzen). Mikrofon-Zugriff hat der Rekorder, nicht der Browser.
+
+**Offen:** Klick-Test am echten Browser (Start, Stopp, Abschrift im Ordner `anrufe`), Kurzfassung ins Dashboard.
+
 ## 2026-12-02 - Akquise: Gesprächsmodus am Laptop, volle Breite, Scroll bleibt stehen
 
 **Was:** Im Steckbrief gibt es ab 1000 px Breite den Knopf „Gesprächsmodus“. Er öffnet ein Vollbild mit drei Spalten (`js/module/akquise/gespraech.js`):
@@ -17,9 +29,9 @@ Nach dem Speichern bleibt der Modus offen und zeigt die nächste fällige Firma.
 
 **Entscheidungen:** Eigenes Vollbild statt nur breiterem Steckbrief (Texte wären weiter auf drei Reiter verteilt). Texte kommen als neuer Text `gespraech` aus Supabase; Quelle ist Marks privater Ordner (`kaltakquise/_technik/dashboard/gespraech.md`), im Repo stehen keine Gesprächstexte oder Firmendaten. Fehlt der Text, zeigt die Mitte den Spickzettel. Kein Gesprächsmodus am Handy. Design: `docs/superpowers/specs/2026-12-02-akquise-gespraechsmodus-design.md`, Plan: `docs/superpowers/plans/2026-12-02-akquise-gespraechsmodus.md`.
 
-**Stand danach:** Im Harness bei 1366×768 und 375×812 geprüft (Liste bleibt stehen, Modus öffnen, speichern, nächste Firma, Esc), keine Konsolenfehler. Branch `claude/akquise-gespraechsmodus`, noch nicht live.
+**Stand danach:** Im Harness bei 1366×768 und 375×812 geprüft (Liste bleibt stehen, Modus öffnen, speichern, nächste Firma, Esc), keine Konsolenfehler. Live seit 2026-12-02 über PR #35 (Merge 635078a).
 
-**Offene Punkte / Nächste Schritte:** Live schalten nach Marks Freigabe. Test mit echtem Login am Laptop. Bei 1366×768 ist die Mitte noch etwa zwei Bildschirmhöhen lang (Schritte 1 und 2 sind sofort sichtbar).
+**Offene Punkte / Nächste Schritte:** Test mit echtem Login am Laptop. Bei 1366×768 ist die Mitte noch etwa zwei Bildschirmhöhen lang (Schritte 1 und 2 sind sofort sichtbar).
 
 ## 2026-12-02 - Akquise: Warmwerden-Hinweis rechnet mit der Liste
 
