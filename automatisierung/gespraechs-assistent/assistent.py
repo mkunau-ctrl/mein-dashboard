@@ -216,6 +216,13 @@ def lauf_aufnahme(rec):
             with ZUSTAND.lock:
                 ZUSTAND.partial = t
     try:  # Rest aus dem Puffer holen
+        try:
+            rest = folger.lies()  # was ffmpeg beim Stopp noch geschrieben hat
+        except OSError:
+            rest = b""
+        if rest:
+            gelesen += len(rest)
+            st.accept_waveform(RATE, pegel.an(np.frombuffer(rest, dtype=np.int16).astype(np.float32) / 32768.0))
         st.accept_waveform(RATE, np.zeros(RATE // 2, dtype=np.float32))
         st.input_finished()
         while rec.is_ready(st):
