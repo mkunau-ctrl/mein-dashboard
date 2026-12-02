@@ -7,9 +7,23 @@ import {
 import { esc, zuHtml, abschnitte } from './markdown.js';
 import { formularHtml, verbindeFormular } from './formular.js';
 import { TEL_ICON } from './teile.js';
+import { aufnahmeSeit, starteAufnahme, stoppeAufnahme, dauerText, gespeichertesToken, speichereToken } from './aufnahme.js';
 
 let overlay = null;
 let imVollbild = false;
+let zeitgeber = null;
+
+// Aufnahme-Knopf (Text, Laufzeit, Zustand) nach dem aktuellen Stand aktualisieren.
+function zeigeAufnahme() {
+  const knopf = overlay && overlay.querySelector('[data-aufnahme]');
+  if (!knopf) return;
+  const seit = aufnahmeSeit();
+  knopf.classList.toggle('laeuft', seit !== null);
+  knopf.setAttribute('aria-pressed', seit !== null ? 'true' : 'false');
+  knopf.querySelector('[data-aufnahme-text]').textContent = seit !== null
+    ? `Aufnahme läuft ${dauerText(Date.now() - seit)} · Stopp`
+    : 'Aufnahme starten';
+}
 
 function beiTaste(e) {
   if (e.key === 'Escape' && !document.fullscreenElement) schliesseGespraech();
@@ -22,6 +36,8 @@ function beiVollbildWechsel() {
 
 export function schliesseGespraech() {
   if (!overlay) return;
+  clearInterval(zeitgeber);
+  zeitgeber = null;
   overlay.remove();
   overlay = null;
   document.body.classList.remove('akq-gespraech-offen');
@@ -67,6 +83,9 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
     <div class="akq-gs-leiste">
       <strong>Gesprächsmodus</strong>
       <span class="akq-klein">Esc schließt</span>
+      <button type="button" class="akq-aufnahme" data-aufnahme aria-pressed="false" title="Nimmt das Gespräch lokal auf diesem PC auf">
+        <span class="akq-aufnahme-punkt" aria-hidden="true"></span><span data-aufnahme-text>Aufnahme starten</span>
+      </button>
       <button type="button" class="knopf-neutral" data-schliessen>Schließen</button>
     </div>
     <div class="akq-gs-raster">
@@ -96,6 +115,17 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
     </div>`;
 
   overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
+  overlay.querySelector('[data-aufnahme]').addEventListener('click', () => {
+    if (!gespeichertesToken()) {
+      const eingabe = window.prompt('Rekorder-Kürzel einfügen (liegt nach registrieren.ps1 in der Zwischenablage, sonst in %APPDATA%\\gespraechs-rekorder\\link-token.txt):');
+      if (eingabe === null) return;
+      if (!speichereToken(eingabe)) { window.alert('Das Kürzel ist ungültig (32 Zeichen, 0-9 und a-f).'); return; }
+    }
+    if (aufnahmeSeit() !== null) stoppeAufnahme(); else starteAufnahme();
+    zeigeAufnahme();
+  });
+  zeigeAufnahme();
+  if (!zeitgeber) zeitgeber = setInterval(zeigeAufnahme, 1000);
   const form = overlay.querySelector('.akq-formular');
   overlay.querySelector('[data-ergebnis-oeffnen]').addEventListener('click', () => {
     form.hidden = false;
