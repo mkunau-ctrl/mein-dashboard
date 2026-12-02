@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bereinigeStatus, liveZustand, kontextFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
+import { bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
 
 test('minutenText: mm:ss', () => {
   assert.equal(minutenText(75), '01:15');
@@ -47,4 +47,50 @@ test('kontextFuerDienst: nur bekannte Felder, gekuerzt', () => {
   const k = kontextFuerDienst({ firma: 'A GmbH', telefon: '0123', problem: 'x'.repeat(900) });
   assert.deepEqual(Object.keys(k.firma).sort(), ['firma', 'problem']);
   assert.equal(k.firma.problem.length, 600);
+});
+
+test('bereinigeStatus: Karte, Kartenanzahl und Berichtsstand', () => {
+  const s = bereinigeStatus({
+    vorschlag: { sag: 'x', karte: 'EW-06' }, karten_anzahl: 155, bericht_stand: 'schreibt', bericht_nr: 2,
+  });
+  assert.equal(s.vorschlag.karte, 'EW-06');
+  assert.equal(s.kartenAnzahl, 155);
+  assert.equal(s.berichtStand, 'schreibt');
+  assert.equal(s.berichtNr, 2);
+  assert.equal(s.bericht, null);
+});
+
+test('bereinigeStatus: ungueltige Karten-ID und Berichtsstand werden unschaedlich', () => {
+  const s = bereinigeStatus({ vorschlag: { sag: 'x', karte: '<b>x</b>' }, bericht_stand: '<script>' });
+  assert.equal(s.vorschlag.karte, null);
+  assert.equal(s.berichtStand, 'keiner');
+});
+
+test('bereinigeStatus: fertiger Bericht wird bereinigt durchgereicht', () => {
+  const s = bereinigeStatus({ bericht_stand: 'fertig', bericht_nr: 1, bericht: { zusammenfassung: 'Kurz', ergebnis: 'termin' } });
+  assert.equal(s.bericht.zusammenfassung, 'Kurz');
+  assert.equal(s.bericht.ergebnis, 'termin');
+});
+
+test('kontextFuerDienst: Anrede, Anlass und gueltige Firma-ID gehen mit', () => {
+  const id = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f';
+  const k = kontextFuerDienst({ id, firma: 'A GmbH', anrede: 'Herr Muster', anlass: 'Webseite nennt keine Zeiten' });
+  assert.equal(k.firma_id, id);
+  assert.equal(k.firma.anrede, 'Herr Muster');
+  assert.equal(k.firma.anlass, 'Webseite nennt keine Zeiten');
+  assert.equal(kontextFuerDienst({ id: "x'; --", firma: 'B' }).firma_id, undefined);
+});
+
+test('kartenFuerDienst: ohne Archiv, nur bekannte Felder, gekuerzt', () => {
+  const r = kartenFuerDienst([
+    { id: 'EW-06', gruppe: 'EW', status: 'vorschlag', titel: 'T', antwort: 'a'.repeat(500), boese: 'x', trigger_woerter: ['a', '', 5] },
+    { id: 'RE-01', gruppe: 'RE', status: 'archiv', titel: 'weg' },
+    { id: 'kaputt id', titel: 'x' },
+    null,
+  ]);
+  assert.equal(r.karten.length, 1);
+  assert.equal(r.karten[0].antwort.length, 260);
+  assert.equal(r.karten[0].boese, undefined);
+  assert.deepEqual(r.karten[0].trigger_woerter, ['a']);
+  assert.deepEqual(kartenFuerDienst(null), { karten: [] });
 });

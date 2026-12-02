@@ -4,28 +4,15 @@
 import { esc } from './markdown.js';
 import { gespeichertesToken } from './aufnahme.js';
 import {
-  LIVE_ADRESSE, bereinigeStatus, liveZustand, kontextFuerDienst, minutenText, llmHinweis,
+  bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis,
 } from './live-logik.js';
+import { hole } from './dienst.js';
+import { berichtHinweis } from './bericht.js';
+import { uebernimmBericht } from './bericht-dienst.js';
 
 const TAKT_MS = 1000;
-const ZEITLIMIT_MS = 2500;
 
-async function hole(pfad, token, body) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), ZEITLIMIT_MS);
-  try {
-    const r = await fetch(`${LIVE_ADRESSE}${pfad}`, {
-      method: body ? 'POST' : 'GET',
-      headers: { 'X-Rekorder': token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-      signal: ctrl.signal,
-      cache: 'no-store',
-    });
-    return r.ok ? await r.json() : null;
-  } catch { return null; } finally { clearTimeout(timer); }
-}
-
-function pinHtml(zustand, status) {
+function pinHtml(zustand, status, karten) {
   if (zustand === 'offline') {
     return '<p class="akq-klein">Assistent nicht erreichbar. Er startet mit Windows; sonst auf dem PC <code>automatisierung\\gespraechs-assistent\\starten.ps1</code> ausführen.</p>';
   }
@@ -38,7 +25,13 @@ function pinHtml(zustand, status) {
     ${v.sag ? `<p class="akq-live-sag"><span>Sag:</span> ${esc(v.sag)}</p>` : ''}
     ${v.frage ? `<p class="akq-live-frage"><span>Frag:</span> ${esc(v.frage)}</p>` : ''}
     ${v.einwand ? `<p class="akq-live-einwand"><span>Einwand${v.einwand.erkannt ? ` „${esc(v.einwand.erkannt)}“` : ''}:</span> ${esc(v.einwand.antwort)}</p>` : ''}
+    ${v.karte ? `<p class="akq-klein akq-live-karte">Aus Karte ${esc(v.karte)}${kartenTitel(karten, v.karte)}</p>` : ''}
     ${hinweis ? `<p class="akq-klein">${esc(hinweis)}</p>` : ''}`;
+}
+
+function kartenTitel(karten, id) {
+  const k = (Array.isArray(karten) ? karten : []).find((x) => x && x.id === id);
+  return k && k.titel ? `: ${esc(k.titel)}` : '';
 }
 
 function abschriftHtml(status) {
@@ -48,10 +41,12 @@ function abschriftHtml(status) {
 }
 
 // wurzel: Element mit [data-live-pin] und [data-live-text]; holeFirma liefert die aktuell angezeigte Firma.
-export function starteLive(wurzel, holeFirma) {
+export function starteLive(wurzel, holeFirma, holeKarten = () => []) {
   let aus = false;
   let timer = null;
   let kontextFuer = null;
+  let kartenGesendet = -1;
+  let berichtText = '';
   let letzteNr = -1;
   let letzterZustand = '';
 
@@ -65,7 +60,7 @@ export function starteLive(wurzel, holeFirma) {
     const pin = wurzel.querySelector('[data-live-pin]');
     const text = wurzel.querySelector('[data-live-text]');
     if (pin && (zustand !== letzterZustand || (status && status.vorschlagNr !== letzteNr) || (status && status.llm !== wurzel.dataset.llm))) {
-      pin.innerHTML = pinHtml(zustand, status);
+      pin.innerHTML = pinHtml(zustand, status, holeKarten());
       letzterZustand = zustand;
       letzteNr = status ? status.vorschlagNr : -1;
       wurzel.dataset.llm = status ? status.llm : '';
@@ -77,6 +72,12 @@ export function starteLive(wurzel, holeFirma) {
       if (unten) text.scrollTop = text.scrollHeight;
     }
     if (status && token) {
+      // Wissensdatenbank einmal an den Dienst geben (und neu, wenn er neu gestartet wurde oder Karten dazukamen).
+      const karten = holeKarten();
+      if (karten.length && (status.kartenAnzahl === 0 || kartenGesendet !== karten.length)) {
+        kartenGesendet = karten.length;
+        hole('/karten', token, kartenFuerDienst(karten));
+      }
       const firma = holeFirma();
       const id = firma && (firma.id || firma.firma);
       if (id && id !== kontextFuer) {
@@ -84,6 +85,18 @@ export function starteLive(wurzel, holeFirma) {
         hole('/kontext', token, kontextFuerDienst(firma));
       }
     }
+    if (status && token) {
+      const ergebnis = await uebernimmBericht(status, token);
+      if (ergebnis && ergebnis.gespeichert) {
+        berichtText = `Bericht gespeichert, siehe Startseite.${ergebnis.neueKarten ? ` ${ergebnis.neueKarten} neue Karte${ergebnis.neueKarten === 1 ? '' : 'n'} als Vorschlag gelernt.` : ''}`;
+      } else if (ergebnis && ergebnis.fehler) {
+        berichtText = `Bericht konnte nicht gespeichert werden: ${ergebnis.fehler}`;
+      } else if (status.berichtStand !== 'fertig' && status.berichtStand !== 'keiner') {
+        berichtText = berichtHinweis(status.berichtStand);
+      }
+    }
+    const berichtEl = wurzel.querySelector('[data-live-bericht]');
+    if (berichtEl && berichtEl.textContent !== berichtText) berichtEl.textContent = berichtText;
     timer = setTimeout(takt, TAKT_MS);
   }
 

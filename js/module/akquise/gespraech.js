@@ -283,6 +283,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
         </nav>
         <div class="akq-gs-pane akq-live" data-pane="live" aria-live="polite">
           <div class="akq-live-pin" data-live-pin></div>
+          <p class="akq-klein akq-live-bericht" data-live-bericht aria-live="polite"></p>
           <div class="akq-live-abschrift" data-live-text></div>
         </div>
         <div class="akq-gs-pane" data-pane="karten" hidden></div>
@@ -294,7 +295,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
 
   overlay.querySelectorAll('[data-reiter]').forEach((b) => b.addEventListener('click', () => zeigeReiter(b.dataset.reiter)));
   stoppeLive();
-  stoppeLive = starteLive(overlay.querySelector('[data-pane="live"]'), () => aktuelleFirma);
+  stoppeLive = starteLive(overlay.querySelector('[data-pane="live"]'), () => aktuelleFirma, karten);
 
   overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
   overlay.querySelector('[data-uhr]').addEventListener('click', () => { gs.start = Date.now(); zeigeAufnahme(); });
