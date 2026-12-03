@@ -353,3 +353,10 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:600}
 @media(min-width:700px){.aurora{background-size:cover;background-position:center 80%}.hero-top{min-height:560px}}
 .aurora{bottom:0;background-size:100% 100%;-webkit-mask-image:linear-gradient(#000 82%,transparent 100%);mask-image:linear-gradient(#000 82%,transparent 100%)}
 @media(min-width:700px){.aurora{background-size:cover}}
+
+/* Laptop/Desktop: Hero füllt den Bildschirm, Grafik an der Breite ausgerichtet und unten verankert (Horizont bleibt sichtbar) */
+@media(min-width:700px){
+  .hero-top{min-height:100vh;min-height:100svh;padding-top:clamp(110px,17vh,170px)}
+  .aurora{background-size:auto max(100%,128.5vw);background-position:center bottom;filter:saturate(1.15) brightness(1.08);-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}
+}
+@media(min-width:700px){.aurora{background-position:center calc(100% + 27vw - 22svh)}}
