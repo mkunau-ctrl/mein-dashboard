@@ -40,7 +40,8 @@ function kartenTitel(karten, id) {
 }
 
 function abschriftHtml(status) {
-  const zeilen = status.segmente.map((s) => `<p><time>${minutenText(s.t)}</time> ${esc(s.text)}</p>`);
+  const WER = { sie: 'Er/Sie', ich: 'Ich' };
+  const zeilen = status.segmente.map((s) => `<p class="${s.wer ? `wer-${s.wer}` : ''}"><time>${minutenText(s.t)}</time> ${s.wer ? `<b>${WER[s.wer]}:</b> ` : ''}${esc(s.text)}</p>`);
   if (status.partial) zeilen.push(`<p class="akq-live-partial">${esc(status.partial)}</p>`);
   return zeilen.join('') || '<p class="akq-klein">Noch nichts gehört.</p>';
 }
