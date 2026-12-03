@@ -66,6 +66,15 @@ export function formatFirma(f, anrufe = []) {
   return k.join('\n') + (v.length ? '\n\nLetzte Anrufe\n' + v.join('\n') : '');
 }
 
+export function formatAnrufMeldung(anruf, firma) {
+  const z = [`📞 Gespräch gespeichert: ${firma?.firma ?? 'unbekannte Firma'}`];
+  if (anruf.ergebnis) z.push(`Ergebnis: ${anruf.ergebnis}`);
+  if (anruf.notiz) z.push(String(anruf.notiz).slice(0, 300));
+  if (anruf.naechster_schritt) z.push(`Nächster Schritt: ${anruf.naechster_schritt}`);
+  if (anruf.wiedervorlage) z.push(`Wiedervorlage: ${tag(anruf.wiedervorlage)}`);
+  return z.join('\n');
+}
+
 export function istErlaubt(update, erlaubteChatId) {
   const erlaubt = String(erlaubteChatId ?? '').trim();
   if (!erlaubt) return false;
