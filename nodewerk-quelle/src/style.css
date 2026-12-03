@@ -288,28 +288,31 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:600}
   .hero-top{padding-top:120px}
 }
 
-/* ---------- Dienstleistungen: schräg drehender Rahmen (angelehnt an die schwebenden Rahmen bei visiomedia) ---------- */
-.dienst{position:relative;height:620vh;background:#000}
-.dienst-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(86px,12vh,110px) 22px 26px;background:radial-gradient(70% 60% at 50% 55%,rgba(60,90,200,.16),transparent 70%),#000}
-.dienst-head{text-align:center}
-.dienst-head h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-top:.4rem}
-.dienst-buehne{display:grid;place-items:center;perspective:1500px;min-height:0}
-.rahmen{position:relative;width:min(1040px,100%);height:min(500px,100%);border-radius:26px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(24,30,46,.82),rgba(8,10,16,.9));box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 70px rgba(90,120,255,.22),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;will-change:transform;transform-style:preserve-3d}
-.rahmen-licht{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(100deg,rgba(255,178,100,.9),rgba(255,255,255,.1) 40%,rgba(255,255,255,.1) 60%,rgba(95,135,255,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
-.spur{display:flex;height:100%;width:600%;will-change:transform}
-.slide{flex:0 0 calc(100% / 6);display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:clamp(24px,5vw,64px);max-width:100%}
-.slide-no{align-self:flex-start;font-size:.78rem;letter-spacing:.14em;color:var(--accent);border:1px solid var(--line-2);border-radius:99px;padding:.25rem .75rem}
-.slide h3{font-size:clamp(1.9rem,4.4vw,3.4rem);background:linear-gradient(180deg,#fff,#9BA9C4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.slide p{max-width:52ch;color:var(--accent-2);font-size:clamp(.98rem,1.5vw,1.15rem)}
-.slide .ticks{margin-top:.2rem}
-.slide .btn{align-self:flex-start;margin-top:.4rem}
-.dienst-fuss{display:flex;align-items:center;justify-content:center;gap:.9rem;font-size:.8rem;color:var(--muted);letter-spacing:.1em;padding-top:14px}
-.dienst-fuss i{display:block;width:min(260px,50vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.dienst-fuss b{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.ruhig .dienst{height:auto}
-.ruhig .dienst-sticky{position:relative;height:auto;display:block;padding-bottom:60px}
-.ruhig .dienst-buehne{display:block;perspective:none}
-.ruhig .rahmen{height:auto;transform:none!important}
-.ruhig .spur{display:grid;width:auto;transform:none!important}
-.ruhig .dienst-fuss{display:none}
-@media(max-width:700px){.rahmen{height:min(560px,100%);border-radius:20px}.dienst-sticky{padding-top:84px}.tag{font-size:.7rem;padding:.26rem .55rem .26rem .45rem}}
+/* ---------- Dienstleistungen: 3D-Karussell (Coverflow, wie bei visiomedia) ---------- */
+.dienst{position:relative;padding:clamp(70px,10vh,120px) 0 clamp(60px,9vh,100px);background:radial-gradient(70% 50% at 50% 55%,rgba(90,100,255,.16),transparent 70%),#000;overflow:hidden}
+.dienst-head{text-align:center;padding:0 22px}
+.dienst-head h2{font-size:clamp(2rem,5vw,3.6rem);margin-top:.4rem}
+.dienst-head em{font-style:normal;background:linear-gradient(100deg,#ffb070,#7d8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kar{position:relative;height:clamp(360px,62vh,520px);margin-top:clamp(24px,5vh,50px);perspective:1400px;touch-action:pan-y;outline:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.kar-ring{list-style:none;position:absolute;inset:0;transform-style:preserve-3d}
+.kk{position:absolute;left:50%;top:0;bottom:0;width:clamp(210px,24vw,300px);margin-left:calc(clamp(210px,24vw,300px) / -2);border-radius:26px;border:1px solid rgba(255,255,255,.2);overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform;background:linear-gradient(160deg,hsl(var(--h) 70% 38%),hsl(calc(var(--h) + 50) 60% 14%));box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.kk-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.6rem;padding:22px 20px 70px}
+.kk-art b{font-size:clamp(4rem,9vw,6.5rem);line-height:.9;letter-spacing:-.05em;color:rgba(255,255,255,.9);margin-bottom:.8rem}
+.kk-art i{font-style:normal;font-size:.8rem;color:#fff;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.5rem .7rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kk-art i:nth-of-type(2){margin-left:1.2rem}.kk-art i:nth-of-type(3){margin-left:.4rem}
+.kk-pill{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:99px;background:rgba(10,12,20,.78);border:1px solid rgba(255,255,255,.2);font-weight:600;font-size:.95rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kk-pill u{width:8px;height:8px;border-radius:50%;background:#ffb070}
+.kar-info{text-align:center;padding:clamp(18px,3vh,30px) 22px 0;max-width:640px;margin:0 auto}
+.kar-nr{display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#ffb070}
+.kar-ring-no{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:#ffb070;color:#fff;letter-spacing:0}
+.kar-info h3{font-size:clamp(1.8rem,4.6vw,3rem);margin:.7rem 0 .5rem;background:linear-gradient(100deg,#8fa2ff,#ff9bd0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.kar-info p:last-child{color:var(--accent-2);font-size:clamp(1rem,1.6vw,1.15rem)}
+.kar-nav{display:flex;align-items:center;justify-content:center;gap:.9rem;width:fit-content;margin:clamp(18px,3vh,30px) auto 0;padding:10px;border:1px solid var(--line-2);border-radius:99px;background:rgba(12,15,22,.7)}
+.kar-nav button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.07);font-size:1.3rem;color:#fff;transition:background .2s}
+.kar-nav button:hover{background:rgba(255,255,255,.16)}
+.kar-dots{display:flex;gap:.7rem;align-items:center}
+.kar-dots i{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
+.kar-dots i.on{width:30px;background:#ff7a66}
+.ruhig .kar-ring{position:static;display:grid;gap:14px;padding:0 22px}
+.ruhig .kk{position:relative;left:auto;margin:0;width:auto;height:150px;transform:none!important;opacity:1!important}
+.ruhig .kar{height:auto;perspective:none}
