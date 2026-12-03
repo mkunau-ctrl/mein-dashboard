@@ -19,9 +19,28 @@ function Finde-Pythonw {
     return $py
 }
 
+function Antwortet {
+    # Nimmt der Dienst Verbindungen an? (Ein beendeter "Zombie"-Prozess haelt manchmal noch den Port, antwortet aber nie.)
+    try {
+        $c = New-Object Net.Sockets.TcpClient
+        $ok = $c.ConnectAsync('127.0.0.1', 47831).Wait(1500) -and $c.Connected
+        $c.Close()
+        return [bool]$ok
+    } catch { return $false }
+}
+
 function Laeuft {
-    return [bool](Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction SilentlyContinue |
+    # "Laeuft" heisst: Prozess lebt (nicht nur ein Eintrag mit ~4 KB Speicher nach Standby/Absturz) UND der Port antwortet.
+    # Haengt ein lebender Prozess, wird er hier abgeraeumt, damit der Aufrufer sauber neu startet.
+    $treffer = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -like '*gespraechs-assistent*assistent.py*' })
+    $lebend = @($treffer | Where-Object {
+        $p = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
+        $p -and $p.WorkingSet64 -gt 20MB
+    })
+    if ($lebend.Count -gt 0 -and (Antwortet)) { return $true }
+    $lebend | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    return $false
 }
 
 if ($AutostartEntfernen) {
