@@ -1,5 +1,23 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero 1:1 wie Vorlage, 3D neu: wachsendes Netz, Rückzug, Erde
+
+**Was:** (1) Hero-Aufbau wie COSMOQ: Pille, große Überschrift, Text, ein Glas-Button auf dem Horizont des Planeten, darunter ragt das Dashboard-Fenster ins Bild; Polarlicht und Planet scrollen mit dem Text weg. (2) 3D komplett neu: statt Tunnelflug wächst beim Scrollen ein Netz aus ca. 780 Knoten (Desktop) in einer Kugelschale. Linien werden vom früheren zum späteren Knoten gezeichnet, die Kamera zieht dauernd zurück. Ab ca. 66 % erscheint die Erde: Land aus einem echten Land/Wasser-Raster (Punkte), Rand-Glühen in Orange/Blau wie der Planet im Hero, Bögen zwischen Städten mit wandernden Lichtern, und Linien aus dem Netz laufen auf die Erde zu. Am Ende steht Europa in der Mitte.
+
+**Warum:** Nutzer (am Handy): „1 zu 1 wie auf der Referenzseite … die Linien verbinden sich immer weiter … permanent raus gescrollt … am Ende eine Erde in passendem Design mit den ganzen Linien.“
+
+**Entscheidungen:**
+- Erde aus echten Daten statt Zufall: Natural Earth (gemeinfrei) über npm-Paket `world-atlas` (nur Dev-Paket), `scripts/land-erzeugen.mjs` rastert zu 240x120 Bit (4,8 kB als Text in `src/land.js`). Land-Punkte an den Polen ausgedünnt (sonst Klumpen).
+- Kein zweiter Button und kein Scroll-Hinweis im Hero (wie Vorlage). Hero läuft 1:1 mit dem Scrollen weg, keine Ausblendung.
+- Wachstum rein im Shader (`uProg`), JS rechnet nur Kamera und wenige Lichtpunkte. Bühne 820vh.
+- Mobil: weniger Knoten (420), nur halbe Land-Punkte, Pixeldichte 1,0, im Hochformat größeres Sichtfeld, damit die Erde ins Bild passt.
+- Demo-Dashboard bleibt als „Beispielansicht · Demodaten“ beschriftet. Standort-Markierung bewusst auf Deutschland allgemein, nicht auf einen Ort.
+- Fehlerkatalog ergänzt: Quadrat durch Standard-Punkte; transparenter Canvas mit additiven Lichtern.
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft (Hero, Mitte des Netzes, Erde), kein seitliches Scrollen. Erde, Land und Rand sehen auch im Hochformat korrekt aus. **Nicht geprüft:** echtes iPad/iPhone, Safari, Bildraten (viele Linien und transparente Ebenen am Ende; falls es ruckelt zuerst Knotenzahl `N` und Anker-Linien senken).
+
+**Offene Punkte:** Kunde und Mail-Adresse für den Gmail-Entwurf; Impressum/Datenschutz; Leistung auf echtem Gerät prüfen.
+
 ## 2026-12-03 – Hero mit cosmoq-Stimmung verbunden
 
 **Was:** Der Hero übernimmt jetzt die Farbwelt der Vorlage COSMOQ: Polarlicht in Orange/Blau/Violett, schwarzer Planet mit leuchtendem Rand am unteren Rand, Sterne, Körnung, Hinweis-Pille oben, Glas-Button mit Leuchtrand. Darunter schiebt sich beim Scrollen ein Dashboard-Fenster („Beispielansicht · Demodaten“) ins Bild. Der 3D-Agenten-Netz-Tunnel liegt darüber (Canvas jetzt transparent) und läuft danach wie bisher durch die drei Stationen.

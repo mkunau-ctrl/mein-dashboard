@@ -52,9 +52,8 @@ const stage = document.getElementById('top');
 const canvas = document.getElementById('netz');
 const heroCopy = document.getElementById('heroCopy');
 const hudBar = document.getElementById('hudBar');
-const aurora = document.getElementById('aurora');
-let maxShift = 0;
-function misse() { maxShift = Math.max(0, heroCopy.offsetHeight - innerHeight + 40); }
+let heroH = 0;
+function misse() { heroH = heroCopy.offsetHeight; }
 const stations = [...document.querySelectorAll('.station')].map((el) => ({
   el, from: +el.dataset.from, to: +el.dataset.to, v: -1,
 }));
@@ -65,8 +64,7 @@ let lenis = null;
 function ruhig() {
   root.classList.add('ruhig');
   stations.forEach((s) => { s.el.style.opacity = ''; s.el.style.transform = ''; });
-  heroCopy.style.opacity = ''; heroCopy.style.transform = ''; heroCopy.style.visibility = '';
-  aurora.style.opacity = '';
+  heroCopy.style.transform = ''; heroCopy.style.visibility = '';
 }
 
 async function start3D() {
@@ -109,16 +107,11 @@ async function start3D() {
     const span = rect.height - innerHeight;
     const p = clamp(-rect.top / span, 0, 1);
 
-    // Hero-Text und Dashboard-Fenster scrollen wie normale Seite (1:1), dann blendet alles aus
-    const vh = innerHeight;
+    // Hero (mit Polarlicht und Dashboard-Fenster) scrollt 1:1 wie eine normale Seite nach oben weg
     const sy = Math.max(0, -rect.top);
-    const ty = -Math.min(sy, maxShift);
-    const f = smooth(clamp((sy - maxShift - vh * 0.12) / (vh * 0.4), 0, 1));
-    heroCopy.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
-    heroCopy.style.opacity = (1 - f).toFixed(3);
-    heroCopy.style.pointerEvents = f > 0.5 ? 'none' : '';
-    heroCopy.style.visibility = f >= 1 ? 'hidden' : '';
-    aurora.style.opacity = (1 - smooth(clamp(p / 0.3, 0, 1)) * 0.88).toFixed(3);
+    const weg = sy > heroH + 40;
+    heroCopy.style.transform = weg ? '' : `translate3d(0,${(-sy).toFixed(1)}px,0)`;
+    heroCopy.style.visibility = weg ? 'hidden' : '';
 
     // Stationstexte: weich ein- und ausblenden
     for (const s of stations) {

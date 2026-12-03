@@ -9,9 +9,11 @@ Einseitige Website für **Nodewerk** (Arbeitsname, Platzhalter): Einzelunternehm
 ## Aufbau
 - `index.html` – komplette Seite (Hero-Bühne, Laufband, Vorteile, Leistungen mit Tabs, Einsatzbereiche, Ablauf, Datenschutz, FAQ, Kontakt, Footer)
 - `src/main.js` – Navigation, Tabs, Einblenden, Scroll-Steuerung der Bühne (eine `requestAnimationFrame`-Schleife für Lenis und 3D), Rückfall `.ruhig`
-- `src/netz.js` – Three.js-Szene: Knoten, Verbindungen, wandernde Datenpunkte (alles im Shader), Kern am Ende; Kamerapfad `PFAD` (Scroll-Fortschritt → z)
+- `src/netz.js` – Three.js-Szene in einer Gruppe `welt`: Knoten in einer Kugelschale, Linien wachsen per Shader (`uProg` = Scroll-Fortschritt), wandernde Datenpunkte, Erde (Land-Punkte, Rand-Glühen, Bögen zwischen Städten, Linien, die auf die Erde zulaufen). Kamera: `dist` wächst mit dem Fortschritt (Rückzug)
+- `src/land.js` – ERZEUGT (`node scripts/land-erzeugen.mjs`, Quelle Natural Earth über das Dev-Paket `world-atlas`): Land/Wasser-Raster der Erde
 - `src/style.css` – alle Farben/Größen oben in `:root`; Bühnenhöhe `.stage{height:760vh}`
-- Stationstexte: `.station` im HTML, Zeitfenster per `data-from`/`data-to` (Anteil des Scroll-Fortschritts)
+- Hero: `.hero-top` (Polarlicht `.aurora`, Planetenrand `.planet`, Text, ein Button) + `.mock` (Dashboard-Fenster, Demodaten) scrollen 1:1 weg; danach beginnt der 3D-Teil. Bühne `.stage{height:820vh}`
+- Stationstexte: `.station` im HTML, Zeitfenster per `data-from`/`data-to` (Anteil des Scroll-Fortschritts); Erde erscheint ab ca. 66 % (`reveal` in `netz.js`)
 
 ## Befehle
 - `npm install` · `npm run dev` (Vite, Port 5174 per `npx vite --port 5174`) · `npm run build` → `dist/`
