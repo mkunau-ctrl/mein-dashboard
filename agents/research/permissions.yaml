@@ -1,0 +1,19 @@
+# Rechte von Research. Der Core setzt sie durch, nicht der Prompt.
+#
+# Externe Abrufe brauchen zusätzlich eine genehmigte Freigabe; das prüft
+# core/permission_manager.py. Schreiben ist auf den Wissensordner begrenzt.
+version: 1
+agents:
+  research:
+    tools:
+      - read_file
+      - write_file
+      - fetch_url
+    path_roots:
+      - knowledge/research
+    actions:
+      read: true
+      write_workspace: true
+      external: true
+      irreversible: false
+      spend: true

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Einstellungen{% endblock %}
+{% block content %}
+  <h1>Einstellungen</h1>
+  <p class="leise-text">Nur lesend. Änderungen erfolgen ausschließlich über die Konfiguration des Betreibers.</p>
+
+  <div class="raster">
+    <section class="karte">
+      <h2>Anwendung</h2>
+      <table class="schmal">
+        <tbody>
+        {% for name, wert in app_einstellungen.items() %}
+          <tr><th>{{ name }}</th><td class="mono">{{ wert|redigiere }}</td></tr>
+        {% else %}
+          <tr><td>Keine Einstellungen verfügbar.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte">
+      <h2>API und Sitzung</h2>
+      <table class="schmal">
+        <tbody>
+        {% for name, wert in api.items() %}
+          <tr><th>{{ name }}</th><td class="mono">{{ wert }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+# Rechte von QA. Der Core setzt sie durch, nicht der Prompt.
+#
+# QA liest und testet, schreibt aber nicht im Projekt. Damit kann die
+# Prüfung das Ergebnis nicht unbemerkt verändern.
+version: 1
+agents:
+  qa:
+    tools:
+      - read_file
+      - run_tests
+    path_roots:
+      - projects
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      spend: true

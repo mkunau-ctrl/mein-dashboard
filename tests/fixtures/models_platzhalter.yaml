@@ -1,0 +1,235 @@
+# Modellkatalog, Anbieter und Profile (Etappe E5, T2).
+#
+# ACHTUNG: Alle Anbieter, Modell-IDs, Preise, Kontext-/Ausgabegrenzen und
+# Rate-Limit-Angaben sind PLATZHALTER (platzhalter: true, geprueft_am: null,
+# minimaltest_ok: false). Der Chef prüft sie live und trägt echte Werte samt
+# Prüfdatum und Quelle ein. Der Code enthält keine Modell- oder Providernamen.
+#
+# Preise sind hier nur Katalog-/Anzeigedaten. Verbindlich für die
+# Kostenberechnung bleibt `config/pricing.yaml` (Etappe E3).
+
+stand: "2026-11-20"
+geprueft_am: null
+quelle: "Platzhalter – nicht geprüft, vom Chef live zu erheben"
+
+providers:
+  openrouter:
+    base_url: "https://beispiel.invalid/v1" # Platzhalter
+    api_key_setting: openrouter_api_key
+    timeout_s: 30.0
+  deepseek:
+    base_url: "https://beispiel.invalid/v1" # Platzhalter
+    api_key_setting: deepseek_api_key
+    timeout_s: 60.0
+
+model_catalog:
+  platzhalter-free-schnell:
+    provider: openrouter
+    is_free: true
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 8192
+    max_output_tokens: 1024
+    supports_tools: false
+    supports_json: false
+    supports_vision: false
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: "0.0000"
+      ausgabe_usd_pro_1m: "0.0000"
+      cache_lesen_usd_pro_1m: "0.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  platzhalter-free-allgemein:
+    provider: openrouter
+    is_free: true
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 16384
+    max_output_tokens: 2048
+    supports_tools: false
+    supports_json: true
+    supports_vision: false
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: "0.0000"
+      ausgabe_usd_pro_1m: "0.0000"
+      cache_lesen_usd_pro_1m: "0.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  platzhalter-free-denken:
+    provider: openrouter
+    is_free: true
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 32768
+    max_output_tokens: 4096
+    supports_tools: false
+    supports_json: false
+    supports_vision: false
+    supports_streaming: true
+    supports_reasoning_control: true
+    preis:
+      eingabe_usd_pro_1m: "0.0000"
+      ausgabe_usd_pro_1m: "0.0000"
+      cache_lesen_usd_pro_1m: "0.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  platzhalter-free-code:
+    provider: openrouter
+    is_free: true
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 32768
+    max_output_tokens: 4096
+    supports_tools: true
+    supports_json: true
+    supports_vision: false
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: "0.0000"
+      ausgabe_usd_pro_1m: "0.0000"
+      cache_lesen_usd_pro_1m: "0.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  platzhalter-free-bild:
+    provider: openrouter
+    is_free: true
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 8192
+    max_output_tokens: 1024
+    supports_tools: false
+    supports_json: false
+    supports_vision: true
+    supports_streaming: false
+    preis:
+      eingabe_usd_pro_1m: "0.0000"
+      ausgabe_usd_pro_1m: "0.0000"
+      cache_lesen_usd_pro_1m: "0.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  # Bezahlte Platzhalter: IDs entsprechen den Beispielpreisen aus pricing.yaml.
+  platzhalter-klein:
+    provider: deepseek
+    is_free: false
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 32768
+    max_output_tokens: 4096
+    supports_tools: false
+    supports_json: false
+    supports_vision: false
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: "0.2000"
+      ausgabe_usd_pro_1m: "0.8000"
+      cache_lesen_usd_pro_1m: "0.1000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+  platzhalter-gross:
+    provider: deepseek
+    is_free: false
+    platzhalter: true
+    geprueft_am: null
+    minimaltest_ok: false
+    context_window: 65536
+    max_output_tokens: 8192
+    supports_tools: false
+    supports_json: true
+    supports_vision: true
+    supports_streaming: true
+    supports_reasoning_control: true
+    preis:
+      eingabe_usd_pro_1m: "2.0000"
+      ausgabe_usd_pro_1m: "8.0000"
+      cache_lesen_usd_pro_1m: "1.0000"
+    rate_limit_hinweis: "Platzhalter – ungeprüft"
+
+# Profile verweisen ausschließlich über die Konfiguration auf Katalog-IDs.
+profiles:
+  free_fast:
+    modelle: [platzhalter-free-schnell]
+  free_general:
+    modelle: [platzhalter-free-allgemein]
+  free_reasoning:
+    modelle: [platzhalter-free-denken]
+  free_coding:
+    modelle: [platzhalter-free-code]
+  free_vision:
+    modelle: [platzhalter-free-bild]
+  deepseek_flash:
+    modelle: [platzhalter-klein]
+  deepseek_stark:
+    modelle: [platzhalter-gross]
+
+routing:
+  max_parallel_paid: 2
+  free_limit_pro_minute: 8
+  free_limit_pro_tag: 200
+  max_input_chars_per_task: 40000
+  max_input_tokens_per_task: 8000
+  zeichen_pro_token: 4
+  max_output_tokens_per_task: 2048
+  probe_max_output_tokens: 8
+  backoff:
+    basis_s: 0.5
+    maximum_s: 8.0
+    versuche: 3
+    jitter: 0.25
+  # Free-Profile fallen bei Limit/Fehler/fehlender Fähigkeit auf dieses
+  # bezahlte Profil zurück, sofern das Budget reicht.
+  bezahlter_fallback:
+    free_fast: deepseek_flash
+    free_general: deepseek_flash
+    free_reasoning: deepseek_stark
+    free_coding: deepseek_stark
+    free_vision: deepseek_stark
+  # Aufgabenklassen nach Master-Prompt 2.1 (Platzhalter, gleiche Form wie
+  # config/models.yaml). Die echte Klasse steht nur in der Konfiguration.
+  aufgabenklassen:
+    klassifizierung:
+      erste_wahl: free_fast
+      fallback: deepseek_flash
+      denken: aus
+    zusammenfassung_einfach:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+    recherche_einfach:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+    recherche_komplex:
+      erste_wahl: deepseek_stark
+      fallback: pausieren
+      denken: niedrig
+    code_klein:
+      erste_wahl: free_coding
+      fallback: deepseek_stark
+      braucht: [tools]
+    code_komplex:
+      erste_wahl: deepseek_stark
+      fallback: manuell
+    architektur:
+      erste_wahl: deepseek_stark
+      fallback: manuell
+    qa_review:
+      erste_wahl: free_general
+      fallback: deepseek_stark
+    bildanalyse:
+      erste_wahl: free_vision
+      fallback: deepseek_stark
+      braucht: [vision]
+    memory:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+    # E14: eigene Klasse des Orchestrator-Agenten (Planung).
+    planung:
+      erste_wahl: deepseek_stark
+      fallback: pausieren
+      denken: niedrig

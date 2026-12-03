@@ -1,0 +1,14 @@
+# Konfiguration von Developer (Etappe E7).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID.
+version: 1
+agent: developer
+beschreibung: "Software, Fehlerbehebung, Tests, Git-Branch"
+task_class: code_klein
+complex_task_class: code_komplex
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 30000
+  max_calls_per_run: 1

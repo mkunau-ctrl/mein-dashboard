@@ -1,0 +1,35 @@
+# Preiskonfiguration für Modellaufrufe (Etappe E3, T1).
+#
+# ACHTUNG: Sämtliche Preise und der USD/EUR-Kurs sind PLATZHALTER
+# (platzhalter: true), nicht geprüft (geprueft_am: null). Der Chef prüft die
+# echten Werte und trägt sie samt Prüfdatum und Quelle ein.
+#
+# Einheiten: USD je 1 Mio. Token. `cache_lesen_usd_pro_1m` gilt für separat
+# gemeldete Cache-Lesetoken; diese sind NICHT zusätzlich in `eingabe` enthalten.
+# Beträge werden intern in Cent (int) gerechnet, nie als float.
+
+stand: "2026-11-20"
+geprueft_am: null
+quelle: "Platzhalter – nicht geprüft, vom Chef zu prüfen"
+waehrung: USD
+usd_eur: "0.9000" # Platzhalterkurs
+
+modelle:
+  platzhalter-klein:
+    platzhalter: true
+    eingabe_usd_pro_1m: "0.2000"
+    ausgabe_usd_pro_1m: "0.8000"
+    cache_lesen_usd_pro_1m: "0.1000"
+  platzhalter-gross:
+    platzhalter: true
+    eingabe_usd_pro_1m: "2.0000"
+    ausgabe_usd_pro_1m: "8.0000"
+    cache_lesen_usd_pro_1m: "1.0000"
+
+# Verhalten bei unbekannter Modell-ID: `puffer` rechnet mit einem bewusst
+# teuren Pufferpreis, `sperre` lehnt den Aufruf ab (`UnknownModelError`).
+unbekanntes_modell:
+  aktion: puffer
+  eingabe_usd_pro_1m: "15.0000"
+  ausgabe_usd_pro_1m: "60.0000"
+  cache_lesen_usd_pro_1m: "15.0000"
