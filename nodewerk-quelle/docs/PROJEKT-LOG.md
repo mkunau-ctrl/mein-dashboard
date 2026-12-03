@@ -1,5 +1,9 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero am Laptop: füllt den Bildschirm, Horizont sichtbar
+
+**Was:** Am Laptop war die untere Hälfte des Hero leer (feste Mindesthöhe 560 px, Grafik auf "cover"). Jetzt: ab 700 px Breite Hero = ganzer Bildschirm, Grafik an der Breite ausgerichtet (Höhe mindestens 128,5 vw) und so nach unten verschoben, dass der Horizont bei ca. 75 % der Höhe unter dem Button liegt; leicht mehr Sättigung/Helligkeit. Handy-Ansicht unverändert.
+
 ## 2026-12-03 – Hero-Hintergrund: Grafik vom Nutzer
 
 **Was:** Nutzer lieferte eine Grafik (Lichtsäulen Orange/Blau, Erdhorizont, Sterne). Sie ersetzt die selbst gebauten CSS-Lichter: `src/assets/hero.webp` (aus PNG umgewandelt, 111 kB) als Hintergrund von `.aurora`, unten ausgeblendet. Die 3D-Erde blendet beim ersten Scrollen (0 bis 10 %) ein, während die Grafik wegscrollt, damit es keine zwei Horizonte gibt.
