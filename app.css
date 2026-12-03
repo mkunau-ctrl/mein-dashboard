@@ -1000,3 +1000,8 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-stat-wert { color: var(--text-muted, #6b7280); font-variant-numeric: tabular-nums; text-align: right; }
 .akq-balken { display: block; height: 8px; border-radius: 4px; background: rgba(127, 127, 127, .18); overflow: hidden; }
 .akq-balken > span { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .55; }
+
+/* TalkMe-Kosten auf Home (2026-12-03) */
+.home-talkme { margin: 0 0 14px; }
+.home-talkme .tk-live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--akzent, #fff); opacity: .8; animation: tk-puls 1.8s ease-in-out infinite; }
+@keyframes tk-puls { 50% { opacity: .2; } }
