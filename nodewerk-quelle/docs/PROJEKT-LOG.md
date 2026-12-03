@@ -1,5 +1,17 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Mehrseitig, Erde interaktiv, drei Laufbänder, Dashboard
+
+**Was:** Die Seite besteht jetzt aus sechs HTML-Seiten (Start, Leistungen, Ablauf, Sicherheit, FAQ, Kontakt). Kopf, Navigation, Fußzeile und Kontaktkasten liegen in partials/ und werden per kleinem Vite-Plugin (vite.config.js) eingesetzt. Start: Hero mit Horizont, Erde (mehr Knoten und Linien, 24 Städte, 13 anfassbare Chips mit Erklärkarte, Maus dreht und zoomt), Prisma, drei Laufbänder (src/baender.js), "Klüger als eine Vorlage" mit einem gemeinsamen Bild über vier Kästen. Leistungen: interaktives Beispiel-Dashboard (src/alltag.js, Demodaten). Ablauf: kostenloses Erst- und Zweitgespräch, danach Umsetzung. Sicherheit: DSGVO, Server in Europa. Kontaktkasten in den Hero-Farben.
+
+**Warum:** Wunschliste des Nutzers (Sprachnachricht): Horizont sichtbar, Erde lebendiger und anfassbar, Schritte im Vordergrund, Logo-Bänder, Dashboard weiter unten, klarerer Ablauf, mehrere Seiten.
+
+**Entscheidungen:** Bänder zeigen Namen mit Buchstaben-Badge statt echter Markenlogos (Markenrechte, Aufwand). Das Dashboard ist ein HTML-Mock, kein Bild. Die Seite "Sicherheit" heißt nicht "Datenschutz", damit sie nicht mit der rechtlichen Datenschutzerklärung verwechselt wird. Die Aussage "Server in Europa" stammt vom Nutzer und ist je Projekt und Anbieter noch zu belegen.
+
+**Stand danach:** Nur am Desktop (1440) geprüft. Keine Messung der Bildraten, Handy und iPad nicht geprüft.
+
+**Offen:** Impressum, Datenschutzerklärung und Kontaktadresse sind Platzhalter; Serverstandorte belegen; Handy und iPad prüfen; Lizenz der Hero-Grafik klären.
+
 ## 2026-12-03 – Hero am Laptop: füllt den Bildschirm, Horizont sichtbar
 
 **Was:** Am Laptop war die untere Hälfte des Hero leer (feste Mindesthöhe 560 px, Grafik auf "cover"). Jetzt: ab 700 px Breite Hero = ganzer Bildschirm, Grafik an der Breite ausgerichtet (Höhe mindestens 128,5 vw) und so nach unten verschoben, dass der Horizont bei ca. 75 % der Höhe unter dem Button liegt; leicht mehr Sättigung/Helligkeit. Handy-Ansicht unverändert.

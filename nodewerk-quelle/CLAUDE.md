@@ -7,7 +7,7 @@ Einseitige Website für **Nodewerk** (Arbeitsname, Platzhalter): Einzelunternehm
 - `docs/mail-entwurf.md` – Mail-Text an den ersten Kunden (Platzhalter für Link und Name)
 
 ## Aufbau
-- `index.html` – komplette Seite (Hero-Bühne, Laufband, Vorteile, Leistungen mit Tabs, Einsatzbereiche, Ablauf, Datenschutz, FAQ, Kontakt, Footer)
+- index.html, leistungen.html, ablauf.html, sicherheit.html, faq.html, kontakt.html – sechs Seiten; gemeinsame Teile in partials/ (head, nav, cta, footer; per Plugin in vite.config.js eingesetzt). src/baender.js (Laufbänder), src/alltag.js (Beispiel-Dashboard), src/netz.js (Erde).
 - `src/main.js` – Navigation, Tabs, Einblenden, Scroll-Steuerung der Bühne (eine `requestAnimationFrame`-Schleife für Lenis und 3D), Rückfall `.ruhig`
 - `src/netz.js` – Three.js-Szene in einer Gruppe `welt`: Knoten in einer Kugelschale, Linien wachsen per Shader (`uProg` = Scroll-Fortschritt), wandernde Datenpunkte, Erde (Land-Punkte, Rand-Glühen, Bögen zwischen Städten, Linien, die auf die Erde zulaufen). Kamera: `dist` wächst mit dem Fortschritt (Rückzug)
 - `src/land.js` – ERZEUGT (`node scripts/land-erzeugen.mjs`, Quelle Natural Earth über das Dev-Paket `world-atlas`): Land/Wasser-Raster der Erde
