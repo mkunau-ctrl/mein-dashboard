@@ -17,6 +17,41 @@ burger.addEventListener('click', () => {
 nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
   a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
 
+/* aktuelle Seite in der Navigation markieren */
+{
+  const seite = location.pathname.split('/').pop() || 'index.html';
+  nav.querySelectorAll('.nav-links a').forEach((a) => { if (a.getAttribute('href') === (seite.includes('.') ? seite : 'index.html')) a.setAttribute('aria-current', 'page'); });
+}
+
+/* Bänder und Dashboard nur laden, wo sie gebraucht werden */
+{
+  const b = document.getElementById('baender');
+  if (b) import('./baender.js').then((m) => m.starteBaender(b));
+  const d = document.getElementById('dash');
+  if (d) import('./alltag.js').then((m) => m.starteDashboard(d));
+}
+
+/* Vorteile: ein gemeinsames Bild über alle vier Kästen */
+{
+  const bento = document.getElementById('bento');
+  if (bento) {
+    const bild = new Image(); bild.src = new URL('./assets/hero.webp', import.meta.url).href;
+    const setze = () => {
+      if (!bild.naturalWidth) return;
+      const bw = bento.offsetWidth, bh = bento.offsetHeight, k = Math.max(bw / bild.naturalWidth, bh / bild.naturalHeight);
+      const w = bild.naturalWidth * k, h = bild.naturalHeight * k, ox = (bw - w) / 2, oy = bh - h; // unten verankert: Horizont bleibt sichtbar
+      const br = bento.getBoundingClientRect();
+      bento.querySelectorAll('.card').forEach((c) => {
+        const cr = c.getBoundingClientRect();
+        c.style.setProperty('--bs', `${w}px ${h}px`);
+        c.style.setProperty('--bp', `${ox - (cr.left - br.left)}px ${oy - (cr.top - br.top)}px`);
+      });
+    };
+    bild.onload = () => { bento.style.setProperty('--bimg', `url(${bild.src})`); setze(); };
+    addEventListener('resize', setze, { passive: true });
+  }
+}
+
 /* ---------- Tabs ---------- */
 document.querySelectorAll('[data-tabs]').forEach((box) => {
   const tabs = [...box.querySelectorAll('[role="tab"]')];
@@ -120,7 +155,7 @@ const hudBar = document.getElementById('hudBar');
 let heroH = 0;
 const aurora = document.querySelector('.aurora');
 const fly = [...document.querySelectorAll('[data-fly]')].map((el) => { const [dx, dy] = el.dataset.fly.split(',').map(Number); return { el, dx, dy }; });
-function misse() { heroH = heroCopy.offsetHeight; }
+function misse() { heroH = heroCopy ? heroCopy.offsetHeight : 0; }
 const stations = [...document.querySelectorAll('.station')].map((el) => ({
   el, from: +el.dataset.from, to: +el.dataset.to, v: -1,
 }));
@@ -211,4 +246,4 @@ async function start3D() {
   requestAnimationFrame(frame);
 }
 
-start3D();
+if (stage && canvas && heroCopy) start3D();

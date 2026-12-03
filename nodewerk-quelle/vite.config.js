@@ -1,2 +1,21 @@
-// Relative Pfade, damit die Seite auch in einem Unterordner (z. B. /nodewerk/) läuft
-export default { base: './' };
+// Relative Pfade, damit die Seite auch in einem Unterordner (z. B. /nodewerk/) läuft.
+// Mehrere HTML-Seiten teilen sich Kopf, Navigation, Fußzeile und Kontaktkasten aus partials/.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const seiten = ['index', 'leistungen', 'ablauf', 'sicherheit', 'faq', 'kontakt'];
+const teile = () => ({
+  name: 'html-teile',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      return html.replace(/<!--@(\w+)-->/g, (_, n) => fs.readFileSync(path.resolve('partials', n + '.html'), 'utf8'));
+    },
+  },
+});
+
+export default {
+  base: './',
+  plugins: [teile()],
+  build: { rollupOptions: { input: Object.fromEntries(seiten.map((s) => [s, path.resolve(s + '.html')])) } },
+};

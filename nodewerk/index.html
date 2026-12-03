@@ -1,33 +1,35 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nodewerk – KI-Agenten und Automatisierung für dein Unternehmen</title>
 <meta name="description" content="Nodewerk baut maßgeschneiderte KI-Agenten und Automatisierungen, die wiederkehrende Aufgaben in deinem Unternehmen selbstständig erledigen.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cg stroke='%239BA9C4' stroke-width='2' fill='none'%3E%3Cpath d='M8 22V10l16 12V10'/%3E%3C/g%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-0IGkhWPM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DqA4VeXn.css">
+
+  <script type="module" crossorigin src="./assets/main-CUvHwwz5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Hk_qgyoy.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Nodewerk – zum Anfang">
+  <a class="logo" href="index.html" aria-label="Nodewerk – zur Startseite">
     <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 25V7l18 18V7"/></g><circle cx="7" cy="7" r="2.6" fill="currentColor"/><circle cx="25" cy="25" r="2.6" fill="currentColor"/></svg>
     <span>Nodewerk</span>
   </a>
   <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
-    <a href="#vorteile">Vorteile</a>
-    <a href="#leistungen">Leistungen</a>
-    <a href="#ablauf">Ablauf</a>
-    <a href="#sicherheit">Sicherheit</a>
-    <a href="#faq">FAQ</a>
+    <a href="index.html">Start</a>
+    <a href="leistungen.html">Leistungen</a>
+    <a href="ablauf.html">Ablauf</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="faq.html">FAQ</a>
   </nav>
-  <a class="btn btn-ghost nav-cta" href="#kontakt">Gespräch anfragen</a>
+  <a class="btn btn-ghost nav-cta" href="kontakt.html">Gespräch anfragen</a>
   <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
 </header>
+
 
 <main>
 <!-- ============ HERO / 3D-BÜHNE ============ -->
@@ -155,18 +157,22 @@
   </div>
 </section>
 
-<!-- ============ LOGO-LAUFBAND (Werkzeuge) ============ -->
-<section class="strip" aria-label="Werkzeuge, mit denen wir arbeiten">
-  <p class="strip-label">Wir verbinden dich mit deinen Werkzeugen</p>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>E-Mail</span><span>Kalender</span><span>Google Workspace</span><span>Microsoft 365</span><span>Slack</span><span>WhatsApp</span><span>Notion</span><span>Airtable</span><span>HubSpot</span><span>Shopify</span><span>Datenbanken</span><span>Eigene APIs</span>
-      <span>E-Mail</span><span>Kalender</span><span>Google Workspace</span><span>Microsoft 365</span><span>Slack</span><span>WhatsApp</span><span>Notion</span><span>Airtable</span><span>HubSpot</span><span>Shopify</span><span>Datenbanken</span><span>Eigene APIs</span>
-    </div>
+<!-- ============ DREI LAUFBÄNDER (Werkzeuge): Mitte links, oben und unten rechts; Scroll beschleunigt, Maus hält an und erklärt ============ -->
+<section class="baender" id="baender" aria-label="Werkzeuge, mit denen wir arbeiten">
+  <header class="baender-kopf">
+    <p class="eyebrow">Anbindungen</p>
+    <h2>Wir verbinden dich mit deinen Werkzeugen</h2>
+    <p>Fahr mit der Maus auf ein Werkzeug: Die Zeile hält an und du siehst, was ein Agent damit tun kann.</p>
+  </header>
+  <div class="baender-reihen">
+    <div class="band" data-dir="1"><div class="band-spur"></div></div>
+    <div class="band" data-dir="-1"><div class="band-spur"></div></div>
+    <div class="band" data-dir="1"><div class="band-spur"></div></div>
   </div>
+  <div class="band-info" id="bandInfo" role="status" aria-live="polite"><b></b><span></span></div>
+  <p class="fine baender-fein">Welche Systeme sich anbinden lassen, hängt von den Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
 </section>
 
-<!-- ============ VORTEILE ============ -->
 <section class="sec" id="vorteile">
   <header class="sec-head reveal">
     <p class="eyebrow">Was uns ausmacht</p>
@@ -174,23 +180,23 @@
     <p>Jeder Betrieb arbeitet anders. Deshalb bauen wir Agenten, die zu deinen Abläufen passen, nicht umgekehrt.</p>
   </header>
 
-  <div class="bento">
-    <article class="card card-wide reveal">
+  <div class="bento" id="bento">
+    <article class="card card-wide reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <h3>Schnell im Einsatz</h3>
       <p>Wir starten klein mit einem Prozess, der dir sofort Zeit spart, und liefern in Tagen statt Monaten eine erste lauffähige Version.</p>
     </article>
-    <article class="card reveal">
+    <article class="card reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-fit" aria-hidden="true"><b></b><b></b><b></b></div>
       <h3>Maßgeschneidert</h3>
       <p>Dein Ablauf, deine Regeln, dein Tonfall. Der Agent lernt, wie bei dir gearbeitet wird.</p>
     </article>
-    <article class="card reveal">
+    <article class="card reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-control" aria-hidden="true"><b></b><u></u></div>
       <h3>Du hast die Kontrolle</h3>
       <p>Freigaben, Protokolle und klare Grenzen. Der Agent tut nur, was du ihm erlaubst.</p>
     </article>
-    <article class="card card-wide reveal">
+    <article class="card card-wide reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-flex" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <h3>Offen für deine Systeme</h3>
       <p>Wir bauen auf dem auf, was du hast. Neue Software musst du dafür nicht kaufen, und du bist nicht an einen Anbieter gebunden.</p>
@@ -198,84 +204,28 @@
   </div>
 </section>
 
-<!-- ============ EINSATZBEREICHE ============ -->
-<section class="sec" id="einsatz">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Einsatzbereiche</p>
-    <h2>Wo Agenten im Alltag helfen</h2>
-    <p>Typische Aufgaben, bei denen sich Automatisierung schnell bemerkbar macht.</p>
-  </header>
-  <div class="grid4">
-    <article class="mini reveal"><span class="ico" aria-hidden="true">✉</span><h3>Postfach &amp; Support</h3><p>Anfragen sortieren, Antworten vorbereiten, Standardfälle erledigen.</p></article>
-    <article class="mini reveal"><span class="ico" aria-hidden="true">◎</span><h3>Vertrieb &amp; Anfragen</h3><p>Interessenten erfassen, qualifizieren und mit Terminvorschlag zurückmelden.</p></article>
-    <article class="mini reveal"><span class="ico" aria-hidden="true">▤</span><h3>Verwaltung &amp; Daten</h3><p>Rechnungen, Formulare und Tabellen lesen, prüfen und ablegen.</p></article>
-    <article class="mini reveal"><span class="ico" aria-hidden="true">✎</span><h3>Inhalte &amp; Berichte</h3><p>Texte entwerfen, Zusammenfassungen und regelmäßige Auswertungen erzeugen.</p></article>
-  </div>
-</section>
 
-<!-- ============ ABLAUF ============ -->
-<section class="sec" id="ablauf">
-  <header class="sec-head reveal">
-    <p class="eyebrow">So arbeiten wir</p>
-    <h2>In drei Schritten zum laufenden Agenten</h2>
-    <p>Vom ersten Gespräch bis zum Live-Gang, ohne Überraschungen.</p>
-  </header>
-  <ol class="steps">
-    <li class="step reveal"><span class="step-no">01</span><div><h3>Gespräch &amp; Prozess-Check</h3><p>Wir sprechen über deinen Alltag und wählen den Ablauf, der sich am meisten lohnt. Du bekommst eine ehrliche Einschätzung, auch wenn das Ergebnis „lieber nicht automatisieren“ lautet.</p></div></li>
-    <li class="step reveal"><span class="step-no">02</span><div><h3>Bauen &amp; testen</h3><p>Wir bauen eine erste Version, testen sie mit echten Beispielen und passen sie an, bis sie zuverlässig arbeitet. Du siehst jeden Zwischenstand.</p></div></li>
-    <li class="step reveal"><span class="step-no">03</span><div><h3>Live &amp; weiterentwickeln</h3><p>Der Agent geht in den Betrieb. Wir behalten ihn im Blick, beheben Fehler und erweitern ihn, wenn du es möchtest.</p></div></li>
-  </ol>
-</section>
-
-<!-- ============ SICHERHEIT ============ -->
-<section class="sec" id="sicherheit">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Daten &amp; Datenschutz</p>
-    <h2>Deine Daten bleiben deine Daten</h2>
-    <p>Gerade bei KI zählt Vertrauen. Darauf achten wir bei jedem Projekt.</p>
-  </header>
-  <div class="grid3">
-    <article class="mini reveal"><h3>Datensparsam</h3><p>Agenten bekommen nur Zugriff auf das, was sie für ihre Aufgabe brauchen, nicht mehr.</p></article>
-    <article class="mini reveal"><h3>Nachvollziehbar</h3><p>Jede Aktion wird protokolliert. Du siehst, was der Agent getan hat und warum.</p></article>
-    <article class="mini reveal"><h3>DSGVO im Blick</h3><p>Wir besprechen Auftragsverarbeitung, Speicherorte und Anbieterwahl offen mit dir, bevor etwas live geht.</p></article>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
-  <header class="sec-head reveal">
-    <p class="eyebrow">FAQ</p>
-    <h2>Häufige Fragen</h2>
-  </header>
-  <div class="faq reveal">
-    <details><summary>Was ist ein KI-Agent überhaupt?</summary><p>Ein Programm, das Aufgaben selbstständig erledigt: Es versteht Text und Daten, entscheidet anhand deiner Regeln und stößt Aktionen in deinen Systemen an, zum Beispiel eine Antwort schreiben oder einen Eintrag anlegen.</p></details>
-    <details><summary>Worin unterscheidet sich das von normaler Automatisierung?</summary><p>Klassische Automatisierung folgt festen Wenn-dann-Regeln. Ein Agent kann zusätzlich mit unstrukturierten Inhalten umgehen, etwa mit Freitext-Mails oder PDFs, und flexibel auf neue Fälle reagieren.</p></details>
-    <details><summary>Muss ich meine Software wechseln?</summary><p>Nein. Wir binden den Agenten in die Werkzeuge ein, die du schon nutzt. Was angebunden werden kann, klären wir im ersten Gespräch.</p></details>
-    <details><summary>Ersetzt ein Agent Mitarbeitende?</summary><p>Das ist nicht das Ziel. Agenten nehmen Routine ab, damit dein Team Zeit für Aufgaben hat, die Urteilsvermögen und persönlichen Kontakt brauchen.</p></details>
-    <details><summary>Wie lange dauert ein erstes Projekt?</summary><p>Das hängt vom Ablauf ab. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit. Nach dem ersten Gespräch nennen wir dir eine realistische Einschätzung.</p></details>
-    <details><summary>Was kostet das?</summary><p>Der Preis hängt von Umfang und Systemen ab. Nach dem ersten Gespräch bekommst du ein klares Angebot, bevor irgendetwas gebaut wird.</p></details>
-  </div>
-</section>
-
-<!-- ============ KONTAKT / CTA ============ -->
 <section class="sec cta" id="kontakt">
   <div class="cta-box reveal">
     <h2>Bereit, Zeit zurückzugewinnen?</h2>
-    <p>Erzähl uns kurz, welche Aufgabe dich am meisten nervt. Wir melden uns mit einer ehrlichen Einschätzung.</p>
+    <p>Erzähl uns kurz, welche Aufgabe dich am meisten nervt. Das Erstgespräch ist kostenlos, und wir melden uns mit einer ehrlichen Einschätzung.</p>
     <!-- Platzhalter: E-Mail-Adresse vor Livegang eintragen -->
-    <a class="btn btn-primary" href="mailto:hallo@nodewerk.example?subject=Anfrage%20KI-Agent">Gespräch anfragen</a>
+    <a class="btn btn-primary" href="mailto:hallo@nodewerk.example?subject=Anfrage%20KI-Agent">Kostenloses Erstgespräch anfragen</a>
     <p class="fine">Antwort in der Regel innerhalb eines Werktags.</p>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
   <div class="footer-in">
-    <a class="logo" href="#top"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 25V7l18 18V7"/></g></svg><span>Nodewerk</span></a>
+    <a class="logo" href="index.html"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 25V7l18 18V7"/></g></svg><span>Nodewerk</span></a>
+    <nav aria-label="Seiten"><a href="leistungen.html">Leistungen</a><a href="ablauf.html">Ablauf</a><a href="sicherheit.html">Sicherheit</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></nav>
     <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
-    <p>© 2026 Nodewerk. Platzhalter: Impressum und Datenschutz vor Livegang ergänzen.</p>
+    <p>© 2026 Nodewerk. Platzhalter: Impressum und Datenschutzerklärung vor Livegang ergänzen.</p>
   </div>
 </footer>
+
 
 </body>
 </html>
