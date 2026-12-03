@@ -15,6 +15,11 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 **Stand danach:** Alle 427 Tests grün, Darstellung ohne Browser geprüft (leer und gefüllt). Nicht gepusht, kein Test mit echtem Login.
 
 **Offene Punkte:** Push und Merge nach Freigabe, danach Sichtprüfung am Laptop.
+## 2026-12-02 - Obsidian-KI-System (Kunden-Export, Telegram-Brücke, Freigaben)
+
+**Was:** Vault auf KI-Automationen umgestellt (Ordner `Kunden/`, `Gespräche/`, `KI-Automationen/`, `Inbox/`, Indexseiten mit „Wann laden“). `automatisierung/obsidian-kunden.mjs` exportiert Firmen und Anrufe einseitig aus Supabase (Block zwischen `dashboard:start/ende`, Marks Text bleibt). Tabelle `freigaben` (Migration `2026-12-02-freigaben.sql`). Telegram-Brücke `automatisierung/telegram-bruecke/` (Long Polling, nur Marks Chat, /status, /erinnere, /firma, Ja/Nein-Knöpfe, Meldungen). `aufgaben-registrieren.ps1` für Auto-Sync alle 15 Min und Autostart.
+
+**Stand:** Tests grün (422), Kunden-Export einmal real gelaufen (100 Firmen). **Bot noch nicht angelegt** (Telegram-Anmeldung durch Mark nötig), Aufgaben noch nicht registriert, AURORA-Kern offen, Live-Assistent weiter nicht scharf (Einwilligung/Recht, E1/E4). Spec/Plan: `docs/superpowers/specs|plans/2026-12-02-obsidian-ki-system*`.
 
 ---
 
