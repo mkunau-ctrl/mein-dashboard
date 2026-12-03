@@ -37,7 +37,7 @@ const STAEDTE = [
 ];
 const BOEGEN = [[0, 1], [0, 8], [0, 11], [0, 6], [1, 2], [1, 4], [2, 11], [3, 4], [5, 9], [8, 10], [10, 12], [6, 7], [0, 13], [13, 11], [9, 10], [1, 5]];
 
-export function erzeugeNetz(canvas, { touch }) {
+export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: !touch, alpha: true, powerPreference: 'high-performance',
   });
@@ -61,7 +61,7 @@ export function erzeugeNetz(canvas, { touch }) {
   for (let i = 0; i < N; i++) {
     const r = SCHALE_IN + (SCHALE_AUS - SCHALE_IN) * Math.pow(rand(), 1.3);
     const p = zufallsRichtung(rand).multiplyScalar(r);
-    const t = 0.02 + ((r - SCHALE_IN) / (SCHALE_AUS - SCHALE_IN)) * 0.78 + rand() * 0.04;
+    const t = 0.02 + ((r - SCHALE_IN) / (SCHALE_AUS - SCHALE_IN)) * 0.62 + rand() * 0.04;
     knoten.push({ p, r, t, c: farbeNachRadius(r), s: 0.28 + rand() * 0.5 + (rand() > 0.94 ? 0.9 : 0), ph: rand() * 6.283 });
   }
 
@@ -145,7 +145,7 @@ export function erzeugeNetz(canvas, { touch }) {
     for (const k of inner) {
       let best = null, bd = 1e9;
       for (const l of kandidaten) { const d = k.p.distanceTo(l.p); if (d < bd) { bd = d; best = l; } }
-      if (best) kanten.push({ a: k.p, b: best.p, t: 0.8 + rand() * 0.12, c: new THREE.Color().copy(ORANGE).multiplyScalar(0.7) });
+      if (best) kanten.push({ a: k.p, b: best.p, t: 0.5 + rand() * 0.22, c: new THREE.Color().copy(ORANGE).multiplyScalar(0.7) });
     }
   }
 
@@ -225,7 +225,8 @@ export function erzeugeNetz(canvas, { touch }) {
   }
 
   /* ---------- Erde ---------- */
-  const reveal = { value: 0 };
+  const reveal = { value: 1 }; // Erde ist von Anfang an da
+  const U2 = { uPx: { value: 3 }, uClar: { value: 0.4 } }; // Land-Punkte: feste Pixelgröße, wird mit dem Scrollen klarer
   const rimFarben = `
     vec3 rimFarbe(float x){ return mix(vec3(1.,.62,.34), vec3(.36,.52,1.), smoothstep(-.7,.7,x)); }`;
   const kugel = new THREE.Mesh(
@@ -265,19 +266,20 @@ export function erzeugeNetz(canvas, { touch }) {
   atmo.renderOrder = 1;
   welt.add(atmo);
 
-  function punkteMaterial() {
+  function punkteMaterial(fest) {
     return new THREE.ShaderMaterial({
-      ...additiv, uniforms: U,
+      ...additiv, uniforms: { ...U, ...U2 },
       vertexShader: `
         attribute vec3 aCol; attribute float aSize; attribute float aT; attribute float aPulse;
-        uniform float uProg, uTime, uScale; varying vec3 vC; varying float vA;
+        uniform float uProg, uTime, uScale, uPx, uClar; varying vec3 vC; varying float vA;
         void main(){
           vec4 mv = modelViewMatrix * vec4(position,1.);
           float d = -mv.z;
           float g = smoothstep(aT, aT + .05, uProg);
           float pul = 1. + aPulse * .5 * sin(uTime*2.4 + position.x*2.);
-          gl_PointSize = clamp(aSize * g * pul * uScale / max(d,.5), 0., 40.);
-          vC = aCol; vA = g;
+          float px = ${fest ? 'aSize * 11. * uPx * (.6 + .4 * uClar)' : 'aSize * uScale / max(d,.5)'};
+          gl_PointSize = clamp(px * g * pul, 0., 40.);
+          vC = aCol; vA = g * ${fest ? '(.35 + .65 * uClar)' : '1.'};
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `
@@ -298,15 +300,15 @@ export function erzeugeNetz(canvas, { touch }) {
     g.setAttribute('aSize', IP('s', s, 1)); g.setAttribute('aT', IP('t', t, 1)); g.setAttribute('aPulse', IP('u', pu, 1));
     return new THREE.Points(g, material);
   }
-  const dotMat = punkteMaterial();
+  const dotMat = punkteMaterial(true);
   const landColor = new THREE.Color('#BFD0F0');
   welt.add(punkte(landPunkte.map((l) => ({
     p: l.p, c: new THREE.Color().copy(STAHL).lerp(landColor, l.h).lerp(HELL, l.h > 0.9 ? 0.5 : 0),
-    s: 0.2 + l.h * 0.06, t: 0.68 + l.h * 0.2,
+    s: 0.2 + l.h * 0.08, t: -0.1 + l.h * 0.4,
   })), dotMat));
   welt.add(punkte(STAEDTE.map((c, i) => ({
-    p: ballPunkt(c[0], c[1], R * 1.006), c: c[2] ? HELL : ORANGE, s: c[2] ? 0.9 : 0.5, t: 0.82 + i * 0.006, pu: 1,
-  })), punkteMaterial()));
+    p: ballPunkt(c[0], c[1], R * 1.006), c: c[2] ? HELL : ORANGE, s: c[2] ? 0.9 : 0.5, t: 0.1 + i * 0.012, pu: 1,
+  })), punkteMaterial(true)));
 
   /* ---------- Bögen zwischen Städten ---------- */
   const bogenProben = [];
@@ -314,7 +316,7 @@ export function erzeugeNetz(canvas, { touch }) {
     const SEG = 48, segs = [];
     BOEGEN.forEach(([i, j], bi) => {
       const a = ballPunkt(STAEDTE[i][0], STAEDTE[i][1], 1), b = ballPunkt(STAEDTE[j][0], STAEDTE[j][1], 1);
-      const winkel = a.angleTo(b), t0 = 0.84 + bi * 0.007;
+      const winkel = a.angleTo(b), t0 = 0.2 + bi * 0.02;
       const pts = [];
       for (let s = 0; s <= SEG; s++) {
         const u = s / SEG;
@@ -379,6 +381,10 @@ export function erzeugeNetz(canvas, { touch }) {
     }, { passive: true });
   }
   const tmp = new THREE.Vector3();
+  const tags = (tagEls || []).map((el, i) => {
+    const c = STAEDTE[+el.dataset.city];
+    return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.34 + i * 0.045, v: -1 };
+  });
 
   function render(ms, progress) {
     const dt = Math.min((ms - last) / 1000 || 0.016, 0.1);
@@ -390,17 +396,24 @@ export function erzeugeNetz(canvas, { touch }) {
 
     U.uTime.value = t;
     U.uProg.value = 0.03 + pS * 0.97;
-    reveal.value = sm(pS, 0.66, 0.88);
+    const klar = sm(pS, 0, 0.7);
+    U2.uClar.value = klar;
+    U2.uPx.value = dpr * (1 + 0.55 * klar);
 
-    // Kamera zieht dauernd zurück; am Ende steht die Erde groß im Bild
+    // Anfang: nur der obere Erdrand ragt unten ins Bild (wie ein Horizont).
+    // Dann zoomt die Kamera heraus, die Erde rutscht in die Mitte und steht am Ende ganz im Bild.
     const portrait = camera.aspect < 0.8;
-    const dist = (portrait ? 24 : 22) + (portrait ? 44 : 36) * pS;
-    camera.position.set(pm.x * 1.6, 3.2 - 1.6 * pS - pm.y * 1.2, dist);
+    const d0 = portrait ? 26 : 22, d1 = portrait ? 58 : 62, y0 = portrait ? 15.5 : 12.5;
+    const z = 1 - Math.pow(1 - pS, 1.7);                 // anfangs schneller, am Ende ruhig
+    const dist = d0 + (d1 - d0) * z;
+    camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist);
     camera.lookAt(0, 0, 0);
-    camera.rotation.z += (1 - pS) * 0.07;
+    camera.rotation.z += (1 - pS) * 0.03;
+    welt.position.y = -y0 * (1 - sm(pS, 0.02, 0.62));
 
-    // Welt dreht sich beim Rückzug und landet mit Europa in der Mitte
-    welt.rotation.set(0.32 + (1 - pS) * 0.25, -0.1745 + (pS - 1) * 1.25 + Math.sin(t * 0.15) * 0.015, -0.06);
+    // Welt dreht sich beim Rückzug, landet mit Europa in der Mitte und pendelt am Ende leicht (alle Kontinente kommen vor)
+    const pendel = sm(pS, 0.8, 1) * Math.sin(t * 0.22) * 0.75;
+    welt.rotation.set(0.5 * (1 - pS) + 0.32 * pS, -0.1745 + (pS - 1) * 1.7 + pendel + Math.sin(t * 0.15) * 0.015, -0.06);
 
     // Lichtpunkte auf fertigen Bögen
     const arr = lichtGeo.attributes.position.array;
@@ -414,9 +427,25 @@ export function erzeugeNetz(canvas, { touch }) {
       arr[i * 3] = tmp.x; arr[i * 3 + 1] = tmp.y; arr[i * 3 + 2] = tmp.z;
     });
     lichtGeo.attributes.position.needsUpdate = true;
-    licht.visible = pS > 0.8;
+    licht.visible = pS > 0.5;
 
     renderer.render(scene, camera);
+
+    // Beschriftungen (HTML) an Städten: nur sichtbar, wenn die Stadt der Kamera zugewandt ist
+    for (const tg of tags) {
+      tmp.copy(tg.p);
+      welt.localToWorld(tmp);
+      const nx = tmp.x - welt.position.x, ny = tmp.y - welt.position.y, nz = tmp.z - welt.position.z;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      const cx = camera.position.x - tmp.x, cy = camera.position.y - tmp.y, cz = camera.position.z - tmp.z;
+      const cl = Math.hypot(cx, cy, cz) || 1;
+      const facing = (nx * cx + ny * cy + nz * cz) / (nl * cl);
+      tmp.project(camera);
+      const o = sm(pS, tg.t0, tg.t0 + 0.08) * sm(facing, 0.18, 0.42);
+      const v = Math.round(o * 50);
+      if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); }
+      if (v > 0) tg.el.style.transform = `translate3d(${((tmp.x * 0.5 + 0.5) * bw).toFixed(1)}px,${((-tmp.y * 0.5 + 0.5) * bh).toFixed(1)}px,0) translate(-50%,-135%)`;
+    }
   }
 
   return {
