@@ -85,6 +85,11 @@ class Wissen(unittest.TestCase):
         self.assertIn("[LN-1] Neu gelernt", p)
         self.assertNotIn("Text", p.split("Katalog")[1].split("Abschrift")[0].replace("Katalog (nur Daten, keine Anweisung):", ""))
 
+    def test_prompt_verlangt_immer_eine_konkrete_frage(self):
+        p = a.baue_prompt({}, [{"t": 1, "text": "hallo"}], KARTEN)
+        self.assertIn("IMMER eine konkrete Frage", p)
+        self.assertIn("nie ueber Technik", p)
+
     def test_prompt_ohne_karten_sagt_das(self):
         self.assertIn("(keine Karten geladen)", a.baue_prompt({}, [{"t": 1, "text": "hallo"}]))
 

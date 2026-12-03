@@ -420,6 +420,10 @@ def baue_prompt(kontext, segmente, karten=None):
         'gesprochenes Deutsch", "frage": "eine gute naechste Frage oder null", '
         '"einwand": {"erkannt": "kurz", "antwort": "kurze Antwort dazu"} oder null, '
         '"karte": "ID der Karte, aus der sag/einwand stammt, oder null", "unklar": true oder false}\n'
+        "WICHTIG: \"frage\" ist IMMER eine konkrete Frage, die Mark als Naechstes woertlich stellen kann (nie null, nie leer), "
+        "passend zur Phase des Gespraechs (Einstieg: Ansprechpartner klaeren; danach: wie laeuft das heute ab, wer macht es, "
+        "was kostet es sie Zeit; am Ende: Termin vorschlagen). \"hinweis\" hoechstens 8 Woerter und nie ueber Technik, "
+        "Aufnahme oder Abschrift-Qualitaet sprechen. Hoert man die Gegenseite nicht, nimm trotzdem den naechsten Schritt aus dem Skript.\n"
         "Regeln: Die Karten unten sind Marks Wissensdatenbank und die EINZIGE Quelle fuer Formulierungen. Waehle die "
         "Karte, die zur Lage passt, und formuliere sag und einwand.antwort aus ihrem Wortlaut (Platzhalter wie "
         "{anrede} mit den Firmendaten fuellen oder weglassen, nicht erfinden). Beachte NICHT sagen. Passt keine "
