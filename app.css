@@ -1011,3 +1011,8 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-live-abschrift .wer-sie { color: var(--text); }
 .akq-live-abschrift .wer-ich { opacity: .75; }
 .akq-live-abschrift b { font-weight: 650; }
+
+/* TalkMe-Kosten auf Home (2026-12-03) */
+.home-talkme { margin: 0 0 14px; }
+.home-talkme .tk-live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--akzent, #fff); opacity: .8; animation: tk-puls 1.8s ease-in-out infinite; }
+@keyframes tk-puls { 50% { opacity: .2; } }

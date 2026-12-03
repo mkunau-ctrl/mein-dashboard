@@ -8,6 +8,7 @@ import { hakeTerminAb } from '../sendungen/daten.js';
 import { zeigeOffen } from '../todos/offen.js';
 import { zeigeAkquiseKarte } from '../akquise/home-karte.js';
 import { zeigeWetter } from './wetter.js';
+import { zeigeTalkmeKosten } from './talkme-kosten.js';
 
 const HOME_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
 const WALLET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
@@ -108,6 +109,7 @@ function renderHome(container) {
         <div id="home-todo-liste"></div>
       </section>
     </div>
+    <section id="home-talkme" class="home-talkme"></section>
     <div class="stat-karte gross" id="home-kontostand" style="cursor:pointer;">
       <small>Kontostand</small>
       <span>${gesetzt ? stand.toFixed(2) + ' €' : '–'}</span>
@@ -138,6 +140,7 @@ function renderHome(container) {
 
   zeigeSucheIn(container.querySelector('#home-suche'));
   zeigeWetter(container.querySelector('#home-wetter'));
+  zeigeTalkmeKosten(container.querySelector('#home-talkme'));
   // Seit 2026-12-01: Akquise ganz oben, daneben bzw. darunter die kompletten offenen To-dos (statt der drei neuesten).
   zeigeAkquiseKarte(container.querySelector('#home-akquise'), zustand.akquise);
   zeigeOffen(container.querySelector('#home-todo-liste'), todos, async () => {
