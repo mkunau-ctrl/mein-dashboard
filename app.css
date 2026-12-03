@@ -992,3 +992,11 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-phasen { gap: 5px; margin-bottom: 6px; }
 .akq-schnell { padding: 4px 9px; }
 .akq-schnellwahl { gap: 5px; }
+
+/* Akquise-Statistik */
+.akq-zahlen-zwei { margin-top: 14px; }
+.akq-stat-zeile { display: grid; grid-template-columns: minmax(70px, 34%) 1fr auto; align-items: center; gap: 10px; padding: 5px 0; font-size: .9rem; }
+.akq-stat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.akq-stat-wert { color: var(--text-muted, #6b7280); font-variant-numeric: tabular-nums; text-align: right; }
+.akq-balken { display: block; height: 8px; border-radius: 4px; background: rgba(127, 127, 127, .18); overflow: hidden; }
+.akq-balken > span { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .55; }
