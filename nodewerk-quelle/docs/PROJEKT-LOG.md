@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Korrektur: Dienstleistungen als 3D-Karussell statt drehendem Rahmen
+
+**Was:** Nutzer schickte Screenshots der visiomedia-Stile-Ansicht: Hochformat-Karten im Kreis (Mitte groß, Nachbarn gekippt und dunkler), Zähler, Titel, Text, Pfeile und Punkte. Der scrollgesteuerte Rahmen wurde dadurch ersetzt: Karussell mit 6 Karten (E-Mail, Telefon, Chat, CRM, Workflow, Beratung), Wischen, Pfeile, Punkte, Tastatur. Reines CSS-3D, ohne Pin-Scroll.
+
+**Entscheidung:** Karten zeigen gestaltete Mini-Oberflächen statt Fotos (keine erfundenen Bilder/Referenzen).
+
 ## 2026-12-03 – Erde schon im ersten Bild, Kontinent-Chips, Dienstleistungen im schräg drehenden Rahmen
 
 **Was:** (1) Der CSS-Planet im Hero ist weg: Der obere Rand der echten 3D-Erde ragt von Anfang an unten ins Bild (Horizont wie in der Vorlage). Beim Scrollen zoomt die Kamera heraus, die Erde rutscht in die Mitte, Land-Punkte und Städte werden heller und klarer, Netzlinien und Bögen verbinden sich, am Ende steht die ganze Erde und pendelt leicht, damit alle Kontinente vorkommen. (2) Beschriftungs-Chips (E-Mail, Telefon, Kalender, CRM, Kontakte, Messenger, Rechnungen) hängen an Städten auf verschiedenen Kontinenten, werden aus 3D-Punkten projiziert und nur gezeigt, wenn die Stadt der Kamera zugewandt ist. (3) Neuer Abschnitt Dienstleistungen direkt nach der Erde: ein großer Glas-Rahmen, der beim Scrollen schräg dreht (rotateY/X/Z mit Perspektive), und sechs Folien wischen durch: E-Mail-Agenten, Telefonagenten, Chat- und Messenger-Agenten, Kontakte und CRM, Workflows und Dokumente, Beratung. Der alte Tab-Abschnitt Leistungen ist ersetzt.

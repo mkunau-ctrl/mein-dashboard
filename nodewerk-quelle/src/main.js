@@ -47,40 +47,55 @@ if ('IntersectionObserver' in window && !reduce) {
   reveals.forEach((r) => io.observe(r));
 } else reveals.forEach((r) => r.classList.add('in'));
 
-/* ---------- Dienstleistungen: Rahmen dreht sich schräg, Folien wischen durch ---------- */
+/* ---------- Dienstleistungen: 3D-Karussell mit Wischen, Pfeilen, Punkten ---------- */
 {
-  const sec = document.getElementById('leistungen');
-  const rahmen = document.getElementById('rahmen');
-  const spur = document.getElementById('spur');
-  const zahl = document.getElementById('dienstZahl');
-  const balken = document.getElementById('dienstBalken');
-  const n = spur ? spur.children.length : 0;
-  const cl = (v, a, b) => Math.min(b, Math.max(a, v));
-  const sm = (x) => x * x * (3 - 2 * x);
-  let wartet = false, zuletzt = '';
-  const rechne = () => {
-    wartet = false;
-    if (root.classList.contains('ruhig') || !n) return;
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    const q = cl(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-    const pos = q * (n - 1), i = Math.min(n - 2, Math.floor(pos)), f = pos - i;
-    const e = i + sm(cl((f - 0.22) / 0.56, 0, 1));          // bleibt kurz auf jeder Folie stehen
-    const s = e / (n - 1);
-    const ry = (0.5 - s) * 46, rx = (0.5 - s) * 14 + Math.sin(s * Math.PI * 2) * 5, rz = (s - 0.5) * 7;
-    const sc = 1 - 0.05 * Math.abs(2 * s - 1);
-    const t = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    if (t === zuletzt) return;
-    zuletzt = t;
-    rahmen.style.transform = t;
-    spur.style.transform = `translate3d(${(-e * (100 / n)).toFixed(3)}%,0,0)`;
-    zahl.textContent = String(Math.round(e) + 1).padStart(2, '0');
-    balken.style.transform = `scaleX(${s.toFixed(3)})`;
-  };
-  const plane = () => { if (!wartet) { wartet = true; requestAnimationFrame(rechne); } };
-  addEventListener('scroll', plane, { passive: true });
-  addEventListener('resize', plane, { passive: true });
-  plane();
+  const kar = document.getElementById('kar');
+  const karten = kar ? [...kar.querySelectorAll('.kk')] : [];
+  const n = karten.length;
+  if (n) {
+    const daten = JSON.parse(document.getElementById('karDaten').textContent);
+    const dots = [...document.querySelectorAll('#karDots i')];
+    const titel = document.getElementById('karTitel'), text = document.getElementById('karText');
+    const no = document.getElementById('karNo'), von = document.getElementById('karVon');
+    let akt = 0;
+    const setze = (i) => {
+      akt = ((i % n) + n) % n;
+      const schmal = kar.clientWidth < 700;
+      const dx = schmal ? 0.62 : 0.92;                      // Abstand der Nachbarn in Kartenbreiten
+      const w = karten[0].offsetWidth;
+      karten.forEach((k, j) => {
+        let d = j - akt; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d), sg = Math.sign(d);
+        const x = sg * (a ? (dx + (a - 1) * 0.42) * w : 0);
+        const ry = -sg * Math.min(a, 2) * (a ? 38 : 0);
+        const z = -a * 140, sc = a ? 0.9 : 1;
+        k.style.transform = `translate3d(${x.toFixed(0)}px,0,${z}px) rotateY(${ry}deg) scale(${sc})`;
+        k.style.opacity = a > 2 ? 0 : a === 2 ? 0.45 : 1;
+        k.style.filter = a ? 'brightness(.55)' : 'none';
+        k.style.zIndex = 10 - a;
+        k.style.pointerEvents = a > 2 ? 'none' : 'auto';
+        k.setAttribute('aria-hidden', a ? 'true' : 'false');
+      });
+      dots.forEach((d, j) => d.classList.toggle('on', j === akt));
+      const z2 = String(akt + 1).padStart(2, '0');
+      titel.textContent = daten[akt].t; text.textContent = daten[akt].p;
+      no.textContent = z2; von.textContent = `Leistung ${z2} von ${String(n).padStart(2, '0')}`;
+    };
+    document.getElementById('karVor').addEventListener('click', () => setze(akt + 1));
+    document.getElementById('karZu').addEventListener('click', () => setze(akt - 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => setze(j)));
+    karten.forEach((k, j) => k.addEventListener('click', () => { if (!moved && j !== akt) setze(j); }));
+    kar.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') setze(akt + 1); if (ev.key === 'ArrowLeft') setze(akt - 1); });
+    let sx = null, moved = false;
+    kar.addEventListener('pointerdown', (ev) => { sx = ev.clientX; moved = false; });
+    addEventListener('pointerup', (ev) => {
+      if (sx === null) return;
+      const dxm = ev.clientX - sx; sx = null;
+      if (Math.abs(dxm) > 40) { moved = true; setze(akt + (dxm < 0 ? 1 : -1)); setTimeout(() => (moved = false), 60); }
+    });
+    addEventListener('resize', () => setze(akt), { passive: true });
+    setze(0);
+  }
 }
 
 /* ---------- 3D-Bühne ---------- */

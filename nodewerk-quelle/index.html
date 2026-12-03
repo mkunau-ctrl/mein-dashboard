@@ -117,59 +117,33 @@
   </div>
 </section>
 
-<!-- ============ DIENSTLEISTUNGEN (3D-Rahmen, dreht sich schräg durch) ============ -->
+<!-- ============ DIENSTLEISTUNGEN (3D-Karussell) ============ -->
 <section class="dienst" id="leistungen" aria-label="Dienstleistungen">
-  <div class="dienst-sticky">
-    <header class="dienst-head">
-      <p class="eyebrow">Dienstleistungen</p>
-      <h2>Was wir für dich bauen</h2>
-    </header>
-    <div class="dienst-buehne">
-      <div class="rahmen" id="rahmen">
-        <span class="rahmen-licht" aria-hidden="true"></span>
-        <div class="spur" id="spur">
-          <article class="slide">
-            <span class="slide-no">01 / 06</span>
-            <h3>E-Mail-Agenten</h3>
-            <p>Lesen dein Postfach, sortieren, beantworten Standardfälle und legen Antworten zur Freigabe vor. Anhänge und Rechnungen werden erkannt und abgelegt.</p>
-            <ul class="ticks"><li>Antwortentwürfe in deinem Ton</li><li>Freigabe durch dich, wo es zählt</li><li>Übergabe an Menschen mit Zusammenfassung</li></ul>
-          </article>
-          <article class="slide">
-            <span class="slide-no">02 / 06</span>
-            <h3>Telefonagenten</h3>
-            <p>Nehmen Anrufe an, beantworten häufige Fragen, vereinbaren Termine und leiten Wichtiges weiter. Rund um die Uhr, freundlich und nachvollziehbar protokolliert.</p>
-            <ul class="ticks"><li>Terminbuchung direkt im Kalender</li><li>Anliegen als Notiz im CRM</li><li>Rückruf-Wunsch statt verlorener Anrufe</li></ul>
-          </article>
-          <article class="slide">
-            <span class="slide-no">03 / 06</span>
-            <h3>Chat- &amp; Messenger-Agenten</h3>
-            <p>Beantworten Fragen auf der Website, in WhatsApp oder im Team-Chat, mit Antworten aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch.</p>
-            <ul class="ticks"><li>Wissen aus deinen Dokumenten</li><li>Auftritt passend zu deiner Marke</li><li>Saubere Übergabe an dein Team</li></ul>
-          </article>
-          <article class="slide">
-            <span class="slide-no">04 / 06</span>
-            <h3>Kontakte &amp; CRM</h3>
-            <p>Neue Anfragen werden erfasst, angereichert und im richtigen System abgelegt. Nachfassen und Erinnerungen laufen von selbst.</p>
-            <ul class="ticks"><li>Kontakte ohne Abtippen pflegen</li><li>Wiedervorlagen und Erinnerungen</li><li>Ein Stand in allen Werkzeugen</li></ul>
-          </article>
-          <article class="slide">
-            <span class="slide-no">05 / 06</span>
-            <h3>Workflows &amp; Dokumente</h3>
-            <p>Wenn in System A etwas passiert, geschieht in System B das Richtige: Angebote vorbereiten, Rechnungen prüfen, Berichte schreiben, Daten übertragen.</p>
-            <ul class="ticks"><li>Stabil, mit Fehlerbehandlung</li><li>Protokoll jedes Durchlaufs</li><li>Anbindung an deine bestehenden Systeme</li></ul>
-          </article>
-          <article class="slide">
-            <span class="slide-no">06 / 06</span>
-            <h3>Beratung</h3>
-            <p>Nicht alles muss automatisiert werden. Wir schauen gemeinsam auf deine Abläufe und zeigen, wo der größte Hebel liegt und wo nicht.</p>
-            <ul class="ticks"><li>Prozess-Check in einem Gespräch</li><li>Ehrliche Einschätzung von Aufwand und Nutzen</li><li>Klarer Fahrplan für den Start</li></ul>
-            <a class="btn btn-ghost" href="#kontakt">Gespräch anfragen</a>
-          </article>
-        </div>
-      </div>
-    </div>
-    <div class="dienst-fuss" aria-hidden="true"><span id="dienstZahl">01</span><i><b id="dienstBalken"></b></i><span>06</span></div>
+  <header class="dienst-head">
+    <p class="eyebrow">Dienstleistungen</p>
+    <h2>Was wir für dich <em>bauen</em></h2>
+  </header>
+  <div class="kar" id="kar" tabindex="0" aria-roledescription="Karussell">
+    <ol class="kar-ring" id="karRing">
+        <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i>Antwort entworfen</i><i>Rechnung abgelegt</i><i>Wartet auf Freigabe</i></span><span class="kk-pill"><u></u>E-Mail</span></li>
+        <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i>Anruf angenommen</i><i>Termin gebucht</i><i>Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon</span></li>
+        <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i>Frage beantwortet</i><i>Quelle genannt</i><i>An Team übergeben</i></span><span class="kk-pill"><u></u>Chat</span></li>
+        <li class="kk" data-i="3" style="--h:330"><span class="kk-art" aria-hidden="true"><b>04</b><i>Kontakt angelegt</i><i>Firma ergänzt</i><i>Wiedervorlage gesetzt</i></span><span class="kk-pill"><u></u>CRM</span></li>
+        <li class="kk" data-i="4" style="--h:150"><span class="kk-art" aria-hidden="true"><b>05</b><i>Formular erkannt</i><i>Angebot erstellt</i><i>Mail versendet</i></span><span class="kk-pill"><u></u>Workflow</span></li>
+        <li class="kk" data-i="5" style="--h:40"><span class="kk-art" aria-hidden="true"><b>06</b><i>Prozess-Check</i><i>Aufwand und Nutzen</i><i>Fahrplan</i></span><span class="kk-pill"><u></u>Beratung</span></li>
+    </ol>
   </div>
+  <div class="kar-info" aria-live="polite">
+    <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Leistung 01 von 06</span></p>
+    <h3 id="karTitel"></h3>
+    <p id="karText"></p>
+  </div>
+  <div class="kar-nav">
+    <button type="button" id="karZu" aria-label="Zurück">←</button>
+    <span class="kar-dots" id="karDots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <button type="button" id="karVor" aria-label="Weiter">→</button>
+  </div>
+  <script type="application/json" id="karDaten">[{"t":"E-Mail-Agenten","p":"Lesen dein Postfach, sortieren, beantworten Standardfälle und legen Antworten zur Freigabe vor."},{"t":"Telefonagenten","p":"Nehmen Anrufe an, beantworten Fragen, vereinbaren Termine und leiten Wichtiges weiter. Rund um die Uhr."},{"t":"Chat- & Messenger-Agenten","p":"Antworten auf Website, WhatsApp oder Team-Chat, aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."},{"t":"Kontakte & CRM","p":"Neue Anfragen werden erfasst, angereichert und im richtigen System abgelegt. Nachfassen läuft von selbst."},{"t":"Workflows & Dokumente","p":"Wenn in System A etwas passiert, geschieht in System B das Richtige: Angebote, Rechnungen, Berichte, Datenabgleich."},{"t":"Beratung","p":"Wir zeigen ehrlich, wo Automatisierung sich lohnt und wo nicht, und geben dir einen klaren Fahrplan."}]</script>
 </section>
 
 <!-- ============ LOGO-LAUFBAND (Werkzeuge) ============ -->
