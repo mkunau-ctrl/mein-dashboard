@@ -47,6 +47,42 @@ if ('IntersectionObserver' in window && !reduce) {
   reveals.forEach((r) => io.observe(r));
 } else reveals.forEach((r) => r.classList.add('in'));
 
+/* ---------- Dienstleistungen: Rahmen dreht sich schräg, Folien wischen durch ---------- */
+{
+  const sec = document.getElementById('leistungen');
+  const rahmen = document.getElementById('rahmen');
+  const spur = document.getElementById('spur');
+  const zahl = document.getElementById('dienstZahl');
+  const balken = document.getElementById('dienstBalken');
+  const n = spur ? spur.children.length : 0;
+  const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+  const sm = (x) => x * x * (3 - 2 * x);
+  let wartet = false, zuletzt = '';
+  const rechne = () => {
+    wartet = false;
+    if (root.classList.contains('ruhig') || !n) return;
+    const r = sec.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const q = cl(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    const pos = q * (n - 1), i = Math.min(n - 2, Math.floor(pos)), f = pos - i;
+    const e = i + sm(cl((f - 0.22) / 0.56, 0, 1));          // bleibt kurz auf jeder Folie stehen
+    const s = e / (n - 1);
+    const ry = (0.5 - s) * 46, rx = (0.5 - s) * 14 + Math.sin(s * Math.PI * 2) * 5, rz = (s - 0.5) * 7;
+    const sc = 1 - 0.05 * Math.abs(2 * s - 1);
+    const t = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    if (t === zuletzt) return;
+    zuletzt = t;
+    rahmen.style.transform = t;
+    spur.style.transform = `translate3d(${(-e * (100 / n)).toFixed(3)}%,0,0)`;
+    zahl.textContent = String(Math.round(e) + 1).padStart(2, '0');
+    balken.style.transform = `scaleX(${s.toFixed(3)})`;
+  };
+  const plane = () => { if (!wartet) { wartet = true; requestAnimationFrame(rechne); } };
+  addEventListener('scroll', plane, { passive: true });
+  addEventListener('resize', plane, { passive: true });
+  plane();
+}
+
 /* ---------- 3D-Bühne ---------- */
 const stage = document.getElementById('top');
 const canvas = document.getElementById('netz');
@@ -71,7 +107,7 @@ async function start3D() {
   if (reduce) return ruhig();
   try {
     const { erzeugeNetz } = await import('./netz.js');
-    netz = erzeugeNetz(canvas, { touch });
+    netz = erzeugeNetz(canvas, { touch, tags: [...document.querySelectorAll('#tags .tag')] });
     netz.onLost(() => { netz = null; ruhig(); });
   } catch (e) {
     console.warn('3D nicht verfügbar, ruhige Ansicht:', e);

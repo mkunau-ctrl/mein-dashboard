@@ -1,5 +1,21 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Erde schon im ersten Bild, Kontinent-Chips, Dienstleistungen im schräg drehenden Rahmen
+
+**Was:** (1) Der CSS-Planet im Hero ist weg: Der obere Rand der echten 3D-Erde ragt von Anfang an unten ins Bild (Horizont wie in der Vorlage). Beim Scrollen zoomt die Kamera heraus, die Erde rutscht in die Mitte, Land-Punkte und Städte werden heller und klarer, Netzlinien und Bögen verbinden sich, am Ende steht die ganze Erde und pendelt leicht, damit alle Kontinente vorkommen. (2) Beschriftungs-Chips (E-Mail, Telefon, Kalender, CRM, Kontakte, Messenger, Rechnungen) hängen an Städten auf verschiedenen Kontinenten, werden aus 3D-Punkten projiziert und nur gezeigt, wenn die Stadt der Kamera zugewandt ist. (3) Neuer Abschnitt Dienstleistungen direkt nach der Erde: ein großer Glas-Rahmen, der beim Scrollen schräg dreht (rotateY/X/Z mit Perspektive), und sechs Folien wischen durch: E-Mail-Agenten, Telefonagenten, Chat- und Messenger-Agenten, Kontakte und CRM, Workflows und Dokumente, Beratung. Der alte Tab-Abschnitt Leistungen ist ersetzt.
+
+**Warum:** Nutzerwunsch (Sprachnachricht): Erde direkt im ersten Bild, herauszoomen, klarer werden, Kontinente mit E-Mail/Telefon/Kontakte verknüpfen, danach Dienstleistungen "in diesem Viereck wie bei visiomedia, das durchscrollt, wischt und schräg dreht".
+
+**Entscheidungen:**
+- visiomedia nutzt schwebende, leicht gekippte Rahmen mit Perspektive. Hier als reines CSS-3D mit Scroll-Steuerung gebaut: kostet kaum Leistung, läuft auch auf dem Handy; der Rahmen bleibt kurz auf jeder Folie stehen.
+- Land-Punkte haben feste Pixelgröße statt Entfernungsskalierung (sonst riesig bei der nahen Kamera am Anfang).
+- Zeitplan: Land 0 bis 0.3, Städte ab 0.1, Bögen ab 0.2, Chips ab 0.34, Anker-Linien 0.5 bis 0.72. Stationstexte neu getaktet (0.12/0.38/0.66).
+- Bühne bleibt 820vh, Dienstleistungs-Abschnitt 620vh.
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft, kein seitliches Scrollen. Rückfall `.ruhig` stapelt die Folien. Echtes iPad/iPhone nicht gemessen.
+
+**Offene Punkte:** Mail-Entwurf braucht Kundenname und Adresse; Impressum/Datenschutz/Kontaktadresse sind Platzhalter.
+
 ## 2026-12-03 – Hero 1:1 wie Vorlage, 3D neu: wachsendes Netz, Rückzug, Erde
 
 **Was:** (1) Hero-Aufbau wie COSMOQ: Pille, große Überschrift, Text, ein Glas-Button auf dem Horizont des Planeten, darunter ragt das Dashboard-Fenster ins Bild; Polarlicht und Planet scrollen mit dem Text weg. (2) 3D komplett neu: statt Tunnelflug wächst beim Scrollen ein Netz aus ca. 780 Knoten (Desktop) in einer Kugelschale. Linien werden vom früheren zum späteren Knoten gezeichnet, die Kamera zieht dauernd zurück. Ab ca. 66 % erscheint die Erde: Land aus einem echten Land/Wasser-Raster (Punkte), Rand-Glühen in Orange/Blau wie der Planet im Hero, Bögen zwischen Städten mit wandernden Lichtern, und Linien aus dem Netz laufen auf die Erde zu. Am Ende steht Europa in der Mitte.
