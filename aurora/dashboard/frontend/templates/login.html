@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden – AURORA</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="loginseite">
+  <main class="login-karte">
+    <h1>AURORA</h1>
+    <p class="leise-text">Anmeldung am lokalen Dashboard</p>
+    {% if fehler %}<p class="hinweis" role="alert">{{ fehler }}</p>{% endif %}
+    <form method="post" action="/login" class="stapel">
+      <label for="password">Passwort</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autofocus>
+      <button type="submit" class="primar">Anmelden</button>
+    </form>
+    <p class="leise-text">Zugang nur für den Betreiber. Fehlversuche werden begrenzt.</p>
+  </main>
+</body>
+</html>

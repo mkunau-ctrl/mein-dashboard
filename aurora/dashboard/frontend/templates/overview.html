@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Übersicht{% endblock %}
+{% block content %}
+  <h1>Übersicht</h1>
+
+  <section class="kennzahlen">
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ agenten|length }}</span>
+      <span class="kennzahl-label">Agenten konfiguriert (Soll: 9)</span>
+    </div>
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ aktiv }}</span>
+      <span class="kennzahl-label">aktive Aufgaben</span>
+    </div>
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ wartend }}</span>
+      <span class="kennzahl-label">wartende Aufgaben</span>
+    </div>
+    <div class="karte kennzahl {% if fehlgeschlagen %}warnung{% endif %}">
+      <span class="kennzahl-wert">{{ fehlgeschlagen }}</span>
+      <span class="kennzahl-label">fehlgeschlagene Aufgaben</span>
+    </div>
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ budget.spent_cents|eur }}</span>
+      <span class="kennzahl-label">Verbrauch im Monat</span>
+    </div>
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ budget.available_cents|eur }}</span>
+      <span class="kennzahl-label">verbleibende Budgetfreigabe</span>
+    </div>
+    <div class="karte kennzahl">
+      <span class="kennzahl-wert">{{ offene_freigaben|length }}</span>
+      <span class="kennzahl-label">offene Freigabeanfragen</span>
+    </div>
+    <div class="karte kennzahl {% if not system_ok %}warnung{% endif %}">
+      <span class="kennzahl-wert">{{ "ok" if system_ok else "gestört" }}</span>
+      <span class="kennzahl-label">Systemstatus</span>
+    </div>
+  </section>
+
+  <div class="raster">
+    <section class="karte">
+      <h2>Agenten</h2>
+      {% if agenten %}
+        <table>
+          <thead><tr><th>Name</th><th>Aufgabenklasse</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for agent in agenten %}
+            <tr>
+              <td>{{ agent.name }}</td>
+              <td>{{ agent.task_class or "–" }}</td>
+              <td>{{ agent.status }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="leise-text">Keine Agentenkonfiguration gefunden.</p>
+      {% endif %}
+    </section>
+
+    <section class="karte">
+      <h2>Aufgaben nach Status</h2>
+      <table class="schmal">
+        <tbody>
+        {% for name, anzahl in nach_status.items() %}
+          <tr><th>{{ name }}</th><td>{{ anzahl }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte">
+      <h2>Monatsbudget {{ budget.month.strftime("%m/%Y") }}</h2>
+      <p class="gross">{{ budget.spent_cents|eur }} von {{ budget.limit_cents|eur }}</p>
+      <progress max="{{ budget.limit_cents }}" value="{{ budget.spent_cents + budget.reserved_cents }}"></progress>
+      <table class="schmal">
+        <tbody>
+          <tr><th>Stufe</th><td class="{{ budget_klasse }}">{{ budget.level }}</td></tr>
+          <tr><th>Verbraucht</th><td>{{ budget.spent_cents|eur }}</td></tr>
+          <tr><th>Reserviert</th><td>{{ budget.reserved_cents|eur }}</td></tr>
+          <tr><th>Verfügbar</th><td>{{ budget.available_cents|eur }}</td></tr>
+          <tr><th>Sicherheitsreserve</th><td>{{ budget.safety_reserve_cents|eur }}</td></tr>
+          <tr><th>Kill-Switch</th><td>{{ "aktiv" if budget.kill_switch else "nicht aktiv" }}</td></tr>
+        </tbody>
+      </table>
+      <p class="leise-text">Grenzen: Warnung {{ budget.warn_cents|eur }}, Drosseln {{ budget.throttle_cents|eur }}, Sperre {{ budget.block_cents|eur }}, Kill-Switch {{ budget.kill_cents|eur }}.</p>
+    </section>
+
+    <section class="karte">
+      <h2>System und Dienste</h2>
+      <table class="schmal">
+        <tbody>
+        {% for name, wert in system.items() %}
+          <tr><th>{{ name }}</th><td>{{ wert }}</td></tr>
+        {% else %}
+          <tr><td>Keine Statusdaten.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte">
+      <h2>Modellaufrufe</h2>
+      <p class="gross">{{ aufrufe_heute }} heute, {{ aufrufe_gesamt }} gesamt</p>
+      <p class="leise-text">Kosten heute: {{ kosten_heute|eur }}</p>
+      {% if aufrufe %}
+        <table>
+          <thead><tr><th>Modell</th><th>Anbieter</th><th>Kosten</th><th>Zeit</th></tr></thead>
+          <tbody>
+          {% for aufruf in aufrufe %}
+            <tr>
+              <td>{{ aufruf.model_id or "–" }}</td>
+              <td>{{ aufruf.provider }}</td>
+              <td>{{ aufruf.cost_cents|eur }}</td>
+              <td>{{ aufruf.created_at|zeit }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="leise-text">Noch keine Modellaufrufe erfasst.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="karte">
+    <h2>Offene Freigabeanfragen</h2>
+    {% if offene_freigaben %}
+      <table>
+        <thead><tr><th>Anfrage</th><th>Agent</th><th>Aktion</th><th>Angefragt</th></tr></thead>
+        <tbody>
+        {% for freigabe in offene_freigaben %}
+          <tr>
+            <td><a href="/approvals">{{ freigabe.id|kurz(14) }}</a></td>
+            <td>{{ freigabe.requested_by }}</td>
+            <td>{{ freigabe.action_class }}</td>
+            <td>{{ freigabe.created_at|zeit }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Keine offenen Freigaben.</p>
+    {% endif %}
+  </section>
+
+  <section class="karte">
+    <h2>Letzte Aufgaben</h2>
+    {% if letzte_aufgaben %}
+      <table>
+        <thead><tr><th>Status</th><th>Text</th><th>Aktualisiert</th></tr></thead>
+        <tbody>
+        {% for aufgabe in letzte_aufgaben %}
+          <tr>
+            <td><span class="status">{{ aufgabe.status }}</span></td>
+            <td><a href="/tasks/{{ aufgabe.id }}">{{ aufgabe.input_text|redigiere|kurz(80) }}</a></td>
+            <td>{{ aufgabe.updated_at|zeit }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Noch keine Aufgaben.</p>
+    {% endif %}
+  </section>
+
+  <section class="karte">
+    <h2>Letzte Ereignisse</h2>
+    {% if ereignisse %}
+      <table>
+        <thead><tr><th>Zeit</th><th>Typ</th><th>Aufgabe</th><th>Akteur</th><th>Detail</th></tr></thead>
+        <tbody>
+        {% for ereignis in ereignisse %}
+          <tr>
+            <td>{{ ereignis.created_at|zeit }}</td>
+            <td>{{ ereignis.event_type }}</td>
+            <td>{% if ereignis.task_id %}<a href="/tasks/{{ ereignis.task_id }}">{{ ereignis.task_id|kurz(12) }}</a>{% else %}–{% endif %}</td>
+            <td>{{ ereignis.actor|redigiere }}</td>
+            <td>{{ ereignis.detail|redigiere|kurz(70) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Noch keine Ereignisse.</p>
+    {% endif %}
+  </section>
+{% endblock %}

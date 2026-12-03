@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-03 - AURORA-Code als Ordner `aurora/` im Dashboard-Repo (Branch `claude/aurora-ins-dashboard`)
+
+**Warum:** Das AURORA-Repo auf Marks PC hatte keinen Remote, also keine Sicherung. Mark hat entschieden, den Code ins (öffentliche) Dashboard-Repo zu holen, nachdem die Alternative eines privaten Repos genannt war. **Wie:** `git subtree add --prefix=aurora C:/Users/PC/Projekte/aurora master --squash`, also nur der aktuelle Stand ohne den alten Verlauf (der wurde nicht auf Geheimnisse durchsucht). Vorher geprüft: keine echten Schlüssel oder Passwörter (nur Test-Platzhalter wie `fake`/`geheim`), keine Mail-Adressen, Telefonnummern oder Kundendaten; die einzige Übereinstimmung mit der echten `.env` ist Marks Nutzer-ID, die hier ohnehin steht. `bruecke/nutzung.json` (private Tageszähler) stand in der `.gitignore`, war aber versioniert: im AURORA-Repo aus der Versionierung genommen. **Fehler unterwegs:** Der erste Versuch (`git commit -- bruecke/nutzung.json` nach `git rm --cached`) hat die Datei nicht entfernt, sondern ihren neuen Inhalt eingecheckt, weil `git commit <pfad>` den Stand der Arbeitskopie nimmt. Korrigiert mit einem zweiten Commit ohne Pfadangabe; den Ordner danach neu übernommen.
+
+**Regel:** `aurora/` ist ein Spiegel. Gearbeitet wird weiter in `C:\Users\PC\Projekte\aurora`, danach `git subtree pull ... --squash`. Ausserdem: AURORA lädt seit heute Profil, Wissen und Freigaben (`aurora/core/wissen.py`), die Übergabe-Dateien sind als erledigt markiert.
+
 ## 2026-12-03 - Akquise: Doppel-Alt-Gr startet Aufnahme und oeffnet die Rueckruf-Seite (Branch `claude/akquise-rueckruf`)
 
 **Wunsch:** Ruft ein Kunde zurueck, soll ein Tastendruck reichen: Aufnahme starten und sofort zur richtigen Firma kommen. **Umsetzung:** `automatisierung/rekorder-link/schnelltaste.ps1` (unsichtbar ueber `schnelltaste-versteckt.vbs`, Autostart per `-Autostart`, nur HKCU) fragt alle 25 ms nur den Zustand der rechten Alt-Taste ab; zweimal innerhalb 450 ms loest `schnellstart.ps1` aus: Aufnahme starten (ueber `handler.ps1`, laeuft sie schon, wird nichts doppelt gestartet; startet bei Bedarf auch den Assistenten) und `https://portal-start.vercel.app/dashboard/#/akquise/rueckruf` oeffnen. Dort (`rueckruf.js`, Logik `rueckruf-logik.js`, getestet) Name, Ort oder Telefonnummer tippen oder die erwarteten Rueckrufe antippen: der Gesprächsmodus oeffnet mit den Daten der Firma. Testweise per `-Probe` (schreibt nur eine Markierungsdatei) geprueft.

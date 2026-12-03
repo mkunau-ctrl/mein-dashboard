@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Aufgabe {{ aufgabe.id|kurz(12) }}{% endblock %}
+{% block content %}
+  <p><a class="knopf" href="/tasks">Zurück zur Liste</a></p>
+  <h1>Aufgabe <span class="mono">{{ aufgabe.id }}</span></h1>
+
+  <section class="karte">
+    <table class="schmal">
+      <tbody>
+        <tr><th>Status</th><td><span class="status">{{ aufgabe.status }}</span></td></tr>
+        <tr><th>Ersteller</th><td>{{ aufgabe.creator }}</td></tr>
+        <tr><th>Zugewiesen an</th><td>{{ aufgabe.assignee or "–" }}</td></tr>
+        <tr><th>Teil von</th><td>
+          {% if aufgabe.parent_id %}
+            <a href="/tasks/{{ aufgabe.parent_id }}">{{ aufgabe.parent_id|kurz(18) }}</a>
+          {% else %}–{% endif %}
+        </td></tr>
+        <tr><th>Projekt</th><td>{{ aufgabe.project_id or "–" }}</td></tr>
+        <tr><th>Modellprofil</th><td>{{ aufgabe.model_profile or "–" }}</td></tr>
+        <tr><th>Aufgabenklasse</th><td>{{ aufgabe.task_class or "–" }}</td></tr>
+        <tr><th>Kosten</th><td>{{ "%.4f"|format(aufgabe.cost_eur) }} €</td></tr>
+        <tr><th>Priorität</th><td>{{ aufgabe.priority }}</td></tr>
+        <tr><th>Versuche</th><td>{{ aufgabe.retry_count }} von {{ aufgabe.max_retries }}</td></tr>
+        <tr><th>Angelegt</th><td>{{ aufgabe.created_at|zeit }}</td></tr>
+        <tr><th>Aktualisiert</th><td>{{ aufgabe.updated_at|zeit }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="karte">
+    <h2>Aufgabentext</h2>
+    <pre class="textblock">{{ aufgabe.input_text|redigiere }}</pre>
+    <h2>Erfolgskriterien</h2>
+    <pre class="textblock">{{ aufgabe.success_criteria|redigiere or "–" }}</pre>
+  </section>
+
+  {% if kinder %}
+  <section class="karte">
+    <h2>Schritte der Kette</h2>
+    <table>
+      <thead><tr><th>Schritt</th><th>Status</th><th>Agent</th><th>Kosten</th></tr></thead>
+      <tbody>
+      {% for kind in kinder %}
+        <tr>
+          <td><a href="/tasks/{{ kind.id }}">{{ kind.input_text|redigiere|kurz(60) }}</a></td>
+          <td><span class="status">{{ kind.status }}</span></td>
+          <td>{{ kind.assignee or "–" }}</td>
+          <td>{{ "%.4f"|format(kind.cost_eur) }} €</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr><th colspan="3">Gesamtkosten</th><td>{{ "%.4f"|format(kosten_gesamt) }} €</td></tr>
+      </tfoot>
+    </table>
+  </section>
+  {% endif %}
+
+  <section class="karte">
+    <h2>Ergebnis</h2>
+    <pre class="textblock">{{ ergebnis or "–" }}</pre>
+    <h2>Modellaufrufe</h2>
+    {% if aufrufe %}
+      <table>
+        <thead><tr><th>Zeit</th><th>Anbieter</th><th>Modell</th><th>Klasse</th><th>Token (ein/aus)</th><th>Kosten</th></tr></thead>
+        <tbody>
+        {% for aufruf in aufrufe %}
+          <tr>
+            <td>{{ aufruf.created_at|zeit }}</td>
+            <td>{{ aufruf.provider }}</td>
+            <td>{{ aufruf.model_id or "–" }}</td>
+            <td>{{ aufruf.task_class or "–" }}</td>
+            <td>{{ aufruf.tokens_in }} / {{ aufruf.tokens_out }}</td>
+            <td>{{ aufruf.cost_cents|eur }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Keine Modellaufrufe.</p>
+    {% endif %}
+  </section>
+
+  {% if not beendet %}
+    <section class="karte">
+      <h2>Aufgabe abbrechen</h2>
+      <form method="post" action="/tasks/{{ aufgabe.id }}/cancel" class="stapel">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="reason">Begründung (optional)</label>
+        <input id="reason" name="reason" type="text" maxlength="2000">
+        <div><button type="submit" class="gefahr">Abbrechen</button></div>
+      </form>
+    </section>
+  {% endif %}
+
+  <section class="karte">
+    <h2>Ereignisse</h2>
+    {% if ereignisse %}
+      <table>
+        <thead><tr><th>Zeit</th><th>Typ</th><th>Von</th><th>Nach</th><th>Akteur</th><th>Detail</th></tr></thead>
+        <tbody>
+        {% for ereignis in ereignisse %}
+          <tr>
+            <td>{{ ereignis.created_at|zeit }}</td>
+            <td>{{ ereignis.event_type }}</td>
+            <td>{{ ereignis.from_status or "–" }}</td>
+            <td>{{ ereignis.to_status or "–" }}</td>
+            <td>{{ ereignis.actor|redigiere }}</td>
+            <td>{{ ereignis.detail|redigiere|kurz(80) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Keine Ereignisse.</p>
+    {% endif %}
+  </section>
+{% endblock %}

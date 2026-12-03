@@ -1,5 +1,12 @@
 # Übergabe: dauerhafte Agenten mit Zugehörigkeit und Wissen (AURORA-Kern auf Marks PC)
 
+> **Erledigt am 2026-12-03:** Der Kern lädt Profil und Wissen und fragt Freigaben über die Tabelle `freigaben` an
+> (`aurora/core/wissen.py`, `aurora/agents/base.py`, `aurora/core/runtime.py`, Tests `aurora/tests/test_wissen.py`).
+> Echttest mit der Rolle `aurora_sync` lief (16 Profile, Wissenstreffer, Freigabe und Vorschlag angelegt).
+> Die Spezialisten werden nicht als eigene Zeilen in `aurora_agenten` angelegt, sondern von den 9 Kern-Agenten als
+> Zusatzprofil übernommen, wenn der Auftrag zu ihrer Zugehörigkeit passt (der Dashboard-Chat kennt nur die 9 Kern-Agenten).
+> Der Text unten ist der ursprüngliche Auftrag.
+
 Stand 2026-11-24. Das **Dashboard-Teil ist gebaut und live** (Modul „Agenten“, Tabellen, Obsidian-Abgleich). Der **AURORA-Kern auf Marks PC**
 (`C:\Users\PC\Projekte\aurora`) ist aus der Cloud nicht erreichbar und muss die Profile noch laden. Diese Datei ist die Aufgabenliste dafür
 (Muster wie `docs/AURORA-KERN-UEBERGABE.md`). **Nicht auf dem PC getestet.**

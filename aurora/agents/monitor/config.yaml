@@ -1,0 +1,14 @@
+# Konfiguration von Monitor / Operations (Etappe E8).
+#
+# Die Klasse wird nie aufgerufen: der Monitor arbeitet deterministisch.
+# Sie bleibt nur stehen, damit alle Agenten dieselbe Konfigurationsform haben.
+version: 1
+agent: monitor
+beschreibung: "Dienste, Ressourcen, Budget und Anbieter ohne LLM überwachen"
+task_class: klassifizierung
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 256
+  max_input_chars: 2000
+  max_calls_per_run: 1

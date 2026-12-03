@@ -1,0 +1,53 @@
+# Berechtigungen je Agent (Etappe E4, T1)
+#
+# Nur Beispielagenten und relative Platzhalterpfade – keine echten Pfade,
+# keine Schlüssel. Die Wurzeln sind relativ zum Projektverzeichnis. Die
+# Durchsetzung erfolgt in core/permission_manager.py, nicht im Prompt.
+#
+# actions: read | write_workspace | external | irreversible | spend
+# external und irreversible verlangen zusätzlich eine genehmigte Freigabe.
+
+version: 1
+
+agents:
+  beispiel_developer:
+    tools:
+      - read_file
+      - write_file
+      - run_tests
+      - git
+    path_roots:
+      - projects/beispiel
+      - knowledge/beispiel
+    actions:
+      read: true
+      write_workspace: true
+      external: false
+      irreversible: true
+      spend: false
+
+  beispiel_research:
+    tools:
+      - read_file
+      - fetch_url
+    path_roots:
+      - knowledge/beispiel
+    actions:
+      read: true
+      write_workspace: false
+      external: true
+      irreversible: false
+      spend: false
+
+  beispiel_qa:
+    tools:
+      - read_file
+      - run_tests
+    path_roots:
+      - projects/beispiel
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      spend: false

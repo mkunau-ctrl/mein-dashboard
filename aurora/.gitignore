@@ -1,0 +1,31 @@
+# Geheimnisse und lokale Umgebung
+.env
+.env.*
+!.env.example
+.venv/
+
+# Laufzeitdaten: Inhalt ignorieren, Ordnerstruktur im Repo behalten
+logs/*
+!logs/.gitkeep
+backups/*
+!backups/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Werkzeuge
+.coverage
+htmlcov/
+
+# Lokale Zugangsdaten (nie committen)
+.admin-passwort.txt
+
+# Brücke: private Laufzeitdaten (lokale Archivkopie, Tageszähler)
+bruecke/archiv/
+bruecke/nutzung.json

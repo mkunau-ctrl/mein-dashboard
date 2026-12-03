@@ -1,0 +1,13 @@
+# Konfiguration von Security (Etappe E8).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID.
+version: 1
+agent: security
+beschreibung: "Berechtigungen, Audit und Secrets ergänzend prüfen"
+task_class: qa_review
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 60000
+  max_calls_per_run: 1

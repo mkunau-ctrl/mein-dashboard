@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Aufgaben{% endblock %}
+{% block content %}
+  <h1>Aufgaben</h1>
+
+  <section class="karte">
+    <h2>Neue Aufgabe anlegen</h2>
+    <form method="post" action="/tasks" class="raster-formular">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="breit" for="input_text">Aufgabentext</label>
+      <textarea class="breit" id="input_text" name="input_text" rows="3" maxlength="20000" required></textarea>
+      <label class="breit" for="success_criteria">Erfolgskriterien (optional)</label>
+      <textarea class="breit" id="success_criteria" name="success_criteria" rows="2" maxlength="20000"></textarea>
+      <label for="priority">Priorität</label>
+      <input id="priority" name="priority" type="number" value="0" min="-1000" max="1000">
+      <label for="project_id">Projekt-ID (optional)</label>
+      <input id="project_id" name="project_id" type="text" maxlength="64">
+      <label for="assignee">Agent (optional)</label>
+      <select id="assignee" name="assignee">
+        <option value="">– nicht zugewiesen –</option>
+        {% for name in agenten %}
+          <option value="{{ name }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+      <label for="task_class">Aufgabenklasse (optional)</label>
+      <select id="task_class" name="task_class">
+        <option value="">– Standard des Agenten –</option>
+        {% for klasse in klassen %}
+          <option value="{{ klasse }}">{{ klasse }}</option>
+        {% endfor %}
+      </select>
+      <label for="model_profile">Modellprofil (optional)</label>
+      <input id="model_profile" name="model_profile" type="text" maxlength="128">
+      <div class="breit">
+        <button type="submit" class="primar">Aufgabe anlegen</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="karte">
+    <h2>Auftrag an den Orchestrator</h2>
+    <p class="leise-text">Der Orchestrator zerlegt das Ziel selbstständig in Schritte.</p>
+    <form method="post" action="/tasks" class="raster-formular">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="assignee" value="orchestrator">
+      <label class="breit" for="orchestrator_ziel">Ziel</label>
+      <textarea class="breit" id="orchestrator_ziel" name="input_text" rows="2" maxlength="20000" required></textarea>
+      <label class="breit" for="orchestrator_kriterium">Erfolgskriterium (optional)</label>
+      <textarea class="breit" id="orchestrator_kriterium" name="success_criteria" rows="2" maxlength="20000"></textarea>
+      <div class="breit">
+        <button type="submit" class="primar">An Orchestrator senden</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="karte">
+    <h2>Liste</h2>
+    <p class="filter">
+      <a class="knopf {% if not status_filter %}aktiv{% endif %}" href="/tasks">Alle</a>
+      {% for wert in statuswerte %}
+        <a class="knopf {% if status_filter == wert %}aktiv{% endif %}" href="/tasks?status={{ wert }}">{{ wert }}</a>
+      {% endfor %}
+    </p>
+    {% if aufgaben %}
+      <table>
+        <thead><tr><th>Status</th><th>Aufgabe</th><th>Ersteller</th><th>Priorität</th><th>Aktualisiert</th></tr></thead>
+        <tbody>
+        {% for aufgabe in aufgaben %}
+          <tr>
+            <td><span class="status">{{ aufgabe.status }}</span></td>
+            <td>
+              <a href="/tasks/{{ aufgabe.id }}">{{ aufgabe.input_text|redigiere|kurz(90) }}</a>
+              {% if aufgabe.parent_id %}
+                <div class="leise-text">Teil von <a href="/tasks/{{ aufgabe.parent_id }}">{{ aufgabe.parent_id|kurz(18) }}</a></div>
+              {% endif %}
+            </td>
+            <td>{{ aufgabe.creator }}</td>
+            <td>{{ aufgabe.priority }}</td>
+            <td>{{ aufgabe.updated_at|zeit }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Keine Aufgaben in dieser Ansicht.</p>
+    {% endif %}
+  </section>
+{% endblock %}

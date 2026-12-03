@@ -1,5 +1,8 @@
 # Auftrag für die AURORA-Kern-Session (2026-12-03)
 
+> **Erledigt am 2026-12-03** (direkt umgesetzt, keine eigene Session nötig): siehe `docs/AURORA-AGENTEN-UEBERGABE.md` oben
+> und den Code unter `aurora/core/wissen.py`.
+
 **So starten:** In der Claude-Desktop-App am PC eine neue Session im Ordner `C:\Users\PC\Projekte\aurora` öffnen und diesen Text als erste Nachricht einfügen (ab „Auftrag“).
 
 ## Auftrag

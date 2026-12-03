@@ -1,0 +1,16 @@
+# Rechte von Monitor. Der Core setzt sie durch, nicht der Prompt.
+#
+# Der Monitor liest Statusdaten über injizierte Prüfungen und schreibt
+# nichts im Projekt.
+version: 1
+agents:
+  monitor:
+    tools:
+      - healthcheck
+    path_roots: []
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      spend: false
