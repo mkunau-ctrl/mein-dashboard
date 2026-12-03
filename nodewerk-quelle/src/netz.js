@@ -31,11 +31,11 @@ function pfadZ(p) {
 
 export function erzeugeNetz(canvas, { touch }) {
   const renderer = new THREE.WebGLRenderer({
-    canvas, antialias: !touch, alpha: false, powerPreference: 'high-performance',
+    canvas, antialias: !touch, alpha: true, powerPreference: 'high-performance',
   });
   const dpr = touch ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x000000, 1);
+  renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 220);

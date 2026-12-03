@@ -52,6 +52,9 @@ const stage = document.getElementById('top');
 const canvas = document.getElementById('netz');
 const heroCopy = document.getElementById('heroCopy');
 const hudBar = document.getElementById('hudBar');
+const aurora = document.getElementById('aurora');
+let maxShift = 0;
+function misse() { maxShift = Math.max(0, heroCopy.offsetHeight - innerHeight + 40); }
 const stations = [...document.querySelectorAll('.station')].map((el) => ({
   el, from: +el.dataset.from, to: +el.dataset.to, v: -1,
 }));
@@ -62,7 +65,8 @@ let lenis = null;
 function ruhig() {
   root.classList.add('ruhig');
   stations.forEach((s) => { s.el.style.opacity = ''; s.el.style.transform = ''; });
-  heroCopy.style.opacity = ''; heroCopy.style.transform = '';
+  heroCopy.style.opacity = ''; heroCopy.style.transform = ''; heroCopy.style.visibility = '';
+  aurora.style.opacity = '';
 }
 
 async function start3D() {
@@ -87,7 +91,11 @@ async function start3D() {
   addEventListener('resize', () => {
     if (innerWidth !== lastW) { lastW = innerWidth; }
     netz && netz.resize(false);
+    misse();
   }, { passive: true });
+  misse();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(misse);
+  addEventListener('load', misse);
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (x) => x * x * (3 - 2 * x);
@@ -101,11 +109,16 @@ async function start3D() {
     const span = rect.height - innerHeight;
     const p = clamp(-rect.top / span, 0, 1);
 
-    // Hero-Text blendet früh aus
-    const h = clamp(p / 0.14, 0, 1);
-    heroCopy.style.opacity = (1 - h).toFixed(3);
-    heroCopy.style.transform = `translateY(${(-h * 40).toFixed(1)}px) scale(${(1 - h * 0.04).toFixed(3)})`;
-    heroCopy.style.pointerEvents = h > 0.5 ? 'none' : '';
+    // Hero-Text und Dashboard-Fenster scrollen wie normale Seite (1:1), dann blendet alles aus
+    const vh = innerHeight;
+    const sy = Math.max(0, -rect.top);
+    const ty = -Math.min(sy, maxShift);
+    const f = smooth(clamp((sy - maxShift - vh * 0.12) / (vh * 0.4), 0, 1));
+    heroCopy.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
+    heroCopy.style.opacity = (1 - f).toFixed(3);
+    heroCopy.style.pointerEvents = f > 0.5 ? 'none' : '';
+    heroCopy.style.visibility = f >= 1 ? 'hidden' : '';
+    aurora.style.opacity = (1 - smooth(clamp(p / 0.3, 0, 1)) * 0.88).toFixed(3);
 
     // Stationstexte: weich ein- und ausblenden
     for (const s of stations) {
