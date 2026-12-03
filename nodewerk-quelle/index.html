@@ -34,15 +34,22 @@
   <div class="stage-sticky">
     <canvas id="netz" aria-hidden="true"></canvas>
     <div class="stage-vignette" aria-hidden="true"></div>
-    <div class="tags" id="tags" aria-hidden="true">
-      <span class="tag" data-city="0"><i></i>E-Mail</span>
-      <span class="tag" data-city="1"><i></i>Telefon</span>
-      <span class="tag" data-city="4"><i></i>Kalender</span>
-      <span class="tag" data-city="6"><i></i>CRM</span>
-      <span class="tag" data-city="9"><i></i>Kontakte</span>
-      <span class="tag" data-city="11"><i></i>Messenger</span>
-      <span class="tag" data-city="12"><i></i>Rechnungen</span>
+    <div class="tags" id="tags">
+      <span class="tag" data-city="0" data-t="E-Mail-Agent" data-p="Liest dein Postfach, sortiert, entwirft Antworten in deinem Ton und legt sie zur Freigabe vor."><i></i>E-Mail</span>
+      <span class="tag" data-city="1" data-t="Telefon-Agent" data-p="Nimmt Anrufe an, beantwortet Standardfragen, bucht Termine und schreibt eine Notiz ins CRM."><i></i>Telefon</span>
+      <span class="tag" data-city="4" data-t="Kalender-Agent" data-p="Findet freie Zeiten, bucht und verschiebt Termine und erinnert alle Beteiligten."><i></i>Kalender</span>
+      <span class="tag" data-city="6" data-t="CRM-Agent" data-p="Legt neue Anfragen an, ergänzt Firmendaten und setzt Wiedervorlagen, ohne Abtippen."><i></i>CRM</span>
+      <span class="tag" data-city="9" data-t="Kontakte-Agent" data-p="Hält Kontaktdaten in allen Systemen aktuell und erkennt Dubletten."><i></i>Kontakte</span>
+      <span class="tag" data-city="11" data-t="Chat-Agent" data-p="Antwortet auf Website, WhatsApp und Team-Chat aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."><i></i>Messenger</span>
+      <span class="tag" data-city="12" data-t="Rechnungs-Agent" data-p="Erkennt Rechnungen im Postfach, prüft Beträge und legt sie richtig ab."><i></i>Rechnungen</span>
+      <span class="tag" data-city="20" data-t="Angebots-Agent" data-p="Bereitet Angebote aus Anfragen vor. Du gibst nur noch frei."><i></i>Angebote</span>
+      <span class="tag" data-city="17" data-t="Support-Agent" data-p="Ordnet Tickets ein, beantwortet Routinefälle und gibt den Rest mit Zusammenfassung weiter."><i></i>Tickets</span>
+      <span class="tag" data-city="19" data-t="Dokumenten-Agent" data-p="Liest Verträge und Formulare, zieht die Daten heraus und archiviert sie."><i></i>Dokumente</span>
+      <span class="tag" data-city="22" data-t="Daten-Agent" data-p="Überträgt Daten zwischen Systemen und hält sie synchron, mit Protokoll."><i></i>Datenbank</span>
+      <span class="tag" data-city="23" data-t="Formular-Agent" data-p="Nimmt Eingaben auf und stößt sofort die passenden Abläufe an."><i></i>Formulare</span>
+      <span class="tag" data-city="18" data-t="Berichts-Agent" data-p="Fasst Zahlen zusammen und verschickt Wochenberichte automatisch."><i></i>Berichte</span>
     </div>
+    <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p></aside>
 
     <div class="hero-copy" id="heroCopy">
       <div class="hero-top">

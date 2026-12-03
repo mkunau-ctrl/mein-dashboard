@@ -34,8 +34,10 @@ function farbeNachRadius(r) { // innen warm (Erde), außen kühl
 const STAEDTE = [
   [51.0, 10.0, 1], [40.7, -74.0], [37.8, -122.4], [19.4, -99.1], [-23.5, -46.6], [51.5, -0.1],
   [6.5, 3.4], [-33.9, 18.4], [25.2, 55.3], [19.0, 72.8], [1.35, 103.8], [35.7, 139.7], [-33.9, 151.2], [55.7, 37.6],
+  [48.9, 2.3], [40.4, -3.7], [59.3, 18.1], [43.7, -79.4], [-34.6, -58.4], [-1.3, 36.8], [37.6, 127.0], [39.9, 116.4], [28.6, 77.2], [-6.2, 106.8],
 ];
-const BOEGEN = [[0, 1], [0, 8], [0, 11], [0, 6], [1, 2], [1, 4], [2, 11], [3, 4], [5, 9], [8, 10], [10, 12], [6, 7], [0, 13], [13, 11], [9, 10], [1, 5]];
+const BOEGEN = [[0, 1], [0, 8], [0, 11], [0, 6], [1, 2], [1, 4], [2, 11], [3, 4], [5, 9], [8, 10], [10, 12], [6, 7], [0, 13], [13, 11], [9, 10], [1, 5],
+  [14, 0], [15, 14], [16, 0], [17, 1], [18, 4], [19, 6], [19, 8], [20, 11], [21, 20], [21, 13], [22, 9], [23, 10], [23, 12], [17, 2], [18, 3], [0, 19], [22, 8], [15, 6], [16, 13], [20, 12]];
 
 export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const renderer = new THREE.WebGLRenderer({
@@ -56,7 +58,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const additiv = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
 
   /* ---------- Knoten der Schale ---------- */
-  const N = touch ? 420 : 780;
+  const N = touch ? 700 : 1500;
   const knoten = [];
   for (let i = 0; i < N; i++) {
     const r = SCHALE_IN + (SCHALE_AUS - SCHALE_IN) * Math.pow(rand(), 1.3);
@@ -110,7 +112,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       if (d < maxD) nah.push([d, j]);
     }
     nah.sort((x, y) => x[0] - y[0]);
-    const k = 2 + (rand() > 0.45 ? 1 : 0) + (rand() > 0.85 ? 1 : 0);
+    const k = 3 + (rand() > 0.4 ? 1 : 0) + (rand() > 0.8 ? 1 : 0);
     for (const [, j] of nah.slice(0, k)) {
       const key = i < j ? i + '_' + j : j + '_' + i;
       if (gesehen.has(key)) continue;
@@ -140,7 +142,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
 
   /* ---------- Linien von außen auf die Erde (alle Linien laufen zusammen) ---------- */
   {
-    const inner = knoten.filter((k, i) => k.r < (touch ? 28 : 34) && i % 2 === 0);
+    const inner = knoten.filter((k, i) => k.r < (touch ? 28 : 36) && i % 2 === 0);
     const kandidaten = landPunkte.filter((_, i) => i % 7 === 0);
     for (const k of inner) {
       let best = null, bd = 1e9;
@@ -184,7 +186,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     welt.add(new THREE.LineSegments(g, m));
 
     /* Datenpunkte, die entlang fertiger Linien wandern */
-    const P = Math.min(M, touch ? 140 : 320);
+    const P = Math.min(M, touch ? 300 : 800);
     const A = new Float32Array(P * 3), B = new Float32Array(P * 3), T = new Float32Array(P * 3), C = new Float32Array(P * 3);
     for (let n = 0; n < P; n++) {
       const e = kanten[Math.floor(rand() * M)];
@@ -317,7 +319,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     const SEG = 48, segs = [];
     BOEGEN.forEach(([i, j], bi) => {
       const a = ballPunkt(STAEDTE[i][0], STAEDTE[i][1], 1), b = ballPunkt(STAEDTE[j][0], STAEDTE[j][1], 1);
-      const winkel = a.angleTo(b), t0 = 0.2 + bi * 0.02;
+      const winkel = a.angleTo(b), t0 = 0.2 + bi * 0.012;
       const pts = [];
       for (let s = 0; s <= SEG; s++) {
         const u = s / SEG;
@@ -384,8 +386,34 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const tmp = new THREE.Vector3();
   const tags = (tagEls || []).map((el, i) => {
     const c = STAEDTE[+el.dataset.city];
-    return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.34 + i * 0.045, v: -1 };
+    const u = ballPunkt(c[0], c[1], 1);
+    return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.3 + i * 0.035, v: -1, phi: Math.atan2(u.y, u.z), th: -Math.asin(u.x) };
   });
+
+  /* Chip anfassen: Erde dreht die Stadt nach vorn, Kamera zoomt heran, Karte erklärt */
+  const karte = document.getElementById('fokus');
+  let fokus = -1, fa = 0, letzte = 0, fokusTimer = 0, karteAn = false, gezeigt = -1;
+  const setzeFokus = (i, ms) => {
+    if (tags[i] && parseFloat(tags[i].el.style.opacity) < 0.5) return;
+    clearTimeout(fokusTimer); fokus = i;
+    if (ms) fokusTimer = setTimeout(() => { fokus = -1; }, ms);
+  };
+  tags.forEach((tg, i) => {
+    tg.el.addEventListener('mouseenter', () => setzeFokus(i));
+    tg.el.addEventListener('mouseleave', () => { clearTimeout(fokusTimer); fokusTimer = setTimeout(() => { fokus = -1; }, 1400); });
+    tg.el.addEventListener('click', () => setzeFokus(i, 6000));
+  });
+  const drag = { x: 0, y: 0, vx: 0, vy: 0, an: false };
+  const buehne = document.getElementById('top');
+  if (!touch && buehne) {
+    buehne.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || pS < 0.55 || e.target.closest('.tag,a,button')) return;
+      drag.an = true; buehne.style.cursor = 'grabbing';
+    });
+    addEventListener('pointermove', (e) => { if (drag.an) { drag.vy = e.movementX * 0.006; drag.vx = e.movementY * 0.004; drag.y += drag.vy; drag.x = Math.max(-0.7, Math.min(0.7, drag.x + drag.vx)); } }, { passive: true });
+    addEventListener('pointerup', () => { drag.an = false; if (buehne) buehne.style.cursor = ''; });
+  }
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
   function render(ms, progress) {
     const dt = Math.min((ms - last) / 1000 || 0.016, 0.1);
@@ -409,14 +437,35 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     const d0 = 12, d1 = portrait ? 58 : 62, y0 = 10.8;
     const z = 1 - Math.pow(1 - pS, 1.7);                 // anfangs schneller, am Ende ruhig
     const dist = d0 + (d1 - d0) * z;
-    camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist);
+    // Fokus auf einen Chip: sanft zu- und abblenden
+    const ziel = fokus >= 0 && pS > 0.6 ? 1 : 0;
+    fa += (ziel - fa) * (1 - Math.exp(-dt * 3.2));
+    if (fokus >= 0) letzte = fokus;
+    const dist2 = dist * (1 - fa) + 36 * fa;
+    if (!drag.an) { drag.y += drag.vy; drag.vy *= Math.exp(-dt * 2.5); drag.x += drag.vx; drag.vx *= Math.exp(-dt * 2.5); const back = 1 - Math.exp(-dt * 0.35); drag.y -= drag.y * back; drag.x -= drag.x * back; }
+    camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist2);
     camera.lookAt(0, 0, 0);
     camera.rotation.z += (1 - pS) * 0.03;
     welt.position.y = -y0 * (1 - sm(pS, 0.02, 0.62));
 
     // Welt dreht sich beim Rückzug, landet mit Europa in der Mitte und pendelt am Ende leicht (alle Kontinente kommen vor)
     const pendel = sm(pS, 0.8, 1) * Math.sin(t * 0.22) * 0.75;
-    welt.rotation.set(0.5 * (1 - pS) + 0.32 * pS, -0.1745 + (pS - 1) * 1.7 + pendel + Math.sin(t * 0.15) * 0.015, -0.06);
+    const mx = sm(pS, 0.5, 0.9); // Maus bewegt die Erde mit, sobald sie ganz zu sehen ist
+    const ry0 = -0.1745 + (pS - 1) * 1.7 + pendel + Math.sin(t * 0.15) * 0.015 + pm.x * 0.45 * mx + drag.y;
+    const rx0 = 0.5 * (1 - pS) + 0.32 * pS + pm.y * 0.22 * mx + drag.x;
+    const f = tags[letzte];
+    welt.rotation.set(f ? rx0 + wrap(f.phi - rx0) * fa : rx0, f ? ry0 + wrap(f.th - ry0) * fa : ry0, -0.06);
+
+    // Erklärkarte
+    if (karte) {
+      const an = fa > 0.55 && fokus >= 0;
+      if (an !== karteAn) karteAn = an, karte.classList.toggle('an', an);
+      if (an && gezeigt !== fokus) {
+        gezeigt = fokus;
+        karte.querySelector('h3').textContent = tags[fokus].el.dataset.t || '';
+        karte.querySelector('p').textContent = tags[fokus].el.dataset.p || '';
+      }
+    }
 
     // Lichtpunkte auf fertigen Bögen
     const arr = lichtGeo.attributes.position.array;
@@ -446,7 +495,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       tmp.project(camera);
       const o = sm(pS, tg.t0, tg.t0 + 0.08) * sm(facing, 0.18, 0.42);
       const v = Math.round(o * 50);
-      if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); }
+      if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
       if (v > 0) tg.el.style.transform = `translate3d(${((tmp.x * 0.5 + 0.5) * bw).toFixed(1)}px,${((-tmp.y * 0.5 + 0.5) * bh).toFixed(1)}px,0) translate(-50%,-135%)`;
     }
   }
