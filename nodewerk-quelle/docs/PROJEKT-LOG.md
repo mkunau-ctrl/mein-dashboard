@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero-Hintergrund: Grafik vom Nutzer
+
+**Was:** Nutzer lieferte eine Grafik (Lichtsäulen Orange/Blau, Erdhorizont, Sterne). Sie ersetzt die selbst gebauten CSS-Lichter: `src/assets/hero.webp` (aus PNG umgewandelt, 111 kB) als Hintergrund von `.aurora`, unten ausgeblendet. Die 3D-Erde blendet beim ersten Scrollen (0 bis 10 %) ein, während die Grafik wegscrollt, damit es keine zwei Horizonte gibt.
+
+**Hinweis:** Die Grafik stammt vom Nutzer; Herkunft/Lizenz wurde nicht geprüft (vor einem öffentlichen Start klären).
+
 ## 2026-12-03 – Hero maßgenau nach COSMOQ-Handybild
 
 **Was:** Abstände und Größen des Hero nach dem Referenzbild (375 px Breite) gemessen und nachgebaut: Menü ohne Kasten (wird beim Scrollen fest), graue Pille ohne Rand, Überschrift 3 Zeilen in Inter 500, Text 3 Zeilen, kleiner Button. Polarlicht als zwei senkrechte Lichtsäulen (Orange, Blau) mit hellem Horizontband auf Höhe des Buttons. Erdrand: Kamera startet nah über der Erde (Abstand 12), damit der Horizont flach wirkt; Erdrand-Glühen am Anfang schwächer.
