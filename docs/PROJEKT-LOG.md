@@ -10,6 +10,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 **Regel:** `aurora/` ist ein Spiegel. Gearbeitet wird weiter in `C:\Users\PC\Projekte\aurora`, danach `git subtree pull ... --squash`. Ausserdem: AURORA lädt seit heute Profil, Wissen und Freigaben (`aurora/core/wissen.py`), die Übergabe-Dateien sind als erledigt markiert.
 
+## 2026-12-03 - Akquise: Doppel-Alt-Gr startet Aufnahme und oeffnet die Rueckruf-Seite (Branch `claude/akquise-rueckruf`)
+
+**Wunsch:** Ruft ein Kunde zurueck, soll ein Tastendruck reichen: Aufnahme starten und sofort zur richtigen Firma kommen. **Umsetzung:** `automatisierung/rekorder-link/schnelltaste.ps1` (unsichtbar ueber `schnelltaste-versteckt.vbs`, Autostart per `-Autostart`, nur HKCU) fragt alle 25 ms nur den Zustand der rechten Alt-Taste ab; zweimal innerhalb 450 ms loest `schnellstart.ps1` aus: Aufnahme starten (ueber `handler.ps1`, laeuft sie schon, wird nichts doppelt gestartet; startet bei Bedarf auch den Assistenten) und `https://portal-start.vercel.app/dashboard/#/akquise/rueckruf` oeffnen. Dort (`rueckruf.js`, Logik `rueckruf-logik.js`, getestet) Name, Ort oder Telefonnummer tippen oder die erwarteten Rueckrufe antippen: der Gesprächsmodus oeffnet mit den Daten der Firma. Testweise per `-Probe` (schreibt nur eine Markierungsdatei) geprueft.
+
+**Fehlversuch:** Die erste Fassung nutzte einen globalen Tastatur-Hook (`SetWindowsHookEx`); Windows Defender blockierte das Kompilieren (Keylogger-Muster). Nicht umgangen, stattdessen die Abfrage nur der einen Taste ohne Hook.
+
+**Grenzen:** Das Dashboard weiss nicht, wer anruft (kein Anrufer-Display am Laptop), die Firma wird von Hand gewaehlt. Es verfolgt nicht live, wen Mark anruft; es zeigt nur, was eingetragen oder hier angetippt wird. Entfernen: `schnelltaste.ps1 -AutostartEntfernen` und `-Stoppen`.
+
 ## 2026-12-03 - Akquise: Aufnahme-Knopf kennt den echten Zustand, „Nächste Firma“ nimmt neu auf (Branch `claude/akquise-naechste`)
 
 **Fehler:** Die Aufnahme liess sich nicht stoppen. Ursache: der Knopf merkte sich „laeuft“ nur im Browser-Speicher (je Adresse getrennt, nach Neuladen/anderem Tab falsch) und schickte dann `start` statt `stopp` (Log: dreimal `start`, nie `stopp`). Ein offenes Terminal war nicht schuld, der Rekorder laeuft versteckt. **Fix:** Der Knopf fragt alle 2 s `/status` des Assistenten (`aktiv` kommt aus dem Rekorder-Mutex) und nutzt den Browser-Speicher nur als Rueckfall, wenn der Dienst nicht antwortet.

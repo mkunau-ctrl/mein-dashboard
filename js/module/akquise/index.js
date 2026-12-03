@@ -7,6 +7,7 @@ import { ladeAlles } from './daten.js';
 import { zeigeListe } from './liste.js';
 import { zeigeText } from './texte.js';
 import { zeigeStatistik } from './statistik.js';
+import { zeigeRueckruf } from './rueckruf.js';
 
 const TABS = [['liste', 'Anrufliste'], ['skript', 'Skript'], ['angebot', 'Mein Angebot'], ['statistik', 'Statistik']];
 
@@ -43,7 +44,8 @@ function zeigeAktuelleAnsicht() {
   const inhalt = containerRef.querySelector('#akq-inhalt');
   if (!zustand) return;
   try {
-    if (tab === 'liste') zeigeListe(inhalt, zustand, unterseite === 'firma' ? detail : null, neuLaden);
+    if (unterseite === 'rueckruf') zeigeRueckruf(inhalt, zustand, neuLaden);
+    else if (tab === 'liste') zeigeListe(inhalt, zustand, unterseite === 'firma' ? detail : null, neuLaden);
     else if (tab === 'statistik') zeigeStatistik(inhalt, zustand);
     else zeigeText(inhalt, zustand, tab);
   } catch (e) {

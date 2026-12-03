@@ -258,3 +258,18 @@ test('versuchText: zählt Versuche, ab dem dritten kommt die Pause', () => {
   assert.equal(versuchText(2), 'Versuch 3 von höchstens 3: danach vier Wochen Pause');
   assert.equal(versuchText(4), 'Versuch 5: mehr als drei Versuche, besser vier Wochen warten');
 });
+
+import { rueckrufTreffer } from '../js/module/akquise/rueckruf-logik.js';
+
+test('rueckrufTreffer: leer = Rueckrufe zuerst, Suche nach Name, Ort und Nummer', () => {
+  const f = [
+    { id: 'a', firma: 'Alpha GmbH', ort: 'Lemgo', telefon: '05261 123456', status: 'offen', rang: 1 },
+    { id: 'b', firma: 'Beta KG', chef: 'Frau Meier', ort: 'Detmold', telefon: '+49 5231 99887', status: 'rueckruf', rang: 2 },
+  ];
+  assert.equal(rueckrufTreffer(f, '', HEUTE)[0].id, 'b');
+  assert.deepEqual(rueckrufTreffer(f, 'meier', HEUTE).map((x) => x.id), ['b']);
+  assert.deepEqual(rueckrufTreffer(f, 'lemgo', HEUTE).map((x) => x.id), ['a']);
+  assert.deepEqual(rueckrufTreffer(f, '05231 998', HEUTE).map((x) => x.id), ['b']);
+  assert.deepEqual(rueckrufTreffer(f, '+49 5261 12', HEUTE).map((x) => x.id), ['a']);
+  assert.deepEqual(rueckrufTreffer(null, 'x', HEUTE), []);
+});
