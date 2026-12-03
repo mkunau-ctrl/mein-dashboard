@@ -6,7 +6,7 @@ Guten Tag [Name],
 
 vielen Dank für Ihr Vertrauen. Ich freue mich auf die Zusammenarbeit.
 
-Hier ist die Vorschau der Website: [LINK]
+Hier ist die Vorschau der Website: https://portal-start.vercel.app/nodewerk/
 
 Kurz zur Orientierung:
 - Oben fliegen Sie beim Scrollen durch ein 3D-Netz aus Agenten und Datenflüssen, das zeigt, wie Automatisierung arbeitet.

@@ -1,5 +1,24 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero mit cosmoq-Stimmung verbunden
+
+**Was:** Der Hero übernimmt jetzt die Farbwelt der Vorlage COSMOQ: Polarlicht in Orange/Blau/Violett, schwarzer Planet mit leuchtendem Rand am unteren Rand, Sterne, Körnung, Hinweis-Pille oben, Glas-Button mit Leuchtrand. Darunter schiebt sich beim Scrollen ein Dashboard-Fenster („Beispielansicht · Demodaten“) ins Bild. Der 3D-Agenten-Netz-Tunnel liegt darüber (Canvas jetzt transparent) und läuft danach wie bisher durch die drei Stationen.
+
+**Warum:** Nutzer (am Handy): „Verbinde mal die beiden Heros, meiner ist zu leer.“
+
+**Entscheidungen:** Farbwelt nur per CSS (Verläufe, ein Planeten-Kreis mit Schatten), keine Bilder; Polarlicht blendet beim Scrollen aus (bis ca. 12 % Resthelligkeit), damit der Tunnel danach dunkel und ruhig bleibt. Hero-Text und Dashboard-Fenster scrollen 1:1 wie normale Seite, danach blendet alles aus (Zeit bis Station 1). Das Dashboard-Fenster ist eigene Zeichnung (HTML/CSS), klar als Beispielansicht mit Demodaten beschriftet; Zahlen sind keine echten Ergebnisse. Pille ohne Preis-/Frist-Versprechen. Nichts von cosmoq kopiert (kein Bild, kein Text).
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft (kein seitliches Scrollen, Konsole leer). Nicht auf echtem Gerät gemessen: Blur-Ebenen und transparenter Canvas können auf älteren iPads mehr kosten; falls es ruckelt, zuerst `.beams{filter:blur}` und `mix-blend-mode` der `.grain` entfernen.
+## 2026-12-03 – Veröffentlicht im Dashboard-Repo (Vercel)
+
+**Was:** Auf Wunsch des Nutzers (am Handy, „alles in mein Dashboard-Repo, direkt ein Vercel-Link“) liegt die fertig gebaute Seite jetzt in `mkunau-ctrl/mein-dashboard` unter `nodewerk/` (Quelltext unter `nodewerk-quelle/`), PR 48, in `main` gemergt. Live: https://portal-start.vercel.app/nodewerk/ (Vercel-Projekt `portal-start`, Auto-Deploy von `main`).
+
+**Entscheidungen:** Build mit `base: './'` (`vite.config.js`), damit die Seite im Unterordner läuft. Eigener frischer Klon statt der lokalen Dashboard-Ordner (dort liegen unfertige Änderungen). Das Dashboard-Repo ist **öffentlich**, also ist auch der Quelltext öffentlich (keine Geheimnisse darin). `X-Robots-Tag: noindex` kommt aus der `vercel.json` des Dashboards; die Seite bleibt zusätzlich `noindex` im HTML.
+
+**Stand danach:** Link live geprüft (200, 3D läuft, Konsole leer). Updates: in diesem Projekt ändern, `npm run build`, `dist/` nach `nodewerk/` im Dashboard-Repo kopieren (Quelltext nach `nodewerk-quelle/`), per PR nach `main`.
+
+**Offene Punkte:** Mail-Entwurf enthält jetzt den Link, Name des Kunden fehlt. Eintrag in der Webseiten-Liste des Dashboards (`js/module/webseiten/daten.js`) nicht gemacht.
+
 ## 2026-12-03 – Erste Version der Website mit 3D-Agenten-Netz
 
 **Was:** Einseitige Website gebaut (Vite, Three.js, Lenis). Hero-Bühne mit 3D-Netz aus ca. 540 Knoten, Verbindungen und wandernden Datenpunkten; die Kamera fliegt beim Scrollen durch den Tunnel, drei Stationen (Erfassen, Verbinden, Handeln) blenden Text ein, am Ende leuchtet ein Kern auf. Darunter: Laufband mit Werkzeugen, Vorteile als Bento-Karten, Leistungen mit Tabs, Einsatzbereiche, Ablauf in 3 Schritten, Datenschutz, FAQ, Kontakt-Kasten, Footer.
