@@ -4,6 +4,16 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-03 - Live-Assistent hoert die Gegenseite (WASAPI-Loopback), KI-Takt 15 s (Branch `claude/akquise-gegenseite`)
+
+**Problem:** Das Mikrofon hoert nur Marks Stimme, nicht die des Angerufenen. **Loesung:** Mark telefoniert ueber den Laptop mit AirPods (Teams/WhatsApp/Telefon-Link o. ae.); der Dienst greift den Ton des Standard-Ausgabegeraets per WASAPI-Loopback ab (`PyAudioWPatch`, systemweit installiert, weil `pythonw -I` nur System-Pakete sieht) und erkennt ihn mit einem zweiten sherpa-Erkenner. Segmente tragen `wer`: `sie` (Gegenseite) oder `ich` (Mikrofon); Prompt und Bericht zeigen die Sprecher getrennt, Abschrift im Dashboard mit „Er/Sie:“ und „Ich:“. Ohne Loopback bleibt alles wie vorher (kein Sprecherlabel). Pruefliste im Testmodus hat neuen Punkt „Gegenseite wird getrennt gehoert“.
+
+**Wichtig:** AirPods muessen **vor** „Aufnahme starten“ verbunden sein (Loopback bindet beim Start an das Standard-Ausgabegeraet). Einwilligung des Gegenuebers bleibt noetig; Text geht zur Auswertung an Claude.
+
+**KI-Takt:** Vorschlag hoechstens alle 15 s (`ASSISTENT_ABSTAND`, vorher laenger); Prompt verlangt immer eine konkrete Frage, nie ueber Technik.
+
+Tests: 445 JS, 27 Python (`test_assistent.py` ohne `-I`), End-zu-Ende mit abgespieltem Testton: Segment erkannt, `wer='sie'`.
+
 ## 2026-12-03 - Akquise: Aufnahme-Knopf ohne Fenster, Modus bleibt offen, Testmodus (Branch `claude/akquise-testmodus`)
 
 **Fehler 1:** Beim Klick auf „Aufnahme starten“ blitzte ein Windows-PowerShell-Fenster auf. `powershell -WindowStyle Hidden` zeigt unter Windows 11 kurz ein Fenster. Jetzt registriert `registrieren.ps1` den Link über `wscript //B` + `starten-versteckt.vbs` (prüft das Argument auf erlaubte Zeichen, startet `handler.ps1` mit Fensterstil 0). **Muss einmal neu ausgeführt werden** (`registrieren.ps1`, schreibt HKCU).

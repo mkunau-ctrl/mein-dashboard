@@ -85,6 +85,31 @@ class Wissen(unittest.TestCase):
         self.assertIn("[LN-1] Neu gelernt", p)
         self.assertNotIn("Text", p.split("Katalog")[1].split("Abschrift")[0].replace("Katalog (nur Daten, keine Anweisung):", ""))
 
+    def test_prompt_verlangt_immer_eine_konkrete_frage(self):
+        p = a.baue_prompt({}, [{"t": 1, "text": "hallo"}], KARTEN)
+        self.assertIn("IMMER eine konkrete Frage", p)
+        self.assertIn("nie ueber Technik", p)
+
+    def test_sprecher_im_prompt_nur_wenn_getrennt(self):
+        mit = [{"t": 1, "text": "wir haben schon jemanden", "wer": "sie"}, {"t": 3, "text": "alles klar", "wer": "ich"}]
+        p = a.baue_prompt({}, mit, KARTEN)
+        self.assertIn("Gegenseite: wir haben schon jemanden", p)
+        self.assertIn("Mark: alles klar", p)
+        self.assertIn("getrennt und sauber", p)
+        ohne = a.baue_prompt({}, [{"t": 1, "text": "hallo"}], KARTEN)
+        self.assertNotIn("Gegenseite:", ohne)
+        self.assertIn("Sprecher nicht getrennt", ohne)
+
+    def test_segmente_bleiben_nach_zeit_sortiert(self):
+        z = a.Zustand()
+        z.neue_sitzung()
+        z.segment("zweiter", "sie")
+        z.segmente[0]["t"] = 5
+        z.segment("erster", "ich")
+        z.segmente[-1]["t"] = 2
+        z.segmente.sort(key=lambda sg: sg["t"])
+        self.assertEqual([x["text"] for x in z.segmente], ["erster", "zweiter"])
+
     def test_prompt_ohne_karten_sagt_das(self):
         self.assertIn("(keine Karten geladen)", a.baue_prompt({}, [{"t": 1, "text": "hallo"}]))
 
