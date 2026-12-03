@@ -4,6 +4,17 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-03 - Akquise: Reiter Statistik (Branch `claude/akquise-statistik`)
+
+**Was:** Neuer Reiter „Statistik“ im Akquise-Bereich. Er rechnet aus `akquise_anrufe` und `akquise_firmen`: Anrufe gesamt, heute und letzte 7 Tage, Anteil erreicht und Anteil beim Chef, Termine (auch als Anteil der Chef-Gespräche), Unterlagen per Mail, Ø Gesprächsdauer, Verteilung der Ergebnisse, Anrufe nach Tageszeit (mit Quote erreicht), nach Branche, häufigste Einwände und Einstiegs-Varianten. Rechnung in `statistik-logik.js` (rein, getestet in `test/akquise-statistik.test.js`), Darstellung in `statistik.js`.
+
+**Warum:** Mark wollte sehen, was bei den Anrufen herauskommt. Die Daten kommen aus dem Ergebnis-Formular und dem Live-Assistenten (Bericht, Einwände, Dauer); es wird nichts aus Gesprächen zusätzlich gespeichert.
+
+**Entscheidungen:** Keine neue Tabelle, nur Auswertung der vorhandenen Anrufe. Zeiten in deutscher Zeit. Unter 20 Anrufen steht ein Hinweis, dass die Quoten nur Tendenzen sind.
+
+**Stand danach:** Alle 427 Tests grün, Darstellung ohne Browser geprüft (leer und gefüllt). Nicht gepusht, kein Test mit echtem Login.
+
+**Offene Punkte:** Push und Merge nach Freigabe, danach Sichtprüfung am Laptop.
 ## 2026-12-02 - Obsidian-KI-System (Kunden-Export, Telegram-Brücke, Freigaben)
 
 **Was:** Vault auf KI-Automationen umgestellt (Ordner `Kunden/`, `Gespräche/`, `KI-Automationen/`, `Inbox/`, Indexseiten mit „Wann laden“). `automatisierung/obsidian-kunden.mjs` exportiert Firmen und Anrufe einseitig aus Supabase (Block zwischen `dashboard:start/ende`, Marks Text bleibt). Tabelle `freigaben` (Migration `2026-12-02-freigaben.sql`). Telegram-Brücke `automatisierung/telegram-bruecke/` (Long Polling, nur Marks Chat, /status, /erinnere, /firma, Ja/Nein-Knöpfe, Meldungen). `aufgaben-registrieren.ps1` für Auto-Sync alle 15 Min und Autostart.
