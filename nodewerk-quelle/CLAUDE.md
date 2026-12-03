@@ -14,7 +14,7 @@ Einseitige Website für **Nodewerk** (Arbeitsname, Platzhalter): Einzelunternehm
 - `src/style.css` – alle Farben/Größen oben in `:root`; Bühnenhöhe `.stage{height:760vh}`
 - Hero: `.hero-top` (Polarlicht `.aurora`, Text, ein Button) + `.mock` (Dashboard-Fenster, Demodaten) scrollen 1:1 weg; die echte 3D-Erde ragt von Anfang an unten ins Bild und zoomt beim Scrollen heraus. Bühne `.stage{height:820vh}`
 - `#tags .tag`: Beschriftungs-Chips an Städten (`data-city` = Index in `STAEDTE`), in `netz.js` projiziert
-- `#leistungen` (`.dienst`): 3D-Karussell (Coverflow), Steuerung in `main.js` (Wischen, Pfeile, Punkte)
+- `#leistungen` (`.dienst`, sticky): scrollgesteuertes 3D-Prisma (6 Flächen) nach visiomedia-`wuerfel.js`, Steuerung in `main.js`
 - `#tags .tag`: Beschriftungs-Chips an Städten (`data-city` = Index in `STAEDTE`), in `netz.js` projiziert
 - `#leistungen` (`.dienst`, 620vh): Rahmen `#rahmen` dreht schräg, `#spur` wischt sechs Folien durch (Steuerung in `main.js`, reines CSS-3D)
 - Stationstexte: `.station` im HTML, Zeitfenster per `data-from`/`data-to` (Anteil des Scroll-Fortschritts); Erde ist von Anfang an da, Details werden mit `uClar` klarer

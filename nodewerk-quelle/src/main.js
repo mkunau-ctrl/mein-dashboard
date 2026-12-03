@@ -47,54 +47,67 @@ if ('IntersectionObserver' in window && !reduce) {
   reveals.forEach((r) => io.observe(r));
 } else reveals.forEach((r) => r.classList.add('in'));
 
-/* ---------- Dienstleistungen: 3D-Karussell mit Wischen, Pfeilen, Punkten ---------- */
+/* ---------- Dienstleistungen: Prisma dreht beim Scrollen (sticky), Pfeile und Punkte springen ---------- */
 {
-  const kar = document.getElementById('kar');
-  const karten = kar ? [...kar.querySelectorAll('.kk')] : [];
-  const n = karten.length;
-  if (n) {
+  const sec = document.getElementById('leistungen');
+  const ring = document.getElementById('karRing');
+  const faces = ring ? [...ring.querySelectorAll('.kk')] : [];
+  const N = faces.length;
+  if (N) {
     const daten = JSON.parse(document.getElementById('karDaten').textContent);
     const dots = [...document.querySelectorAll('#karDots i')];
     const titel = document.getElementById('karTitel'), text = document.getElementById('karText');
     const no = document.getElementById('karNo'), von = document.getElementById('karVon');
-    let akt = 0;
-    const setze = (i) => {
-      akt = ((i % n) + n) % n;
-      const schmal = kar.clientWidth < 700;
-      const dx = schmal ? 0.62 : 0.92;                      // Abstand der Nachbarn in Kartenbreiten
-      const w = karten[0].offsetWidth;
-      karten.forEach((k, j) => {
-        let d = j - akt; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
-        const a = Math.abs(d), sg = Math.sign(d);
-        const x = sg * (a ? (dx + (a - 1) * 0.42) * w : 0);
-        const ry = -sg * Math.min(a, 2) * (a ? 38 : 0);
-        const z = -a * 140, sc = a ? 0.9 : 1;
-        k.style.transform = `translate3d(${x.toFixed(0)}px,0,${z}px) rotateY(${ry}deg) scale(${sc})`;
-        k.style.opacity = a > 2 ? 0 : a === 2 ? 0.45 : 1;
-        k.style.filter = a ? 'brightness(.55)' : 'none';
-        k.style.zIndex = 10 - a;
-        k.style.pointerEvents = a > 2 ? 'none' : 'auto';
-        k.setAttribute('aria-hidden', a ? 'true' : 'false');
-      });
-      dots.forEach((d, j) => d.classList.toggle('on', j === akt));
-      const z2 = String(akt + 1).padStart(2, '0');
-      titel.textContent = daten[akt].t; text.textContent = daten[akt].p;
-      no.textContent = z2; von.textContent = `Leistung ${z2} von ${String(n).padStart(2, '0')}`;
+    const winkel = 360 / N;
+    faces.forEach((f, i) => f.style.setProperty('--a', `${i * winkel}deg`));
+    let ist = 0, soll = 0, aktiv = -1, sichtbar = false, laeuft = false;
+    const messen = () => {
+      const W = Math.round(Math.max(210, Math.min(innerWidth < 820 ? innerWidth * 0.52 : innerWidth * 0.2, 320)));
+      const r = (W / (2 * Math.tan(Math.PI / N))) * 1.3;
+      sec.style.setProperty('--w', W + 'px');
+      sec.style.setProperty('--r', r.toFixed(1) + 'px');
+      sec.style.setProperty('--persp', Math.round(W * 3.2 + r) + 'px');
+      if (!root.classList.contains('ruhig')) sec.style.height = innerHeight * (1 + (N - 1) * 0.6) + 'px';
     };
-    document.getElementById('karVor').addEventListener('click', () => setze(akt + 1));
-    document.getElementById('karZu').addEventListener('click', () => setze(akt - 1));
-    dots.forEach((d, j) => d.addEventListener('click', () => setze(j)));
-    karten.forEach((k, j) => k.addEventListener('click', () => { if (!moved && j !== akt) setze(j); }));
-    kar.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') setze(akt + 1); if (ev.key === 'ArrowLeft') setze(akt - 1); });
-    let sx = null, moved = false;
-    kar.addEventListener('pointerdown', (ev) => { sx = ev.clientX; moved = false; });
-    addEventListener('pointerup', (ev) => {
-      if (sx === null) return;
-      const dxm = ev.clientX - sx; sx = null;
-      if (Math.abs(dxm) > 40) { moved = true; setze(akt + (dxm < 0 ? 1 : -1)); setTimeout(() => (moved = false), 60); }
-    });
-    addEventListener('resize', () => setze(akt), { passive: true });
-    setze(0);
+    const setzeAktiv = (i) => {
+      if (i === aktiv) return;
+      aktiv = i;
+      const z2 = String(i + 1).padStart(2, '0');
+      titel.textContent = daten[i].t; text.textContent = daten[i].p;
+      no.textContent = z2; von.textContent = `Leistung ${z2} von ${String(N).padStart(2, '0')}`;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      faces.forEach((f, k) => f.classList.toggle('vorn', k === i));
+    };
+    const zeichne = () => {
+      ist += (soll - ist) * 0.12;
+      if (Math.abs(soll - ist) < 0.0008) ist = soll;
+      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(${(-ist * winkel).toFixed(3)}deg)`;
+      setzeAktiv(((Math.round(ist) % N) + N) % N);
+      if (ist !== soll && sichtbar) requestAnimationFrame(zeichne); else laeuft = false;
+    };
+    const antreiben = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); } };
+    const vomScroll = () => {
+      if (root.classList.contains('ruhig')) return;
+      const r = sec.getBoundingClientRect();
+      const weg = sec.offsetHeight - innerHeight;
+      soll = Math.min(N - 1, Math.max(0, (-r.top / weg) * (N - 1)));
+      antreiben();
+    };
+    const geheZu = (i) => {
+      i = Math.min(N - 1, Math.max(0, i));
+      const weg = sec.offsetHeight - innerHeight;
+      const oben = sec.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: oben + (i / (N - 1)) * weg + 2, behavior: 'smooth' });
+    };
+    document.getElementById('karZu').addEventListener('click', () => geheZu(Math.round(soll) - 1));
+    document.getElementById('karVor').addEventListener('click', () => geheZu(Math.round(soll) + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => geheZu(k)));
+    new IntersectionObserver(([en]) => { sichtbar = en.isIntersecting; if (sichtbar) antreiben(); }, { rootMargin: '10% 0px' }).observe(sec);
+    addEventListener('scroll', vomScroll, { passive: true });
+    addEventListener('resize', () => { messen(); vomScroll(); }, { passive: true });
+    messen(); setzeAktiv(0);
+    ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(0deg)';
+    vomScroll();
   }
 }
 
