@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile, writeFile } from 'node:fs/promises';
 import { config } from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
-import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, istErlaubt } from './logik.js';
+import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, formatAnrufMeldung, istErlaubt } from './logik.js';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 config({ path: process.env.ENV_DATEI || join(HIER, '..', '.env'), quiet: true });
@@ -94,7 +94,15 @@ async function schiebeVor() {
   const { data: ml } = await db.from('meldungen').select('*').eq('user_id', USER_ID).gt('erstellt_am', seit).order('erstellt_am').limit(10);
   for (const m of ml ?? []) await sende(`🔔 ${m.titel}${m.text ? '\n' + m.text : ''}`);
   const neu = ml?.length ? ml[ml.length - 1].erstellt_am : seit;
-  if (neu !== z.letzteMeldung) await writeFile(ZUSTAND, JSON.stringify({ letzteMeldung: neu }), 'utf8');
+  const seitAnruf = z.letzterAnruf ?? new Date().toISOString();
+  const { data: an } = await db.from('akquise_anrufe').select('*').eq('user_id', USER_ID).gt('erstellt_am', seitAnruf).order('erstellt_am').limit(10);
+  let neuAnruf = seitAnruf;
+  for (const a of an ?? []) {
+    const { data: fi } = await db.from('akquise_firmen').select('firma').eq('id', a.firma_id).maybeSingle();
+    await sende(formatAnrufMeldung(a, fi));
+    neuAnruf = a.erstellt_am;
+  }
+  if (neu !== z.letzteMeldung || neuAnruf !== z.letzterAnruf) await writeFile(ZUSTAND, JSON.stringify({ letzteMeldung: neu, letzterAnruf: neuAnruf }), 'utf8');
 }
 
 let offset = 0;
