@@ -118,6 +118,8 @@ const canvas = document.getElementById('netz');
 const heroCopy = document.getElementById('heroCopy');
 const hudBar = document.getElementById('hudBar');
 let heroH = 0;
+const aurora = document.querySelector('.aurora');
+const fly = [...document.querySelectorAll('[data-fly]')].map((el) => { const [dx, dy] = el.dataset.fly.split(',').map(Number); return { el, dx, dy }; });
 function misse() { heroH = heroCopy.offsetHeight; }
 const stations = [...document.querySelectorAll('.station')].map((el) => ({
   el, from: +el.dataset.from, to: +el.dataset.to, v: -1,
@@ -130,6 +132,8 @@ function ruhig() {
   root.classList.add('ruhig');
   stations.forEach((s) => { s.el.style.opacity = ''; s.el.style.transform = ''; });
   heroCopy.style.transform = ''; heroCopy.style.visibility = '';
+  fly.forEach((q) => { q.el.style.transform = ''; q.el.style.opacity = ''; });
+  aurora.style.opacity = '';
 }
 
 async function start3D() {
@@ -172,11 +176,20 @@ async function start3D() {
     const span = rect.height - innerHeight;
     const p = clamp(-rect.top / span, 0, 1);
 
-    // Hero (mit Polarlicht und Dashboard-Fenster) scrollt 1:1 wie eine normale Seite nach oben weg
+    // Hero: beim Scrollen schiessen alle Teile in verschiedene Richtungen aus dem Bild
     const sy = Math.max(0, -rect.top);
-    const weg = sy > heroH + 40;
-    heroCopy.style.transform = weg ? '' : `translate3d(0,${(-sy).toFixed(1)}px,0)`;
+    const f = clamp(sy / (innerHeight * 0.75), 0, 1);
+    const e = Math.pow(f, 1.7);
+    const weg = f >= 1;
     heroCopy.style.visibility = weg ? 'hidden' : '';
+    if (!weg) {
+      const o = (1 - clamp(f * 1.25, 0, 1)).toFixed(3);
+      for (const q of fly) {
+        q.el.style.transform = `translate3d(${(q.dx * e * innerWidth * 0.8).toFixed(1)}px,${(q.dy * e * innerHeight * 0.95).toFixed(1)}px,0) scale(${(1 + 0.12 * e).toFixed(3)})`;
+        q.el.style.opacity = o;
+      }
+      aurora.style.opacity = (1 - f).toFixed(3);
+    }
 
     // Stationstexte: weich ein- und ausblenden
     for (const s of stations) {
