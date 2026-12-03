@@ -46,7 +46,7 @@
 
     <div class="hero-copy" id="heroCopy">
       <div class="hero-top">
-        <div class="aurora" aria-hidden="true"><i class="beams"></i><i class="stars"></i><i class="grain"></i></div>
+        <div class="aurora" aria-hidden="true"><i class="beams"></i><i class="horizon"></i><i class="stars"></i><i class="grain"></i></div>
         <a class="pill" href="#kontakt"><span class="dot"></span> Jetzt Erstgespräch anfragen <span aria-hidden="true">→</span></a>
         <h1>Wir bauen <span class="nb">KI-Agenten</span>, die deine Arbeit <em>wirklich</em> übernehmen.</h1>
         <p class="lead">Maßgeschneiderte Agenten und Workflows, die E-Mails beantworten, Daten pflegen, Angebote vorbereiten und Systeme verbinden. Ohne Stangenware, ohne Fachchinesisch.</p>
@@ -55,46 +55,6 @@
         </div>
       </div>
 
-      <div class="mock-wrap">
-        <div class="mock" role="img" aria-label="Beispielansicht einer Agenten-Konsole mit Kennzahlen, Verlauf und Aktivitäten (Demodaten)">
-          <aside class="mock-side" aria-hidden="true">
-            <b class="mock-logo"><svg width="16" height="16" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 25V7l18 18V7"/></g></svg> Nodewerk</b>
-            <span class="on">Übersicht</span><span>Agenten</span><span>Verbindungen</span><span>Freigaben</span><span>Protokoll</span><span>Einstellungen</span>
-          </aside>
-          <div class="mock-main" aria-hidden="true">
-            <div class="mock-top"><span class="mock-title">✦ Postfach-Agent</span><span class="mock-search">Suchen …</span><em class="mock-badge">Beispielansicht · Demodaten</em></div>
-            <div class="mock-stats">
-              <div><small>Bearbeitet heute</small><b>128</b><i>+12 % zu gestern</i></div>
-              <div><small>Automatisch erledigt</small><b>118</b><i>92 % der Fälle</i></div>
-              <div><small>Zur Freigabe</small><b>4</b><i>warten auf dich</i></div>
-              <div><small>An Mensch übergeben</small><b>6</b><i>mit Zusammenfassung</i></div>
-            </div>
-            <div class="mock-grid">
-              <div class="mock-card">
-                <small>Verlauf der Woche</small>
-                <svg viewBox="0 0 300 110" preserveAspectRatio="none" class="mock-chart">
-                  <path class="l1" d="M0 80 C40 60 60 30 100 50 S170 95 210 55 S270 20 300 40"/>
-                  <path class="l2" d="M0 95 C50 85 70 60 110 70 S180 40 220 62 S270 70 300 50"/>
-                  <path class="l3" d="M0 100 C40 92 80 98 120 84 S190 80 230 88 S280 80 300 72"/>
-                </svg>
-              </div>
-              <div class="mock-card">
-                <small>Aktivität</small>
-                <ul class="mock-list">
-                  <li><u></u>Kundenanfrage beantwortet</li>
-                  <li><u></u>Rechnung erkannt und abgelegt</li>
-                  <li><u class="w"></u>Antwort wartet auf Freigabe</li>
-                  <li><u></u>Terminvorschlag gesendet</li>
-                </ul>
-              </div>
-              <div class="mock-card mock-bars-card">
-                <small>Aufgaben nach Art</small>
-                <div class="mock-bars"><i style="--h:46%"></i><i style="--h:78%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:40%"></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="station" data-from="0.12" data-to="0.34">
@@ -117,33 +77,35 @@
   </div>
 </section>
 
-<!-- ============ DIENSTLEISTUNGEN (3D-Karussell) ============ -->
+<!-- ============ DIENSTLEISTUNGEN (drehendes 3D-Prisma, scrollgesteuert wie bei visiomedia) ============ -->
 <section class="dienst" id="leistungen" aria-label="Dienstleistungen">
-  <header class="dienst-head">
-    <p class="eyebrow">Dienstleistungen</p>
-    <h2>Was wir für dich <em>bauen</em></h2>
-  </header>
-  <div class="kar" id="kar" tabindex="0" aria-roledescription="Karussell">
-    <ol class="kar-ring" id="karRing">
+  <div class="dienst-sticky">
+    <header class="dienst-head">
+      <p class="eyebrow">Dienstleistungen</p>
+      <h2>Von E-Mail <em>bis Telefon</em></h2>
+    </header>
+    <div class="kar" id="kar" aria-hidden="true">
+      <ol class="kar-ring" id="karRing">
         <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i>Antwort entworfen</i><i>Rechnung abgelegt</i><i>Wartet auf Freigabe</i></span><span class="kk-pill"><u></u>E-Mail</span></li>
         <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i>Anruf angenommen</i><i>Termin gebucht</i><i>Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon</span></li>
         <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i>Frage beantwortet</i><i>Quelle genannt</i><i>An Team übergeben</i></span><span class="kk-pill"><u></u>Chat</span></li>
         <li class="kk" data-i="3" style="--h:330"><span class="kk-art" aria-hidden="true"><b>04</b><i>Kontakt angelegt</i><i>Firma ergänzt</i><i>Wiedervorlage gesetzt</i></span><span class="kk-pill"><u></u>CRM</span></li>
         <li class="kk" data-i="4" style="--h:150"><span class="kk-art" aria-hidden="true"><b>05</b><i>Formular erkannt</i><i>Angebot erstellt</i><i>Mail versendet</i></span><span class="kk-pill"><u></u>Workflow</span></li>
         <li class="kk" data-i="5" style="--h:40"><span class="kk-art" aria-hidden="true"><b>06</b><i>Prozess-Check</i><i>Aufwand und Nutzen</i><i>Fahrplan</i></span><span class="kk-pill"><u></u>Beratung</span></li>
-    </ol>
+      </ol>
+    </div>
+    <div class="kar-info" aria-live="polite">
+      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Leistung 01 von 06</span></p>
+      <h3 id="karTitel"></h3>
+      <p id="karText"></p>
+      <div class="kar-nav">
+        <button type="button" id="karZu" aria-label="Zurück">←</button>
+        <span class="kar-dots" id="karDots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" id="karVor" aria-label="Weiter">→</button>
+      </div>
+    </div>
+    <script type="application/json" id="karDaten">[{"t":"E-Mail-Agenten","p":"Lesen dein Postfach, sortieren, beantworten Standardfälle und legen Antworten zur Freigabe vor."},{"t":"Telefonagenten","p":"Nehmen Anrufe an, beantworten Fragen, vereinbaren Termine und leiten Wichtiges weiter. Rund um die Uhr."},{"t":"Chat- & Messenger-Agenten","p":"Antworten auf Website, WhatsApp oder Team-Chat, aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."},{"t":"Kontakte & CRM","p":"Neue Anfragen werden erfasst, angereichert und im richtigen System abgelegt. Nachfassen läuft von selbst."},{"t":"Workflows & Dokumente","p":"Wenn in System A etwas passiert, geschieht in System B das Richtige: Angebote, Rechnungen, Berichte, Datenabgleich."},{"t":"Beratung","p":"Wir zeigen ehrlich, wo Automatisierung sich lohnt und wo nicht, und geben dir einen klaren Fahrplan."}]</script>
   </div>
-  <div class="kar-info" aria-live="polite">
-    <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Leistung 01 von 06</span></p>
-    <h3 id="karTitel"></h3>
-    <p id="karText"></p>
-  </div>
-  <div class="kar-nav">
-    <button type="button" id="karZu" aria-label="Zurück">←</button>
-    <span class="kar-dots" id="karDots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <button type="button" id="karVor" aria-label="Weiter">→</button>
-  </div>
-  <script type="application/json" id="karDaten">[{"t":"E-Mail-Agenten","p":"Lesen dein Postfach, sortieren, beantworten Standardfälle und legen Antworten zur Freigabe vor."},{"t":"Telefonagenten","p":"Nehmen Anrufe an, beantworten Fragen, vereinbaren Termine und leiten Wichtiges weiter. Rund um die Uhr."},{"t":"Chat- & Messenger-Agenten","p":"Antworten auf Website, WhatsApp oder Team-Chat, aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."},{"t":"Kontakte & CRM","p":"Neue Anfragen werden erfasst, angereichert und im richtigen System abgelegt. Nachfassen läuft von selbst."},{"t":"Workflows & Dokumente","p":"Wenn in System A etwas passiert, geschieht in System B das Richtige: Angebote, Rechnungen, Berichte, Datenabgleich."},{"t":"Beratung","p":"Wir zeigen ehrlich, wo Automatisierung sich lohnt und wo nicht, und geben dir einen klaren Fahrplan."}]</script>
 </section>
 
 <!-- ============ LOGO-LAUFBAND (Werkzeuge) ============ -->

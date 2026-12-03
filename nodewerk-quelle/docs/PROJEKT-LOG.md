@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero 1:1 wie COSMOQ-Bild, Dienstleistungen als scrollgesteuertes Prisma
+
+**Was:** (1) Hero nur noch wie das COSMOQ-Handybild: Pille, Überschrift, Text, Button, Polarlicht und leuchtendes Horizontband am unteren Rand (`.horizon`); Dashboard-Fenster entfernt. Der Erdrand sitzt in der 3D-Szene unter diesem Horizont und zoomt beim Scrollen aus dem Bild heraus. (2) Dienstleistungen: statt Karussell ein drehendes Prisma aus 6 Hochformat-Flächen wie das Stil-Prisma bei visiomedia (Commit c97e7a9, `src/wuerfel.js`): Abschnitt klebt (sticky), Scrollen dreht das Prisma, Pfeile/Punkte springen, darunter Zähler, Titel, Text.
+
+**Hinweis:** Der Vorschau-Link von visiomedia ist durch Vercel-Login geschützt; nachgebaut wurde nach dem Quelltext der Branch `variante-f-wuerfel`.
+
+**Offene Punkte:** Mail-Entwurf braucht Kundenname und Adresse; Platzhalter in Impressum/Datenschutz/Kontakt; echtes Gerät nicht gemessen.
+
 ## 2026-12-03 – Korrektur: Dienstleistungen als 3D-Karussell statt drehendem Rahmen
 
 **Was:** Nutzer schickte Screenshots der visiomedia-Stile-Ansicht: Hochformat-Karten im Kreis (Mitte groß, Nachbarn gekippt und dunkler), Zähler, Titel, Text, Pfeile und Punkte. Der scrollgesteuerte Rahmen wurde dadurch ersetzt: Karussell mit 6 Karten (E-Mail, Telefon, Chat, CRM, Workflow, Beratung), Wischen, Pfeile, Punkte, Tastatur. Reines CSS-3D, ohne Pin-Scroll.

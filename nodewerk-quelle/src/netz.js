@@ -403,7 +403,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     // Anfang: nur der obere Erdrand ragt unten ins Bild (wie ein Horizont).
     // Dann zoomt die Kamera heraus, die Erde rutscht in die Mitte und steht am Ende ganz im Bild.
     const portrait = camera.aspect < 0.8;
-    const d0 = portrait ? 26 : 22, d1 = portrait ? 58 : 62, y0 = portrait ? 15.5 : 12.5;
+    const d0 = portrait ? 26 : 22, d1 = portrait ? 58 : 62, y0 = portrait ? 20.5 : 16.5;
     const z = 1 - Math.pow(1 - pS, 1.7);                 // anfangs schneller, am Ende ruhig
     const dist = d0 + (d1 - d0) * z;
     camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist);
