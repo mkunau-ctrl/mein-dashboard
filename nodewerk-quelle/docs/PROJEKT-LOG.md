@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Nachbesserung: Horizontbogen, Dashboard auf Startseite, Ablauf-Animation
+
+**Was:** Hero hat einen echten Planetenbogen (CSS, .aurora::after) über der Grafik. Das Beispiel-Dashboard steht jetzt auch auf der Startseite unter den Laufbändern und hat sechs Reiter passend zu den sechs Leistungen (E-Mail, Telefon, Chat, CRM, Workflows, Beratung). Die Erklärkarte der Erde zeigt einen laufenden Mini-Ablauf Erfassen, Verstehen, Handeln. Laufband-Namen zoomen stärker (1,5). Erde: dpr-Grenze 1,25, 1300 Knoten (Handy 600) für mehr Tempo.
+
+**Gemessen:** Im Vorschaufenster (Software-Rendering) 30 fps bei Erde, längster Frame 50 ms. Echte Geräte nicht gemessen. Handy (375 px) angesehen: kein seitliches Scrollen.
+
+**Offen:** iPad und echtes Handy prüfen; Impressum, Datenschutzerklärung, Kontaktadresse, Serverstandorte, Lizenz der Hero-Grafik.
+
 ## 2026-12-03 – Mehrseitig, Erde interaktiv, drei Laufbänder, Dashboard
 
 **Was:** Die Seite besteht jetzt aus sechs HTML-Seiten (Start, Leistungen, Ablauf, Sicherheit, FAQ, Kontakt). Kopf, Navigation, Fußzeile und Kontaktkasten liegen in partials/ und werden per kleinem Vite-Plugin (vite.config.js) eingesetzt. Start: Hero mit Horizont, Erde (mehr Knoten und Linien, 24 Städte, 13 anfassbare Chips mit Erklärkarte, Maus dreht und zoomt), Prisma, drei Laufbänder (src/baender.js), "Klüger als eine Vorlage" mit einem gemeinsamen Bild über vier Kästen. Leistungen: interaktives Beispiel-Dashboard (src/alltag.js, Demodaten). Ablauf: kostenloses Erst- und Zweitgespräch, danach Umsetzung. Sicherheit: DSGVO, Server in Europa. Kontaktkasten in den Hero-Farben.

@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cg stroke='%239BA9C4' stroke-width='2' fill='none'%3E%3Cpath d='M8 22V10l16 12V10'/%3E%3C/g%3E%3C/svg%3E">
 
-  <script type="module" crossorigin src="./assets/main-CUvHwwz5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-Hk_qgyoy.css">
+  <script type="module" crossorigin src="./assets/main-Cdz3fCUG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BqkqHa_Q.css">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
       <span class="tag" data-city="23" data-t="Formular-Agent" data-p="Nimmt Eingaben auf und stößt sofort die passenden Abläufe an."><i></i>Formulare</span>
       <span class="tag" data-city="18" data-t="Berichts-Agent" data-p="Fasst Zahlen zusammen und verschickt Wochenberichte automatisch."><i></i>Berichte</span>
     </div>
-    <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p></aside>
+    <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p><div class="fokus-ablauf" aria-hidden="true"><span>Erfassen</span><i></i><span>Verstehen</span><i></i><span>Handeln</span></div></aside>
 
     <div class="hero-copy" id="heroCopy">
       <div class="hero-top">
@@ -171,6 +171,29 @@
   </div>
   <div class="band-info" id="bandInfo" role="status" aria-live="polite"><b></b><span></span></div>
   <p class="fine baender-fein">Welche Systeme sich anbinden lassen, hängt von den Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
+</section>
+
+<section class="sec dash-sec" id="einsatz">
+  <header class="sec-head reveal">
+    <p class="eyebrow">Im Alltag</p>
+    <h2>Wo Agenten im Alltag helfen</h2>
+    <p>Such dir eine Leistung aus und sieh, wie der Agent arbeitet. Fahr mit der Maus über das Fenster, dann erklären wir jeden Teil.</p>
+  </header>
+  <div class="dash" id="dash">
+    <div class="dash-tabs" role="tablist" aria-label="Einsatzbereich wählen" id="dashTabs"></div>
+    <div class="dash-fenster" id="dashFenster">
+      <div class="dash-leiste"><i></i><i></i><i></i><span id="dashTitel"></span><em>Beispielansicht · Demodaten</em></div>
+      <div class="dash-body">
+        <div class="dash-kacheln" id="dashKacheln"></div>
+        <div class="dash-unten">
+          <div class="dash-feld dash-feed" data-info="feed" tabindex="0"><small>Aktivität live</small><ul id="dashFeed"></ul></div>
+          <div class="dash-feld dash-chart" data-info="chart" tabindex="0"><small id="dashChartTitel"></small><div class="dash-bars" id="dashBars"></div></div>
+          <div class="dash-feld dash-status" data-info="status" tabindex="0"><small>Status</small><div id="dashStatus"></div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="dash-info" id="dashInfo" aria-live="polite"><b></b><p></p></aside>
+  </div>
 </section>
 
 <section class="sec" id="vorteile">
