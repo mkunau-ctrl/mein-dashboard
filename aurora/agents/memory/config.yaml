@@ -1,0 +1,13 @@
+# Konfiguration von Memory / Knowledge (Etappe E8).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID.
+version: 1
+agent: memory
+beschreibung: "Projektentscheidungen und Wissen dokumentieren"
+task_class: memory
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 30000
+  max_calls_per_run: 1

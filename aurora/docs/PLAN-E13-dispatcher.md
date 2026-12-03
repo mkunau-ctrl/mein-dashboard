@@ -1,0 +1,24 @@
+# E13 – Aufgaben-Dispatcher und echte Verdrahtung (Plan des Chefs)
+
+Ziel: Der Dienst `aurora-worker` führt Aufgaben **wirklich** mit den 9 Agenten aus (bisher nur Aufräumzyklen). Aufgaben kommen aus Postgres, der passende Agent wird über `task.assignee` gewählt, das Modell über den Router (Aufgabenklasse), das Ergebnis wird gespeichert und im Dashboard sichtbar. **Kostensicherheit zuerst:** Agentenausführung ist standardmäßig AUS.
+
+Globale Grenzen wie `docs/PLAN-GESAMT.md` (Branch `worker/aurora-e13-dispatcher`, kein Push/Merge, `.env` tabu, kein Docker/WSL, kein Netzwerk, keine echten Modellaufrufe in Tests – nur Fake-Transport, db-Tests nicht ausführen, `pytest -o addopts=''`). Bestehende Tests nicht abschwächen. Keine neuen Pakete.
+
+## Regeln
+
+1. **Schalter:** Umgebungsvariable `AURORA_AGENTS_ENABLED` (nur `1`/`true` aktiviert). Ohne den Schalter startet der Worker-Dienst wie bisher nur die Aufräumzyklen und ruft **nie** ein Modell auf. Zusätzlich `AURORA_AGENTS_MAX_PARALLEL` (Standard 1).
+2. **Zuordnung:** `task.assignee` (Agentenname, auch `agent:<name>` tolerieren) wählt den Agenten. Unbekannter oder leerer Assignee ⇒ Aufgabe schlägt kontrolliert fehl (`success=False`, klare Meldung), **kein** Standard-Agent im Hintergrund. Der Monitor-Agent ruft nie ein Modell auf.
+3. **Nur die Schleife claimt:** Die Aufgaben-Reservierung läuft über `TaskManager.claim_next` wie in `core/main.py`; keine Doppelausführung.
+4. **Router echt:** Im Dienst wird der echte `ModelRouter` mit den Providern aus `config/models.yaml`, Katalog, `Pricing`, `BudgetManager` (Postgres) und `Settings` (Schlüssel nur als `SecretStr`) gebaut. Fehlt der Schlüssel, startet der Agentenmodus nicht und meldet das klar im Log (ohne Schlüsselwerte). Provider-Fabrik aus `scripts/modell_probe.py` (`build_provider`) in ein Modul unter `gateway/` verschieben bzw. teilen, nicht doppeln; Probe-Tests bleiben grün.
+5. **Ergebnis sichtbar:** Der Antworttext des Agenten (gekürzt auf höchstens 20 000 Zeichen, durch `core.logging.redact` gefiltert) wird dauerhaft gespeichert (Ereignis in `task_events` oder Feld; keine neue Tabelle ohne Not, sonst Migration `006_*.sql`, nur Datei) und in `GET /api/tasks/{id}` sowie auf der Aufgaben-Detailseite des Dashboards angezeigt (Jinja-Autoescape, kein `|safe`). Kosten, Modell und Tokens der Aufgabe ebenfalls anzeigen (aus `model_calls`).
+6. **API/Dashboard:** `POST /api/tasks` und das Anlegen-Formular nehmen `assignee` entgegen (Auswahl der 9 Agentennamen, geprüft gegen die Agentenverzeichnisse; unbekannt ⇒ 422/Formularfehler) und optional `task_class` (nur Klassen aus der Konfiguration). CSRF bleibt Pflicht.
+7. **Grenzen je Aufgabe:** Die Agentenkonfigurationen (`limits`) gelten weiter; zusätzlich harte Obergrenze je Aufgabe über Einstellung `AURORA_TASK_MAX_COST_EUR` (Standard `0.50`): überschreitet die reservierte Schätzung die Grenze, wird nicht aufgerufen (Aufgabe `BLOCKED`, Grund `COST_LIMIT`).
+8. **Keine Endlosschleifen:** Agenten erzeugen in E13 keine Folgeaufgaben automatisch.
+
+## Tasks
+
+- [x] **T1 Dispatcher:** `core/dispatcher.py`: `AgentDispatcher` implementiert `AgentRunner` (`core/main.py`), wählt den Agenten nach Regel 2, wandelt `AgentResult` per `to_outcome()`. Tests: bekannter Agent läuft, unbekannter/leerer Assignee schlägt kontrolliert fehl, `agent:`-Präfix, Monitor ruft nichts auf, Ausnahme im Agenten wird zu fehlgeschlagenem Ergebnis (Schleife stirbt nicht). Commit `AURORA E13: Dispatcher`.
+- [x] **T2 Laufzeit-Verdrahtung:** `core/runtime.py` (`build_agent_runtime(settings, env, *, transport=None)` → Router, Agenten, Dispatcher; alle Abhängigkeiten injizierbar, Tests mit In-Memory-Stores und Fake-Transport; Schlüssel fehlt ⇒ klare Ausnahme). Agenten über `agents/<name>/` laden (`BaseAgent.from_directory` bzw. die vorhandenen `agent.py`-Klassen). Provider-Fabrik teilen (Regel 4). Commit `AURORA E13: Laufzeit-Verdrahtung`.
+- [x] **T3 Worker-Dienst:** `scripts/worker_runtime.py`: Agentenmodus nach Regel 1 zusätzlich zu den Aufräumzyklen (WorkerLoop in eigenem Thread, sauberes Beenden auf Signal, Heartbeat bleibt). Tests mit Fakes: Schalter aus ⇒ kein Modellaufruf; Schalter an ⇒ Aufgabe wird bearbeitet; Fehler im Agenten stoppt den Dienst nicht. Commit `AURORA E13: Worker-Dienst mit Agentenmodus`.
+- [x] **T4 Ergebnis speichern und anzeigen:** Regeln 5–7 (Speicherung, API, Dashboard, Kostenobergrenze). Tests inkl. XSS im Antworttext (Skript-Tag erscheint escaped), Redaction eines Schlüsselmusters im Ergebnis, `assignee`-Validierung, CSRF. Commit `AURORA E13: Ergebnis, Zuordnung, Kostenobergrenze`.
+- [x] **T5 Doku:** `docs/PROJEKT-LOG.md` (neuester Eintrag oben), `docs/BETRIEB.md` (Schalter, Variablen, Kostenschutz), `.env.example` NICHT anfassen (Chef). Abschlussbericht mit echten Zahlen (`pytest -o addopts=''`, `ruff check .`).

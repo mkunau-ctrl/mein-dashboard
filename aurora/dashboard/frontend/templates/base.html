@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Übersicht{% endblock %} – AURORA</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="marke" href="/">AURORA</a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="/">Übersicht</a>
+      <a href="/agents">Agenten</a>
+      <a href="/tasks">Aufgaben</a>
+      <a href="/projects">Projekte</a>
+      <a href="/models">Modelle</a>
+      <a href="/costs">Kosten</a>
+      <a href="/knowledge">Wissen</a>
+      <a href="/approvals">Freigaben</a>
+      <a href="/logs">Logs</a>
+      <a href="/settings">Einstellungen</a>
+    </nav>
+    <form method="post" action="/logout" class="abmelden">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="leise">Abmelden</button>
+    </form>
+  </header>
+
+  <main class="inhalt">
+    {% if fehler %}<p class="hinweis" role="alert">{{ fehler }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="fuss">
+    AURORA – lokal betrieben, nur über Loopback erreichbar.
+  </footer>
+</body>
+</html>

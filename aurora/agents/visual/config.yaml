@@ -1,0 +1,15 @@
+# Konfiguration von Visual QA (Etappe E8).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID. Ob das Profil ein
+# verifiziertes Bildmodell enthält, entscheidet der Katalog zur Laufzeit.
+version: 1
+agent: visual
+beschreibung: "Screenshots, Webseiten und responsive Darstellungen prüfen"
+task_class: bildanalyse
+capabilities:
+  - vision
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 20000
+  max_calls_per_run: 1

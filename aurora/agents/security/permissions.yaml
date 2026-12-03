@@ -1,0 +1,19 @@
+# Rechte von Security. Der Core setzt sie durch, nicht der Prompt.
+#
+# Schreiben ist verboten. Irreversible Aktionen sind nur mit genehmigter
+# Freigabe möglich; das Gutachten des Agenten zählt dabei nicht.
+version: 1
+agents:
+  security:
+    tools:
+      - read_file
+      - scan_secrets
+      - read_audit
+    path_roots:
+      - logs
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: true
+      spend: true

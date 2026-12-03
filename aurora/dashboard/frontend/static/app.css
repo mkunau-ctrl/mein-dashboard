@@ -1,0 +1,421 @@
+:root {
+  color-scheme: light;
+  --grund: #F2F2F7;
+  --karte: #FFFFFF;
+  --linie: #D9D9DE;
+  --text: #1C1C1E;
+  --leise: #6B6B70;
+  --akzent: #1F6F5C;
+  --akzent-hell: #E6F0ED;
+  --warnung: #B3261E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--grund);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--akzent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 10px 24px;
+  background: var(--karte);
+  border-bottom: 1px solid var(--linie);
+}
+
+.marke {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--akzent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  flex: 1 1 auto;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.nav a:hover {
+  background: var(--grund);
+  text-decoration: none;
+}
+
+.nav a.aktiv {
+  background: var(--akzent-hell);
+  color: var(--akzent);
+  font-weight: 600;
+}
+
+.abmelden {
+  margin: 0;
+}
+
+.inhalt {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.karte {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.raster > .karte {
+  margin-bottom: 0;
+}
+
+.raster + .karte,
+.raster + .raster {
+  margin-top: 20px;
+}
+
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kennzahl {
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kennzahl-wert {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.kennzahl-label {
+  color: var(--leise);
+  font-size: 13px;
+}
+
+.kennzahl.warnung .kennzahl-wert {
+  color: var(--warnung);
+}
+
+.gross {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.leise-text {
+  color: var(--leise);
+  font-size: 14px;
+}
+
+.hinweis {
+  background: #FCECEA;
+  border: 1px solid #F3C7C2;
+  border-radius: 10px;
+  color: var(--warnung);
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+
+.warnung {
+  color: var(--warnung);
+}
+
+.ok {
+  color: var(--akzent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--linie);
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  color: var(--leise);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.schmal th {
+  width: 42%;
+  color: var(--leise);
+  font-weight: 500;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  margin: 4px 0 14px;
+  accent-color: var(--akzent);
+}
+
+button,
+.knopf,
+input,
+textarea,
+select {
+  min-height: 52px;
+  font: inherit;
+}
+
+button,
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--linie);
+  background: var(--karte);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover,
+.knopf:hover {
+  text-decoration: none;
+  border-color: var(--akzent);
+}
+
+button.primar {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+button.gefahr {
+  background: var(--karte);
+  border-color: var(--warnung);
+  color: var(--warnung);
+  font-weight: 600;
+}
+
+button.leise {
+  color: var(--leise);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  background: var(--karte);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+label {
+  font-size: 14px;
+  color: var(--leise);
+}
+
+.stapel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.raster-formular {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.raster-formular .breit {
+  grid-column: 1 / -1;
+}
+
+.entscheidung {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linie);
+}
+
+.knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.filter .knopf {
+  min-height: 52px;
+  font-size: 14px;
+}
+
+.filter .knopf.aktiv {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: #FFFFFF;
+}
+
+.textblock {
+  margin: 0;
+  padding: 12px 14px;
+  background: #F7F7FA;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.textblock + h2 {
+  margin-top: 18px;
+}
+
+.log {
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.fuss {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  color: var(--leise);
+  font-size: 13px;
+}
+
+.loginseite {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12vh 20px 20px;
+}
+
+.login-karte {
+  width: 100%;
+  max-width: 400px;
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.login-karte h1 {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .raster-formular,
+  .entscheidung {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

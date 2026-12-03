@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Agenten{% endblock %}
+{% block content %}
+  <h1>Agenten</h1>
+  <section class="karte">
+    {% if agenten %}
+      <table>
+        <thead><tr><th>Name</th><th>Beschreibung</th><th>Aufgabenklasse</th><th>Komplex</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for agent in agenten %}
+          <tr>
+            <td>{{ agent.name }}</td>
+            <td>{{ agent.description }}</td>
+            <td>{{ agent.task_class or "–" }}</td>
+            <td>{{ "ja" if agent.complex_task else "nein" }}</td>
+            <td>{{ agent.status }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Keine Agentenkonfiguration gefunden.</p>
+    {% endif %}
+  </section>
+{% endblock %}

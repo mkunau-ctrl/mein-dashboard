@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Freigaben{% endblock %}
+{% block content %}
+  <h1>Freigaben</h1>
+  {% for freigabe in freigaben %}
+    <section class="karte">
+      <h2>
+        <span class="status">{{ freigabe.status }}</span>
+        {{ freigabe.action_class }}
+        <span class="mono leise-text">{{ freigabe.id|kurz(18) }}</span>
+      </h2>
+      <table class="schmal">
+        <tbody>
+          <tr><th>Angefragt von</th><td>{{ freigabe.requested_by }}</td></tr>
+          <tr><th>Aufgabe</th><td>{% if freigabe.task_id %}<a href="/tasks/{{ freigabe.task_id }}">{{ freigabe.task_id }}</a>{% else %}–{% endif %}</td></tr>
+          <tr><th>Angefragt am</th><td>{{ freigabe.created_at|zeit }}</td></tr>
+          <tr><th>Läuft ab</th><td>{{ freigabe.expires_at|zeit or "–" }}</td></tr>
+          {% if freigabe.decided_by %}
+            <tr><th>Entschieden von</th><td>{{ freigabe.decided_by }}</td></tr>
+            <tr><th>Entschieden am</th><td>{{ freigabe.decided_at|zeit }}</td></tr>
+            <tr><th>Begründung</th><td>{{ freigabe.decision_reason|redigiere or "–" }}</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+      {% if freigabe.status == "PENDING" %}
+        <form method="post" action="/approvals/{{ freigabe.id }}/decision" class="entscheidung">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="reason-{{ freigabe.id }}">Begründung (optional)</label>
+          <input id="reason-{{ freigabe.id }}" name="reason" type="text" maxlength="2000">
+          <div class="knopfreihe">
+            <button type="submit" name="approve" value="true" class="primar">Genehmigen</button>
+            <button type="submit" name="approve" value="false" class="gefahr">Ablehnen</button>
+          </div>
+        </form>
+      {% endif %}
+    </section>
+  {% else %}
+    <section class="karte"><p class="leise-text">Keine Freigabeanfragen.</p></section>
+  {% endfor %}
+{% endblock %}

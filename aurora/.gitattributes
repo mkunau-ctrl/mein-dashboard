@@ -1,0 +1,5 @@
+# Shell-Skripte und Dockerfiles müssen LF haben (laufen in Linux)
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.sql text eol=lf

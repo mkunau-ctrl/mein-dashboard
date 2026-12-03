@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Kosten{% endblock %}
+{% block content %}
+  <h1>Kosten</h1>
+
+  <section class="karte">
+    <h2>Monatsbudget {{ budget.month.strftime("%m/%Y") }}</h2>
+    <p class="gross">{{ budget.spent_cents|eur }} von {{ budget.limit_cents|eur }}</p>
+    <progress max="{{ budget.limit_cents }}" value="{{ budget.spent_cents + budget.reserved_cents }}"></progress>
+    <table class="schmal">
+      <tbody>
+        <tr><th>Stufe</th><td class="{{ budget_klasse }}">{{ budget.level }}</td></tr>
+        <tr><th>Verbraucht</th><td>{{ budget.spent_cents|eur }}</td></tr>
+        <tr><th>Reserviert</th><td>{{ budget.reserved_cents|eur }}</td></tr>
+        <tr><th>Verfügbar</th><td>{{ budget.available_cents|eur }}</td></tr>
+        <tr><th>Sicherheitsreserve</th><td>{{ budget.safety_reserve_cents|eur }}</td></tr>
+        <tr><th>Kill-Switch</th><td>{{ "aktiv" if budget.kill_switch else "nicht aktiv" }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="karte">
+    <h2>Modellaufrufe</h2>
+    <p class="leise-text">Summe der aufgeführten Aufrufe: {{ kosten_gesamt|eur }}</p>
+    {% if aufrufe %}
+      <table>
+        <thead><tr><th>Zeit</th><th>Anbieter</th><th>Modell</th><th>Aufgabe</th><th>Klasse</th><th>Token (in/out/cache)</th><th>Dauer</th><th>Kosten</th><th>Fallback</th></tr></thead>
+        <tbody>
+        {% for aufruf in aufrufe %}
+          <tr>
+            <td>{{ aufruf.created_at|zeit }}</td>
+            <td>{{ aufruf.provider }}</td>
+            <td class="mono">{{ aufruf.model_id or "–" }}</td>
+            <td>{% if aufruf.task_id %}<a href="/tasks/{{ aufruf.task_id }}">{{ aufruf.task_id|kurz(12) }}</a>{% else %}–{% endif %}</td>
+            <td>{{ aufruf.task_class or "–" }}</td>
+            <td>{{ aufruf.tokens_in }} / {{ aufruf.tokens_out }} / {{ aufruf.tokens_cache }}</td>
+            <td>{{ aufruf.duration_ms if aufruf.duration_ms is not none else "–" }} ms</td>
+            <td>{{ aufruf.cost_cents|eur }}</td>
+            <td>{{ aufruf.fallback_reason|redigiere or "–" }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Noch keine Modellaufrufe erfasst.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,46 @@
+# Preiskonfiguration für Modellaufrufe. Echte Werte, Stand 2026-11-20.
+# Einheiten: USD je 1 Mio. Token. Quelle: OpenRouter /api/v1/models (öffentlich abgefragt am 2026-11-20); Kurs Frankfurter/EZB 0,90992
+# Beträge werden intern in Cent (int) gerechnet, nie als float.
+
+stand: '2026-11-20'
+geprueft_am: '2026-11-20'
+quelle: OpenRouter /api/v1/models (öffentlich abgefragt am 2026-11-20); Kurs Frankfurter/EZB
+  0,90992
+waehrung: USD
+usd_eur: '0.9099'
+modelle:
+  deepseek/deepseek-v4-flash:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.0900'
+    ausgabe_usd_pro_1m: '0.1800'
+    cache_lesen_usd_pro_1m: '0.0180'
+  google/gemma-4-26b-a4b-it:free:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.0000'
+    ausgabe_usd_pro_1m: '0.0000'
+    cache_lesen_usd_pro_1m: '0.0000'
+  google/gemma-4-31b-it:free:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.0000'
+    ausgabe_usd_pro_1m: '0.0000'
+    cache_lesen_usd_pro_1m: '0.0000'
+  nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.0000'
+    ausgabe_usd_pro_1m: '0.0000'
+    cache_lesen_usd_pro_1m: '0.0000'
+  inclusionai/ling-3.2-flash:free:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.0000'
+    ausgabe_usd_pro_1m: '0.0000'
+    cache_lesen_usd_pro_1m: '0.0000'
+  deepseek/deepseek-v4.1-flash:
+    platzhalter: false
+    eingabe_usd_pro_1m: '0.3000'
+    ausgabe_usd_pro_1m: '1.2000'
+    cache_lesen_usd_pro_1m: '0.0060'
+unbekanntes_modell:
+  aktion: puffer
+  eingabe_usd_pro_1m: '15.0000'
+  ausgabe_usd_pro_1m: '60.0000'
+  cache_lesen_usd_pro_1m: '15.0000'

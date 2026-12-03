@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Wissen{% endblock %}
+{% block content %}
+  <h1>Wissen</h1>
+  {% for eintrag in eintraege %}
+    <section class="karte">
+      <h2>{{ eintrag.title }}</h2>
+      <p class="leise-text">
+        {% if eintrag.source %}Quelle: {{ eintrag.source }} · {% endif %}
+        {{ eintrag.created_at|zeit }}
+        {% if eintrag.tags %} · Schlagworte: {{ eintrag.tags|join(", ") }}{% endif %}
+      </p>
+      <pre class="textblock">{{ eintrag.content|redigiere }}</pre>
+    </section>
+  {% else %}
+    <section class="karte"><p class="leise-text">Noch keine Wissenseinträge.</p></section>
+  {% endfor %}
+{% endblock %}
