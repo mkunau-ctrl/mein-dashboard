@@ -1,33 +1,41 @@
-// Agenten-Netz-Tunnel: Knoten, Verbindungen und wandernde Datenpunkte.
-// Eine Szene, drei Geometrien, ein Zeichenaufruf je Teil. Keine Videos, keine großen Texturen.
+// Wachsendes Agenten-Netz mit Rückwärtsflug: Knoten und Linien werden beim Scrollen gezeichnet,
+// die Kamera zieht dauernd zurück, am Ende steht die Erde mit all den Linien.
+// Alles liegt in einer Gruppe `welt`; Shader rechnen Wachstum und Wandern, JS rechnet nur die Kamera.
 import * as THREE from 'three';
+import { LAND_W, LAND_H, LAND_B64 } from './land.js';
 
-const ACCENT = new THREE.Color('#9BA9C4');
-const BRIGHT = new THREE.Color('#EAF0FF');
-const TUNNEL = 112;          // Länge des Tunnels in Einheiten
-const CORE_Z = -TUNNEL - 12; // Position des Kerns am Ende
+const R = 10;                       // Erdradius in Einheiten
+const SCHALE_IN = 15, SCHALE_AUS = 74; // Netz liegt in einer Kugelschale um die Erde
+const ORANGE = new THREE.Color('#ff9d57');
+const BLAU = new THREE.Color('#5b86ff');
+const STAHL = new THREE.Color('#9BA9C4');
+const HELL = new THREE.Color('#EAF0FF');
+const sm = THREE.MathUtils.smoothstep;
 
-// Zufall mit festem Startwert: Tunnel sieht bei jedem Besuch gleich aus
+// Zufall mit festem Startwert: Netz sieht bei jedem Besuch gleich aus
 function rng(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
-
-// Kamerapfad: (Scroll-Fortschritt, z). Dazwischen linear, danach gedämpft.
-const PFAD = [
-  [0.00, 5], [0.18, -12], [0.42, -22], [0.52, -50],
-  [0.69, -58], [0.78, -86], [0.97, -100], [1.00, -104],
-];
-function pfadZ(p) {
-  for (let i = 1; i < PFAD.length; i++) {
-    if (p <= PFAD[i][0]) {
-      const [p0, z0] = PFAD[i - 1], [p1, z1] = PFAD[i];
-      const u = (p - p0) / (p1 - p0);
-      return z0 + (z1 - z0) * u;
-    }
-  }
-  return PFAD[PFAD.length - 1][1];
+function zufallsRichtung(rand) {
+  const z = rand() * 2 - 1, a = rand() * Math.PI * 2, r = Math.sqrt(1 - z * z);
+  return new THREE.Vector3(r * Math.cos(a), z, r * Math.sin(a));
 }
+function ballPunkt(lat, lon, radius) { // lon 0 zeigt zur Kamera (+z), Ost = rechts
+  const la = (lat * Math.PI) / 180, lo = (lon * Math.PI) / 180;
+  return new THREE.Vector3(radius * Math.cos(la) * Math.sin(lo), radius * Math.sin(la), radius * Math.cos(la) * Math.cos(lo));
+}
+function farbeNachRadius(r) { // innen warm (Erde), außen kühl
+  const t = THREE.MathUtils.clamp((r - SCHALE_IN) / (SCHALE_AUS - SCHALE_IN), 0, 1);
+  return new THREE.Color().copy(ORANGE).lerp(BLAU, Math.min(1, t * 1.9)).lerp(STAHL, 0.3);
+}
+
+// Städte für die Bögen auf der Erde (öffentliche Koordinaten, gerundet)
+const STAEDTE = [
+  [51.0, 10.0, 1], [40.7, -74.0], [37.8, -122.4], [19.4, -99.1], [-23.5, -46.6], [51.5, -0.1],
+  [6.5, 3.4], [-33.9, 18.4], [25.2, 55.3], [19.0, 72.8], [1.35, 103.8], [35.7, 139.7], [-33.9, 151.2], [55.7, 37.6],
+];
+const BOEGEN = [[0, 1], [0, 8], [0, 11], [0, 6], [1, 2], [1, 4], [2, 11], [3, 4], [5, 9], [8, 10], [10, 12], [6, 7], [0, 13], [13, 11], [9, 10], [1, 5]];
 
 export function erzeugeNetz(canvas, { touch }) {
   const renderer = new THREE.WebGLRenderer({
@@ -38,169 +46,312 @@ export function erzeugeNetz(canvas, { touch }) {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 220);
-  camera.position.set(0, 0, 5);
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 320);
+  const welt = new THREE.Group();
+  welt.rotation.order = 'YXZ';
+  scene.add(welt);
 
   const rand = rng(20261203);
-  const N = touch ? 260 : 540;
+  const U = { uProg: { value: 0 }, uTime: { value: 0 }, uScale: { value: 600 } }; // geteilt von allen Shadern
+  const additiv = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
 
-  // ---- Knoten ----
-  const pos = new Float32Array(N * 3);
-  const size = new Float32Array(N);
-  const phase = new Float32Array(N);
-  const pts = [];
+  /* ---------- Knoten der Schale ---------- */
+  const N = touch ? 420 : 780;
+  const knoten = [];
   for (let i = 0; i < N; i++) {
-    const z = -rand() * TUNNEL + 4;
-    const r = 1.9 + Math.pow(rand(), 0.8) * 8.5;
-    const a = rand() * Math.PI * 2 + z * 0.045; // leichte Spirale
-    const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.78;
-    pos.set([x, y, z], i * 3);
-    size[i] = 0.5 + rand() * 1.4 + (rand() > 0.93 ? 1.6 : 0); // einzelne große Knoten
-    phase[i] = rand() * 6.283;
-    pts.push(new THREE.Vector3(x, y, z));
+    const r = SCHALE_IN + (SCHALE_AUS - SCHALE_IN) * Math.pow(rand(), 1.3);
+    const p = zufallsRichtung(rand).multiplyScalar(r);
+    const t = 0.02 + ((r - SCHALE_IN) / (SCHALE_AUS - SCHALE_IN)) * 0.78 + rand() * 0.04;
+    knoten.push({ p, r, t, c: farbeNachRadius(r), s: 0.28 + rand() * 0.5 + (rand() > 0.94 ? 0.9 : 0), ph: rand() * 6.283 });
   }
 
-  const uni = { uTime: { value: 0 }, uScale: { value: 400 }, uGlow: { value: 0 } };
+  const IP = (attr, arr, n) => new THREE.BufferAttribute(arr, n);
+  {
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), s = new Float32Array(N), t = new Float32Array(N), ph = new Float32Array(N);
+    knoten.forEach((k, i) => { pos.set([k.p.x, k.p.y, k.p.z], i * 3); col.set([k.c.r, k.c.g, k.c.b], i * 3); s[i] = k.s; t[i] = k.t; ph[i] = k.ph; });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', IP('p', pos, 3)); g.setAttribute('aCol', IP('c', col, 3));
+    g.setAttribute('aSize', IP('s', s, 1)); g.setAttribute('aT', IP('t', t, 1)); g.setAttribute('aPh', IP('ph', ph, 1));
+    const m = new THREE.ShaderMaterial({
+      ...additiv, uniforms: U,
+      vertexShader: `
+        attribute vec3 aCol; attribute float aSize; attribute float aT; attribute float aPh;
+        uniform float uProg, uTime, uScale; varying vec3 vC; varying float vA;
+        void main(){
+          vec4 mv = modelViewMatrix * vec4(position,1.);
+          float d = -mv.z;
+          float g = smoothstep(aT, aT + .05, uProg);
+          float pul = 1. + .3 * sin(uTime*1.3 + aPh);
+          gl_PointSize = clamp(aSize * g * pul * uScale / max(d,.5), 0., 46.);
+          vC = aCol; vA = g * smoothstep(1.5, 6., d) * exp(-d*.0105);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying vec3 vC; varying float vA;
+        void main(){
+          float r = length(gl_PointCoord - .5) * 2.;
+          float a = smoothstep(1., 0., r); a *= a;
+          float core = smoothstep(.4, 0., r);
+          gl_FragColor = vec4(mix(vC, vec3(1.), core*.55), (a*.8 + core*.45) * vA);
+        }`,
+    });
+    welt.add(new THREE.Points(g, m));
+  }
 
-  const nodeGeo = new THREE.BufferGeometry();
-  nodeGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  nodeGeo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
-  nodeGeo.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1));
-  const nodeMat = new THREE.ShaderMaterial({
-    uniforms: { ...uni, uA: { value: ACCENT }, uB: { value: BRIGHT } },
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: `
-      attribute float aSize; attribute float aPhase;
-      uniform float uTime; uniform float uScale;
-      varying float vP; varying float vFade;
-      void main(){
-        vec4 mv = modelViewMatrix * vec4(position,1.);
-        float d = -mv.z;
-        float pulse = 1. + .35 * sin(uTime*1.4 + aPhase);
-        gl_PointSize = clamp(aSize * pulse * uScale / max(d,.5), 1., 64.);
-        vP = .5 + .5 * sin(aPhase*3.1 + uTime*.6);
-        vFade = smoothstep(2., 6., d) * exp(-d*.022);
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: `
-      uniform vec3 uA; uniform vec3 uB; varying float vP; varying float vFade;
-      void main(){
-        float r = length(gl_PointCoord - .5) * 2.;
-        float a = smoothstep(1., 0., r); a = a*a;
-        float core = smoothstep(.35, 0., r);
-        vec3 c = mix(uA, uB, vP*.6 + core*.4);
-        gl_FragColor = vec4(c, (a*.75 + core*.5) * vFade);
-      }`,
-  });
-  scene.add(new THREE.Points(nodeGeo, nodeMat));
-
-  // ---- Verbindungen: jeder Knoten mit seinen nächsten Nachbarn ----
-  const kanten = [];
-  const seen = new Set();
+  /* ---------- Linien zwischen Knoten (wachsen vom früheren zum späteren Knoten) ---------- */
+  const kanten = []; // {a:Vector3, b:Vector3, t, c}
+  const gesehen = new Set();
   for (let i = 0; i < N; i++) {
     const nah = [];
+    const maxD = 14 + knoten[i].r * 0.14;
     for (let j = 0; j < N; j++) {
       if (i === j) continue;
-      const d = pts[i].distanceTo(pts[j]);
-      if (d < 8.5) nah.push([d, j]);
+      const d = knoten[i].p.distanceTo(knoten[j].p);
+      if (d < maxD) nah.push([d, j]);
     }
-    nah.sort((a, b) => a[0] - b[0]);
-    for (const [, j] of nah.slice(0, 2 + (rand() > 0.5 ? 1 : 0) + (rand() > 0.8 ? 1 : 0))) {
-      const k = i < j ? i + '_' + j : j + '_' + i;
-      if (!seen.has(k)) { seen.add(k); kanten.push([i, j]); }
+    nah.sort((x, y) => x[0] - y[0]);
+    const k = 2 + (rand() > 0.45 ? 1 : 0) + (rand() > 0.85 ? 1 : 0);
+    for (const [, j] of nah.slice(0, k)) {
+      const key = i < j ? i + '_' + j : j + '_' + i;
+      if (gesehen.has(key)) continue;
+      gesehen.add(key);
+      const A = knoten[i], B = knoten[j];
+      const [von, nach] = A.t <= B.t ? [A, B] : [B, A];
+      kanten.push({ a: von.p, b: nach.p, t: nach.t + 0.005 + rand() * 0.03, c: von.c });
     }
   }
-  const linePos = new Float32Array(kanten.length * 6);
-  kanten.forEach(([i, j], e) => {
-    linePos.set([pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z], e * 6);
-  });
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
-  const lineMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uA: { value: ACCENT } },
-    vertexShader: `
-      varying float vFade;
-      void main(){
-        vec4 mv = modelViewMatrix * vec4(position,1.);
-        float d = -mv.z;
-        vFade = smoothstep(1.5, 7., d) * exp(-d*.026);
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: `
-      uniform vec3 uA; varying float vFade;
-      void main(){ gl_FragColor = vec4(uA, .55 * vFade); }`,
-  });
-  scene.add(new THREE.LineSegments(lineGeo, lineMat));
 
-  // ---- Datenpunkte, die entlang der Verbindungen wandern ----
-  const P = Math.min(kanten.length, touch ? 110 : 240);
-  const pA = new Float32Array(P * 3), pB = new Float32Array(P * 3);
-  const pT = new Float32Array(P * 2); // Versatz, Tempo
-  for (let n = 0; n < P; n++) {
-    const [i, j] = kanten[Math.floor(rand() * kanten.length)];
-    const flip = rand() > 0.5;
-    const a = pts[flip ? j : i], b = pts[flip ? i : j];
-    pA.set([a.x, a.y, a.z], n * 3);
-    pB.set([b.x, b.y, b.z], n * 3);
-    pT[n * 2] = rand();
-    pT[n * 2 + 1] = 0.12 + rand() * 0.28;
+  /* ---------- Erde: Land-Punkte (aus der Land-Maske) ---------- */
+  const bits = Uint8Array.from(atob(LAND_B64), (ch) => ch.charCodeAt(0));
+  const landPunkte = [];
+  for (let row = 0; row < LAND_H; row++) {
+    const lat = 90 - ((row + 0.5) * 180) / LAND_H;
+    const keep = Math.cos((lat * Math.PI) / 180); // an den Polen weniger Punkte, sonst Klumpen
+    for (let c = 0; c < LAND_W; c++) {
+      const i = row * LAND_W + c;
+      if (!(bits[i >> 3] & (1 << (i & 7)))) continue;
+      if (touch && (row + c) % 2) continue;
+      const h = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1; // fester Pseudozufall je Zelle
+      if (h > keep + 0.08) continue;
+      const lon = -180 + ((c + 0.5) * 360) / LAND_W;
+      landPunkte.push({ p: ballPunkt(lat, lon, R * 1.004), h });
+    }
   }
-  const pulseGeo = new THREE.BufferGeometry();
-  pulseGeo.setAttribute('position', new THREE.BufferAttribute(pA, 3)); // Platzhalter, Position kommt aus dem Shader
-  pulseGeo.setAttribute('aB', new THREE.BufferAttribute(pB, 3));
-  pulseGeo.setAttribute('aT', new THREE.BufferAttribute(pT, 2));
-  const pulseMat = new THREE.ShaderMaterial({
-    uniforms: { ...uni, uB: { value: BRIGHT } },
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: `
-      attribute vec3 aB; attribute vec2 aT;
-      uniform float uTime; uniform float uScale;
-      varying float vFade; varying float vE;
-      void main(){
-        float t = fract(aT.x + uTime * aT.y);
-        vec3 p = mix(position, aB, t);
-        vE = sin(t * 3.14159);
-        vec4 mv = modelViewMatrix * vec4(p,1.);
-        float d = -mv.z;
-        gl_PointSize = clamp(2.4 * uScale / max(d,.5) * (.5 + vE), 1., 40.);
-        vFade = smoothstep(1.5, 6., d) * exp(-d*.02);
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: `
-      uniform vec3 uB; varying float vFade; varying float vE;
-      void main(){
-        float r = length(gl_PointCoord - .5) * 2.;
-        float a = smoothstep(1., 0., r); a = a*a*a;
-        gl_FragColor = vec4(uB, a * vE * vFade * .95);
-      }`,
-  });
-  scene.add(new THREE.Points(pulseGeo, pulseMat));
 
-  // ---- Kern am Ende: das fertige „Gehirn“ des Agenten ----
-  const core = new THREE.Group();
-  core.position.set(0, 0, CORE_Z);
-  const ico = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(6.5, 2),
-    new THREE.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending }),
-  );
-  const ico2 = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(3.6, 1),
-    new THREE.MeshBasicMaterial({ color: BRIGHT, wireframe: true, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }),
-  );
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(1.6, 24, 16),
-    new THREE.MeshBasicMaterial({ color: BRIGHT, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }),
-  );
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(9, 0.04, 6, 120),
-    new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }),
-  );
-  ring.rotation.x = Math.PI / 2.3;
-  core.add(ico, ico2, glow, ring);
-  scene.add(core);
+  /* ---------- Linien von außen auf die Erde (alle Linien laufen zusammen) ---------- */
+  {
+    const inner = knoten.filter((k, i) => k.r < (touch ? 28 : 34) && i % 2 === 0);
+    const kandidaten = landPunkte.filter((_, i) => i % 7 === 0);
+    for (const k of inner) {
+      let best = null, bd = 1e9;
+      for (const l of kandidaten) { const d = k.p.distanceTo(l.p); if (d < bd) { bd = d; best = l; } }
+      if (best) kanten.push({ a: k.p, b: best.p, t: 0.8 + rand() * 0.12, c: new THREE.Color().copy(ORANGE).multiplyScalar(0.7) });
+    }
+  }
 
-  // ---- Größe: nur bei Breitenänderung oder deutlicher Höhenänderung neu rechnen ----
+  {
+    const M = kanten.length;
+    const pos = new Float32Array(M * 6), oth = new Float32Array(M * 6), end = new Float32Array(M * 2), t0 = new Float32Array(M * 2), col = new Float32Array(M * 6);
+    kanten.forEach((e, i) => {
+      pos.set([e.a.x, e.a.y, e.a.z, e.b.x, e.b.y, e.b.z], i * 6);
+      oth.set([e.b.x, e.b.y, e.b.z, e.a.x, e.a.y, e.a.z], i * 6); // zweiter Eckpunkt kennt den ersten
+      end.set([0, 1], i * 2); t0.set([e.t, e.t], i * 2);
+      col.set([e.c.r, e.c.g, e.c.b, e.c.r, e.c.g, e.c.b], i * 6);
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', IP('p', pos, 3)); g.setAttribute('aOther', IP('o', oth, 3));
+    g.setAttribute('aEnd', IP('e', end, 1)); g.setAttribute('aT0', IP('t', t0, 1)); g.setAttribute('aCol', IP('c', col, 3));
+    const m = new THREE.ShaderMaterial({
+      ...additiv, uniforms: U,
+      vertexShader: `
+        attribute vec3 aOther; attribute float aEnd; attribute float aT0; attribute vec3 aCol;
+        uniform float uProg; varying vec3 vC; varying float vA;
+        void main(){
+          float g = clamp((uProg - aT0) / .075, 0., 1.);
+          // End-Eckpunkt läuft vom Startpunkt (aOther) zum Ziel (position): Linie wird gezeichnet
+          vec3 p = aEnd > .5 ? mix(aOther, position, g) : position;
+          vec4 mv = modelViewMatrix * vec4(p,1.);
+          float d = -mv.z;
+          float kopf = aEnd > .5 ? (1. - g) * 1.6 : 0.;   // wachsende Spitze leuchtet
+          vA = step(.0001, g) * (1. + kopf) * smoothstep(1.5, 7., d) * exp(-d*.0105);
+          vC = aCol;
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying vec3 vC; varying float vA;
+        void main(){ gl_FragColor = vec4(mix(vC, vec3(1.), .25), .5 * vA); }`,
+    });
+    welt.add(new THREE.LineSegments(g, m));
+
+    /* Datenpunkte, die entlang fertiger Linien wandern */
+    const P = Math.min(M, touch ? 140 : 320);
+    const A = new Float32Array(P * 3), B = new Float32Array(P * 3), T = new Float32Array(P * 3), C = new Float32Array(P * 3);
+    for (let n = 0; n < P; n++) {
+      const e = kanten[Math.floor(rand() * M)];
+      const flip = rand() > 0.5;
+      const a = flip ? e.b : e.a, b = flip ? e.a : e.b;
+      A.set([a.x, a.y, a.z], n * 3); B.set([b.x, b.y, b.z], n * 3);
+      T.set([rand(), 0.1 + rand() * 0.25, e.t + 0.08], n * 3); // Versatz, Tempo, ab wann sichtbar
+      C.set([e.c.r, e.c.g, e.c.b], n * 3);
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', IP('p', A, 3)); pg.setAttribute('aB', IP('b', B, 3));
+    pg.setAttribute('aT', IP('t', T, 3)); pg.setAttribute('aCol', IP('c', C, 3));
+    const pm = new THREE.ShaderMaterial({
+      ...additiv, uniforms: U,
+      vertexShader: `
+        attribute vec3 aB; attribute vec3 aT; attribute vec3 aCol;
+        uniform float uProg, uTime, uScale; varying vec3 vC; varying float vA;
+        void main(){
+          float t = fract(aT.x + uTime * aT.y);
+          vec3 p = mix(position, aB, t);
+          float e = sin(t * 3.14159);
+          vec4 mv = modelViewMatrix * vec4(p,1.);
+          float d = -mv.z;
+          float on = smoothstep(aT.z, aT.z + .03, uProg);
+          gl_PointSize = clamp(.55 * on * (.5 + e) * uScale / max(d,.5), 0., 30.);
+          vC = aCol; vA = on * e * smoothstep(1.5, 6., d) * exp(-d*.0105);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying vec3 vC; varying float vA;
+        void main(){
+          float r = length(gl_PointCoord - .5) * 2.;
+          float a = smoothstep(1., 0., r); a = a*a*a;
+          gl_FragColor = vec4(mix(vC, vec3(1.), .7), a * vA);
+        }`,
+    });
+    welt.add(new THREE.Points(pg, pm));
+  }
+
+  /* ---------- Erde ---------- */
+  const reveal = { value: 0 };
+  const rimFarben = `
+    vec3 rimFarbe(float x){ return mix(vec3(1.,.62,.34), vec3(.36,.52,1.), smoothstep(-.7,.7,x)); }`;
+  const kugel = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 64, 48),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: true, uniforms: { uReveal: reveal },
+      vertexShader: `varying vec3 vN; varying vec3 vV;
+        void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uReveal; varying vec3 vN; varying vec3 vV;` + rimFarben + `
+        void main(){
+          if (uReveal < .01) discard;
+          float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 2.6);
+          float l = max(dot(normalize(vN), normalize(vec3(-.5,.55,.65))), 0.);
+          vec3 base = vec3(.012,.016,.034) + vec3(.035,.05,.11) * l;
+          vec3 c = base + rimFarbe(vN.x) * f * 1.35;
+          gl_FragColor = vec4(c, uReveal);
+        }`,
+    }),
+  );
+  kugel.renderOrder = -1;
+  welt.add(kugel);
+
+  const atmo = new THREE.Mesh(
+    new THREE.SphereGeometry(R * 1.13, 64, 48),
+    new THREE.ShaderMaterial({
+      ...additiv, side: THREE.BackSide, uniforms: { uReveal: reveal },
+      vertexShader: `varying vec3 vN; varying vec3 vV;
+        void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uReveal; varying vec3 vN; varying vec3 vV;` + rimFarben + `
+        void main(){
+          float c = -dot(normalize(vN), normalize(vV));         // 0 = Silhouette, 1 = Mitte
+          float i = pow(clamp(1. - abs(c - .47) / .47, 0., 1.), 2.2);
+          gl_FragColor = vec4(rimFarbe(-vN.x) * 1.2, i * .85 * uReveal);
+        }`,
+    }),
+  );
+  atmo.renderOrder = 1;
+  welt.add(atmo);
+
+  function punkteMaterial() {
+    return new THREE.ShaderMaterial({
+      ...additiv, uniforms: U,
+      vertexShader: `
+        attribute vec3 aCol; attribute float aSize; attribute float aT; attribute float aPulse;
+        uniform float uProg, uTime, uScale; varying vec3 vC; varying float vA;
+        void main(){
+          vec4 mv = modelViewMatrix * vec4(position,1.);
+          float d = -mv.z;
+          float g = smoothstep(aT, aT + .05, uProg);
+          float pul = 1. + aPulse * .5 * sin(uTime*2.4 + position.x*2.);
+          gl_PointSize = clamp(aSize * g * pul * uScale / max(d,.5), 0., 40.);
+          vC = aCol; vA = g;
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying vec3 vC; varying float vA;
+        void main(){
+          float r = length(gl_PointCoord - .5) * 2.;
+          float a = smoothstep(1., .1, r);
+          gl_FragColor = vec4(vC, a * vA);
+        }`,
+    });
+  }
+  function punkte(liste, material) {
+    const n = liste.length;
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), s = new Float32Array(n), t = new Float32Array(n), pu = new Float32Array(n);
+    liste.forEach((l, i) => { pos.set([l.p.x, l.p.y, l.p.z], i * 3); col.set([l.c.r, l.c.g, l.c.b], i * 3); s[i] = l.s; t[i] = l.t; pu[i] = l.pu || 0; });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', IP('p', pos, 3)); g.setAttribute('aCol', IP('c', col, 3));
+    g.setAttribute('aSize', IP('s', s, 1)); g.setAttribute('aT', IP('t', t, 1)); g.setAttribute('aPulse', IP('u', pu, 1));
+    return new THREE.Points(g, material);
+  }
+  const dotMat = punkteMaterial();
+  const landColor = new THREE.Color('#BFD0F0');
+  welt.add(punkte(landPunkte.map((l) => ({
+    p: l.p, c: new THREE.Color().copy(STAHL).lerp(landColor, l.h).lerp(HELL, l.h > 0.9 ? 0.5 : 0),
+    s: 0.2 + l.h * 0.06, t: 0.68 + l.h * 0.2,
+  })), dotMat));
+  welt.add(punkte(STAEDTE.map((c, i) => ({
+    p: ballPunkt(c[0], c[1], R * 1.006), c: c[2] ? HELL : ORANGE, s: c[2] ? 0.9 : 0.5, t: 0.82 + i * 0.006, pu: 1,
+  })), punkteMaterial()));
+
+  /* ---------- Bögen zwischen Städten ---------- */
+  const bogenProben = [];
+  {
+    const SEG = 48, segs = [];
+    BOEGEN.forEach(([i, j], bi) => {
+      const a = ballPunkt(STAEDTE[i][0], STAEDTE[i][1], 1), b = ballPunkt(STAEDTE[j][0], STAEDTE[j][1], 1);
+      const winkel = a.angleTo(b), t0 = 0.84 + bi * 0.007;
+      const pts = [];
+      for (let s = 0; s <= SEG; s++) {
+        const u = s / SEG;
+        const v = new THREE.Vector3().copy(a).lerp(b, u).normalize().multiplyScalar(R * (1.006 + 0.32 * (winkel / Math.PI) * Math.sin(Math.PI * u)));
+        pts.push(v);
+      }
+      bogenProben.push({ pts, t0, hell: i === 0 || j === 0 });
+      for (let s = 0; s < SEG; s++) segs.push({ a: pts[s], b: pts[s + 1], sa: s / SEG, sb: (s + 1) / SEG, t0 });
+    });
+    const n = segs.length;
+    const pos = new Float32Array(n * 6), sv = new Float32Array(n * 2), tv = new Float32Array(n * 2);
+    segs.forEach((e, i) => { pos.set([e.a.x, e.a.y, e.a.z, e.b.x, e.b.y, e.b.z], i * 6); sv.set([e.sa, e.sb], i * 2); tv.set([e.t0, e.t0], i * 2); });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', IP('p', pos, 3)); g.setAttribute('aS', IP('s', sv, 1)); g.setAttribute('aT0', IP('t', tv, 1));
+    const m = new THREE.ShaderMaterial({
+      ...additiv, uniforms: U,
+      vertexShader: `attribute float aS; attribute float aT0; uniform float uProg; varying float vS; varying float vG;
+        void main(){ vS = aS; vG = clamp((uProg - aT0) / .09, 0., 1.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+      fragmentShader: `varying float vS; varying float vG;
+        void main(){ if (vS > vG) discard; gl_FragColor = vec4(1., .78, .52, .85); }`,
+    });
+    welt.add(new THREE.LineSegments(g, m));
+  }
+  // wandernde Lichtpunkte auf den Bögen (wenige, in JS bewegt)
+  const lichtGeo = new THREE.BufferGeometry();
+  lichtGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bogenProben.length * 3), 3));
+  const weich = document.createElement('canvas'); weich.width = weich.height = 64; // runder, weicher Punkt statt Quadrat
+  {
+    const cx = weich.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,230,200,.7)'); gr.addColorStop(1, 'rgba(255,200,150,0)');
+    cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+  }
+  const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xffffff, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  licht.frustumCulled = false;
+  welt.add(licht);
+
+  /* ---------- Größe ---------- */
   let bw = 0, bh = 0;
   function resize(force) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -210,49 +361,60 @@ export function erzeugeNetz(canvas, { touch }) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    // Punktgröße in Pixel, abhängig von Höhe und Sichtfeld
-    uni.uScale.value = (h * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360)) * 0.08;
+    // Hochformat: Erde soll auch auf dem Handy ins Bild passen
+    camera.fov = w / h < 0.8 ? 64 : 50;
+    camera.updateProjectionMatrix();
+    U.uScale.value = (h * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360));
   }
   resize(true);
-  renderer.compile(scene, camera); // Shader vorab übersetzen
+  renderer.compile(scene, camera);
 
-  // ---- Zeichnen ----
-  let zSoll = 5, zIst = 5, pm = { x: 0, y: 0 }, last = 0;
-  const mouse = { x: 0, y: 0 };
+  /* ---------- Zeichnen ---------- */
+  let pS = 0, last = 0;
+  const mouse = { x: 0, y: 0 }, pm = { x: 0, y: 0 };
   if (!touch) {
     addEventListener('pointermove', (e) => {
       mouse.x = (e.clientX / innerWidth - 0.5) * 2;
       mouse.y = (e.clientY / innerHeight - 0.5) * 2;
     }, { passive: true });
   }
+  const tmp = new THREE.Vector3();
 
   function render(ms, progress) {
     const dt = Math.min((ms - last) / 1000 || 0.016, 0.1);
     last = ms;
     const t = ms / 1000;
-    uni.uTime.value = t;
-    nodeMat.uniforms.uTime.value = t; pulseMat.uniforms.uTime.value = t;
-    nodeMat.uniforms.uScale.value = uni.uScale.value; pulseMat.uniforms.uScale.value = uni.uScale.value;
-
-    zSoll = pfadZ(progress);
-    zIst += (zSoll - zIst) * (1 - Math.exp(-dt * 5)); // zeitabhängig glätten
+    pS += (progress - pS) * (1 - Math.exp(-dt * 5)); // zeitabhängig glätten
     pm.x += (mouse.x - pm.x) * (1 - Math.exp(-dt * 3));
     pm.y += (mouse.y - pm.y) * (1 - Math.exp(-dt * 3));
 
-    const sx = Math.sin(zIst * 0.07) * 1.3, sy = Math.cos(zIst * 0.05) * 0.9;
-    camera.position.set(sx + pm.x * 0.7, sy - pm.y * 0.45, zIst);
-    camera.lookAt(sx * 0.4, sy * 0.4, zIst - 12);
-    camera.rotation.z += Math.sin(progress * 7) * 0.035;
+    U.uTime.value = t;
+    U.uProg.value = 0.03 + pS * 0.97;
+    reveal.value = sm(pS, 0.66, 0.88);
 
-    // Kern erwacht zum Schluss
-    const k = THREE.MathUtils.smoothstep(progress, 0.62, 1);
-    core.rotation.y = t * 0.12; core.rotation.x = t * 0.05;
-    ico.material.opacity = 0.03 + 0.4 * k;
-    ico2.material.opacity = 0.04 + 0.55 * k;
-    glow.material.opacity = 0.06 + 0.85 * k;
-    ring.material.opacity = 0.1 + 0.45 * k;
-    glow.scale.setScalar(0.8 + k * 0.9 + Math.sin(t * 2) * 0.05);
-    ring.rotation.z = t * 0.2;
+    // Kamera zieht dauernd zurück; am Ende steht die Erde groß im Bild
+    const portrait = camera.aspect < 0.8;
+    const dist = (portrait ? 24 : 22) + (portrait ? 44 : 36) * pS;
+    camera.position.set(pm.x * 1.6, 3.2 - 1.6 * pS - pm.y * 1.2, dist);
+    camera.lookAt(0, 0, 0);
+    camera.rotation.z += (1 - pS) * 0.07;
+
+    // Welt dreht sich beim Rückzug und landet mit Europa in der Mitte
+    welt.rotation.set(0.32 + (1 - pS) * 0.25, -0.1745 + (pS - 1) * 1.25 + Math.sin(t * 0.15) * 0.015, -0.06);
+
+    // Lichtpunkte auf fertigen Bögen
+    const arr = lichtGeo.attributes.position.array;
+    bogenProben.forEach((b, i) => {
+      const fertig = pS + 0.03 > b.t0 + 0.09;
+      const f = (t * 0.12 + i * 0.173) % 1;
+      const k = Math.min(47, Math.floor(f * 48));
+      const q = b.pts[k];
+      tmp.copy(q);
+      if (!fertig) tmp.set(0, 1e5, 0); // unsichtbar: weit außerhalb des Bildes
+      arr[i * 3] = tmp.x; arr[i * 3 + 1] = tmp.y; arr[i * 3 + 2] = tmp.z;
+    });
+    lichtGeo.attributes.position.needsUpdate = true;
+    licht.visible = pS > 0.8;
 
     renderer.render(scene, camera);
   }
