@@ -1,4 +1,4 @@
-param([switch]$Entfernen, [switch]$NeuesKuerzel, [switch]$Verbinden)
+param([switch]$Entfernen, [switch]$NeuesKuerzel, [switch]$Verbinden, [string]$Adresse = 'https://portal-start.vercel.app/dashboard/')
 # -Verbinden: oeffnet das Dashboard im Standardbrowser mit dem Kuerzel im Adress-Anhang (#), die App speichert es
 # und entfernt es sofort aus der Adresse. Danach fragt der Aufnahme-Knopf nicht mehr nach.
 # Meldet gespraech-rekorder:// fuer den aktuellen Windows-Benutzer an (nur HKCU, keine Admin-Rechte).
@@ -27,7 +27,7 @@ $token = (Get-Content -Path $TokenDatei -Raw).Trim()
 Set-Clipboard -Value $token
 Write-Output "Kuerzel liegt in der Zwischenablage (und in $TokenDatei)."
 if ($Verbinden) {
-    Start-Process ('https://mkunau-ctrl.github.io/mein-dashboard/#/akquise?rekorder=' + $token)
+    Start-Process ($Adresse + '#/akquise?rekorder=' + $token)
     Write-Output 'Dashboard geoeffnet: Kuerzel wird automatisch uebernommen.'
 }
 
