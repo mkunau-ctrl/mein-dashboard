@@ -1000,3 +1000,11 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-stat-wert { color: var(--text-muted, #6b7280); font-variant-numeric: tabular-nums; text-align: right; }
 .akq-balken { display: block; height: 8px; border-radius: 4px; background: rgba(127, 127, 127, .18); overflow: hidden; }
 .akq-balken > span { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .55; }
+.akq-live-test { flex: none; margin-bottom: 8px; font-size: .85rem; }
+.akq-live-test summary { cursor: pointer; color: var(--text-2); }
+.akq-live-pruef { list-style: none; margin: 6px 0; padding: 0; }
+.akq-live-pruef li { padding: 2px 0; color: var(--text-2); }
+.akq-live-pruef li.ok { color: var(--text); }
+.akq-live-pruef li.fehler { color: #e5484d; }
+.akq-live-pruef b { display: inline-block; width: 1.2em; }
+.akq-live-pruef small { display: block; margin-left: 1.2em; opacity: .85; }

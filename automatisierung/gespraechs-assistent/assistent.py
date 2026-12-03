@@ -96,6 +96,8 @@ class Zustand:
         self.bericht = None         # fertiger Bericht, bis das Dashboard ihn quittiert
         self.bericht_nr = 0
         self.bericht_stand = "keiner"   # keiner | schreibt | fertig | zu_kurz | fehler
+        self.pegel_db = None        # Lautstaerke des Tons, der gerade ankommt (zum Pruefen, ob das Mikro etwas hoert)
+        self.demo = False           # Testmodus laeuft (erfundene Saetze, kein Ton, keine KI)
 
     def neue_sitzung(self):
         with self.lock:
@@ -107,7 +109,7 @@ class Zustand:
 
     def ende(self):
         with self.lock:
-            self.aktiv, self.partial = False, ""
+            self.aktiv, self.partial, self.pegel_db = False, "", None
 
     def merke_karte(self, karten_id):
         with self.lock:
@@ -160,6 +162,8 @@ class Zustand:
                 "bericht_stand": self.bericht_stand,
                 "bericht_nr": self.bericht_nr,
                 "bericht": self.bericht,
+                "pegel_db": self.pegel_db,
+                "demo": self.demo,
             }
 
 
@@ -259,7 +263,10 @@ def lauf_aufnahme(rec):
             time.sleep(0.15)
             continue
         gelesen += len(roh)
-        x = pegel.an(np.frombuffer(roh, dtype=np.int16).astype(np.float32) / 32768.0)
+        roh_f = np.frombuffer(roh, dtype=np.int16).astype(np.float32) / 32768.0
+        with ZUSTAND.lock:
+            ZUSTAND.pegel_db = round(20 * float(np.log10(max(float(np.sqrt(np.mean(roh_f ** 2))), 1e-6))), 1)
+        x = pegel.an(roh_f)
         st.accept_waveform(RATE, x)
         while rec.is_ready(st):
             rec.decode_stream(st)
@@ -289,6 +296,44 @@ def lauf_aufnahme(rec):
     dauer = gelesen // 2 // RATE
     ZUSTAND.bericht_beauftragen(dauer)
     log(f"Mitschrift beendet ({dauer} s Ton)")
+
+
+DEMO_SAETZE = [
+    "Guten Tag, hier ist die Zentrale.",
+    "Ja, worum geht es denn?",
+    "Das haben wir eigentlich alles im Griff.",
+]
+DEMO_TAKT_S = float(os.environ.get("ASSISTENT_DEMO_TAKT", "2.5"))
+DEMO_ENDE_S = len(DEMO_SAETZE) * DEMO_TAKT_S + 6
+DEMO_VORSCHLAG = {"hinweis": "Testmodus: so sieht ein Vorschlag aus", "sag": "Das glaube ich Ihnen. Darf ich kurz fragen, wie Sie das heute erledigen?",
+                  "frage": "Wer bei Ihnen kuemmert sich um E-Mails und Anfragen?",
+                  "einwand": {"erkannt": "Haben wir im Griff", "antwort": "Super, dann nehme ich Ihnen nichts weg, ich zeige nur, was noch Zeit spart."},
+                  "unklar": False, "karte": None}
+
+
+def starte_demo():
+    """Testmodus: zeigt im Dashboard in ca. 12 Sekunden erfundene Saetze und einen Vorschlag. Nur wenn keine echte Aufnahme laeuft."""
+    with ZUSTAND.lock:
+        if ZUSTAND.aktiv or ZUSTAND.demo:
+            return False
+    ZUSTAND.neue_sitzung()
+    with ZUSTAND.lock:
+        ZUSTAND.demo, ZUSTAND.pegel_db = True, -30.0
+
+    def ablauf():
+        for satz in DEMO_SAETZE:
+            time.sleep(DEMO_TAKT_S)
+            ZUSTAND.segment(satz)
+        with ZUSTAND.lock:
+            ZUSTAND.vorschlag, ZUSTAND.vorschlag_nr = dict(DEMO_VORSCHLAG), ZUSTAND.vorschlag_nr + 1
+            ZUSTAND.neue_segmente = 0  # kein echter KI-Aufruf fuer erfundene Saetze
+        time.sleep(DEMO_ENDE_S - len(DEMO_SAETZE) * DEMO_TAKT_S)
+        with ZUSTAND.lock:
+            ZUSTAND.demo = False
+        ZUSTAND.ende()
+        # kein Bericht: es gab kein echtes Gespraech
+    threading.Thread(target=ablauf, daemon=True).start()
+    return True
 
 
 def haupt_schleife():
@@ -455,7 +500,7 @@ def vorschlags_schleife():
     while True:
         time.sleep(0.5)
         with ZUSTAND.lock:
-            bereit = ZUSTAND.aktiv and ZUSTAND.neue_segmente > 0 and time.time() - letzte >= MIN_ABSTAND_S
+            bereit = ZUSTAND.aktiv and not ZUSTAND.demo and ZUSTAND.neue_segmente > 0 and time.time() - letzte >= MIN_ABSTAND_S
             kontext, segmente, karten = dict(ZUSTAND.kontext), list(ZUSTAND.segmente), list(ZUSTAND.karten)
             if bereit:
                 ZUSTAND.neue_segmente = 0
@@ -689,7 +734,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._host_ok() or not self._erlaubt():
             return self._senden(401, {"fehler": "nicht erlaubt"})
         pfad = self.path.split("?")[0]
-        grenzen = {"/kontext": 20000, "/karten": 600000, "/bericht-erhalten": 1000}
+        grenzen = {"/kontext": 20000, "/karten": 600000, "/bericht-erhalten": 1000, "/test": 100}
         if pfad not in grenzen:
             return self._senden(404, {"fehler": "unbekannt"})
         n = int(self.headers.get("Content-Length", "0") or 0)
@@ -703,6 +748,8 @@ class Handler(BaseHTTPRequestHandler):
             with ZUSTAND.lock:
                 ZUSTAND.kontext = kontext_bereinigen(daten)
             return self._senden(200, {"ok": True})
+        if pfad == "/test":
+            return self._senden(200, {"ok": starte_demo()})
         if pfad == "/karten":
             karten = karten_bereinigen(daten)
             with ZUSTAND.lock:

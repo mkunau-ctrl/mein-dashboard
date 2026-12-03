@@ -4,13 +4,18 @@
 import { esc } from './markdown.js';
 import { gespeichertesToken } from './aufnahme.js';
 import {
-  bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis,
+  bereinigeStatus, pruefliste, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis,
 } from './live-logik.js';
 import { hole } from './dienst.js';
 import { berichtHinweis } from './bericht.js';
 import { uebernimmBericht } from './bericht-dienst.js';
 
 const TAKT_MS = 1000;
+
+const MARKE = { true: '✓', false: '✗', null: '·' };
+function pruefHtml(status, erreichbar) {
+  return pruefliste(status, erreichbar).map((p) => `<li class="${p.ok === true ? 'ok' : p.ok === false ? 'fehler' : ''}"><b>${MARKE[p.ok]}</b> ${esc(p.name)}${p.hinweis ? ` <small>${esc(p.hinweis)}</small>` : ''}</li>`).join('');
+}
 
 function pinHtml(zustand, status, karten) {
   if (zustand === 'offline') {
@@ -95,11 +100,27 @@ export function starteLive(wurzel, holeFirma, holeKarten = () => []) {
         berichtText = berichtHinweis(status.berichtStand);
       }
     }
+    const pruefEl = wurzel.querySelector('[data-live-check]');
+    if (pruefEl) {
+      const html = pruefHtml(status, Boolean(status));
+      if (pruefEl.dataset.html !== html) { pruefEl.dataset.html = html; pruefEl.innerHTML = html; }
+    }
     const berichtEl = wurzel.querySelector('[data-live-bericht]');
     if (berichtEl && berichtEl.textContent !== berichtText) berichtEl.textContent = berichtText;
     timer = setTimeout(takt, TAKT_MS);
   }
 
+  const testKnopf = wurzel.querySelector('[data-live-test]');
+  if (testKnopf) {
+    testKnopf.addEventListener('click', async () => {
+      const token = gespeichertesToken();
+      if (!token) { testKnopf.textContent = 'Kürzel fehlt'; return; }
+      testKnopf.disabled = true;
+      const antwort = await hole('/test', token, {});
+      testKnopf.textContent = antwort && antwort.ok ? 'Test läuft …' : (antwort ? 'Läuft schon' : 'Nicht erreichbar');
+      setTimeout(() => { testKnopf.disabled = false; testKnopf.textContent = 'Test starten'; }, 12000);
+    });
+  }
   takt();
   return () => { aus = true; clearTimeout(timer); };
 }

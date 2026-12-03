@@ -187,6 +187,19 @@ class Server(unittest.TestCase):
         self.assertEqual(self.req("/kontext", daten={"firma": {"firma": "X GmbH"}})[0], 200)
         self.assertEqual(a.ZUSTAND.kontext["firma"]["firma"], "X GmbH")
 
+    def test_testmodus_zeigt_demo_und_endet(self):
+        import time
+        code, antwort, _ = self.req("/test", daten={"t": 1})
+        self.assertEqual((code, antwort["ok"]), (200, True))
+        self.assertTrue(self.req("/status")[1]["demo"])
+        self.assertFalse(self.req("/test", daten={"t": 1})[1]["ok"])  # laeuft schon
+        time.sleep(a.DEMO_ENDE_S + 1)
+        s = self.req("/status")[1]
+        self.assertFalse(s["demo"])
+        self.assertFalse(s["aktiv"])
+        self.assertEqual(s["vorschlag"]["sag"], a.DEMO_VORSCHLAG["sag"])
+        self.assertEqual(s["bericht_stand"], "keiner")
+
     def test_karten_und_bericht_ueber_http(self):
         code, antwort, _ = self.req("/karten", daten={"karten": KARTEN})
         self.assertEqual((code, antwort["anzahl"]), (200, 3))
