@@ -43,7 +43,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: !touch, alpha: true, powerPreference: 'high-performance',
   });
-  const dpr = touch ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+  const dpr = touch ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
@@ -58,7 +58,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const additiv = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
 
   /* ---------- Knoten der Schale ---------- */
-  const N = touch ? 700 : 1500;
+  const N = touch ? 600 : 1300;
   const knoten = [];
   for (let i = 0; i < N; i++) {
     const r = SCHALE_IN + (SCHALE_AUS - SCHALE_IN) * Math.pow(rand(), 1.3);

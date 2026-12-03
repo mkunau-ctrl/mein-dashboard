@@ -475,3 +475,18 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:600}
 .dash-info b{display:block;color:#fff;font-size:1.05rem;margin-bottom:.3rem}
 .dash-info p{color:rgba(255,255,255,.9);max-width:60ch}
 @media(max-width:820px){.dash-kacheln{grid-template-columns:repeat(2,1fr)}.dash-unten{grid-template-columns:1fr}.dash-leiste em{display:none}}
+
+/* ---------- Horizont als echter Bogen (Planetenrand) über der Grafik ---------- */
+.aurora::after{content:"";position:absolute;z-index:1;left:50%;width:150vw;height:150vw;margin-left:-75vw;bottom:calc(-150vw + 24svh);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,rgba(0,0,0,.2) 0,rgba(0,0,0,.92) 9%,#000 20%);
+  box-shadow:0 -1px 0 rgba(255,255,255,.95),0 -6px 22px rgba(190,210,255,.85),0 -26px 70px rgba(255,150,70,.5),0 -26px 90px rgba(70,130,255,.5),inset 0 2px 10px rgba(255,255,255,.55)}
+@media(max-width:699px){.aurora::after{width:260vw;height:260vw;margin-left:-130vw;bottom:calc(-260vw + 13svh)}}
+
+/* ---------- Erde: Mini-Ablauf in der Karte (zeigt, wie der Agent verarbeitet) ---------- */
+.fokus-ablauf{display:flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.72rem;color:rgba(255,255,255,.7)}
+.fokus-ablauf span{padding:.28rem .6rem;border-radius:99px;border:1px solid rgba(255,255,255,.18);animation:schritt 3.6s infinite}
+.fokus-ablauf span:nth-child(3){animation-delay:1.2s}
+.fokus-ablauf span:nth-child(5){animation-delay:2.4s}
+.fokus-ablauf i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,180,110,.6),rgba(110,150,255,.6))}
+@keyframes schritt{0%,28%{color:#fff;border-color:rgba(255,190,130,.9);background:rgba(255,150,70,.22);box-shadow:0 0 14px rgba(255,150,70,.5)}40%,100%{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.18);background:none;box-shadow:none}}
+.band-item.an{transform:scale(1.5)}
