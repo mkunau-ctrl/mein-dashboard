@@ -179,9 +179,16 @@ function beiTaste(e) {
   if (karte) { e.preventDefault(); oeffneKarte(karte.id); }
 }
 
+// Der Aufnahme-Knopf öffnet einen Windows-Link; der Browser beendet dabei oft das Vollbild. Das darf den Modus nicht schließen.
+let vollbildPauseBis = 0;
+
 function beiVollbildWechsel() {
   // Esc beendet im Vollbild zuerst das Vollbild (die Taste erreicht die Seite nicht): dann auch den Modus schließen.
-  if (imVollbild && !document.fullscreenElement) { imVollbild = false; schliesseGespraech(); }
+  if (imVollbild && !document.fullscreenElement) {
+    imVollbild = false;
+    if (Date.now() < vollbildPauseBis) return;
+    schliesseGespraech();
+  }
 }
 
 export function schliesseGespraech() {
@@ -282,6 +289,11 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
           <button type="button" class="chip" data-reiter="texte">Texte</button>
         </nav>
         <div class="akq-gs-pane akq-live" data-pane="live" aria-live="polite">
+          <details class="akq-live-test"><summary>Testmodus</summary>
+            <ul class="akq-live-pruef" data-live-check></ul>
+            <button type="button" class="chip" data-live-test>Test starten</button>
+            <p class="akq-klein">Zeigt in ein paar Sekunden erfundene Sätze und einen Vorschlag, auch ohne Aufnahme.</p>
+          </details>
           <div class="akq-live-pin" data-live-pin></div>
           <p class="akq-klein akq-live-bericht" data-live-bericht aria-live="polite"></p>
           <div class="akq-live-abschrift" data-live-text></div>
@@ -305,6 +317,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
       if (eingabe === null) return;
       if (!speichereToken(eingabe)) { window.alert('Das Kürzel ist ungültig (32 Zeichen, 0-9 und a-f).'); return; }
     }
+    vollbildPauseBis = Date.now() + 5000;
     if (aufnahmeSeit() !== null) stoppeAufnahme(); else starteAufnahme();
     zeigeAufnahme();
   });

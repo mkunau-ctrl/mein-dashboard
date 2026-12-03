@@ -4,6 +4,16 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-03 - Akquise: Aufnahme-Knopf ohne Fenster, Modus bleibt offen, Testmodus (Branch `claude/akquise-testmodus`)
+
+**Fehler 1:** Beim Klick auf „Aufnahme starten“ blitzte ein Windows-PowerShell-Fenster auf. `powershell -WindowStyle Hidden` zeigt unter Windows 11 kurz ein Fenster. Jetzt registriert `registrieren.ps1` den Link über `wscript //B` + `starten-versteckt.vbs` (prüft das Argument auf erlaubte Zeichen, startet `handler.ps1` mit Fensterstil 0). **Muss einmal neu ausgeführt werden** (`registrieren.ps1`, schreibt HKCU).
+
+**Fehler 2:** Der Klick beendete das Vollbild (Browser fragt wegen des Windows-Links), und das schloss den Gesprächsmodus. Jetzt wird ein Vollbild-Ende in den 5 Sekunden nach dem Klick ignoriert (`vollbildPauseBis`), der Modus bleibt offen. Esc schließt weiter.
+
+**Testmodus:** In der Live-Spalte ausklappbar („Testmodus“): Prüfliste (Assistent erreichbar, Aufnahme läuft, Ton kommt an mit Pegel in dB, Text erkannt, KI schlägt vor) und Knopf „Test starten“. Der Dienst (`POST /test`, `starte_demo`) spielt ca. 14 s lang erfundene Sätze und einen Vorschlag ab, ohne Ton, ohne KI, ohne Bericht und nie während einer echten Aufnahme. `/status` liefert dafür `pegel_db` und `demo`. Tests: `test/akquise-live.test.js`, `test_assistent.py` (24).
+
+---
+
 ## 2026-12-03 - Akquise: Reiter Statistik (Branch `claude/akquise-statistik`)
 
 **Was:** Neuer Reiter „Statistik“ im Akquise-Bereich. Er rechnet aus `akquise_anrufe` und `akquise_firmen`: Anrufe gesamt, heute und letzte 7 Tage, Anteil erreicht und Anteil beim Chef, Termine (auch als Anteil der Chef-Gespräche), Unterlagen per Mail, Ø Gesprächsdauer, Verteilung der Ergebnisse, Anrufe nach Tageszeit (mit Quote erreicht), nach Branche, häufigste Einwände und Einstiegs-Varianten. Rechnung in `statistik-logik.js` (rein, getestet in `test/akquise-statistik.test.js`), Darstellung in `statistik.js`.

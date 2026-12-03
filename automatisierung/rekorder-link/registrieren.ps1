@@ -32,7 +32,9 @@ if ($Verbinden) {
 }
 
 $Handler = Join-Path $PSScriptRoot 'handler.ps1'
-$Befehl = 'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $Handler + '" "%1"'
+# wscript startet versteckt (kein aufblitzendes PowerShell-Fenster); starten-versteckt.vbs prueft das Argument und ruft handler.ps1.
+$Versteckt = Join-Path $PSScriptRoot 'starten-versteckt.vbs'
+$Befehl = 'wscript.exe //B //Nologo "' + $Versteckt + '" "%1"'
 
 New-Item -Path $Schluessel -Force | Out-Null
 Set-ItemProperty -Path $Schluessel -Name '(default)' -Value 'URL:Gespraechs-Rekorder'

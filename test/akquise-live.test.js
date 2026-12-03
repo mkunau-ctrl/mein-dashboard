@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
+import { pruefliste, bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
 
 test('minutenText: mm:ss', () => {
   assert.equal(minutenText(75), '01:15');
@@ -106,4 +106,26 @@ test('kartenFuerDienst: gelernte Karten ohne Freigabe gehen nur als Titel an den
   assert.equal(r[1].antwort, 'Okay');
   assert.equal(r[2].antwort, 'Normal');
   assert.equal(r[2].quelle, null);
+});
+
+test('bereinigeStatus: Pegel und Testmodus', () => {
+  const s = bereinigeStatus({ pegel_db: -30.5, demo: true });
+  assert.equal(s.pegelDb, -30.5);
+  assert.equal(s.demo, true);
+  assert.equal(bereinigeStatus({ pegel_db: 'x' }).pegelDb, null);
+  assert.equal(bereinigeStatus({ pegel_db: -500 }).pegelDb, -120);
+});
+
+test('pruefliste: offline, leiser Ton, alles gut', () => {
+  assert.equal(pruefliste(null, false)[0].ok, false);
+  const leise = pruefliste(bereinigeStatus({ aktiv: true, pegel_db: -70 }), true);
+  assert.equal(leise[2].ok, false);
+  assert.match(leise[2].hinweis, /Mikrofon/);
+  const gut = pruefliste(bereinigeStatus({
+    aktiv: true, pegel_db: -30, segmente: [{ t: 1, text: 'hallo' }], vorschlag: { sag: 'x' },
+  }), true);
+  assert.deepEqual(gut.map((p) => p.ok), [true, true, true, true, true]);
+  const demo = pruefliste(bereinigeStatus({ aktiv: true, demo: true }), true);
+  assert.equal(demo[1].ok, null);
+  assert.equal(pruefliste(bereinigeStatus({ llm: 'nicht angemeldet' }), true)[4].ok, false);
 });
