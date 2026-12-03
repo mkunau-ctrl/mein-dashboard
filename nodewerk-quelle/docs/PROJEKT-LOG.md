@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-03 – Hero maßgenau nach COSMOQ-Handybild
+
+**Was:** Abstände und Größen des Hero nach dem Referenzbild (375 px Breite) gemessen und nachgebaut: Menü ohne Kasten (wird beim Scrollen fest), graue Pille ohne Rand, Überschrift 3 Zeilen in Inter 500, Text 3 Zeilen, kleiner Button. Polarlicht als zwei senkrechte Lichtsäulen (Orange, Blau) mit hellem Horizontband auf Höhe des Buttons. Erdrand: Kamera startet nah über der Erde (Abstand 12), damit der Horizont flach wirkt; Erdrand-Glühen am Anfang schwächer.
+
+**Entscheidung:** Texte bleiben eigene Inhalte (kürzere Überschrift, damit sie wie in der Vorlage in 3 Zeilen steht). Pixelgenau gleich ist wegen anderer Schrift/Texte nicht möglich.
+
 ## 2026-12-03 – Hero 1:1 wie COSMOQ-Bild, Dienstleistungen als scrollgesteuertes Prisma
 
 **Was:** (1) Hero nur noch wie das COSMOQ-Handybild: Pille, Überschrift, Text, Button, Polarlicht und leuchtendes Horizontband am unteren Rand (`.horizon`); Dashboard-Fenster entfernt. Der Erdrand sitzt in der 3D-Szene unter diesem Horizont und zoomt beim Scrollen aus dem Bild heraus. (2) Dienstleistungen: statt Karussell ein drehendes Prisma aus 6 Hochformat-Flächen wie das Stil-Prisma bei visiomedia (Commit c97e7a9, `src/wuerfel.js`): Abschnitt klebt (sticky), Scrollen dreht das Prisma, Pfeile/Punkte springen, darunter Zähler, Titel, Text.

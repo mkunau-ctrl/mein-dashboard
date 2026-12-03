@@ -226,6 +226,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
 
   /* ---------- Erde ---------- */
   const reveal = { value: 1 }; // Erde ist von Anfang an da
+  const atmoR = { value: 0.2 };
   const U2 = { uPx: { value: 3 }, uClar: { value: 0.4 } }; // Land-Punkte: feste Pixelgröße, wird mit dem Scrollen klarer
   const rimFarben = `
     vec3 rimFarbe(float x){ return mix(vec3(1.,.62,.34), vec3(.36,.52,1.), smoothstep(-.7,.7,x)); }`;
@@ -238,7 +239,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       fragmentShader: `uniform float uReveal; varying vec3 vN; varying vec3 vV;` + rimFarben + `
         void main(){
           if (uReveal < .01) discard;
-          float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 2.6);
+          float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 5.);
           float l = max(dot(normalize(vN), normalize(vec3(-.5,.55,.65))), 0.);
           vec3 base = vec3(.012,.016,.034) + vec3(.035,.05,.11) * l;
           vec3 c = base + rimFarbe(vN.x) * f * 1.35;
@@ -252,7 +253,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const atmo = new THREE.Mesh(
     new THREE.SphereGeometry(R * 1.13, 64, 48),
     new THREE.ShaderMaterial({
-      ...additiv, side: THREE.BackSide, uniforms: { uReveal: reveal },
+      ...additiv, side: THREE.BackSide, uniforms: { uReveal: atmoR },
       vertexShader: `varying vec3 vN; varying vec3 vV;
         void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform float uReveal; varying vec3 vN; varying vec3 vV;` + rimFarben + `
@@ -397,13 +398,14 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     U.uTime.value = t;
     U.uProg.value = 0.03 + pS * 0.97;
     const klar = sm(pS, 0, 0.7);
+    atmoR.value = 0.2 + 0.8 * sm(pS, 0.05, 0.45);
     U2.uClar.value = klar;
     U2.uPx.value = dpr * (1 + 0.55 * klar);
 
     // Anfang: nur der obere Erdrand ragt unten ins Bild (wie ein Horizont).
     // Dann zoomt die Kamera heraus, die Erde rutscht in die Mitte und steht am Ende ganz im Bild.
     const portrait = camera.aspect < 0.8;
-    const d0 = portrait ? 26 : 22, d1 = portrait ? 58 : 62, y0 = portrait ? 20.5 : 16.5;
+    const d0 = 12, d1 = portrait ? 58 : 62, y0 = 10.8;
     const z = 1 - Math.pow(1 - pS, 1.7);                 // anfangs schneller, am Ende ruhig
     const dist = d0 + (d1 - d0) * z;
     camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist);

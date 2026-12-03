@@ -8,6 +8,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Navigation ---------- */
 const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
 burger.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   burger.setAttribute('aria-expanded', open);
