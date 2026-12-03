@@ -636,6 +636,12 @@ def karten_bereinigen(daten):
     return aus
 
 
+class NurEinerServer(ThreadingHTTPServer):
+    # Unter Windows erlaubt SO_REUSEADDR (Standard bei HTTPServer), dass ein zweiter Prozess denselben Port mitbenutzt:
+    # Verbindungen landen dann beim alten, evtl. toten Prozess, oder ein fremdes Programm koennte sie abfangen.
+    allow_reuse_address = False
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -708,7 +714,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+        server = NurEinerServer(("127.0.0.1", PORT), Handler)
     except OSError:
         log("Port belegt, laeuft der Assistent schon?")
         sys.exit(0)
