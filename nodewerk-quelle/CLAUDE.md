@@ -1,0 +1,28 @@
+# nodewerk-website
+
+Einseitige Website für **Nodewerk** (Arbeitsname, Platzhalter): Einzelunternehmen für KI-Agenten und Automatisierung. Look wie die Framer-Vorlage „COSMOQ“ (schwarz, Stahlblau-Grau, Bento-Karten, Inter), aber mit eigenem 3D-Hero: ein Agenten-Netz-Tunnel, durch den man scrollend fliegt. Sprache der Seite: Deutsch.
+
+## Wo weiterlesen
+- `docs/PROJEKT-LOG.md` – Verlauf, Entscheidungen, offene Punkte (oberster Abschnitt = Stand)
+- `docs/mail-entwurf.md` – Mail-Text an den ersten Kunden (Platzhalter für Link und Name)
+
+## Aufbau
+- `index.html` – komplette Seite (Hero-Bühne, Laufband, Vorteile, Leistungen mit Tabs, Einsatzbereiche, Ablauf, Datenschutz, FAQ, Kontakt, Footer)
+- `src/main.js` – Navigation, Tabs, Einblenden, Scroll-Steuerung der Bühne (eine `requestAnimationFrame`-Schleife für Lenis und 3D), Rückfall `.ruhig`
+- `src/netz.js` – Three.js-Szene: Knoten, Verbindungen, wandernde Datenpunkte (alles im Shader), Kern am Ende; Kamerapfad `PFAD` (Scroll-Fortschritt → z)
+- `src/style.css` – alle Farben/Größen oben in `:root`; Bühnenhöhe `.stage{height:760vh}`
+- Stationstexte: `.station` im HTML, Zeitfenster per `data-from`/`data-to` (Anteil des Scroll-Fortschritts)
+
+## Befehle
+- `npm install` · `npm run dev` (Vite, Port 5174 per `npx vite --port 5174`) · `npm run build` → `dist/`
+
+## Arbeitsweise
+Dieses Projekt folgt dem Skill `projekt-workflow`: erst planen, dann bauen, danach `docs/PROJEKT-LOG.md` und diese Datei aktualisieren. Antworten und Doku auf Deutsch. Datenschutz beachten. 3D-Fehler gehören in den Skill `3d-fehlerkatalog`.
+
+## Fallstricke
+- Alle Inhalte sind Entwurf: Marke „Nodewerk“, Leistungen, FAQ-Antworten, Kontaktadresse `hallo@nodewerk.example`, Impressum/Datenschutz sind Platzhalter. Keine erfundenen Kunden, Zahlen oder Preise einbauen (Faktenregel).
+- `<meta name="robots" content="noindex">` bleibt, bis der Nutzer die Seite freigibt.
+- 3D läuft nur mit WebGL und ohne `prefers-reduced-motion`; sonst `.ruhig` (Standbild-Ansicht). Lenis (weiches Scrollen) nur auf Maus-Geräten, Touch scrollt natürlich.
+- Three.js wird dynamisch geladen (eigener Chunk ~135 kB gzip).
+- Vite 8 erlaubt nur einen Dev-Server je Projekt (`command-lock`); läuft schon einer, schlägt ein zweiter fehl.
+- Auf echtem iPad/Handy noch nicht gemessen (nur Browser-Emulation).
