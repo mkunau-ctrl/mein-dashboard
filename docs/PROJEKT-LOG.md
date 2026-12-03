@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-03 - Akquise: Aufnahme-Knopf kennt den echten Zustand, „Nächste Firma“ nimmt neu auf (Branch `claude/akquise-naechste`)
+
+**Fehler:** Die Aufnahme liess sich nicht stoppen. Ursache: der Knopf merkte sich „laeuft“ nur im Browser-Speicher (je Adresse getrennt, nach Neuladen/anderem Tab falsch) und schickte dann `start` statt `stopp` (Log: dreimal `start`, nie `stopp`). Ein offenes Terminal war nicht schuld, der Rekorder laeuft versteckt. **Fix:** Der Knopf fragt alle 2 s `/status` des Assistenten (`aktiv` kommt aus dem Rekorder-Mutex) und nutzt den Browser-Speicher nur als Rueckfall, wenn der Dienst nicht antwortet.
+
+**Neu:** „Nächste Firma ›“ im Gesprächsmodus beendet eine laufende Aufnahme, wechselt zur nächsten fälligen Firma, wartet bis der Rekorder wirklich steht und startet dort neu. Ohne laufende Aufnahme wechselt es nur. `sw.js` auf v25.
+
 ## 2026-12-03 - Live-Assistent hoert die Gegenseite (WASAPI-Loopback), KI-Takt 15 s (Branch `claude/akquise-gegenseite`)
 
 **Problem:** Das Mikrofon hoert nur Marks Stimme, nicht die des Angerufenen. **Loesung:** Mark telefoniert ueber den Laptop mit AirPods (Teams/WhatsApp/Telefon-Link o. ae.); der Dienst greift den Ton des Standard-Ausgabegeraets per WASAPI-Loopback ab (`PyAudioWPatch`, systemweit installiert, weil `pythonw -I` nur System-Pakete sieht) und erkennt ihn mit einem zweiten sherpa-Erkenner. Segmente tragen `wer`: `sie` (Gegenseite) oder `ich` (Mikrofon); Prompt und Bericht zeigen die Sprecher getrennt, Abschrift im Dashboard mit „Er/Sie:“ und „Ich:“. Ohne Loopback bleibt alles wie vorher (kein Sprecherlabel). Pruefliste im Testmodus hat neuen Punkt „Gegenseite wird getrennt gehoert“.
