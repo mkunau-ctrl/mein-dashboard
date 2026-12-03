@@ -69,7 +69,7 @@ Modul `js/module/agenten/` (`#/agenten`, Gruppe Überblick, Schnelleinstieg „A
 Systemprompt) und Wissen je Agent (`agent_wissen`, Volltextsuche, Status aktiv/vorschlag/archiv). 16 Profile (9 AURORA-Agenten + dashboard, design3d, flipping,
 trading, finanzen, ausbildung, kundenseiten) mit Startwissen aus den `projekt_notizen`. **Obsidian:** `automatisierung/obsidian-sync.mjs` (Logik
 `obsidian-sync-lauf.js`, `js/module/agenten/obsidian.js`) gleicht den Vault-Ordner `Agenten/` mit `agent_wissen` ab, löscht nie, meldet Konflikte;
-Freigabe per `status: aktiv` in Obsidian. **Der AURORA-Kern auf Marks PC lädt die Profile noch nicht**, Aufgabenliste: `docs/AURORA-AGENTEN-UEBERGABE.md`.
+Freigabe per `status: aktiv` in Obsidian. **Der AURORA-Kern lädt seit 2026-12-03 Profil, Wissen und Freigaben** (`aurora/core/wissen.py`, aktiv mit `AURORA_DASHBOARD_DATABASE_URL` + `AURORA_DASHBOARD_USER_ID`, Rolle `aurora_sync`, Migration `2026-12-03-aurora-wissen-rechte.sql`); Aufgabenliste (erledigt): `docs/AURORA-AGENTEN-UEBERGABE.md`.
 Migrationen `2026-11-24-agenten.sql` + `-seed.sql`. Tests: `test/agenten-*.test.js`. Details: `docs/PROJEKT-LOG.md` (2026-11-24).
 
 ## Webseiten-Tab (2026-11-25)
@@ -130,9 +130,15 @@ Eingabeformulare aus und kürzt den Chat. Schreiben nur Chat (`rolle:'nutzer'`,
 ohne Netz: `test/ki-harness.html` (lokal per `python -m http.server` öffnen).
 Logik-Tests: `test/ki-*.test.js`. Details: `docs/F1-BERICHT.md`,
 `docs/PROJEKT-LOG.md` (2026-11-21). Echttest Chat → Antwort lief (2026-11-21), Realtime
-live; offen: Handytest mit echtem Login. Der AURORA-Kern selbst liegt auf Marks PC
-(`C:\Users\PC\Projekte\aurora`, `docs/DASHBOARD-ANBINDUNG.md`) und ist aus Cloud-Sessions
-nicht erreichbar. Aktueller Stand und offene Punkte: Tabelle `projekt_notizen`.
+live; offen: Handytest mit echtem Login. Aktueller Stand und offene Punkte: Tabelle `projekt_notizen`.
+
+**AURORA-Code im Repo (seit 2026-12-03):** Der Ordner `aurora/` ist ein **Spiegel** des AURORA-Kerns
+(per `git subtree --squash`, ohne alten Verlauf). Gearbeitet und gestartet wird weiter in
+`C:\Users\PC\Projekte\aurora` (dort `.venv`, `.env`, Worker, `docs/DASHBOARD-ANBINDUNG.md`); nach Änderungen
+dort hier nachziehen: `git subtree pull --prefix=aurora C:/Users/PC/Projekte/aurora master --squash`.
+`aurora/` hier nicht direkt ändern (Cloud-Sessions lesen nur). **Das Repo ist öffentlich:** nie `.env`, Logs,
+`bruecke/archiv/`, `bruecke/nutzung.json`, Abschriften oder Kundendaten hineinbringen; vor jedem Nachziehen
+prüfen, dass nur Code, Tests und Doku dazukommen.
 
 **Für geplante Aufgaben / andere Claude-Sessions (E-Mail-Check, Flipping, Nachrichten):**
 Eine Push-Meldung entsteht automatisch (alle 15 Min), wenn die Aufgabe ihre Ergebnisse
