@@ -39,6 +39,7 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
     (Number(a.rang) || Number.MAX_SAFE_INTEGER) - (Number(b.rang) || Number.MAX_SAFE_INTEGER)
     || String(a.firma || '').localeCompare(String(b.firma || ''), 'de'));
   const personenIndex = personen.findIndex((f) => f.id === firma.id);
+  const rangAnzeige = Number(firma.rang) || (personenIndex >= 0 ? personenIndex + 1 : '–');
   const vorherige = personenIndex > 0 ? personen[personenIndex - 1] : null;
   const naechste = personenIndex >= 0 && personenIndex < personen.length - 1 ? personen[personenIndex + 1] : null;
   const anrufe = zustand.anrufe.filter((a) => a.firma_id === firma.id);
@@ -51,8 +52,9 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
     <article class="akq-steckbrief">
       <a class="link-muted akq-zurueck" href="#/akquise/liste">‹ Zur Liste</a>
       <nav class="akq-personenwechsel" aria-label="Zwischen Personen wechseln">
+        <strong>Rang #${rangAnzeige}</strong>
+        <span>Person ${personenIndex >= 0 ? `${personenIndex + 1} von ${personen.length}` : ''}</span>
         <button type="button" data-person-vorher ${vorherige ? '' : 'disabled'} aria-label="Vorherige Person">← Zurück</button>
-        <span>${personenIndex >= 0 ? `${personenIndex + 1} von ${personen.length}` : ''}</span>
         <button type="button" data-person-naechste ${naechste ? '' : 'disabled'} aria-label="Nächste Person">Weiter →</button>
       </nav>
       <header class="akq-karte akq-sb-kopf">
@@ -98,7 +100,7 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
   let wischStart = null;
   const artikel = el.querySelector('.akq-steckbrief');
   artikel.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1 || event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) {
+    if (event.touches.length !== 1 || event.target.closest('a, button, input, textarea, select, nav, [contenteditable="true"]')) {
       wischStart = null;
       return;
     }

@@ -12,9 +12,11 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 **Entscheidungen:** Der Wechsel folgt der gesamten Rangliste, nicht dem aktiven Filter. Die Wischgeste reagiert nur auf klare horizontale Bewegungen und wird in Formularfeldern sowie auf Links und Schaltflächen ignoriert.
 
-**Stand danach:** Implementiert und dokumentiert. Tests wurden in dieser schnellen Änderung nicht ausgeführt. GitHub Pages veröffentlicht `main`; Veröffentlichung steht noch aus.
+**Stand danach:** Erstversion auf `main` veröffentlicht und live geprüft. Tests wurden in dieser schnellen Änderung nicht ausgeführt; die mobile Nachbesserung steht noch aus.
 
-**Offene Punkte / Nächste Schritte:** Änderung nach `main` pushen und auf dem Laptop laden.
+**Offene Punkte / Nächste Schritte:** Mobile Nachbesserung auf `main` veröffentlichen.
+
+**Nachbesserung 2026-12-04:** Rangnummer im Wechselkopf explizit anzeigen, Suche und Navigationsknöpfe vertikal untereinander setzen, damit sie auf kleinen Displays nicht am Rand liegen. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.
 
 ## 2026-12-03 - Akquise: Reiter Statistik (Branch `claude/akquise-statistik`)
 
