@@ -9,13 +9,18 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
 addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
-burger.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
+const menue = (an) => {
+  const open = nav.classList.toggle('open', an);
+  document.documentElement.classList.toggle('menue-offen', open);
   burger.setAttribute('aria-expanded', open);
   burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-});
+};
+burger.addEventListener('click', () => menue());
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) menue(false); });
+document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target)) menue(false); });
+addEventListener('resize', () => { if (innerWidth > 760 && nav.classList.contains('open')) menue(false); }, { passive: true });
 nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
-  a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+  a.addEventListener('click', () => menue(false)));
 
 /* aktuelle Seite in der Navigation markieren */
 {
@@ -154,7 +159,24 @@ const heroCopy = document.getElementById('heroCopy');
 const hudBar = document.getElementById('hudBar');
 let heroH = 0;
 const aurora = document.querySelector('.aurora');
-const fly = [...document.querySelectorAll('[data-fly]')].map((el) => { const [dx, dy] = el.dataset.fly.split(',').map(Number); return { el, dx, dy }; });
+/* Überschrift in Wörter teilen: jedes Wort schießt in eine eigene Richtung heraus */
+{
+  const h1 = document.querySelector('.hero-top h1');
+  if (h1) {
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    const richt = [[-1.1, -.9], [.4, -1.3], [1.2, -.7], [-.7, -1.2], [1.1, -.3], [-1.2, .2], [.6, -1.1], [1, -1]];
+    let n = 0;
+    const wort = (inhalt) => { const s = document.createElement('span'); s.className = 'wort'; s.setAttribute('aria-hidden', 'true'); const r = richt[n++ % richt.length]; s.dataset.fly = r.join(','); s.append(inhalt); return s; };
+    const neu = [];
+    [...h1.childNodes].forEach((k) => {
+      if (k.nodeType === 3) k.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; neu.push(/^\s+$/.test(t) ? document.createTextNode(' ') : wort(t)); });
+      else neu.push(wort(k));
+    });
+    h1.replaceChildren(...neu);
+    h1.removeAttribute('data-fly');
+  }
+}
+const fly = [...document.querySelectorAll('[data-fly]')].map((el) => { const [dx, dy] = el.dataset.fly.split(',').map(Number); return { el, dx, dy, s: 0.85 + Math.random() * 0.5 }; });
 function misse() { heroH = heroCopy ? heroCopy.offsetHeight : 0; }
 const stations = [...document.querySelectorAll('.station')].map((el) => ({
   el, from: +el.dataset.from, to: +el.dataset.to, v: -1,
@@ -213,14 +235,14 @@ async function start3D() {
 
     // Hero: beim Scrollen schiessen alle Teile in verschiedene Richtungen aus dem Bild
     const sy = Math.max(0, -rect.top);
-    const f = clamp(sy / (innerHeight * 0.75), 0, 1);
-    const e = Math.pow(f, 1.7);
+    const f = clamp(sy / (innerHeight * 0.5), 0, 1);
+    const e = Math.pow(f, 1.45);
     const weg = f >= 1;
     heroCopy.style.visibility = weg ? 'hidden' : '';
     if (!weg) {
-      const o = (1 - clamp(f * 1.25, 0, 1)).toFixed(3);
+      const o = (1 - clamp(f * 1.15, 0, 1)).toFixed(3);
       for (const q of fly) {
-        q.el.style.transform = `translate3d(${(q.dx * e * innerWidth * 0.8).toFixed(1)}px,${(q.dy * e * innerHeight * 0.95).toFixed(1)}px,0) scale(${(1 + 0.12 * e).toFixed(3)})`;
+        q.el.style.transform = `translate3d(${(q.dx * e * q.s * innerWidth * 1.15).toFixed(1)}px,${(q.dy * e * q.s * innerHeight * 1.25).toFixed(1)}px,0) rotate(${(q.dx * e * 22).toFixed(1)}deg) scale(${(1 + 0.9 * e * q.s).toFixed(3)})`;
         q.el.style.opacity = o;
       }
       aurora.style.opacity = (1 - f).toFixed(3);
@@ -247,3 +269,6 @@ async function start3D() {
 }
 
 if (stage && canvas && heroCopy) start3D();
+
+/* Bot, der als Beispiel-Agent durchs Bild läuft und tippt */
+import('./bot.js').then((b) => b.starteBot());
