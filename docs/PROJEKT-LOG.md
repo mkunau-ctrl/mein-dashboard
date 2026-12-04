@@ -4,6 +4,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-04 – Akquise: Mobile Navigation vertikal angeordnet
+
+**Was:** Die Suche, Ranganzeige und Personenwechsel-Schaltflächen stehen auf kleinen Displays untereinander. Die tatsächliche Rangnummer ist im Steckbrief deutlich sichtbar. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.
+
+**Warum:** Auf dem Handy waren Rangnummer und Navigation unübersichtlich; seitlich stehende Knöpfe lagen zu nah am Bildschirmrand.
+
+**Stand danach:** Für `main` vorbereitet. Automatisierte Tests wurden nicht ausgeführt.
+
 ## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
 
 **Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v28 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
