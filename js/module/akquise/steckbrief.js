@@ -35,6 +35,12 @@ function verlaufHtml(anrufe) {
 
 export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
   const heute = heuteIso();
+  const personen = [...zustand.firmen].sort((a, b) =>
+    (Number(a.rang) || Number.MAX_SAFE_INTEGER) - (Number(b.rang) || Number.MAX_SAFE_INTEGER)
+    || String(a.firma || '').localeCompare(String(b.firma || ''), 'de'));
+  const personenIndex = personen.findIndex((f) => f.id === firma.id);
+  const vorherige = personenIndex > 0 ? personen[personenIndex - 1] : null;
+  const naechste = personenIndex >= 0 && personenIndex < personen.length - 1 ? personen[personenIndex + 1] : null;
   const anrufe = zustand.anrufe.filter((a) => a.firma_id === firma.id);
   const tel = telLink(firma.telefon);
   const web = sichereUrl(firma.website);
@@ -44,6 +50,11 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
   el.innerHTML = `
     <article class="akq-steckbrief">
       <a class="link-muted akq-zurueck" href="#/akquise/liste">‹ Zur Liste</a>
+      <nav class="akq-personenwechsel" aria-label="Zwischen Personen wechseln">
+        <button type="button" data-person-vorher ${vorherige ? '' : 'disabled'} aria-label="Vorherige Person">← Zurück</button>
+        <span>${personenIndex >= 0 ? `${personenIndex + 1} von ${personen.length}` : ''}</span>
+        <button type="button" data-person-naechste ${naechste ? '' : 'disabled'} aria-label="Nächste Person">Weiter →</button>
+      </nav>
       <header class="akq-karte akq-sb-kopf">
         <p class="akq-oberzeile">#${Number(firma.rang) || ''} · Prio ${esc(firma.prio)} · ${esc(firma.ort || '')}</p>
         <h2>${esc(firma.firma)}</h2>
@@ -77,6 +88,32 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
         ${firma.quelle ? `<p class="akq-klein">Quelle: ${esc(firma.quelle)}</p>` : ''}</section>
       <section class="akq-karte"><h2>Verlauf</h2>${verlaufHtml(anrufe)}</section>
     </article>`;
+
+  const vorherKnopf = el.querySelector('[data-person-vorher]');
+  const weiterKnopf = el.querySelector('[data-person-naechste]');
+  if (vorherige) vorherKnopf.addEventListener('click', () => { location.hash = `#/akquise/firma/${vorherige.id}`; });
+  if (naechste) weiterKnopf.addEventListener('click', () => { location.hash = `#/akquise/firma/${naechste.id}`; });
+
+  // Auf dem Touchscreen mit einer klaren horizontalen Geste zur Rang-Nachbarfirma wechseln.
+  let wischStart = null;
+  const artikel = el.querySelector('.akq-steckbrief');
+  artikel.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1 || event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) {
+      wischStart = null;
+      return;
+    }
+    wischStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  artikel.addEventListener('touchend', (event) => {
+    if (!wischStart || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - wischStart.x;
+    const dy = event.changedTouches[0].clientY - wischStart.y;
+    wischStart = null;
+    if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+    const ziel = dx < 0 ? naechste : vorherige;
+    if (ziel) location.hash = `#/akquise/firma/${ziel.id}`;
+  }, { passive: true });
+  artikel.addEventListener('touchcancel', () => { wischStart = null; }, { passive: true });
 
   const form = el.querySelector('#akq-formular');
   el.querySelector('[data-ergebnis-oeffnen]').addEventListener('click', () => {

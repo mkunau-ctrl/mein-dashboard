@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
+
+**Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v24 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
+
+**Warum:** Mark wollte zum Wechsel zwischen Firmen weder zurück zur Liste noch durch diese scrollen müssen, etwa zwischen Rang 95 und 96.
+
+**Entscheidungen:** Der Wechsel folgt der gesamten Rangliste, nicht dem aktiven Filter. Die Wischgeste reagiert nur auf klare horizontale Bewegungen und wird in Formularfeldern sowie auf Links und Schaltflächen ignoriert.
+
+**Stand danach:** Implementiert und dokumentiert. Tests wurden in dieser schnellen Änderung nicht ausgeführt. GitHub Pages veröffentlicht `main`; Veröffentlichung steht noch aus.
+
+**Offene Punkte / Nächste Schritte:** Änderung nach `main` pushen und auf dem Laptop laden.
+
 ## 2026-12-03 - Akquise: Reiter Statistik (Branch `claude/akquise-statistik`)
 
 **Was:** Neuer Reiter „Statistik“ im Akquise-Bereich. Er rechnet aus `akquise_anrufe` und `akquise_firmen`: Anrufe gesamt, heute und letzte 7 Tage, Anteil erreicht und Anteil beim Chef, Termine (auch als Anteil der Chef-Gespräche), Unterlagen per Mail, Ø Gesprächsdauer, Verteilung der Ergebnisse, Anrufe nach Tageszeit (mit Quote erreicht), nach Branche, häufigste Einwände und Einstiegs-Varianten. Rechnung in `statistik-logik.js` (rein, getestet in `test/akquise-statistik.test.js`), Darstellung in `statistik.js`.

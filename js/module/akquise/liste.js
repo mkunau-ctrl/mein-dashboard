@@ -6,6 +6,9 @@ import { zahlenHtml } from './teile.js';
 
 const FILTER_SCHLUESSEL = 'akquise-filter';
 const SCHMAL = '(max-width: 999px)';
+const PERSONEN_SORTIERT = (firmen) => [...firmen].sort((a, b) =>
+  (Number(a.rang) || Number.MAX_SAFE_INTEGER) - (Number(b.rang) || Number.MAX_SAFE_INTEGER)
+  || String(a.firma || '').localeCompare(String(b.firma || ''), 'de'));
 
 // Scroll-Positionen über den Neuaufbau hinweg merken: Antippen einer Firma darf die Liste nicht nach oben werfen.
 const scroll = { filter: null, liste: 0, fenster: 0 };
@@ -26,6 +29,7 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
   const liste = filtere(zustand.firmen, filter, heute);
   const ausgewaehlt = zustand.firmen.find((f) => f.id === auswahlId) || null;
   const imDetail = ausgewaehlt || liste[0] || null;
+  const personen = PERSONEN_SORTIERT(zustand.firmen);
   const schmal = window.matchMedia(SCHMAL).matches;
 
   const alteListe = container.querySelector('.akq-liste');
@@ -35,6 +39,15 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
   if (scroll.filter !== filter) { scroll.liste = 0; scroll.fenster = 0; scroll.filter = filter; }
 
   container.innerHTML = `
+    <section class="akq-schnellnavigation" aria-label="Person direkt auswählen">
+      <label for="akq-person-suche">Direkt zu Person oder Rang</label>
+      <div class="akq-schnellnavigation-zeile">
+        <input id="akq-person-suche" type="search" list="akq-personen" placeholder="z. B. 95 oder Firmenname" autocomplete="off">
+        <datalist id="akq-personen">${personen.map((f) => `<option value="${esc(`#${Number(f.rang) || ''} · ${f.firma}`)}"></option>`).join('')}</datalist>
+        <button type="button" data-person-oeffnen>Öffnen</button>
+      </div>
+      <small data-person-hinweis role="status" aria-live="polite"></small>
+    </section>
     <section class="akq-karte akq-kopf">${zahlenHtml(kennzahlen(zustand.anrufe, heute))}</section>
     <div class="chips akq-filter" role="tablist" aria-label="Filter">
       ${FILTER.map((f) => `<button type="button" class="chip${f.id === filter ? ' aktiv' : ''}" data-filter="${f.id}" role="tab" aria-selected="${f.id === filter}">${f.label} <span class="akq-anzahl">${zaehler[f.id]}</span></button>`).join('')}
@@ -63,6 +76,22 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
   container.querySelectorAll('.akq-zeile').forEach((b) => b.addEventListener('click', () => {
     location.hash = `#/akquise/firma/${b.dataset.id}`;
   }));
+  const personEingabe = container.querySelector('#akq-person-suche');
+  const personHinweis = container.querySelector('[data-person-hinweis]');
+  const oeffnePerson = () => {
+    const suchtext = personEingabe.value.trim();
+    if (!suchtext) return;
+    const rangText = suchtext.match(/^#?\s*(\d+)(?:\s|$|[·.-])/);
+    const treffer = rangText
+      ? personen.find((f) => Number(f.rang) === Number(rangText[1]))
+      : personen.find((f) => String(f.firma || '').toLocaleLowerCase('de').includes(suchtext.toLocaleLowerCase('de')));
+    if (treffer) location.hash = `#/akquise/firma/${treffer.id}`;
+    else personHinweis.textContent = 'Keine Firma mit diesem Rang oder Namen gefunden.';
+  };
+  container.querySelector('[data-person-oeffnen]').addEventListener('click', oeffnePerson);
+  personEingabe.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); oeffnePerson(); }
+  });
   if (imDetail) zeigeSteckbrief(container.querySelector('#akq-detail'), imDetail, zustand, neuLaden);
 
   const neueListe = container.querySelector('.akq-liste');
