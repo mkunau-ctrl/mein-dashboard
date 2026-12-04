@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
+
+**Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v28 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
+
+**Warum:** Mark wollte zum Wechsel zwischen Firmen weder zurück zur Liste noch durch diese scrollen müssen, etwa zwischen Rang 95 und 96.
+
+**Entscheidungen:** Der Wechsel folgt der gesamten Rangliste, nicht dem aktiven Filter. Die Wischgeste reagiert nur auf klare horizontale Bewegungen und wird in Formularfeldern sowie auf Links und Schaltflächen ignoriert.
+
+**Stand danach:** Implementiert und dokumentiert. Tests wurden in dieser schnellen Änderung nicht ausgeführt. GitHub Pages veröffentlicht `main`.
+
+**Offene Punkte / Nächste Schritte:** GitHub-Pages-Veröffentlichung abwarten, dann auf dem Laptop laden.
+
 ## 2026-12-03 - AURORA-Code als Ordner `aurora/` im Dashboard-Repo (Branch `claude/aurora-ins-dashboard`)
 
 **Warum:** Das AURORA-Repo auf Marks PC hatte keinen Remote, also keine Sicherung. Mark hat entschieden, den Code ins (öffentliche) Dashboard-Repo zu holen, nachdem die Alternative eines privaten Repos genannt war. **Wie:** `git subtree add --prefix=aurora C:/Users/PC/Projekte/aurora master --squash`, also nur der aktuelle Stand ohne den alten Verlauf (der wurde nicht auf Geheimnisse durchsucht). Vorher geprüft: keine echten Schlüssel oder Passwörter (nur Test-Platzhalter wie `fake`/`geheim`), keine Mail-Adressen, Telefonnummern oder Kundendaten; die einzige Übereinstimmung mit der echten `.env` ist Marks Nutzer-ID, die hier ohnehin steht. `bruecke/nutzung.json` (private Tageszähler) stand in der `.gitignore`, war aber versioniert: im AURORA-Repo aus der Versionierung genommen. **Fehler unterwegs:** Der erste Versuch (`git commit -- bruecke/nutzung.json` nach `git rm --cached`) hat die Datei nicht entfernt, sondern ihren neuen Inhalt eingecheckt, weil `git commit <pfad>` den Stand der Arbeitskopie nimmt. Korrigiert mit einem zweiten Commit ohne Pfadangabe; den Ordner danach neu übernommen.
