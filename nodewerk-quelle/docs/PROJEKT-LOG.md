@@ -1,8 +1,8 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-05 – Marke Notework-Agent
+## 2026-12-05 – Marke Nodework Agent
 
-**Was:** Die vom Nutzer gewünschte Marke `Notework-Agent` in Navigation, Seitentiteln, Demo und Footer eingesetzt. Schlichtes ND-Monogramm aus dem vorigen Auftrag beibehalten. Die Startseite wurde auf Slogan, klare KI-Agenten-Erklärung, drei kurze Alltagssituationen und wenige Nutzenpunkte reduziert.
+**Was:** Die vom Nutzer gewünschte Marke `Nodework Agent` in Navigation, Seitentiteln, Demo und Footer eingesetzt. Schlichtes ND-Monogramm aus dem vorigen Auftrag beibehalten. Die Startseite wurde auf Slogan, klare KI-Agenten-Erklärung, drei kurze Alltagssituationen und wenige Nutzenpunkte reduziert.
 
 **Stand:** `npm run build` erfolgreich. Der Nutzer möchte später eine Domain über Vercel kaufen; bis dahin bleibt die bestehende Adresse `portal-start.vercel.app/nodewerk/`. Die Domain-Verfügbarkeit wurde nicht bestätigt. Kolesweb bleibt Anbieter im Impressum. Die separate Datenschutzerklärung ist noch offen.
 ## 2026-12-05 – Nodework-Markenentwurf

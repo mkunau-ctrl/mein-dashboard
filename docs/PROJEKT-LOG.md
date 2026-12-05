@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-05 – Schreibweise Nodework Agent korrigiert
+
+**Was:** Die vom Nutzer bestätigte Schreibweise `Nodework Agent` (mit d, ohne Bindestrich) in Seiten und Metadaten übernommen. Das ND-Monogramm bleibt passend zur Marke.
+
+**Stand:** Wird unter dem bestehenden Vercel-Link aktualisiert. Eine eigene Domain ist noch nicht gekauft; nach dem Kauf soll sie einem separaten Website-Projekt zugeordnet werden, da `portal-start` auch das Dashboard enthält.
+
 ## 2026-12-05 – Marke Notework-Agent veröffentlicht
 
 **Was:** Die Website in `nodewerk/` wurde auf den vom Nutzer gewünschten Markennamen Notework-Agent umgestellt. Der Hero nutzt den Slogan „Welcher Schritt bleibt bei dir liegen?“ und erklärt direkt, dass die Seite KI-Agenten anbietet. Doppelte Leistungs- und Werkzeugabschnitte wurden entfernt; die Quelldateien unter `nodewerk-quelle/` sind synchron.

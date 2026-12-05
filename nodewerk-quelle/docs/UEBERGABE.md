@@ -1,9 +1,9 @@
-# Übergabe: Notework-Agent-Website (für ChatGPT, Claude oder dich selbst)
+# Übergabe: Nodework Agent-Website (für ChatGPT, Claude oder dich selbst)
 
-Stand: 2026-12-05. Dieses Dokument reicht, um ohne Vorwissen weiterzumachen. Den Verlauf mit Begründungen findest du in `docs/PROJEKT-LOG.md`, die Dateikarte in `CLAUDE.md`.
+Stand: 2026-12-04. Dieses Dokument reicht, um ohne Vorwissen weiterzumachen. Den Verlauf mit Begründungen findest du in `docs/PROJEKT-LOG.md`, die Dateikarte in `CLAUDE.md`.
 
 ## Was das ist
-Deutsche Website für die Marke Notework-Agent. Anbieter laut Impressum ist Kolesweb. Look: schwarz, orange/blaue Lichtsäulen, Planeten-Horizont, Inter-Schrift. Mehrseitig, mit 3D-Erde (three.js), die beim Scrollen herauszoomt.
+Deutsche Website für die Marke Nodework Agent. Anbieter laut Impressum ist Kolesweb. Look: schwarz, orange/blaue Lichtsäulen, Planeten-Horizont, Inter-Schrift. Mehrseitig, mit 3D-Erde (three.js), die beim Scrollen herauszoomt.
 
 ## Live
 - Öffentlich ohne Login: https://portal-start.vercel.app/nodewerk/ (nicht für Suchmaschinen indexiert)
