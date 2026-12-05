@@ -4,6 +4,13 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-05 – Nodewerk-Website live aktualisiert
+
+**Was:** Die von Lucian gewünschte Nutzenkommunikation und drei Alltagsszenen sowie Impressum und Kontakt wurden aus der aktuellen Nodewerk-Quelle gebaut und in `nodewerk/` veröffentlicht. Die Quelldateien liegen synchron in `nodewerk-quelle/`. Der Nutzer hat die öffentliche Veröffentlichung der von Kolesweb gelieferten Adresse, Telefonnummer und USt-IdNr. ausdrücklich freigegeben.
+
+**Stand:** Auslieferung über `https://portal-start.vercel.app/nodewerk/`; Vercel deployt nach Merge auf `main`. Separate Datenschutzerklärung bleibt offen; `sicherheit.html` ist eine allgemeine Leistungs-/Vertrauensseite und keine Datenschutzerklärung. Kein Tracking und kein Kontaktformular wurden ergänzt.
+
+
 ## 2026-12-04 – Akquise: Mobile Navigation vertikal angeordnet
 
 **Was:** Die Suche, Ranganzeige und Personenwechsel-Schaltflächen stehen auf kleinen Displays untereinander. Die tatsächliche Rangnummer ist im Steckbrief deutlich sichtbar. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.

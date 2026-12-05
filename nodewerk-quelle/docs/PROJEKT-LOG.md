@@ -1,5 +1,35 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-05 – Aktuelle Fassung veröffentlicht
+
+**Was:** Nutzenorientierter Einstieg und Alltagsszenen, Impressum und Kontakt aus der aktuellen Projektquelle sind nach ausdrücklicher Freigabe der Impressumsdaten durch den Nutzer auf `https://portal-start.vercel.app/nodewerk/` veröffentlicht. Die Website ist weiterhin mit `noindex` markiert. Die separate Datenschutzerklärung bleibt offen; die Seite `sicherheit.html` ist keine rechtliche Datenschutzerklärung.
+
+**Build:** `npm run build` erfolgreich. Vite weist weiterhin auf den großen 3D-Chunk hin.
+
+## 2026-12-04 – Impressum und Kontakt lokal ergänzt
+
+**Was:** Eine eigene Impressum-Seite mit den vom Nutzer gelieferten Anbieter-, Kontakt- und Verantwortlichkeitsangaben ergänzt. Die Gesetzesverweise und der Hinweis „Websites werden von Mark Kunau im Auftrag von Kolesweb erstellt“ folgen nun dem nachgereichten Wortlaut. Der Footer verlinkt auf die Seite und die Anfrage-Schaltfläche verwendet die bereitgestellte E-Mail-Adresse. Die Datenschutzerklärung bleibt als offener Punkt gekennzeichnet.
+
+**Warum:** Der Nutzer hat die Angaben für die Website nachgereicht.
+
+**Entscheidungen:** Die Angaben wurden erst nach ausdrücklicher Nutzerfreigabe veröffentlicht. Eine separate Datenschutzerklärung wird ergänzt, wenn die tatsächlichen Einbindungen final feststehen. Die Überschrift für die inhaltlich verantwortliche Person enthält keinen Verweis auf § 18 Abs. 2 MStV, weil Nodewerk ein Dienstleistungsangebot ist.
+
+**Stand danach:** `npm run build` läuft durch; die Impressum-Seite wurde in der Vorschau geprüft. Die aktualisierte Fassung ist seit 2026-12-05 live.
+
+**Offene Punkte / Nächste Schritte:** Datenschutzerklärung gemeinsam ergänzen, sobald die konkreten Einbindungen feststehen.
+
+## 2026-12-04 – Nutzen im Arbeitsalltag zeigen
+
+**Was:** Die Startseite beginnt jetzt mit der Situation „Du bist beim Kunden. Die Anfrage wartet nicht.“ Fünf Themen-Chips ersetzen die lange Liste einzelner Agenten. Direkt nach der 3D-Bühne stehen drei konkrete Alltagsszenen: Anfrage im Postfach, Anruf während eines Gesprächs sowie Beleg oder Angebotsanfrage. Das Prisma und die interaktive Demo wurden von sechs Leistungsarten auf drei Abläufe reduziert. Die Demo zeigt nachvollziehbare Prozessschritte statt erfundener Mengen- und Zeitersparnis-Kennzahlen. Navigation und Kontaktaufruf führen ebenfalls über Alltagssituationen. Die Scrollstrecke der 3D-Bühne wurde von 820 auf 520 Viewport-Höhen verkürzt.
+
+**Warum:** Rückmeldung von Lucian: Der konkrete Nutzen war beim Besuch unklar, die Seite zeigte zu viele Leistungen und „Zeitgewinnung“ wirkte austauschbar. Gewünscht waren Beispiele, mit denen sich Menschen aus dem Arbeitsalltag wiedererkennen.
+
+**Entscheidungen:** Die bestehende 3D-Optik bleibt erhalten. Der Einstieg benennt eine Situation und erklärt direkt, was der Agent vorbereitet und wann ein Mensch entscheidet. Die drei Beispiele sind als mögliche Abläufe gekennzeichnet, nicht als echte Kundenfälle. Die Demo enthält keine behaupteten Volumen, Erfolgsquoten oder eingesparten Stunden.
+
+**Stand danach:** Änderungen liegen lokal auf `codex/nodewerk-alltagsbeispiele`. `npm run build` läuft durch. Die Startseite und die drei Beispielkarten wurden im Browser am Desktop und bei 390 px Breite angesehen; die Demo zeigt drei Tabs und das Prisma drei passende Navigationspunkte. Vite meldet weiterhin den großen 3D-Netz-Chunk (553 kB) als Hinweis. Die Seite wurde nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Den gebauten Stand bei gewünschter Veröffentlichung in das Vercel-Repo `mein-dashboard-akquise-vercel/nodewerk/` übernehmen. Vor einer Veröffentlichung Platzhalter für Kontakt, Impressum und Datenschutz ersetzen.
+
 ## 2026-12-03 – Nachbesserung: Horizontbogen, Dashboard auf Startseite, Ablauf-Animation
 
 **Was:** Hero hat einen echten Planetenbogen (CSS, .aurora::after) über der Grafik. Das Beispiel-Dashboard steht jetzt auch auf der Startseite unter den Laufbändern und hat sechs Reiter passend zu den sechs Leistungen (E-Mail, Telefon, Chat, CRM, Workflows, Beratung). Die Erklärkarte der Erde zeigt einen laufenden Mini-Ablauf Erfassen, Verstehen, Handeln. Laufband-Namen zoomen stärker (1,5). Erde: dpr-Grenze 1,25, 1300 Knoten (Handy 600) für mehr Tempo.
@@ -126,3 +156,9 @@
 - Mail an den Kunden: Entwurf in `docs/mail-entwurf.md`; Link und Name fehlen noch.
 - Optional: Auto-Weiter bei Nutzungslimit wurde nicht angeboten, da kein längerer Mehrteiler.
 - Agenten gestartet: 0 (alles direkt gebaut).
+## 2026-12-04 – Impressum an den Seiteninhalt angepasst
+
+**Was:** Die Anbieterangaben aus der Kolesweb-Vorlage übernommen. Die Überschrift zur inhaltlich verantwortlichen Person nennt § 18 Abs. 2 MStV nicht mehr, da diese Vorschrift journalistisch-redaktionelle Angebote betrifft und Nodewerk eine Angebotsseite für KI-Automatisierung ist. Joshua Lucien Kolesnitschenko bleibt als inhaltlich verantwortliche Person genannt.
+
+**Freigabe:** Kontaktdaten, Anschrift und USt-IdNr. stammen aus den vom Nutzer bereitgestellten Angaben. Vor einer erneuten Veröffentlichung der Seite ist die ausdrückliche Freigabe zur öffentlichen Anzeige dieser personenbezogenen Angaben einzuholen. Die Datenschutzerklärung ist weiterhin offen, bis die eingesetzten Dienste und Funktionen endgültig feststehen.
+

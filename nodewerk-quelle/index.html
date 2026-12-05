@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="de">
 <head>
-<title>Nodewerk – KI-Agenten und Automatisierung für dein Unternehmen</title>
-<meta name="description" content="Nodewerk baut maßgeschneiderte KI-Agenten und Automatisierungen, die wiederkehrende Aufgaben in deinem Unternehmen selbstständig erledigen.">
+<title>Nodewerk – Kundenanfragen, Termine und Abläufe im Griff</title>
+<meta name="description" content="Wenn du beim Kunden bist, bleibt Arbeit im Postfach liegen. Nodewerk verbindet wiederkehrende Anfragen, Terminabsprachen und Dokumente mit deinen bestehenden Abläufen.">
 <!--@head-->
 </head>
 <body>
@@ -16,30 +16,22 @@
     <canvas id="netz" aria-hidden="true"></canvas>
     <div class="stage-vignette" aria-hidden="true"></div>
     <div class="tags" id="tags">
-      <span class="tag" data-city="0" data-t="E-Mail-Agent" data-p="Liest dein Postfach, sortiert, entwirft Antworten in deinem Ton und legt sie zur Freigabe vor."><i></i>E-Mail</span>
-      <span class="tag" data-city="1" data-t="Telefon-Agent" data-p="Nimmt Anrufe an, beantwortet Standardfragen, bucht Termine und schreibt eine Notiz ins CRM."><i></i>Telefon</span>
-      <span class="tag" data-city="4" data-t="Kalender-Agent" data-p="Findet freie Zeiten, bucht und verschiebt Termine und erinnert alle Beteiligten."><i></i>Kalender</span>
-      <span class="tag" data-city="6" data-t="CRM-Agent" data-p="Legt neue Anfragen an, ergänzt Firmendaten und setzt Wiedervorlagen, ohne Abtippen."><i></i>CRM</span>
-      <span class="tag" data-city="9" data-t="Kontakte-Agent" data-p="Hält Kontaktdaten in allen Systemen aktuell und erkennt Dubletten."><i></i>Kontakte</span>
-      <span class="tag" data-city="11" data-t="Chat-Agent" data-p="Antwortet auf Website, WhatsApp und Team-Chat aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."><i></i>Messenger</span>
-      <span class="tag" data-city="12" data-t="Rechnungs-Agent" data-p="Erkennt Rechnungen im Postfach, prüft Beträge und legt sie richtig ab."><i></i>Rechnungen</span>
-      <span class="tag" data-city="20" data-t="Angebots-Agent" data-p="Bereitet Angebote aus Anfragen vor. Du gibst nur noch frei."><i></i>Angebote</span>
-      <span class="tag" data-city="17" data-t="Support-Agent" data-p="Ordnet Tickets ein, beantwortet Routinefälle und gibt den Rest mit Zusammenfassung weiter."><i></i>Tickets</span>
-      <span class="tag" data-city="19" data-t="Dokumenten-Agent" data-p="Liest Verträge und Formulare, zieht die Daten heraus und archiviert sie."><i></i>Dokumente</span>
-      <span class="tag" data-city="22" data-t="Daten-Agent" data-p="Überträgt Daten zwischen Systemen und hält sie synchron, mit Protokoll."><i></i>Datenbank</span>
-      <span class="tag" data-city="23" data-t="Formular-Agent" data-p="Nimmt Eingaben auf und stößt sofort die passenden Abläufe an."><i></i>Formulare</span>
-      <span class="tag" data-city="18" data-t="Berichts-Agent" data-p="Fasst Zahlen zusammen und verschickt Wochenberichte automatisch."><i></i>Berichte</span>
+      <span class="tag" data-city="0" data-t="Neue Anfrage" data-p="Während du beim Kunden bist, sammelt der Agent die Anfrage und bereitet eine passende Antwort vor."><i></i>Anfragen</span>
+      <span class="tag" data-city="1" data-t="Verpasster Anruf" data-p="Der Agent beantwortet Standardfragen, schlägt Termine vor und hält Rückrufwünsche fest."><i></i>Anrufe</span>
+      <span class="tag" data-city="4" data-t="Terminabstimmung" data-p="Freie Zeiten werden gefunden und der Termin wird im Kalender vorgemerkt."><i></i>Termine</span>
+      <span class="tag" data-city="12" data-t="Eingehender Beleg" data-p="Rechnungsdaten werden ausgelesen und bei Abweichungen zur Prüfung markiert."><i></i>Belege</span>
+      <span class="tag" data-city="20" data-t="Angebotsanfrage" data-p="Der Agent trägt die vorhandenen Angaben zusammen und bereitet einen Angebotsentwurf vor."><i></i>Angebote</span>
     </div>
     <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p><div class="fokus-ablauf" aria-hidden="true"><span>Erfassen</span><i></i><span>Verstehen</span><i></i><span>Handeln</span></div></aside>
 
     <div class="hero-copy" id="heroCopy">
       <div class="hero-top">
         <div class="aurora" aria-hidden="true"><i class="beams"></i><i class="horizon"></i><i class="stars"></i><i class="grain"></i></div>
-        <a class="pill" data-fly="-1,0" href="#kontakt">Jetzt Erstgespräch anfragen</a>
-        <h1><span class="nb">KI-Agenten</span>, die deine Arbeit übernehmen.</h1>
-        <p class="lead" data-fly="1,0">Maßgeschneiderte KI-Agenten und Workflows für E-Mail, Daten, Angebote und Systeme. Ohne Stangenware, ohne Fachchinesisch.</p>
+        <a class="pill" data-fly="-1,0" href="#einsatz">Konkrete Beispiele aus dem Arbeitsalltag</a>
+        <h1>Du bist beim Kunden. <span class="nb">Die Anfrage wartet nicht.</span></h1>
+        <p class="lead" data-fly="1,0">E-Mails sortieren, Standardfragen beantworten, Termine vorbereiten: Ein Agent kümmert sich um den nächsten Schritt. Sonderfälle landen mit Kontext bei dir.</p>
         <div class="cta-row" data-fly="-.6,-1">
-          <a class="btn btn-primary" href="#kontakt">Jetzt starten</a>
+          <a class="btn btn-primary" href="#einsatz">Alltagsbeispiele ansehen</a>
         </div>
       </div>
       <div class="mock-wrap" data-fly="0,1">
@@ -51,10 +43,10 @@
           <div class="mock-main" aria-hidden="true">
             <div class="mock-top"><span class="mock-title">✦ Postfach-Agent</span><span class="mock-search">Suchen …</span><em class="mock-badge">Beispielansicht · Demodaten</em></div>
             <div class="mock-stats">
-              <div><small>Bearbeitet heute</small><b>128</b><i>+12 % zu gestern</i></div>
-              <div><small>Automatisch erledigt</small><b>118</b><i>92 % der Fälle</i></div>
-              <div><small>Zur Freigabe</small><b>4</b><i>warten auf dich</i></div>
-              <div><small>An Mensch übergeben</small><b>6</b><i>mit Zusammenfassung</i></div>
+              <div><small>Eingegangen</small><b>Anfrage</b><i>per E-Mail</i></div>
+              <div><small>Zusammengetragen</small><b>Angaben</b><i>für den nächsten Schritt</i></div>
+              <div><small>Vorbereitet</small><b>Antwort</b><i>wartet auf deine Freigabe</i></div>
+              <div><small>Bei dir</small><b>Sonderfall</b><i>mit kurzer Zusammenfassung</i></div>
             </div>
             <div class="mock-grid">
               <div class="mock-card">
@@ -86,52 +78,79 @@
 
     <div class="station" data-from="0.12" data-to="0.34">
       <span class="station-no">01 / 03</span>
-      <h2>Erfassen</h2>
-      <p>Ein Agent liest, was bei dir täglich anfällt: Postfach, Formulare, Tabellen, Tickets. Er versteht den Inhalt und weiß, was zu tun ist.</p>
+      <h2>Anfrage kommt rein</h2>
+      <p>Ob E-Mail, Formular oder Anruf: Der Agent erfasst die Angaben, erkennt worum es geht und sortiert Routinefälle von echten Rückfragen.</p>
     </div>
     <div class="station" data-from="0.38" data-to="0.62">
       <span class="station-no">02 / 03</span>
-      <h2>Verbinden</h2>
-      <p>Wir hängen ihn an die Werkzeuge, die du schon nutzt: E-Mail, Kalender, CRM, Datenbank, Messenger. Du musst nichts ersetzen.</p>
+      <h2>Der nächste Schritt</h2>
+      <p>Deine bestehenden Werkzeuge bleiben im Einsatz. Termine, Kontakte und Dokumente werden dort ergänzt, wo du sie heute schon verwaltest.</p>
     </div>
     <div class="station" data-from="0.66" data-to="0.97">
       <span class="station-no">03 / 03</span>
-      <h2>Handeln</h2>
-      <p>Aufgaben laufen von Anfang bis Ende durch. Bei kniffligen Fällen fragt der Agent nach, bevor er etwas tut. Du behältst die Kontrolle.</p>
+      <h2>Du entscheidest</h2>
+      <p>Klare Standardfälle kann der Agent abarbeiten. Bei unklaren Angaben, Beschwerden oder Preisfragen bekommst du eine Zusammenfassung und gibst den nächsten Schritt frei.</p>
     </div>
 
     <div class="hud" aria-hidden="true"><i id="hudBar"></i></div>
   </div>
 </section>
 
+<!-- ============ ALLTAGSBEISPIELE ============ -->
+<section class="sec alltag-sec" id="einsatz">
+  <header class="sec-head reveal">
+    <p class="eyebrow">Kommt dir das bekannt vor?</p>
+    <h2>Der Arbeitstag läuft weiter. Auch wenn du gerade keine Hand frei hast.</h2>
+    <p>So kann ein Agent wiederkehrende Schritte übernehmen und dir die Fälle lassen, bei denen dein Urteil zählt.</p>
+  </header>
+  <div class="alltag-grid">
+    <article class="alltag-fall reveal">
+      <span class="alltag-kontext">Du bist beim Kunden</span>
+      <h3>Eine neue Anfrage landet im Postfach.</h3>
+      <p>Der Agent sortiert sie, beantwortet geregelte Fragen und sammelt fehlende Angaben. Du bekommst einen Antwortentwurf statt einer ungelesenen Mail.</p>
+      <span class="alltag-ergebnis">Anfrage eingeordnet · Antwort vorbereitet</span>
+    </article>
+    <article class="alltag-fall reveal">
+      <span class="alltag-kontext">Du bist im Gespräch</span>
+      <h3>Das Telefon klingelt zum dritten Mal.</h3>
+      <p>Der Agent nennt Öffnungszeiten, nimmt den Terminwunsch auf und schlägt eine freie Zeit vor. Was nicht in die Regeln passt, kommt als Rückrufnotiz zu dir.</p>
+      <span class="alltag-ergebnis">Standardfragen geklärt · Rückruf notiert</span>
+    </article>
+    <article class="alltag-fall reveal">
+      <span class="alltag-kontext">Der Feierabend rückt näher</span>
+      <h3>Belege und Angebotsanfragen liegen noch herum.</h3>
+      <p>Der Agent liest die Angaben aus, ordnet sie dem richtigen Vorgang zu und bereitet den nächsten Schritt vor. Abweichungen prüfst du selbst.</p>
+      <span class="alltag-ergebnis">Daten übertragen · Sonderfälle markiert</span>
+    </article>
+  </div>
+  <p class="alltag-hinweis">Das sind Beispiele, keine Kundenfälle. Was davon möglich ist, hängt von deinem Ablauf und den vorhandenen Schnittstellen ab.</p>
+</section>
+
 <!-- ============ DIENSTLEISTUNGEN (drehendes 3D-Prisma, scrollgesteuert wie bei visiomedia) ============ -->
-<section class="dienst" id="leistungen" aria-label="Dienstleistungen">
+<section class="dienst" id="leistungen" aria-label="Beispiele für Agentenabläufe">
   <div class="dienst-sticky">
     <header class="dienst-head">
-      <p class="eyebrow">Dienstleistungen</p>
-      <h2>Von E-Mail <em>bis Telefon</em></h2>
+      <p class="eyebrow">Was sich verbinden lässt</p>
+      <h2>Ein Ablauf. <em>Passend zu deinem Alltag.</em></h2>
     </header>
     <div class="kar" id="kar" aria-hidden="true">
       <ol class="kar-ring" id="karRing">
-        <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i>Antwort entworfen</i><i>Rechnung abgelegt</i><i>Wartet auf Freigabe</i></span><span class="kk-pill"><u></u>E-Mail</span></li>
-        <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i>Anruf angenommen</i><i>Termin gebucht</i><i>Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon</span></li>
-        <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i>Frage beantwortet</i><i>Quelle genannt</i><i>An Team übergeben</i></span><span class="kk-pill"><u></u>Chat</span></li>
-        <li class="kk" data-i="3" style="--h:330"><span class="kk-art" aria-hidden="true"><b>04</b><i>Kontakt angelegt</i><i>Firma ergänzt</i><i>Wiedervorlage gesetzt</i></span><span class="kk-pill"><u></u>CRM</span></li>
-        <li class="kk" data-i="4" style="--h:150"><span class="kk-art" aria-hidden="true"><b>05</b><i>Formular erkannt</i><i>Angebot erstellt</i><i>Mail versendet</i></span><span class="kk-pill"><u></u>Workflow</span></li>
-        <li class="kk" data-i="5" style="--h:40"><span class="kk-art" aria-hidden="true"><b>06</b><i>Prozess-Check</i><i>Aufwand und Nutzen</i><i>Fahrplan</i></span><span class="kk-pill"><u></u>Beratung</span></li>
+        <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i>Anfrage eingeordnet</i><i>Fehlende Angaben erkannt</i><i>Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Anfragen</span></li>
+        <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i>Standardfrage beantwortet</i><i>Termin vorgeschlagen</i><i>Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon &amp; Termine</span></li>
+        <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i>Beleg ausgelesen</i><i>Vorgang zugeordnet</i><i>Abweichung markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Ablage</span></li>
       </ol>
     </div>
     <div class="kar-info" aria-live="polite">
-      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Leistung 01 von 06</span></p>
+      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Beispiel 01 von 03</span></p>
       <h3 id="karTitel"></h3>
       <p id="karText"></p>
       <div class="kar-nav">
         <button type="button" id="karZu" aria-label="Zurück">←</button>
-        <span class="kar-dots" id="karDots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="kar-dots" id="karDots"><i></i><i></i><i></i></span>
         <button type="button" id="karVor" aria-label="Weiter">→</button>
       </div>
     </div>
-    <script type="application/json" id="karDaten">[{"t":"E-Mail-Agenten","p":"Lesen dein Postfach, sortieren, beantworten Standardfälle und legen Antworten zur Freigabe vor."},{"t":"Telefonagenten","p":"Nehmen Anrufe an, beantworten Fragen, vereinbaren Termine und leiten Wichtiges weiter. Rund um die Uhr."},{"t":"Chat- & Messenger-Agenten","p":"Antworten auf Website, WhatsApp oder Team-Chat, aus deinen eigenen Quellen. Bei Bedarf übernimmt ein Mensch."},{"t":"Kontakte & CRM","p":"Neue Anfragen werden erfasst, angereichert und im richtigen System abgelegt. Nachfassen läuft von selbst."},{"t":"Workflows & Dokumente","p":"Wenn in System A etwas passiert, geschieht in System B das Richtige: Angebote, Rechnungen, Berichte, Datenabgleich."},{"t":"Beratung","p":"Wir zeigen ehrlich, wo Automatisierung sich lohnt und wo nicht, und geben dir einen klaren Fahrplan."}]</script>
+    <script type="application/json" id="karDaten">[{"t":"E-Mail & Anfragen","p":"Eingehende Nachrichten werden eingeordnet. Der Agent prüft, welche Angaben fehlen, beantwortet geregelte Fragen und legt dir den Entwurf zur Freigabe vor."},{"t":"Telefon & Termine","p":"Der Agent nimmt Standardfragen ab, prüft freie Zeiten und hält Terminwünsche fest. Bei Sonderfällen bekommst du eine Rückrufnotiz mit Gesprächskontext."},{"t":"Belege & Ablage","p":"Angaben aus Rechnungen und Formularen werden übernommen und dem passenden Vorgang zugeordnet. Abweichungen markiert der Agent für deine Prüfung."}]</script>
   </div>
 </section>
 
@@ -151,14 +170,14 @@
   <p class="fine baender-fein">Welche Systeme sich anbinden lassen, hängt von den Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
 </section>
 
-<section class="sec dash-sec" id="einsatz">
+<section class="sec dash-sec" id="beispiel">
   <header class="sec-head reveal">
-    <p class="eyebrow">Im Alltag</p>
-    <h2>Wo Agenten im Alltag helfen</h2>
-    <p>Such dir eine Leistung aus und sieh, wie der Agent arbeitet. Fahr mit der Maus über das Fenster, dann erklären wir jeden Teil.</p>
+    <p class="eyebrow">Ein möglicher Ablauf</p>
+    <h2>Von der ersten Nachricht bis zur Entscheidung.</h2>
+    <p>Die Beispielansicht zeigt, welche Schritte vorbereitet werden und wann der Agent dich einbezieht. Alle Angaben sind Demodaten.</p>
   </header>
   <div class="dash" id="dash">
-    <div class="dash-tabs" role="tablist" aria-label="Einsatzbereich wählen" id="dashTabs"></div>
+    <div class="dash-tabs" role="tablist" aria-label="Alltagsbeispiel wählen" id="dashTabs"></div>
     <div class="dash-fenster" id="dashFenster">
       <div class="dash-leiste"><i></i><i></i><i></i><span id="dashTitel"></span><em>Beispielansicht · Demodaten</em></div>
       <div class="dash-body">
@@ -184,8 +203,8 @@
   <div class="bento" id="bento">
     <article class="card card-wide reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <h3>Schnell im Einsatz</h3>
-      <p>Wir starten klein mit einem Prozess, der dir sofort Zeit spart, und liefern in Tagen statt Monaten eine erste lauffähige Version.</p>
+      <h3>Klein anfangen</h3>
+      <p>Wir wählen einen klar abgegrenzten Ablauf, testen ihn mit deinen Beispielen und erweitern erst, wenn er verlässlich passt.</p>
     </article>
     <article class="card reveal"><i class="bild" aria-hidden="true"></i>
       <div class="card-visual v-fit" aria-hidden="true"><b></b><b></b><b></b></div>
