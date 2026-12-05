@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-05 – Marke Notework-Agent veröffentlicht
+
+**Was:** Die Website in `nodewerk/` wurde auf den vom Nutzer gewünschten Markennamen Notework-Agent umgestellt. Der Hero nutzt den Slogan „Welcher Schritt bleibt bei dir liegen?“ und erklärt direkt, dass die Seite KI-Agenten anbietet. Doppelte Leistungs- und Werkzeugabschnitte wurden entfernt; die Quelldateien unter `nodewerk-quelle/` sind synchron.
+
+**Stand:** Unter dem bisherigen Vercel-Link erreichbar; eine eigene Domain ist noch nicht gekauft oder verbunden. Das `portal-start`-Projekt enthält auch das Dashboard, daher soll eine eigene Domain später einem separaten Website-Projekt zugeordnet werden. Kolesweb bleibt Anbieter im Impressum.
+
 ## 2026-12-05 – Nodewerk-Website live aktualisiert
 
 **Was:** Die von Lucian gewünschte Nutzenkommunikation und drei Alltagsszenen sowie Impressum und Kontakt wurden aus der aktuellen Nodewerk-Quelle gebaut und in `nodewerk/` veröffentlicht. Die Quelldateien liegen synchron in `nodewerk-quelle/`. Der Nutzer hat die öffentliche Veröffentlichung der von Kolesweb gelieferten Adresse, Telefonnummer und USt-IdNr. ausdrücklich freigegeben.

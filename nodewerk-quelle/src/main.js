@@ -28,10 +28,8 @@ nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
   nav.querySelectorAll('.nav-links a').forEach((a) => { if (a.getAttribute('href') === (seite.includes('.') ? seite : 'index.html')) a.setAttribute('aria-current', 'page'); });
 }
 
-/* Bänder und Dashboard nur laden, wo sie gebraucht werden */
+/* Interaktive Demo nur auf der Beispielseite laden */
 {
-  const b = document.getElementById('baender');
-  if (b) import('./baender.js').then((m) => m.starteBaender(b));
   const d = document.getElementById('dash');
   if (d) import('./alltag.js').then((m) => m.starteDashboard(d));
 }
@@ -87,70 +85,6 @@ if ('IntersectionObserver' in window && !reduce) {
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   reveals.forEach((r) => io.observe(r));
 } else reveals.forEach((r) => r.classList.add('in'));
-
-/* ---------- Dienstleistungen: Prisma dreht beim Scrollen (sticky), Pfeile und Punkte springen ---------- */
-{
-  const sec = document.getElementById('leistungen');
-  const ring = document.getElementById('karRing');
-  const faces = ring ? [...ring.querySelectorAll('.kk')] : [];
-  const N = faces.length;
-  if (N) {
-    const daten = JSON.parse(document.getElementById('karDaten').textContent);
-    const dots = [...document.querySelectorAll('#karDots i')];
-    const titel = document.getElementById('karTitel'), text = document.getElementById('karText');
-    const no = document.getElementById('karNo'), von = document.getElementById('karVon');
-    const winkel = 360 / N;
-    faces.forEach((f, i) => f.style.setProperty('--a', `${i * winkel}deg`));
-    let ist = 0, soll = 0, aktiv = -1, sichtbar = false, laeuft = false;
-    const messen = () => {
-      const W = Math.round(Math.max(210, Math.min(innerWidth < 820 ? innerWidth * 0.52 : innerWidth * 0.2, 320)));
-      const r = (W / (2 * Math.tan(Math.PI / N))) * 1.3;
-      sec.style.setProperty('--w', W + 'px');
-      sec.style.setProperty('--r', r.toFixed(1) + 'px');
-      sec.style.setProperty('--persp', Math.round(W * 3.2 + r) + 'px');
-      if (!root.classList.contains('ruhig')) sec.style.height = innerHeight * (1 + (N - 1) * 0.6) + 'px';
-    };
-    const setzeAktiv = (i) => {
-      if (i === aktiv) return;
-      aktiv = i;
-      const z2 = String(i + 1).padStart(2, '0');
-      titel.textContent = daten[i].t; text.textContent = daten[i].p;
-      no.textContent = z2; von.textContent = `Beispiel ${z2} von ${String(N).padStart(2, '0')}`;
-      dots.forEach((d, k) => d.classList.toggle('on', k === i));
-      faces.forEach((f, k) => f.classList.toggle('vorn', k === i));
-    };
-    const zeichne = () => {
-      ist += (soll - ist) * 0.12;
-      if (Math.abs(soll - ist) < 0.0008) ist = soll;
-      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(${(-ist * winkel).toFixed(3)}deg)`;
-      setzeAktiv(((Math.round(ist) % N) + N) % N);
-      if (ist !== soll && sichtbar) requestAnimationFrame(zeichne); else laeuft = false;
-    };
-    const antreiben = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); } };
-    const vomScroll = () => {
-      if (root.classList.contains('ruhig')) return;
-      const r = sec.getBoundingClientRect();
-      const weg = sec.offsetHeight - innerHeight;
-      soll = Math.min(N - 1, Math.max(0, (-r.top / weg) * (N - 1)));
-      antreiben();
-    };
-    const geheZu = (i) => {
-      i = Math.min(N - 1, Math.max(0, i));
-      const weg = sec.offsetHeight - innerHeight;
-      const oben = sec.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: oben + (i / (N - 1)) * weg + 2, behavior: 'smooth' });
-    };
-    document.getElementById('karZu').addEventListener('click', () => geheZu(Math.round(soll) - 1));
-    document.getElementById('karVor').addEventListener('click', () => geheZu(Math.round(soll) + 1));
-    dots.forEach((d, k) => d.addEventListener('click', () => geheZu(k)));
-    new IntersectionObserver(([en]) => { sichtbar = en.isIntersecting; if (sichtbar) antreiben(); }, { rootMargin: '10% 0px' }).observe(sec);
-    addEventListener('scroll', vomScroll, { passive: true });
-    addEventListener('resize', () => { messen(); vomScroll(); }, { passive: true });
-    messen(); setzeAktiv(0);
-    ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(0deg)';
-    vomScroll();
-  }
-}
 
 /* ---------- 3D-Bühne ---------- */
 const stage = document.getElementById('top');
