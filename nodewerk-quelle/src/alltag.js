@@ -1,35 +1,20 @@
-// Interaktives Beispiel-Dashboard: Bereich wählen, Werte zählen hoch, Aktivität läuft ein, Maus erklärt jeden Teil.
+// Interaktive Alltagsbeispiele: Bereich wählen, Arbeitsschritte ansehen, Maus erklärt jeden Teil.
 const DATEN = [
-  { tab: 'E-Mail', titel: '✉ E-Mail-Agent',
-    kacheln: [['Bearbeitet heute', 128, '+12 % zu gestern'], ['Automatisch erledigt', 118, '92 % der Fälle'], ['Zur Freigabe', 4, 'warten auf dich'], ['An Mensch übergeben', 6, 'mit Zusammenfassung']],
-    feed: [['ok', 'Kundenanfrage beantwortet'], ['ok', 'Rechnung erkannt und abgelegt'], ['w', 'Antwort wartet auf Freigabe'], ['ok', 'Terminvorschlag gesendet'], ['ok', 'Newsletter-Abmeldung verarbeitet']],
-    chart: ['Aufgaben nach Art', [46, 78, 58, 92, 40]], status: ['Agent läuft', 'Letzter Lauf vor 2 Minuten', 'Freigaben aktiv'],
-    info: { kacheln: ['Kennzahlen', 'Auf einen Blick, wie viel der Agent heute geschafft hat und wo er dich braucht.'], feed: ['Aktivität', 'Jede Aktion des Agenten wird protokolliert. Gelb heißt: Er wartet auf deine Freigabe.'], chart: ['Aufgabenarten', 'Zeigt, wofür der Agent am meisten eingesetzt wird, damit du ihn gezielt erweiterst.'], status: ['Status & Kontrolle', 'Du siehst, ob der Agent läuft, und kannst ihn jederzeit pausieren. Wichtige Schritte gibt er dir zur Freigabe.'] } },
-  { tab: 'Telefon', titel: '☏ Telefon-Agent',
-    kacheln: [['Anrufe angenommen', 64, 'diese Woche'], ['Direkt beantwortet', 41, '64 %'], ['Termine gebucht', 17, 'im Kalender'], ['Rückrufbitten', 6, 'mit Notiz']],
-    feed: [['ok', 'Anruf angenommen, Öffnungszeiten genannt'], ['ok', 'Termin für Donnerstag gebucht'], ['w', 'Sonderfall: Rückruf vereinbart'], ['ok', 'Notiz im CRM angelegt'], ['ok', 'Bestätigung per SMS gesendet']],
-    chart: ['Anrufe pro Tag', [40, 72, 55, 90, 48]], status: ['Agent läuft', 'Erreichbar rund um die Uhr', 'Kalender verbunden'],
-    info: { kacheln: ['Kennzahlen', 'Wie viele Anrufe angenommen wurden und wie viele direkt gelöst werden konnten.'], feed: ['Gesprächsprotokoll', 'Zu jedem Anruf gibt es eine kurze Zusammenfassung. Sonderfälle gehen als Rückrufbitte an dich.'], chart: ['Verlauf', 'Zeigt, wann viele Anrufe kommen, auch außerhalb deiner Öffnungszeiten.'], status: ['Erreichbarkeit', 'Der Agent nimmt Anrufe an, wenn niemand Zeit hat, und bucht direkt in deinen Kalender.'] } },
-  { tab: 'Chat & Messenger', titel: '💬 Chat-Agent',
-    kacheln: [['Gespräche', 96, 'diese Woche'], ['Ohne Mensch gelöst', 78, '81 %'], ['An Team übergeben', 18, 'mit Verlauf'], ['Antwortzeit', 4, 'Sekunden']],
-    feed: [['ok', 'Frage zu Preisen beantwortet'], ['ok', 'Öffnungszeiten per WhatsApp gesendet'], ['w', 'Beschwerde an Team übergeben'], ['ok', 'Terminlink verschickt'], ['ok', 'Antwort aus Handbuch gefunden']],
-    chart: ['Gespräche pro Tag', [52, 66, 48, 84, 70]], status: ['Agent läuft', 'Website & WhatsApp verbunden', 'Wissensquelle aktuell'],
-    info: { kacheln: ['Kennzahlen', 'Wie viele Chats der Agent selbst beantwortet hat und wie schnell.'], feed: ['Gespräche', 'Antworten stammen aus deinen eigenen Dokumenten. Schwierige Fälle übernimmt ein Mensch mit dem ganzen Verlauf.'], chart: ['Verlauf', 'Zeigt die Stoßzeiten, damit du dein Team besser planst.'], status: ['Kanäle', 'Website, WhatsApp und Team-Chat laufen über denselben Agenten.'] } },
-  { tab: 'Kontakte & CRM', titel: '◎ CRM-Agent',
-    kacheln: [['Neue Anfragen', 37, 'diese Woche'], ['Qualifiziert', 24, '65 % der Anfragen'], ['Termine vorgeschlagen', 15, 'automatisch'], ['Wiedervorlagen', 9, 'heute fällig']],
-    feed: [['ok', 'Anfrage aus Formular erfasst'], ['ok', 'Firmendaten ergänzt'], ['ok', 'Termin im Kalender vorgeschlagen'], ['w', 'Rückfrage zum Budget offen'], ['ok', 'Erinnerung an Interessenten gesendet']],
-    chart: ['Anfragen pro Tag', [30, 55, 44, 80, 62]], status: ['Agent läuft', 'CRM verbunden', 'Kalender verbunden'],
-    info: { kacheln: ['Kennzahlen', 'Wie viele Interessenten eingegangen sind und wie viele schon sauber eingeordnet wurden.'], feed: ['Aktivität', 'Vom Formular bis zum Terminvorschlag: Jeder Schritt steht hier, auch offene Rückfragen.'], chart: ['Verlauf', 'Zeigt, an welchen Tagen viele Anfragen kommen, damit du planen kannst.'], status: ['Verbindungen', 'Der Agent arbeitet direkt in deinem CRM und Kalender. Du musst nichts doppelt pflegen.'] } },
-  { tab: 'Workflows & Dokumente', titel: '▤ Workflow-Agent',
-    kacheln: [['Belege gelesen', 212, 'diese Woche'], ['Automatisch abgelegt', 197, '93 %'], ['Prüfen', 11, 'Abweichungen'], ['Fehler', 0, 'seit 14 Tagen']],
-    feed: [['ok', 'Rechnung gelesen und zugeordnet'], ['ok', 'Betrag mit Bestellung abgeglichen'], ['w', 'Betrag weicht ab, bitte prüfen'], ['ok', 'Angebot aus Anfrage vorbereitet'], ['ok', 'Beleg im Archiv abgelegt']],
-    chart: ['Durchläufe pro Tag', [60, 72, 50, 88, 66]], status: ['Agent läuft', 'Archiv verbunden', 'Protokoll aktiv'],
-    info: { kacheln: ['Kennzahlen', 'Wie viele Belege und Vorgänge der Agent bearbeitet hat und was du prüfen sollst.'], feed: ['Aktivität', 'Wenn in System A etwas passiert, geschieht in System B das Richtige. Bei Abweichungen fragt der Agent nach.'], chart: ['Verlauf', 'Das Aufkommen über die Woche. So erkennst du Spitzen früh.'], status: ['Status & Protokoll', 'Jeder Durchlauf wird protokolliert, damit du alles nachvollziehen kannst.'] } },
-  { tab: 'Beratung', titel: '◐ Prozess-Check',
-    kacheln: [['Abläufe angesehen', 14, 'im Gespräch'], ['Großer Hebel', 3, 'lohnen sich sofort'], ['Lieber lassen', 4, 'ehrliche Einschätzung'], ['Zeitersparnis', 12, 'Std. pro Woche, geschätzt']],
-    feed: [['ok', 'Ablauf Posteingang aufgenommen'], ['ok', 'Aufwand und Nutzen abgeschätzt'], ['w', 'Ablauf Reklamation: besser nicht automatisieren'], ['ok', 'Fahrplan für den Start erstellt'], ['ok', 'Erster Prozess ausgewählt']],
-    chart: ['Nutzen je Ablauf', [90, 70, 35, 60, 20]], status: ['Check läuft', 'Kostenloses Erstgespräch', 'Fahrplan folgt'],
-    info: { kacheln: ['Ergebnis', 'Im Gespräch gehen wir deine Abläufe durch und zeigen, wo der größte Hebel liegt.'], feed: ['Vorgehen', 'Wir sagen auch, wenn sich etwas nicht lohnt. Das spart dir Geld.'], chart: ['Nutzen', 'Je höher der Balken, desto mehr bringt die Automatisierung dieses Ablaufs.'], status: ['Nächster Schritt', 'Aus dem Check entsteht ein klarer Fahrplan für den Start.'] } },
+  { tab: 'E-Mail-Anfrage', titel: '✉ Neue Anfrage im Postfach',
+    kacheln: [['Anfrage', 'eingeordnet', 'Thema erkannt'], ['Angaben', 'geprüft', 'Fehlendes markiert'], ['Antwort', 'vorbereitet', 'Entwurf zur Freigabe'], ['Sonderfall', 'bei dir', 'mit Zusammenfassung']],
+    feed: [['ok', 'Anfrage nach Thema sortiert'], ['ok', 'Kontaktdaten im Vorgang ergänzt'], ['w', 'Eine Angabe fehlt noch'], ['ok', 'Antwortentwurf aus den Vorgaben erstellt'], ['w', 'Preisfrage wartet auf deine Entscheidung']],
+    chart: ['Schritte im Ablauf', [34, 57, 78, 92, 64]], status: ['Beispielablauf', 'Antworten nach deinen Vorgaben', 'Freigabe bleibt bei dir'],
+    info: { kacheln: ['Was vorbereitet wird', 'Der Agent sortiert die Anfrage, prüft die Angaben und legt einen Antwortentwurf vor.'], feed: ['Was gerade passiert', 'Jeder Schritt bleibt nachvollziehbar. Unklare Angaben und Preisfragen gehen an dich.'], chart: ['Ablauf', 'Vom Eingang über die Prüfung bis zur Antwort.'], status: ['Deine Kontrolle', 'Du legst fest, welche Antworten selbstständig rausgehen und was erst deine Freigabe braucht.'] } },
+  { tab: 'Anruf & Termin', titel: '☏ Anruf während des Kundentermins',
+    kacheln: [['Öffnungszeiten', 'beantwortet', 'nach deinen Angaben'], ['Terminwunsch', 'erfasst', 'mit Kontaktdaten'], ['Kalender', 'geprüft', 'freie Zeiten gesucht'], ['Rückruf', 'notiert', 'wenn etwas offen bleibt']],
+    feed: [['ok', 'Öffnungszeiten genannt'], ['ok', 'Terminwunsch aufgenommen'], ['ok', 'Freie Zeiten im Kalender gesucht'], ['w', 'Sonderwunsch als Rückruf notiert'], ['ok', 'Gespräch kurz zusammengefasst']],
+    chart: ['Schritte im Anruf', [30, 55, 82, 68, 96]], status: ['Beispielablauf', 'Kalender nach deinen Regeln', 'Rückruf bei Sonderfällen'],
+    info: { kacheln: ['Was vorbereitet wird', 'Der Agent beantwortet geregelte Fragen und prüft, welche Termine möglich sind.'], feed: ['Gesprächsnotiz', 'Du siehst, was gefragt wurde und was schon geklärt ist. Sonderfälle bleiben offen für dich.'], chart: ['Ablauf', 'Vom Anruf über die Terminprüfung bis zur Rückrufnotiz.'], status: ['Deine Kontrolle', 'Der Agent hält sich an deine Regeln und erfindet keine freien Zeiten.'] } },
+  { tab: 'Beleg & Angebot', titel: '▤ Beleg oder Angebotsanfrage',
+    kacheln: [['Dokument', 'gelesen', 'Angaben erkannt'], ['Vorgang', 'zugeordnet', 'passende Ablage'], ['Entwurf', 'vorbereitet', 'Daten übernommen'], ['Abweichung', 'markiert', 'Prüfung durch dich']],
+    feed: [['ok', 'Dokumententyp erkannt'], ['ok', 'Rechnungsdaten ausgelesen'], ['w', 'Betrag weicht von der Bestellung ab'], ['ok', 'Beleg dem Vorgang zugeordnet'], ['w', 'Angebot wartet auf deine Freigabe']],
+    chart: ['Schritte im Ablauf', [42, 74, 61, 88, 52]], status: ['Beispielablauf', 'Ablage nach deinen Vorgaben', 'Abweichungen zur Prüfung'],
+    info: { kacheln: ['Was vorbereitet wird', 'Angaben aus Dokumenten werden übernommen und dem passenden Vorgang zugeordnet.'], feed: ['Was auffällt', 'Wenn Angaben fehlen oder voneinander abweichen, wird der Vorgang zur Prüfung markiert.'], chart: ['Ablauf', 'Vom Dokument über die Zuordnung bis zum vorbereiteten nächsten Schritt.'], status: ['Deine Kontrolle', 'Du prüfst Ausnahmen und gibst wichtige Dokumente oder Angebote frei.'] } },
 ];
 
 export function starteDashboard(root) {
@@ -49,12 +34,7 @@ export function starteDashboard(root) {
     tabs.querySelectorAll('button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); });
     titel.textContent = d.titel;
     kach.setAttribute('data-info', 'kacheln'); kach.tabIndex = 0;
-    kach.innerHTML = d.kacheln.map(([l, v, s]) => `<div class="dash-kachel"><small>${l}</small><b data-ziel="${v}">0</b><i>${s}</i></div>`).join('');
-    kach.querySelectorAll('b').forEach((b) => {
-      const ziel = +b.dataset.ziel; if (reduce || !ziel) { b.textContent = ziel; return; }
-      const t0 = performance.now();
-      (function s(now) { const f = Math.min(1, (now - t0) / 900); b.textContent = Math.round(ziel * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(s); })(t0);
-    });
+    kach.innerHTML = d.kacheln.map(([l, v, s]) => `<div class="dash-kachel"><small>${l}</small><b>${v}</b><i>${s}</i></div>`).join('');
     feed.innerHTML = '';
     d.feed.forEach(([typ, text], k) => timers.push(setTimeout(() => {
       const li = document.createElement('li'); li.innerHTML = `<u class="${typ === 'w' ? 'w' : ''}"></u>${text}`; feed.prepend(li);

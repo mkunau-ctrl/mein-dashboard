@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const seiten = ['index', 'leistungen', 'ablauf', 'sicherheit', 'faq', 'kontakt'];
+const seiten = ['index', 'leistungen', 'ablauf', 'sicherheit', 'faq', 'kontakt', 'impressum'];
 const teile = () => ({
   name: 'html-teile',
   transformIndexHtml: {

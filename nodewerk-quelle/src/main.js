@@ -115,7 +115,7 @@ if ('IntersectionObserver' in window && !reduce) {
       aktiv = i;
       const z2 = String(i + 1).padStart(2, '0');
       titel.textContent = daten[i].t; text.textContent = daten[i].p;
-      no.textContent = z2; von.textContent = `Leistung ${z2} von ${String(N).padStart(2, '0')}`;
+      no.textContent = z2; von.textContent = `Beispiel ${z2} von ${String(N).padStart(2, '0')}`;
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       faces.forEach((f, k) => f.classList.toggle('vorn', k === i));
     };
