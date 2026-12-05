@@ -29,7 +29,7 @@ Dieses Projekt folgt dem Skill `projekt-workflow`: erst planen, dann bauen, dana
 
 ## Fallstricke
 - Die Kontaktadresse und Anbieterangaben sind vom Nutzer für einen lokalen Website-Entwurf bereitgestellt; vor einer Veröffentlichung die Freigabe einholen. Die Datenschutzerklärung ist noch offen und wird ergänzt, wenn die Einbindungen der Seite feststehen. Keine erfundenen Kunden, Zahlen oder Preise einbauen (Faktenregel).
-- `<meta name="robots" content="noindex">` bleibt, bis der Nutzer die Seite freigibt.
+- Die Website ist seit Nutzerfreigabe indexierbar; das Dashboard bleibt über den Vercel-Header `X-Robots-Tag: noindex` ausgeschlossen.
 - 3D läuft nur mit WebGL und ohne `prefers-reduced-motion`; sonst `.ruhig` (Standbild-Ansicht). Lenis (weiches Scrollen) nur auf Maus-Geräten, Touch scrollt natürlich.
 - Three.js wird dynamisch geladen (eigener Chunk ~135 kB gzip).
 - Vite 8 erlaubt nur einen Dev-Server je Projekt (`command-lock`); läuft schon einer, schlägt ein zweiter fehl.
