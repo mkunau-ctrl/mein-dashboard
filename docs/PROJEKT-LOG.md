@@ -4,6 +4,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-05 – Notework-Domain und SEO
+
+**Was:** Die gekaufte Domain `notework-agent.com` wurde dem bestehenden Vercel-Projekt `portal-start` zugeordnet. Auf genau diesem Host wird `/` auf die Nodework-Agent-Startseite umgeschrieben; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`.
+
+**Stand:** DNS ist bei Vercel noch nicht aktiv. Vercel verlangt beim externen DNS-Anbieter für `@` den A-Eintrag `76.76.21.21`. Nach Änderung bei IONOS und DNS-Propagation folgt Prüfung von HTTPS, Root-Routing und Search-Console-Verifikation.
+
+---
+
 ## 2026-12-05 – Schreibweise Nodework Agent korrigiert
 
 **Was:** Die vom Nutzer bestätigte Schreibweise `Nodework Agent` (mit d, ohne Bindestrich) in Seiten und Metadaten übernommen. Das ND-Monogramm bleibt passend zur Marke.

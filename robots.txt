@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notework-agent.com/sitemap.xml

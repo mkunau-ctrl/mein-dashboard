@@ -15,7 +15,9 @@ const teile = () => ({
 });
 
 export default {
-  base: './',
+  // Assets bleiben unter /nodewerk/, auch wenn die Hauptseite per Vercel-Rewrite
+  // direkt unter der Domain-Wurzel erscheint.
+  base: '/nodewerk/',
   plugins: [teile()],
   build: { rollupOptions: { input: Object.fromEntries(seiten.map((s) => [s, path.resolve(s + '.html')])) } },
 };

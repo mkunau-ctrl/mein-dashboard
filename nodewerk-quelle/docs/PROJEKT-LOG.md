@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-05 – Domain, Indexierung und lokale Auffindbarkeit vorbereitet
+
+**Was:** Der Nutzer hat die Domain `notework-agent.com` gekauft und die Hauptdomain ausdrücklich als Website-Adresse freigegeben. Die Website erhält Canonical-URLs, eine lokale Beschreibung für Bad Salzuflen/Lippe und Organisationsdaten. Die `noindex`-Sperre wird aus der Website entfernt; das Dashboard bleibt separat per Vercel-Header auf `noindex`.
+
+**Stand:** Vercel-Projekt bleibt gemeinsam, die Domain-Wurzel wird per Host-Regel auf `nodewerk/index.html` geroutet. DNS muss noch bei IONOS auf die Werte gesetzt werden, die Vercel nach der Zuordnung anzeigt. Google Search Console und Unternehmensprofil werden nach DNS-Aktivierung eingerichtet; der Nutzer bestätigt persönliche Termine vor Ort.
+
 ## 2026-12-05 – Marke Nodework Agent
 
 **Was:** Die vom Nutzer gewünschte Marke `Nodework Agent` in Navigation, Seitentiteln, Demo und Footer eingesetzt. Schlichtes ND-Monogramm aus dem vorigen Auftrag beibehalten. Die Startseite wurde auf Slogan, klare KI-Agenten-Erklärung, drei kurze Alltagssituationen und wenige Nutzenpunkte reduziert.

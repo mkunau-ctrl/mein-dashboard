@@ -1,15 +1,31 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/start/", "permanent": false },
+    { "source": "/", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "destination": "/start/", "permanent": false },
     { "source": "/dashboard", "destination": "/dashboard/", "permanent": false },
     { "source": "/ranglisten", "destination": "/ranglisten/", "permanent": false },
     { "source": "/zeigen", "destination": "/zeigen/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/index.html" },
+    { "source": "/leistungen.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/leistungen.html" },
+    { "source": "/ablauf.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/ablauf.html" },
+    { "source": "/sicherheit.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/sicherheit.html" },
+    { "source": "/faq.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/faq.html" },
+    { "source": "/kontakt.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/kontakt.html" },
+    { "source": "/impressum.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/impressum.html" },
     { "source": "/dashboard/", "destination": "/index.html" },
     { "source": "/dashboard/:path+", "destination": "/:path+" }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/dashboard", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/dashboard/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/index.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/start/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/ranglisten/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/zeigen/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/aurora/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/automatisierung/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/pc-hub/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
   ]
 }
