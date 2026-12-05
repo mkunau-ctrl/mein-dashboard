@@ -1,6 +1,6 @@
 # nodewerk-website
 
-Mehrseitige Website für **Nodewerk** (Arbeitsname, Platzhalter): Einzelunternehmen für KI-Agenten und Automatisierung. Die Startseite beginnt mit vertrauten Situationen aus dem Arbeitstag und zeigt drei konkrete Abläufe. Look wie die Framer-Vorlage „COSMOQ“ (schwarz, Stahlblau-Grau, Bento-Karten, Inter) mit eigenem 3D-Hero und Erde. Sprache der Seite: Deutsch.
+Mehrseitige Website für die Marke **Notework-Agent**. Anbieter laut Impressum ist Kolesweb; Aufträge werden im Auftrag von Kolesweb erstellt. Die Startseite beginnt mit vertrauten Situationen aus dem Arbeitstag und zeigt drei konkrete Abläufe. Look wie die Framer-Vorlage „COSMOQ“ (schwarz, Stahlblau-Grau, Bento-Karten, Inter) mit eigenem 3D-Hero und Erde. Sprache der Seite: Deutsch.
 
 ## Wo weiterlesen
 - `docs/PROJEKT-LOG.md` – Verlauf, Entscheidungen, offene Punkte (oberster Abschnitt = Stand)

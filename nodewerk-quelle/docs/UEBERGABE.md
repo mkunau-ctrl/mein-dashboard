@@ -1,9 +1,9 @@
-# Übergabe: Nodewerk-Website (für ChatGPT, Claude oder dich selbst)
+# Übergabe: Notework-Agent-Website (für ChatGPT, Claude oder dich selbst)
 
 Stand: 2026-12-05. Dieses Dokument reicht, um ohne Vorwissen weiterzumachen. Den Verlauf mit Begründungen findest du in `docs/PROJEKT-LOG.md`, die Dateikarte in `CLAUDE.md`.
 
 ## Was das ist
-Deutsche Website für ein KI-Automatisierungs-Geschäft (Arbeitsname "Nodewerk"). Look: schwarz, orange/blaue Lichtsäulen, Planeten-Horizont, Inter-Schrift. Mehrseitig, mit 3D-Erde (three.js), die beim Scrollen herauszoomt.
+Deutsche Website für die Marke Notework-Agent. Anbieter laut Impressum ist Kolesweb. Look: schwarz, orange/blaue Lichtsäulen, Planeten-Horizont, Inter-Schrift. Mehrseitig, mit 3D-Erde (three.js), die beim Scrollen herauszoomt.
 
 ## Live
 - Öffentlich ohne Login: https://portal-start.vercel.app/nodewerk/ (nicht für Suchmaschinen indexiert)
@@ -40,7 +40,7 @@ Technik: Vite, three.js, lenis (nur Maus, nicht Touch), @fontsource-variable/int
 - Mobil: Hero entspricht dem COSMOQ-Handybild; Dashboard-Fenster im Hero entfällt.
 
 ## Nicht erledigt / offen
-- Impressum und Kontakt mit Koleswebs Anbieterangaben sind mit ausdrücklicher Freigabe des Nutzers live. Die separate Datenschutzerklärung bleibt offen, bis die tatsächlichen Einbindungen der Seite bekannt sind.
+- Impressum und Kontakt-E-Mail liegen im lokalen Entwurf vor. Vor einer Veröffentlichung die ausdrückliche Freigabe für Adresse, Telefonnummer und USt-IdNr. einholen. Die Datenschutzerklärung bleibt offen, bis die tatsächlichen Einbindungen der Seite bekannt sind.
 - Aussage "Server in Europa" muss pro Anbieter belegt werden.
 - Lizenz der Hero-Grafik klären.
 - Nur am Desktop und im Handy-Vorschaufenster geprüft; echtes iPad/iPhone und Bildraten nicht gemessen (Vorschaufenster: 30 fps bei der Erde).

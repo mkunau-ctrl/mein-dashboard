@@ -36,6 +36,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:600}
 /* ---------- Navigation ---------- */
 .nav{position:fixed;inset:14px 0 auto 0;z-index:50;margin:0 auto;width:min(calc(100% - 28px),980px);display:flex;align-items:center;gap:1.5rem;padding:.55rem .6rem .55rem 1.1rem;border:1px solid var(--line);border-radius:20px;background:rgba(6,8,13,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .logo{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;letter-spacing:-.02em;color:var(--accent-2)}
+.logo-mark{display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid rgba(209,212,227,.36);border-radius:.5rem;color:#fff;font-size:.73rem;font-weight:750;letter-spacing:-.1em;padding-right:.09em;line-height:1}
 .nav-links{display:flex;gap:1.6rem;margin:0 auto;font-size:.9rem;color:var(--muted)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:#fff}
@@ -262,6 +263,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:600}
 .mock{display:grid;grid-template-columns:168px 1fr;border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(18,20,28,.92),rgba(7,8,12,.96));box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4),0 -1px 60px rgba(120,130,255,.18);text-align:left;font-size:.74rem}
 .mock-side{display:flex;flex-direction:column;gap:3px;padding:16px 12px;border-right:1px solid var(--line);background:rgba(255,255,255,.02)}
 .mock-logo{display:flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;margin:2px 4px 14px;color:var(--accent-2)}
+.mock-logo-mark{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border:1px solid rgba(209,212,227,.32);border-radius:.4rem;color:#fff;font-size:.59rem;letter-spacing:-.1em;padding-right:.08em}
 .mock-side span{padding:.5rem .7rem;border-radius:9px;color:rgba(209,212,227,.6)}
 .mock-side .on{background:rgba(155,169,196,.16);color:#fff}
 .mock-main{padding:14px 16px 16px;display:grid;gap:12px;min-width:0}

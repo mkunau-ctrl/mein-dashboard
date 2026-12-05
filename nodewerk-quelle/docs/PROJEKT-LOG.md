@@ -1,22 +1,26 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-05 – Aktuelle Fassung veröffentlicht
+## 2026-12-05 – Marke Notework-Agent
 
-**Was:** Nutzenorientierter Einstieg und Alltagsszenen, Impressum und Kontakt aus der aktuellen Projektquelle sind nach ausdrücklicher Freigabe der Impressumsdaten durch den Nutzer auf `https://portal-start.vercel.app/nodewerk/` veröffentlicht. Die Website ist weiterhin mit `noindex` markiert. Die separate Datenschutzerklärung bleibt offen; die Seite `sicherheit.html` ist keine rechtliche Datenschutzerklärung.
+**Was:** Die vom Nutzer gewünschte Marke `Notework-Agent` in Navigation, Seitentiteln, Demo und Footer eingesetzt. Schlichtes ND-Monogramm aus dem vorigen Auftrag beibehalten. Die Startseite wurde auf Slogan, klare KI-Agenten-Erklärung, drei kurze Alltagssituationen und wenige Nutzenpunkte reduziert.
 
-**Build:** `npm run build` erfolgreich. Vite weist weiterhin auf den großen 3D-Chunk hin.
+**Stand:** `npm run build` erfolgreich. Der Nutzer möchte später eine Domain über Vercel kaufen; bis dahin bleibt die bestehende Adresse `portal-start.vercel.app/nodewerk/`. Die Domain-Verfügbarkeit wurde nicht bestätigt. Kolesweb bleibt Anbieter im Impressum. Die separate Datenschutzerklärung ist noch offen.
+## 2026-12-05 – Nodework-Markenentwurf
 
+**Was:** Die sichtbare Marke lokal von Nodewerk auf Nodework geändert. Header, Footer, Browser-Titel, Dashboard-Demo und Favicon tragen ein schlichtes ND-Monogramm. Kolesweb bleibt als Anbieter im Impressum stehen.
+
+**Stand:** `npm run build` erfolgreich. Noch nicht auf die Produktionsseite übertragen: `nodework.de` ist bereits die Website eines IT-Anbieters, der unter anderem Prozessautomatisierung und Webentwicklung anbietet. Erst Marken-/Namenskonflikt klären, bevor Nodework öffentlich als Marke verwendet oder eine ähnliche Domain gekauft wird.
 ## 2026-12-04 – Impressum und Kontakt lokal ergänzt
 
 **Was:** Eine eigene Impressum-Seite mit den vom Nutzer gelieferten Anbieter-, Kontakt- und Verantwortlichkeitsangaben ergänzt. Die Gesetzesverweise und der Hinweis „Websites werden von Mark Kunau im Auftrag von Kolesweb erstellt“ folgen nun dem nachgereichten Wortlaut. Der Footer verlinkt auf die Seite und die Anfrage-Schaltfläche verwendet die bereitgestellte E-Mail-Adresse. Die Datenschutzerklärung bleibt als offener Punkt gekennzeichnet.
 
 **Warum:** Der Nutzer hat die Angaben für die Website nachgereicht.
 
-**Entscheidungen:** Die Angaben wurden erst nach ausdrücklicher Nutzerfreigabe veröffentlicht. Eine separate Datenschutzerklärung wird ergänzt, wenn die tatsächlichen Einbindungen final feststehen. Die Überschrift für die inhaltlich verantwortliche Person enthält keinen Verweis auf § 18 Abs. 2 MStV, weil Nodewerk ein Dienstleistungsangebot ist.
+**Entscheidungen:** Die Angaben stehen zunächst nur im lokalen Entwurf, weil sie Adresse, Telefonnummer und USt-IdNr. enthalten. Nicht veröffentlicht, bis der Nutzer die öffentliche Freigabe erteilt. Eine Datenschutzerklärung wird nicht erfunden; sie hängt von den tatsächlichen Einbindungen ab. Die Zeile zu § 18 Abs. 2 MStV wurde wie geliefert übernommen. Amtlich bezieht sich diese Vorschrift auf journalistisch-redaktionell gestaltete Angebote; vor Livegang prüfen lassen, ob sie für diese Seite passt.
 
-**Stand danach:** `npm run build` läuft durch; die Impressum-Seite wurde in der Vorschau geprüft. Die aktualisierte Fassung ist seit 2026-12-05 live.
+**Stand danach:** Lokale Änderungen im Projektzweig `codex/nodewerk-alltagsbeispiele`; der Wortlaut wurde mit den amtlichen Gesetzesseiten abgeglichen, `npm run build` läuft durch und die Impressum-Seite wurde im lokalen Browser geprüft. Die Live-Seite wurde nicht geändert.
 
-**Offene Punkte / Nächste Schritte:** Datenschutzerklärung gemeinsam ergänzen, sobald die konkreten Einbindungen feststehen.
+**Offene Punkte / Nächste Schritte:** Vor der Übernahme in das Vercel-Repo die öffentliche Veröffentlichung der Impressums- und Kontaktdaten ausdrücklich freigeben lassen. Kolesweb die § 18 Abs. 2 MStV-Zeile prüfen lassen. Datenschutzerklärung gemeinsam ergänzen, sobald die konkreten Einbindungen feststehen.
 
 ## 2026-12-04 – Nutzen im Arbeitsalltag zeigen
 
