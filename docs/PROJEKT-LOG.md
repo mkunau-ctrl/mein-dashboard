@@ -4,11 +4,11 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
-## 2026-12-05 – Notework-Domain und SEO
+## 2026-12-05 – Nodework-Domain und SEO
 
-**Was:** Die gekaufte Domain `notework-agent.com` wurde dem bestehenden Vercel-Projekt `portal-start` zugeordnet. Auf genau diesem Host wird `/` auf die Nodework-Agent-Startseite umgeschrieben; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`.
+**Was:** Die über Vercel gekaufte Domain `nodework-agent.com` wurde dem bestehenden Projekt `portal-start` zugeordnet. Auf diesem Host wird `/` auf die Nodework-Agent-Startseite umgeschrieben; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`. Die irrtümlich zugeordnete ähnlich geschriebene Drittanbieter-Domain `notework-agent.com` wurde wieder aus dem Team entfernt.
 
-**Stand:** DNS ist bei Vercel noch nicht aktiv. Vercel verlangt beim externen DNS-Anbieter für `@` den A-Eintrag `76.76.21.21`. Nach Änderung bei IONOS und DNS-Propagation folgt Prüfung von HTTPS, Root-Routing und Search-Console-Verifikation.
+**Stand:** Vercel verwaltet die DNS-Zone und hat die Standard-Records angelegt. Nach DNS-Propagation werden HTTPS und Root-Routing geprüft. Search Console und Google-Unternehmensprofil werden separat verbunden.
 
 ---
 

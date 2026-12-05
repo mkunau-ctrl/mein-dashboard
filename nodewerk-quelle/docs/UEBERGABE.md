@@ -6,11 +6,11 @@ Stand: 2026-12-05. Dieses Dokument reicht, um ohne Vorwissen weiterzumachen. Den
 Deutsche Website für die Marke Nodework Agent. Anbieter laut Impressum ist Kolesweb. Look: schwarz, orange/blaue Lichtsäulen, Planeten-Horizont, Inter-Schrift. Mehrseitig, mit 3D-Erde (three.js), die beim Scrollen herauszoomt.
 
 ## Live
-- Hauptadresse: https://notework-agent.com/ (indexierbar, wartet auf DNS-Aktivierung bei IONOS)
-- Dashboard: https://notework-agent.com/dashboard/ (Login erforderlich, `noindex`)
+- Hauptadresse: https://nodework-agent.com/ (bei Vercel gekauft und dem Projekt zugeordnet)
+- Dashboard: https://nodework-agent.com/dashboard/ (Login erforderlich, `noindex`)
 - Vorschau/alte Adresse: https://portal-start.vercel.app/nodewerk/ (bleibt `noindex`)
 - Gehostet über das öffentliche Repo `mkunau-ctrl/mein-dashboard` (Ordner `nodewerk/` = gebautes Ergebnis, `nodewerk-quelle/` = Quellkopie). Vercel baut bei jedem Merge auf `main` automatisch.
-- `vercel.json` leitet die Homepage des gekauften Domains auf `nodewerk/index.html`; Vite baut dessen Assets unter `/nodewerk/`. Öffentliche Seiten haben Canonicals auf die sauberen Domain-Pfade.
+- `vercel.json` leitet die Homepage der gekauften Domain auf `nodewerk/index.html`; Vite baut dessen Assets unter `/nodewerk/`. Öffentliche Seiten haben Canonicals auf die sauberen Domain-Pfade. Vercel verwaltet die DNS-Zone und richtet Standard-Einträge automatisch ein.
 
 ## Starten und bauen
 ```

@@ -6,13 +6,13 @@
     { "source": "/zeigen", "destination": "/zeigen/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/index.html" },
-    { "source": "/leistungen.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/leistungen.html" },
-    { "source": "/ablauf.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/ablauf.html" },
-    { "source": "/sicherheit.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/sicherheit.html" },
-    { "source": "/faq.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/faq.html" },
-    { "source": "/kontakt.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/kontakt.html" },
-    { "source": "/impressum.html", "has": [{ "type": "host", "value": "notework-agent.com" }], "destination": "/nodewerk/impressum.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/index.html" },
+    { "source": "/leistungen.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/leistungen.html" },
+    { "source": "/ablauf.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/ablauf.html" },
+    { "source": "/sicherheit.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/sicherheit.html" },
+    { "source": "/faq.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/faq.html" },
+    { "source": "/kontakt.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/kontakt.html" },
+    { "source": "/impressum.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/impressum.html" },
     { "source": "/dashboard/", "destination": "/index.html" },
     { "source": "/dashboard/:path+", "destination": "/:path+" }
   ],
