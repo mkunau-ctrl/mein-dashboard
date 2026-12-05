@@ -16,6 +16,9 @@
     { "source": "/dashboard/", "destination": "/index.html" },
     { "source": "/dashboard/:path+", "destination": "/:path+" }
   ],
+  "routes": [
+    { "src": "^/$", "has": [{ "type": "host", "value": "nodework-agent.com" }], "dest": "/nodewerk/index.html" }
+  ],
   "headers": [
     { "source": "/(.*)", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/dashboard", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
