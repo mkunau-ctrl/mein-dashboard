@@ -22,6 +22,7 @@
   "headers": [
     { "source": "/(.*)", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/dashboard", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/dashboard/", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/dashboard/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/index.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/start/:path*", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
