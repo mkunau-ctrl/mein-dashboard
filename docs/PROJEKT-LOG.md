@@ -6,7 +6,7 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ## 2026-12-05 – Nodework-Domain und SEO
 
-**Was:** Die über Vercel gekaufte Domain `nodework-agent.com` wurde dem bestehenden Projekt `portal-start` zugeordnet. Auf diesem Host wird `/` auf die Nodework-Agent-Startseite umgeschrieben; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`. Die irrtümlich zugeordnete ähnlich geschriebene Drittanbieter-Domain `notework-agent.com` wurde wieder aus dem Team entfernt.
+**Was:** Die über Vercel gekaufte Domain `nodework-agent.com` wurde dem bestehenden Projekt `portal-start` zugeordnet. Eine frühe Vercel-Routenregel leitet den Root-Pfad auf die Nodework-Agent-Startseite, bevor die bestehende Dashboard-`index.html` greift; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`. Die irrtümlich zugeordnete ähnlich geschriebene Drittanbieter-Domain `notework-agent.com` wurde wieder aus dem Team entfernt.
 
 **Stand:** Vercel verwaltet die DNS-Zone und hat die Standard-Records angelegt. Nach DNS-Propagation werden HTTPS und Root-Routing geprüft. Search Console und Google-Unternehmensprofil werden separat verbunden.
 
