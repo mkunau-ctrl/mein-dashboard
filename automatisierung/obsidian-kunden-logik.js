@@ -44,7 +44,7 @@ export function baueGespraechNotiz(anruf, f) {
   const k = kundenDateiName(f.firma);
   return [
     '---', 'typ: gespraech', `firma: "${String(f.firma ?? '').replace(/"/g, "'")}"`, `datum: ${tag(anruf.erstellt_am)}`, 'tags: [gespraech]', '---',
-    `# Gespräch ${tag(anruf.erstellt_am)} · ${f.firma ?? ''}`, '', `Kunde: [[Kunden/${k}]]`, '',
+    `# Gespräch ${tag(anruf.erstellt_am)} · ${f.firma ?? ''}`, '', `Firma: [[Akquise/Firmen/${k}]]`, '',
     zeile('Ergebnis', anruf.ergebnis), zeile('Gesprächspartner', anruf.mit_wem), zeile('Notiz', anruf.notiz),
     zeile('Nächster Schritt', anruf.naechster_schritt), zeile('Wiedervorlage', anruf.wiedervorlage),
   ].filter((x) => x !== null).join('\n') + '\n';
