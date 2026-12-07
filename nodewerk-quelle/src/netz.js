@@ -6,10 +6,10 @@ import { LAND_W, LAND_H, LAND_B64 } from './land.js';
 
 const R = 10;                       // Erdradius in Einheiten
 const SCHALE_IN = 15, SCHALE_AUS = 74; // Netz liegt in einer Kugelschale um die Erde
-const ORANGE = new THREE.Color('#ff9d57');
-const BLAU = new THREE.Color('#5b86ff');
-const STAHL = new THREE.Color('#9BA9C4');
-const HELL = new THREE.Color('#EAF0FF');
+const ORANGE = new THREE.Color('#f2711c');
+const BLAU = new THREE.Color('#3558e8');
+const STAHL = new THREE.Color('#6b7ba6');
+const HELL = new THREE.Color('#9fb2e0');
 const sm = THREE.MathUtils.smoothstep;
 
 // Zufall mit festem Startwert: Netz sieht bei jedem Besuch gleich aus
@@ -43,7 +43,8 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: !touch, alpha: true, powerPreference: 'high-performance',
   });
-  const dpr = touch ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+  const roh = window.devicePixelRatio || 1;
+  const dpr = touch ? Math.min(roh, 1.5) : Math.min(roh, innerWidth * innerHeight * roh * roh > 6e6 ? 1.5 : 2);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
@@ -55,7 +56,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
 
   const rand = rng(20261203);
   const U = { uProg: { value: 0 }, uTime: { value: 0 }, uScale: { value: 600 } }; // geteilt von allen Shadern
-  const additiv = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+  const additiv = { transparent: true, depthWrite: false, blending: THREE.NormalBlending };
 
   /* ---------- Knoten der Schale ---------- */
   const N = touch ? 600 : 1300;
@@ -243,7 +244,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
           if (uReveal < .01) discard;
           float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 5.);
           float l = max(dot(normalize(vN), normalize(vec3(-.5,.55,.65))), 0.);
-          vec3 base = vec3(.012,.016,.034) + vec3(.035,.05,.11) * l;
+          vec3 base = vec3(.04,.06,.15) + vec3(.07,.1,.2) * l;
           vec3 c = base + rimFarbe(vN.x) * f * 1.35;
           gl_FragColor = vec4(c, uReveal);
         }`,
@@ -304,7 +305,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     return new THREE.Points(g, material);
   }
   const dotMat = punkteMaterial(true);
-  const landColor = new THREE.Color('#BFD0F0');
+  const landColor = new THREE.Color('#8fa6dd');
   welt.add(punkte(landPunkte.map((l) => ({
     p: l.p, c: new THREE.Color().copy(STAHL).lerp(landColor, l.h).lerp(HELL, l.h > 0.9 ? 0.5 : 0),
     s: 0.2 + l.h * 0.08, t: -0.1 + l.h * 0.4,
@@ -352,7 +353,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,230,200,.7)'); gr.addColorStop(1, 'rgba(255,200,150,0)');
     cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   }
-  const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xffffff, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xff8a3d, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
   licht.frustumCulled = false;
   welt.add(licht);
 
@@ -384,7 +385,9 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     }, { passive: true });
   }
   const tmp = new THREE.Vector3();
+  const skySvg = document.querySelector('.sky svg'), hinweis = document.getElementById('hinweisWelt');
   const tags = (tagEls || []).map((el, i) => {
+    if (el.dataset.sky) return { el, sky: true, t0: 0.5 + i * 0.012, v: -1, phi: 0, th: 0 };
     const c = STAEDTE[+el.dataset.city];
     const u = ballPunkt(c[0], c[1], 1);
     return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.3 + i * 0.035, v: -1, phi: Math.atan2(u.y, u.z), th: -Math.asin(u.x) };
@@ -453,7 +456,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     const mx = sm(pS, 0.5, 0.9); // Maus bewegt die Erde mit, sobald sie ganz zu sehen ist
     const ry0 = -0.1745 + (pS - 1) * 1.7 + pendel + Math.sin(t * 0.15) * 0.015 + pm.x * 0.45 * mx + drag.y;
     const rx0 = 0.5 * (1 - pS) + 0.32 * pS + pm.y * 0.22 * mx + drag.x;
-    const f = tags[letzte];
+    const f = tags[letzte] && !tags[letzte].sky ? tags[letzte] : null;
     welt.rotation.set(f ? rx0 + wrap(f.phi - rx0) * fa : rx0, f ? ry0 + wrap(f.th - ry0) * fa : ry0, -0.06);
 
     // Erklärkarte
@@ -484,7 +487,14 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     renderer.render(scene, camera);
 
     // Beschriftungen (HTML) an Städten: nur sichtbar, wenn die Stadt der Kamera zugewandt ist
+    if (skySvg) skySvg.style.opacity = sm(pS, 0.5, 0.78).toFixed(2);
+    if (hinweis) hinweis.style.opacity = (sm(pS, 0.6, 0.8) * (1 - sm(pS, 0.97, 1)) * (fokus >= 0 ? 0 : 1)).toFixed(2);
     for (const tg of tags) {
+      if (tg.sky) {
+        const o2 = sm(pS, tg.t0, tg.t0 + 0.1), v2 = Math.round(o2 * 50);
+        if (v2 !== tg.v) { tg.v = v2; tg.el.style.opacity = (v2 / 50).toFixed(2); tg.el.style.pointerEvents = v2 >= 25 ? 'auto' : 'none'; }
+        continue;
+      }
       tmp.copy(tg.p);
       welt.localToWorld(tmp);
       const nx = tmp.x - welt.position.x, ny = tmp.y - welt.position.y, nz = tmp.z - welt.position.z;
