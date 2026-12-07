@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-07 – Runde 6: Weltraum-Buehne zurueck, scharf, mutige Schrift
+
+**Was:** Hero und Erde wieder dunkel wie COSMOQ (Lichtsaeulen jetzt per CSS statt hero.webp-Rasterbild, deshalb auf grossen Bildschirmen scharf), Erde mit Originalfarben und 2000 Knoten, Limette als Akzent. Unterhalb des Heros bleibt das warme Tabela-Design. Ueberschriften deutlich groesser und fett (700).
+
+**Offen:** Dashboard im ersten Bildschirm am Laptop (Versuch verworfen), Pixel-Schaerfe nur lokal geprueft, hero.webp wird nicht mehr genutzt.
+
 ## 2026-12-07 – Runde 3: Navigation, Button, Prisma-Dreieck, Sternbild, Chat
 
 **Was:** Nav-Links auf ./ (auf der Domain zeigte /index.html auf das Dashboard). Navigation deutlich (dunkel, solide), Logo links, Button rechts mit heller Farbverlauf-Fläche und dunkler Schrift. Erde-Auflösung bis Pixelverhältnis 2 (vorher 1,25, wirkte auf Laptops unscharf). Prisma als sichtbares Dreieck mit Deckfläche, Hover-Erklärung auf den Karten-Stichworten. Welt: 4 weitere Stichwörter, Sternbild (Agent aus Sternen) mit 6 Stichwörtern, Hinweis "Tippe ein Stichwort an". Bot schneller, anklickbar, Chat antwortet aus festen Website-Inhalten (keine KI im Hintergrund, kein Schlüssel nötig).
