@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-07 – Runde 3: Navigation, Button, Prisma-Dreieck, Sternbild, Chat
+
+**Was:** Nav-Links auf ./ (auf der Domain zeigte /index.html auf das Dashboard). Navigation deutlich (dunkel, solide), Logo links, Button rechts mit heller Farbverlauf-Fläche und dunkler Schrift. Erde-Auflösung bis Pixelverhältnis 2 (vorher 1,25, wirkte auf Laptops unscharf). Prisma als sichtbares Dreieck mit Deckfläche, Hover-Erklärung auf den Karten-Stichworten. Welt: 4 weitere Stichwörter, Sternbild (Agent aus Sternen) mit 6 Stichwörtern, Hinweis "Tippe ein Stichwort an". Bot schneller, anklickbar, Chat antwortet aus festen Website-Inhalten (keine KI im Hintergrund, kein Schlüssel nötig).
+
+**Offen:** Helles Design ist umgesetzt (Runde 4: Variablen und Overrides am Ende von style.css, Erde mit Normal-Blending). Google-Indexierung nicht prüfbar (Search Console nötig). Echter KI-Chat braucht Server-Funktion und API-Schlüssel.
+
 ## 2026-12-05 – Domain, Indexierung und lokale Auffindbarkeit vorbereitet
 
 **Was:** Der Nutzer hat `nodework-agent.com` über Vercel gekauft und als Hauptadresse freigegeben. Die Website erhält Canonical-URLs, eine lokale Beschreibung für Bad Salzuflen/Lippe und Organisationsdaten. Die `noindex`-Sperre wird aus der Website entfernt; das Dashboard bleibt separat per Vercel-Header auf `noindex`.

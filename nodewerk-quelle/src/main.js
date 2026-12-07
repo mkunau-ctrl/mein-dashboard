@@ -25,7 +25,7 @@ nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
 /* aktuelle Seite in der Navigation markieren */
 {
   const seite = location.pathname.split('/').pop() || 'index.html';
-  nav.querySelectorAll('.nav-links a').forEach((a) => { if (a.getAttribute('href') === (seite.includes('.') ? seite : 'index.html')) a.setAttribute('aria-current', 'page'); });
+  nav.querySelectorAll('.nav-links a').forEach((a) => { if ((a.getAttribute('href') === seite || (a.getAttribute('href') === './' && (seite === 'index.html' || !seite.includes('.'))))) a.setAttribute('aria-current', 'page'); });
 }
 
 /* Interaktive Demo nur auf der Beispielseite laden */
@@ -221,11 +221,12 @@ import('./bot.js').then((b) => b.starteBot());
     const titel = document.getElementById('karTitel'), text = document.getElementById('karText');
     const no = document.getElementById('karNo'), von = document.getElementById('karVon');
     const winkel = 360 / N;
+    const VERSATZ = 40; /* Dreieck von der Kante aus sehen: naechste Karte schaut hervor */
     faces.forEach((f, i) => f.style.setProperty('--a', `${i * winkel}deg`));
     let ist = 0, soll = 0, aktiv = -1, sichtbar = false, laeuft = false;
     const messen = () => {
       const W = Math.round(Math.max(210, Math.min(innerWidth < 820 ? innerWidth * 0.52 : innerWidth * 0.2, 320)));
-      const r = (W / (2 * Math.tan(Math.PI / N))) * 1.3;
+      const r = (W / (2 * Math.tan(Math.PI / N))) * 1.0;
       sec.style.setProperty('--w', W + 'px');
       sec.style.setProperty('--r', r.toFixed(1) + 'px');
       sec.style.setProperty('--persp', Math.round(W * 3.2 + r) + 'px');
@@ -243,7 +244,7 @@ import('./bot.js').then((b) => b.starteBot());
     const zeichne = () => {
       ist += (soll - ist) * 0.12;
       if (Math.abs(soll - ist) < 0.0008) ist = soll;
-      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(${(-ist * winkel).toFixed(3)}deg)`;
+      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-26deg) rotateY(${(-ist * winkel + VERSATZ).toFixed(3)}deg)`;
       setzeAktiv(((Math.round(ist) % N) + N) % N);
       if (ist !== soll && sichtbar) requestAnimationFrame(zeichne); else laeuft = false;
     };
@@ -268,7 +269,25 @@ import('./bot.js').then((b) => b.starteBot());
     addEventListener('scroll', vomScroll, { passive: true });
     addEventListener('resize', () => { messen(); vomScroll(); }, { passive: true });
     messen(); setzeAktiv(0);
-    ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(0deg)';
+    ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateX(-26deg) rotateY(' + VERSATZ + 'deg)';
     vomScroll();
+  }
+}
+
+/* ---------- Erklaerung beim Daraufzeigen (Prisma-Karten) ---------- */
+{
+  const ring = document.getElementById('karRing');
+  if (ring) {
+    const tip = document.createElement('div');
+    tip.className = 'tipp'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+    const zeige = (e) => {
+      const i = e.target.closest && e.target.closest('.kk-art i[data-tip]');
+      if (!i) { tip.classList.remove('an'); return; }
+      tip.textContent = i.dataset.tip; tip.classList.add('an');
+      const x = Math.min(innerWidth - 300, Math.max(12, e.clientX + 16));
+      tip.style.left = x + 'px'; tip.style.top = Math.min(innerHeight - 120, e.clientY + 16) + 'px';
+    };
+    ring.addEventListener('pointermove', zeige);
+    ring.addEventListener('pointerleave', () => tip.classList.remove('an'));
   }
 }
