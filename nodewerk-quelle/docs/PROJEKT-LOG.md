@@ -4,7 +4,7 @@
 
 **Was:** Nav-Links auf ./ (auf der Domain zeigte /index.html auf das Dashboard). Navigation deutlich (dunkel, solide), Logo links, Button rechts mit heller Farbverlauf-Fläche und dunkler Schrift. Erde-Auflösung bis Pixelverhältnis 2 (vorher 1,25, wirkte auf Laptops unscharf). Prisma als sichtbares Dreieck mit Deckfläche, Hover-Erklärung auf den Karten-Stichworten. Welt: 4 weitere Stichwörter, Sternbild (Agent aus Sternen) mit 6 Stichwörtern, Hinweis "Tippe ein Stichwort an". Bot schneller, anklickbar, Chat antwortet aus festen Website-Inhalten (keine KI im Hintergrund, kein Schlüssel nötig).
 
-**Offen:** Helles Design ist umgesetzt (Runde 4: Variablen und Overrides am Ende von style.css, Erde mit Normal-Blending). Google-Indexierung nicht prüfbar (Search Console nötig). Echter KI-Chat braucht Server-Funktion und API-Schlüssel.
+**Runde 5:** Design auf Referenz tabella-phenomenon umgestellt (Off-White, helle Flaechen, dunkle Karten, Limette #d9f43b, Red Hat Display, Kringel um Woerter). Erde: dunkle Kugel, Limetten-Punkte. Offen: Google-Indexierung (Search Console), echter KI-Chat braucht Server und Schluessel.
 
 ## 2026-12-05 – Domain, Indexierung und lokale Auffindbarkeit vorbereitet
 
