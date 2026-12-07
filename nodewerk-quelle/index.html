@@ -130,6 +130,50 @@
   <p class="alltag-hinweis">Was genau möglich ist, klären wir anhand deiner vorhandenen Programme.</p>
 </section>
 
+<!-- ============ DIENSTLEISTUNGEN (drehendes 3D-Prisma, scrollgesteuert wie bei visiomedia) ============ -->
+<section class="dienst" id="leistungen" aria-label="Beispiele für Agentenabläufe">
+  <div class="dienst-sticky">
+    <header class="dienst-head">
+      <p class="eyebrow">Was sich verbinden lässt</p>
+      <h2>Ein Ablauf. <em>Passend zu deinem Alltag.</em></h2>
+    </header>
+    <div class="kar" id="kar" aria-hidden="true">
+      <ol class="kar-ring" id="karRing">
+        <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i>Anfrage eingeordnet</i><i>Fehlende Angaben erkannt</i><i>Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Anfragen</span></li>
+        <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i>Standardfrage beantwortet</i><i>Termin vorgeschlagen</i><i>Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon &amp; Termine</span></li>
+        <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i>Beleg ausgelesen</i><i>Vorgang zugeordnet</i><i>Abweichung markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Ablage</span></li>
+      </ol>
+    </div>
+    <div class="kar-info" aria-live="polite">
+      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Beispiel 01 von 03</span></p>
+      <h3 id="karTitel"></h3>
+      <p id="karText"></p>
+      <div class="kar-nav">
+        <button type="button" id="karZu" aria-label="Zurück">←</button>
+        <span class="kar-dots" id="karDots"><i></i><i></i><i></i></span>
+        <button type="button" id="karVor" aria-label="Weiter">→</button>
+      </div>
+    </div>
+    <script type="application/json" id="karDaten">[{"t":"E-Mail & Anfragen","p":"Eingehende Nachrichten werden eingeordnet. Der Agent prüft, welche Angaben fehlen, beantwortet geregelte Fragen und legt dir den Entwurf zur Freigabe vor."},{"t":"Telefon & Termine","p":"Der Agent nimmt Standardfragen ab, prüft freie Zeiten und hält Terminwünsche fest. Bei Sonderfällen bekommst du eine Rückrufnotiz mit Gesprächskontext."},{"t":"Belege & Ablage","p":"Angaben aus Rechnungen und Formularen werden übernommen und dem passenden Vorgang zugeordnet. Abweichungen markiert der Agent für deine Prüfung."}]</script>
+  </div>
+</section>
+
+<!-- ============ DREI LAUFBÄNDER (Werkzeuge): Mitte links, oben und unten rechts; Scroll beschleunigt, Maus hält an und erklärt ============ -->
+<section class="baender" id="baender" aria-label="Werkzeuge, mit denen wir arbeiten">
+  <header class="baender-kopf">
+    <p class="eyebrow">Anbindungen</p>
+    <h2>Wir verbinden dich mit deinen Werkzeugen</h2>
+    <p>Fahr mit der Maus auf ein Werkzeug: Die Zeile hält an und du siehst, was ein Agent damit tun kann.</p>
+  </header>
+  <div class="baender-reihen">
+    <div class="band" data-dir="1"><div class="band-spur"></div></div>
+    <div class="band" data-dir="-1"><div class="band-spur"></div></div>
+    <div class="band" data-dir="1"><div class="band-spur"></div></div>
+  </div>
+  <div class="band-info" id="bandInfo" role="status" aria-live="polite"><b></b><span></span></div>
+  <p class="fine baender-fein">Welche Systeme sich anbinden lassen, hängt von den Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
+</section>
+
 <section class="sec" id="vorteile">
   <header class="sec-head reveal">
     <p class="eyebrow">Einfach anfangen</p>
