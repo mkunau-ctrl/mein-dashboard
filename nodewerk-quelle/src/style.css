@@ -745,3 +745,43 @@ h1,h2,h3{font-weight:500;letter-spacing:-.03em}
 .bc-kopf{background:var(--lime)}
 .bc-ich{background:#111}
 .bc-form button{background:#111}
+
+/* ======================= Runde 6: dunkle Weltraum-Buehne zurueck (COSMOQ), scharf per CSS statt Rasterbild, mutigere Schrift ======================= */
+.stage-sticky{background:#000!important}
+.stage-vignette{background:radial-gradient(110% 85% at 50% 50%,transparent 55%,rgba(0,0,0,.7) 100%)!important}
+.stage .aurora{background:#000!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;bottom:0!important}
+.stage .aurora .beams,.stage .aurora .horizon,.stage .aurora .stars,.stage .aurora .grain{display:block!important}
+.stage .aurora .beams{position:absolute;top:0!important;bottom:15%!important;left:-8%!important;right:-8%!important;inset:auto;filter:blur(34px)!important;opacity:1;animation:drift 22s ease-in-out infinite alternate!important;
+  background:linear-gradient(90deg,transparent 12%,rgba(255,130,40,.55) 24%,rgba(255,165,80,1) 35%,rgba(210,120,110,.7) 45%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(150,110,220,.5) 54%,rgba(70,130,245,1) 65%,rgba(55,100,235,.7) 76%,transparent 90%)!important;
+  -webkit-mask-image:linear-gradient(transparent 4%,rgba(0,0,0,.55) 38%,#000 72%,rgba(0,0,0,.7) 86%,transparent 96%)!important;mask-image:linear-gradient(transparent 4%,rgba(0,0,0,.55) 38%,#000 72%,rgba(0,0,0,.7) 86%,transparent 96%)!important}
+.stage .aurora .horizon{left:-25%!important;right:-25%!important;bottom:calc(14% - 6px)!important;height:110px!important;filter:blur(22px)!important}
+.stage .aurora::after{background:radial-gradient(circle at 50% 0%,rgba(0,0,0,.2) 0,rgba(0,0,0,.92) 9%,#000 20%)!important;box-shadow:0 -1px 0 rgba(255,255,255,.95),0 -6px 22px rgba(190,210,255,.85),0 -26px 70px rgba(255,150,70,.55),0 -26px 90px rgba(70,130,255,.55),inset 0 2px 10px rgba(255,255,255,.55)!important}
+.stage .hero-copy h1{color:#fff;text-shadow:0 2px 50px rgba(0,0,0,.4);font-weight:700;letter-spacing:-.05em;line-height:1.02}
+.stage .hero-copy h1 .nb{color:var(--lime)}
+.stage .pill{background:rgba(255,255,255,.08)!important;border:1.5px solid rgba(217,244,59,.7)!important;color:#fff!important;backdrop-filter:blur(8px)}
+.stage .lead{color:rgba(255,255,255,.9);text-shadow:0 1px 18px rgba(0,0,0,.7)}
+.stage .scroll-hint{color:rgba(255,255,255,.7);text-shadow:0 1px 10px #000}
+.stage .hud{background:rgba(255,255,255,.18)}
+.stage .station{background:linear-gradient(180deg,rgba(14,17,26,.74),rgba(6,8,13,.8))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none;backdrop-filter:blur(14px)}
+.stage .station h2{background:linear-gradient(90deg,#ffb070,#fff 45%,var(--lime))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;font-weight:700}
+.stage .station p{color:#fff}
+.stage .station-no{color:var(--lime);background:transparent;border:1px solid rgba(217,244,59,.5)}
+.stage .tag{background:rgba(10,12,18,.85)!important;color:#fff!important;border:1px solid rgba(217,244,59,.55)!important;box-shadow:0 0 18px rgba(217,244,59,.25)}
+.stage .tag i{background:var(--lime);box-shadow:0 0 0 3px rgba(217,244,59,.25),0 0 10px var(--lime)}
+.stage .tag::after{background:linear-gradient(rgba(255,255,255,.55),transparent)}
+@keyframes tagpuls{0%,100%{box-shadow:0 0 14px rgba(217,244,59,.2)}50%{box-shadow:0 0 0 5px rgba(217,244,59,.16),0 0 26px rgba(217,244,59,.55)}}
+.stage .fokus{background:linear-gradient(180deg,rgba(14,17,26,.92),rgba(6,8,13,.94))!important;border:1px solid rgba(255,255,255,.18)!important}
+.stage .sky svg{color:#e7f5a0;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 8px rgba(217,244,59,.7))}
+.stage .hinweis-welt{background:rgba(10,12,18,.8);color:var(--lime);border:1px solid rgba(217,244,59,.5)}
+/* Navigation ueber der dunklen Buehne bleibt weiss und deutlich */
+
+/* Mutigere Schrift */
+.hero-copy h1{font-size:clamp(3rem,11.5vw,5.2rem);max-width:10em}
+@media(min-width:900px){.hero-copy h1{font-size:clamp(4rem,8vw,8.2rem);max-width:11.5em;line-height:1}.lead{font-size:clamp(1.05rem,1.4vw,1.35rem)}}
+.sec-head h2,.dienst-head h2,.baender-kopf h2,.cta-box h2,.seite-kopf h1,.kar-info h3{font-weight:700;letter-spacing:-.05em;line-height:1.02}
+.sec-head h2,.baender-kopf h2,.cta-box h2{font-size:clamp(2.4rem,6.4vw,5.6rem)}
+.dienst-head h2{font-size:clamp(2.2rem,6vw,5rem)}
+.seite-kopf h1{font-size:clamp(2.6rem,7vw,6rem);max-width:14em}
+.step h3,.alltag-fall h3,.card h3{font-weight:700;letter-spacing:-.03em}
+.alltag-fall h3{font-size:clamp(1.6rem,2.6vw,2.2rem);max-width:12ch}
+.btn{font-weight:700}
