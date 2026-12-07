@@ -4,6 +4,13 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-07 – CLAUDE.md gekürzt, Wissen in Obsidian
+
+- `CLAUDE.md` von 1145 auf rund 90 Zeilen gekürzt (Marks Wunsch: Wissen in Obsidian statt im Repo). Die vollständige alte Fassung liegt im Vault unter `Projekte/mein-dashboard.md` (privat gesichert) und bleibt im Git-Verlauf.
+- Neue Regel oben in der CLAUDE.md: Notizen, Wissen und Stände gehören in den Vault; das öffentliche Repo nur Code, Tests, Migrationen, knappe Technik-Doku.
+- Globale `C:\Users\PC\.claude\CLAUDE.md` angelegt (gilt für alle Projekte auf Marks PC, nicht im Repo), importiert `Regeln/Arbeitsweise.md` und `Regeln/Datenschutz-und-Sicherheit.md` aus dem Vault.
+- Bewusster Kompromiss: Cloud-Sessions sehen den Vault nicht; für sie bleiben die kurze CLAUDE.md, `projekt_notizen` und dieses Log.
+
 ## 2026-12-05 – Nodework-Domain und SEO
 
 **Was:** Die über Vercel gekaufte Domain `nodework-agent.com` wurde dem bestehenden Projekt `portal-start` zugeordnet. Eine frühe Vercel-Routenregel leitet den Root-Pfad auf die Nodework-Agent-Startseite, bevor die bestehende Dashboard-`index.html` greift; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`. Die irrtümlich zugeordnete ähnlich geschriebene Drittanbieter-Domain `notework-agent.com` wurde wieder aus dem Team entfernt.
