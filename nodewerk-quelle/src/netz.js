@@ -6,10 +6,10 @@ import { LAND_W, LAND_H, LAND_B64 } from './land.js';
 
 const R = 10;                       // Erdradius in Einheiten
 const SCHALE_IN = 15, SCHALE_AUS = 74; // Netz liegt in einer Kugelschale um die Erde
-const ORANGE = new THREE.Color('#f2711c');
-const BLAU = new THREE.Color('#3558e8');
-const STAHL = new THREE.Color('#6b7ba6');
-const HELL = new THREE.Color('#9fb2e0');
+const ORANGE = new THREE.Color('#2a2a2a');
+const BLAU = new THREE.Color('#8fa81c');
+const STAHL = new THREE.Color('#6f6f68');
+const HELL = new THREE.Color('#cfd8a0');
 const sm = THREE.MathUtils.smoothstep;
 
 // Zufall mit festem Startwert: Netz sieht bei jedem Besuch gleich aus
@@ -232,7 +232,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const atmoR = { value: 0.2 };
   const U2 = { uPx: { value: 3 }, uClar: { value: 0.4 } }; // Land-Punkte: feste Pixelgröße, wird mit dem Scrollen klarer
   const rimFarben = `
-    vec3 rimFarbe(float x){ return mix(vec3(1.,.62,.34), vec3(.36,.52,1.), smoothstep(-.7,.7,x)); }`;
+    vec3 rimFarbe(float x){ return mix(vec3(.85,.96,.23), vec3(.92,.93,.88), smoothstep(-.7,.7,x)); }`;
   const kugel = new THREE.Mesh(
     new THREE.SphereGeometry(R, 64, 48),
     new THREE.ShaderMaterial({
@@ -244,7 +244,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
           if (uReveal < .01) discard;
           float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 5.);
           float l = max(dot(normalize(vN), normalize(vec3(-.5,.55,.65))), 0.);
-          vec3 base = vec3(.04,.06,.15) + vec3(.07,.1,.2) * l;
+          vec3 base = vec3(.07,.07,.07) + vec3(.1,.1,.09) * l;
           vec3 c = base + rimFarbe(vN.x) * f * 1.35;
           gl_FragColor = vec4(c, uReveal);
         }`,
@@ -305,7 +305,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     return new THREE.Points(g, material);
   }
   const dotMat = punkteMaterial(true);
-  const landColor = new THREE.Color('#8fa6dd');
+  const landColor = new THREE.Color('#d9f43b');
   welt.add(punkte(landPunkte.map((l) => ({
     p: l.p, c: new THREE.Color().copy(STAHL).lerp(landColor, l.h).lerp(HELL, l.h > 0.9 ? 0.5 : 0),
     s: 0.2 + l.h * 0.08, t: -0.1 + l.h * 0.4,
@@ -340,7 +340,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       vertexShader: `attribute float aS; attribute float aT0; uniform float uProg; varying float vS; varying float vG;
         void main(){ vS = aS; vG = clamp((uProg - aT0) / .09, 0., 1.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
       fragmentShader: `varying float vS; varying float vG;
-        void main(){ if (vS > vG) discard; gl_FragColor = vec4(1., .78, .52, .85); }`,
+        void main(){ if (vS > vG) discard; gl_FragColor = vec4(.72, .82, .12, .85); }`,
     });
     welt.add(new THREE.LineSegments(g, m));
   }
@@ -353,7 +353,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,230,200,.7)'); gr.addColorStop(1, 'rgba(255,200,150,0)');
     cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   }
-  const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xff8a3d, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xb9d21f, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
   licht.frustumCulled = false;
   welt.add(licht);
 
