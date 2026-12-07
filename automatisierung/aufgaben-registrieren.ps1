@@ -1,5 +1,5 @@
 # Legt zwei Windows-Aufgaben an (nur Benutzerebene, keine Adminrechte):
-#   MeinDashboard-ObsidianSync   alle 15 Minuten: Wissen abgleichen + Kunden/Gespraeche exportieren
+#   MeinDashboard-ObsidianSync   alle 15 Minuten: Wissen abgleichen + Akquise/Firmen + Akquise/Gespraeche exportieren
 #   MeinDashboard-Telegram       beim Anmelden: Telegram-Bruecke starten
 # Aufruf aus dem Ordner, in dem .env und node_modules liegen (z. B. mein-dashboard-main):
 #   powershell -ExecutionPolicy Bypass -File automatisierung\aufgaben-registrieren.ps1 [-WhatIf]

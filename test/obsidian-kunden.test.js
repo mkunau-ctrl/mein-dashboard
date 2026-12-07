@@ -53,6 +53,6 @@ test('mischeKundenNotiz: Bestand ohne Block bekommt ihn angehängt', () => {
 test('Gespräch: Dateiname und Link auf die Kundennotiz', () => {
   assert.match(gespraechDateiName(anrufe[1], firma), /^2026-12-02 .+\.md$/);
   const n = baueGespraechNotiz(anrufe[1], firma);
-  assert.ok(n.includes(`[[Kunden/${kundenDateiName(firma.firma).replace(/\.md$/, '')}]]`));
+  assert.ok(n.includes(`[[Akquise/Firmen/${kundenDateiName(firma.firma).replace(/\.md$/, '')}]]`));
   assert.match(n, /Chef im Termin/);
 });
