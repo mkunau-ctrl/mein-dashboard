@@ -204,30 +204,63 @@
   <header class="sec-head reveal">
     <p class="eyebrow">Das Dashboard</p>
     <h2>Ein Bild. Vier Blickwinkel.</h2>
-    <p>So kann dein Agent-Dashboard aussehen. Fahr mit der Maus über einen Bereich oder tippe ihn an.</p>
+    <p>So kann dein Agent-Dashboard aussehen, in Bewegung. Fahr mit der Maus über einen Bereich oder tippe ihn an.</p>
   </header>
 
-  <div class="bento" id="bento">
-    <article class="card card-wide reveal" data-region="0,0,0.6667,0.5" tabindex="0">
-      <i class="bild" aria-hidden="true"></i>
-      <span class="card-pill"><u></u>Schnell im Einsatz<b aria-hidden="true">+</b></span>
-      <div class="pop" role="tooltip"><h3>Schnell im Einsatz</h3><p>Wir starten klein, mit einem Ablauf, der dir sofort Zeit spart.</p><p class="pop-mehr">Im Dashboard siehst du jeden Schritt live: Anfrage erkannt, Antwort vorbereitet, Termin vorgemerkt. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit.</p></div>
-    </article>
-    <article class="card  reveal" data-region="0.6667,0,0.3333,0.5" tabindex="0">
-      <i class="bild" aria-hidden="true"></i>
-      <span class="card-pill"><u></u>Maßgeschneidert<b aria-hidden="true">+</b></span>
-      <div class="pop" role="tooltip"><h3>Maßgeschneidert</h3><p>Dein Ablauf, deine Regeln, dein Tonfall.</p><p class="pop-mehr">Hier legst du fest, was der Agent darf: welche Fragen er beantwortet, ob er Termine vorschlägt und wie er klingt. Was du nicht freigibst, tut er nicht.</p></div>
-    </article>
-    <article class="card  reveal" data-region="0,0.5,0.3333,0.5" tabindex="0">
-      <i class="bild" aria-hidden="true"></i>
-      <span class="card-pill"><u></u>Du hast die Kontrolle<b aria-hidden="true">+</b></span>
-      <div class="pop" role="tooltip"><h3>Du hast die Kontrolle</h3><p>Entwürfe kommen zur Freigabe zu dir.</p><p class="pop-mehr">Antworten und Terminvorschläge landen bei dir, bevor etwas rausgeht. Jeder Schritt wird protokolliert, damit du ihn nachvollziehen kannst.</p></div>
-    </article>
-    <article class="card card-wide reveal" data-region="0.3333,0.5,0.6667,0.5" tabindex="0">
-      <i class="bild" aria-hidden="true"></i>
-      <span class="card-pill"><u></u>Offen für deine Systeme<b aria-hidden="true">+</b></span>
-      <div class="pop" role="tooltip"><h3>Offen für deine Systeme</h3><p>Der Agent arbeitet mit dem, was du schon nutzt.</p><p class="pop-mehr">Postfach, Kalender, Telefon, Kundenliste, Dateien: Du musst nichts wechseln. Welche Programme sich anbinden lassen, klären wir im ersten Gespräch.</p></div>
-    </article>
+  <div class="dv reveal" id="dv">
+    <div class="dv-screen">
+      <div class="dv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Nodework Agent · Dashboard</span><em><u></u>live</em></div>
+      <div class="dv-grid">
+        <section class="dv-z" data-z="0" tabindex="0" aria-label="Schnell im Einsatz">
+          <h4 class="dv-k">Aktivität live</h4>
+          <div class="dv-feed" aria-hidden="true"><ul>
+            <li><u class="g"></u><span>Neue Anfrage erkannt</span><small>gerade eben</small></li>
+            <li><u class="o"></u><span>Fehlende Angabe markiert</span><small>vor 1 Min.</small></li>
+            <li><u class="g"></u><span>Antwortentwurf vorbereitet</span><small>vor 2 Min.</small></li>
+            <li><u class="b"></u><span>Termin vorgemerkt</span><small>vor 6 Min.</small></li>
+            <li><u class="g"></u><span>Beleg zugeordnet</span><small>vor 9 Min.</small></li>
+            <li><u class="g"></u><span>Neue Anfrage erkannt</span><small>gerade eben</small></li>
+            <li><u class="o"></u><span>Fehlende Angabe markiert</span><small>vor 1 Min.</small></li>
+            <li><u class="g"></u><span>Antwortentwurf vorbereitet</span><small>vor 2 Min.</small></li>
+            <li><u class="b"></u><span>Termin vorgemerkt</span><small>vor 6 Min.</small></li>
+            <li><u class="g"></u><span>Beleg zugeordnet</span><small>vor 9 Min.</small></li>
+          </ul></div>
+          <span class="dv-pill"><u></u>Schnell im Einsatz<b aria-hidden="true">+</b></span>
+        </section>
+        <section class="dv-z" data-z="1" tabindex="0" aria-label="Maßgeschneidert">
+          <h4 class="dv-k">Regeln &amp; Tonfall</h4>
+          <ul class="dv-regeln" aria-hidden="true">
+            <li><span>Standardfragen beantworten</span><i class="sw s1"></i></li>
+            <li><span>Termine vorschlagen</span><i class="sw s2"></i></li>
+            <li><span>Preise nennen</span><i class="sw s3"></i></li>
+          </ul>
+          <div class="dv-ton" aria-hidden="true"><b>Tonfall</b><span class="t1">Freundlich</span><span class="t2">Sachlich</span><span class="t3">Kurz</span></div>
+          <span class="dv-pill"><u></u>Maßgeschneidert<b aria-hidden="true">+</b></span>
+        </section>
+        <section class="dv-z" data-z="2" tabindex="0" aria-label="Du hast die Kontrolle">
+          <h4 class="dv-k">Zur Freigabe</h4>
+          <div class="dv-entwurf" aria-hidden="true">
+            <p class="dv-et">Antwort an Anfrage</p>
+            <span class="dv-zeile z1"></span><span class="dv-zeile z2"></span><span class="dv-zeile z3"></span>
+            <span class="dv-ok"><em class="a">Freigeben</em><em class="b">✓ Freigegeben</em></span>
+          </div>
+          <span class="dv-pill"><u></u>Du hast die Kontrolle<b aria-hidden="true">+</b></span>
+        </section>
+        <section class="dv-z" data-z="3" tabindex="0" aria-label="Offen für deine Systeme">
+          <h4 class="dv-k">Anbindungen</h4>
+          <div class="dv-apps" aria-hidden="true"><i class="a1">M</i><i class="a2">K</i><i class="a3">T</i><i class="a4">C</i><i class="a5">D</i></div>
+          <svg class="dv-chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path class="fl" d="M0 70C30 66 50 40 90 46S150 62 190 30 260 22 300 8V80H0Z"/><path class="ln" d="M0 70C30 66 50 40 90 46S150 62 190 30 260 22 300 8" pathLength="100"/></svg>
+          <span class="dv-pill"><u></u>Offen für deine Systeme<b aria-hidden="true">+</b></span>
+        </section>
+      </div>
+    </div>
+    <div class="dv-pop" id="dvPop" aria-live="polite">
+      <div class="dv-pop-leer"><b>Fahr mit der Maus über einen Bereich oder tippe ihn an.</b><span>Hier erklärt sich das Dashboard.</span></div>
+      <article data-z="0"><h3>Schnell im Einsatz</h3><p>Wir starten klein, mit einem Ablauf, der dir sofort Zeit spart.</p><p class="m">Im Dashboard siehst du jeden Schritt live: Anfrage erkannt, Antwort vorbereitet, Termin vorgemerkt. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit.</p></article>
+      <article data-z="1"><h3>Maßgeschneidert</h3><p>Dein Ablauf, deine Regeln, dein Tonfall.</p><p class="m">Hier legst du fest, was der Agent darf: welche Fragen er beantwortet, ob er Termine vorschlägt und wie er klingt. Was du nicht freigibst, tut er nicht.</p></article>
+      <article data-z="2"><h3>Du hast die Kontrolle</h3><p>Entwürfe kommen zur Freigabe zu dir.</p><p class="m">Antworten und Terminvorschläge landen bei dir, bevor etwas rausgeht. Jeder Schritt wird protokolliert, damit du ihn nachvollziehen kannst.</p></article>
+      <article data-z="3"><h3>Offen für deine Systeme</h3><p>Der Agent arbeitet mit dem, was du schon nutzt.</p><p class="m">Postfach, Kalender, Telefon, Kundenliste, Dateien: Du musst nichts wechseln. Welche Programme sich anbinden lassen, klären wir im ersten Gespräch.</p></article>
+    </div>
   </div>
 </section>
 
