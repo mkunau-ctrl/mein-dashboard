@@ -1,5 +1,7 @@
 import './style.css';
-import './prisma.css';
+import './prisma.css'
+import './dv.css'
+import './dv.js';
 import Lenis from 'lenis';
 
 const root = document.documentElement;
@@ -226,7 +228,7 @@ import('./bot.js').then((b) => b.starteBot());
     const no = document.getElementById('karNo'), von = document.getElementById('karVon');
     const zu = document.getElementById('karZu'), vor = document.getElementById('karVor');
     const winkel = 360 / N;
-    const RUHE = 8; /* leichte Drehung, damit die naechste Seite sichtbar wird */
+    const RUHE = 16; /* leichte Drehung, damit die naechste Seite sichtbar wird */
     const ruhigAn = () => root.classList.contains('ruhig');
     faces.forEach((f, i) => {
       f.style.setProperty('--a', `${-i * winkel}deg`);
@@ -263,10 +265,11 @@ import('./bot.js').then((b) => b.starteBot());
       zu.disabled = i === 0; vor.disabled = i === N - 1;
     };
     const zeichne = () => {
-      ist += (soll - ist) * 0.14;
+      ist += (soll - ist) * 0.09;
       if (Math.abs(soll - ist) < 0.0006) ist = soll;
+      no.style.setProperty('--pr', ((ist + 1) / N).toFixed(4));
       const dreh = RUHE + ist * winkel;
-      ring.style.transform = `translateX(var(--dx)) translateZ(calc(var(--r) * -1)) rotateY(${dreh.toFixed(3)}deg)`;
+      ring.style.transform = `translateX(var(--dx)) translateZ(calc(var(--r) * -1)) rotateX(-17deg) rotateY(${dreh.toFixed(3)}deg)`;
       faces.forEach((f, i) => {
         const c = Math.cos(((-i * winkel + dreh) * Math.PI) / 180);
         f.style.setProperty('--d', (0.62 * (1 - c) / 2).toFixed(3));
@@ -281,9 +284,10 @@ import('./bot.js').then((b) => b.starteBot());
       if (ruhigAn()) { sec.style.height = ''; return; }
       const weg = sec.offsetHeight - innerHeight;
       const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / weg));
-      const u = Math.min(N - 1, Math.max(0, p * N - 0.5));
+      /* fliessend: Scrollweg wird 1:1 zur Drehung (kleine Weiche am Anfang/Ende der Karte, kein Sprung) */
+      const u = p * (N - 1);
       const k = Math.min(N - 2, Math.floor(u)), f = u - k;
-      soll = k + glatt(Math.min(1, Math.max(0, (f - 0.22) / 0.56)));
+      soll = k + f + 0.12 * Math.sin(f * 2 * Math.PI) * -1 * 0.5;
       antreiben();
     };
     const geheZu = (i) => {

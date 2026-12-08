@@ -163,3 +163,18 @@
 .ruhig .kk-pill{position:relative;left:auto;bottom:auto;margin:16px 22px 0}
 .ruhig .kk-text{display:block;padding:14px 22px 24px;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.5}
 .ruhig .kar-info{display:none}
+
+/* ---- Runde 8: Fortschrittskreis, Haken-Drehung an den Schritten ---- */
+.kar-ring-no{position:relative;isolation:isolate;border:0!important;width:46px;height:46px;
+  background:conic-gradient(var(--lime-d,#b9d21f) calc(var(--pr,.33) * 360deg),rgba(17,17,17,.14) 0)}
+.kar-ring-no::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#ecebe8;z-index:-1}
+.kk-art i::before{transition:none}
+.kk-art i[data-tip]:hover::before,.kk-art i[data-tip]:focus-visible::before,.kk-art i[data-tip].offen::before{
+  content:"\2713";animation:haken .55s cubic-bezier(.3,.7,.2,1) both}
+@keyframes haken{from{transform:rotate(-360deg) scale(.6)}to{transform:rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kk-art i::before{animation:none!important}}
+
+/* Runde 8: Kamera mittig leicht von oben, Dreieck-Deckel deutlich als Prisma lesbar */
+.kar{perspective-origin:50% 42%!important}
+.kar-ring::before{background:linear-gradient(0deg,#3a3a3a,#1a1a1a 70%)!important;box-shadow:inset 0 0 0 2px var(--lime,#d9f43b)}
+.kk{box-shadow:inset 0 0 0 1px rgba(217,244,59,.35)!important}

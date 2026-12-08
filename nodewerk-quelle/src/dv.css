@@ -1,0 +1,115 @@
+/* =====================================================================
+   Dashboard als EIN bewegtes Bild (#dv). Vier Bereiche = Hotspots.
+   Alles bewegt sich in Dauerschleife (wie ein Video).
+   ===================================================================== */
+.dv{max-width:1180px;margin:0 auto;--u:clamp(12px,1.12vw,15px)}
+.dv-screen{border-radius:26px;overflow:hidden;background:linear-gradient(140deg,#242424,#121212);box-shadow:0 30px 70px rgba(17,17,17,.3);color:#fff;font-size:var(--u)}
+.dv-bar{display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.8em;color:rgba(255,255,255,.55)}
+.dv-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dv-bar span{margin-left:10px}
+.dv-bar em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:6px;color:#6fd39a}
+.dv-bar em u{width:8px;height:8px;border-radius:50%;background:#6fd39a;animation:dvp 1.6s ease-in-out infinite}
+.dv-grid{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(380px,40vw,500px)}
+.dv-z{position:relative;padding:1.5em 1.6em 4.4em;overflow:hidden;outline:0;cursor:pointer;border:0 solid rgba(255,255,255,.08)}
+.dv-z[data-z="0"],.dv-z[data-z="2"]{border-right-width:1px}
+.dv-z[data-z="0"],.dv-z[data-z="1"]{border-bottom-width:1px}
+.dv-grid{grid-template-columns:1.6fr 1fr}
+.dv-z[data-z="2"]{grid-column:1}.dv-z[data-z="3"]{grid-column:2}
+.dv-k{margin:0 0 .9em;font-size:.78em;letter-spacing:.16em;text-transform:uppercase;color:var(--lime,#d9f43b);font-weight:700}
+
+/* A: Feed laeuft nach oben */
+.dv-feed{height:calc(100% - 2.6em);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 80%,transparent)}
+.dv-feed ul{list-style:none;margin:0;padding:0;animation:dvfeed 16s linear infinite}
+.dv-feed li{display:flex;align-items:center;gap:.8em;height:3em;font-weight:600;font-size:1.05em}
+.dv-feed li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-feed small{font-weight:500;font-size:.78em;color:rgba(255,255,255,.5);white-space:nowrap}
+.dv-feed u{flex:none;width:.6em;height:.6em;border-radius:50%}
+.g{background:#6fd39a}.o{background:#ff9d57}.b{background:#5b86ff}
+@keyframes dvfeed{to{transform:translateY(-50%)}}
+
+/* B: Regeln */
+.dv-regeln{list-style:none;margin:0;padding:0}
+.dv-regeln li{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:.5em 0;font-weight:600;font-size:.98em}
+.sw{position:relative;flex:none;width:2.7em;height:1.5em;border-radius:99px;background:rgba(255,255,255,.18);animation:dvsw 9s ease-in-out infinite}
+.sw::after{content:"";position:absolute;top:.17em;left:.17em;width:1.16em;height:1.16em;border-radius:50%;background:#fff;animation:dvkn 9s ease-in-out infinite}
+.sw.s2,.sw.s2::after{animation-delay:-3s}.sw.s3,.sw.s3::after{animation-delay:-6s}
+@keyframes dvsw{0%,12%{background:rgba(255,255,255,.18)}22%,62%{background:var(--lime,#d9f43b)}72%,100%{background:rgba(255,255,255,.18)}}
+@keyframes dvkn{0%,12%{transform:none}22%,62%{transform:translateX(1.2em)}72%,100%{transform:none}}
+.dv-ton{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin-top:.7em;font-size:.88em}
+.dv-ton b{color:rgba(255,255,255,.55);font-weight:600;margin-right:.2em}
+.dv-ton span{padding:.3em .75em;border-radius:99px;border:1px solid rgba(255,255,255,.2);animation:dvton 9s steps(1) infinite}
+.dv-ton .t2{animation-delay:-6s}.dv-ton .t3{animation-delay:-3s}
+@keyframes dvton{0%{background:var(--lime,#d9f43b);color:#111;border-color:transparent}33.3%,100%{background:transparent;color:#fff;border-color:rgba(255,255,255,.2)}}
+
+/* C: Freigabe */
+.dv-entwurf{padding:.9em 1em;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.dv-et{margin:0 0 .7em;font-weight:700;font-size:1em}
+.dv-zeile{display:block;height:.55em;margin:.55em 0;border-radius:99px;background:rgba(255,255,255,.35);transform-origin:left;animation:dvtype 8s ease-in-out infinite}
+.dv-zeile.z1{width:92%}.dv-zeile.z2{width:78%;animation-delay:.5s}.dv-zeile.z3{width:46%;animation-delay:1s}
+@keyframes dvtype{0%{transform:scaleX(0)}28%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.dv-ok{position:relative;display:inline-block;margin-top:.7em;height:1.9em;min-width:9em}
+.dv-ok em{position:absolute;left:0;top:0;font-style:normal;font-weight:700;font-size:.88em;padding:.5em 1em;border-radius:99px;white-space:nowrap}
+.dv-ok .a{background:rgba(255,255,255,.14);animation:dva 8s steps(1) infinite}
+.dv-ok .b{background:var(--lime,#d9f43b);color:#111;opacity:0;animation:dvb 8s steps(1) infinite}
+@keyframes dva{0%,60%{opacity:1}61%,95%{opacity:0}96%,100%{opacity:1}}
+@keyframes dvb{0%,60%{opacity:0}61%,95%{opacity:1}96%,100%{opacity:0}}
+
+/* D: Anbindungen */
+.dv-apps{display:flex;gap:.7em;align-items:center}
+.dv-apps i{position:relative;display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;font-style:normal;font-weight:700;font-size:.9em;color:#fff;animation:dvapp 5s ease-in-out infinite}
+.dv-apps i::after{content:"";position:absolute;inset:-.25em;border-radius:50%;border:2px solid currentColor;opacity:0;animation:dvring 5s ease-out infinite}
+.a1{background:#e4524d;color:#e4524d}.a2{background:#4a7bf0;color:#4a7bf0}.a3{background:#2fa56a;color:#2fa56a}.a4{background:#a65bd6;color:#a65bd6}.a5{background:#ec8d3d;color:#ec8d3d}
+.dv-apps i{color:#fff}.dv-apps i::after{border-color:currentColor}
+.dv-apps .a1::after{border-color:#e4524d}.dv-apps .a2::after{border-color:#4a7bf0;animation-delay:1s}.dv-apps .a3::after{border-color:#2fa56a;animation-delay:2s}.dv-apps .a4::after{border-color:#a65bd6;animation-delay:3s}.dv-apps .a5::after{border-color:#ec8d3d;animation-delay:4s}
+@keyframes dvring{0%{opacity:.9;transform:scale(.9)}40%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes dvapp{0%,100%{transform:none}8%{transform:translateY(-.25em)}16%{transform:none}}
+.dv-chart{position:absolute;left:0;right:0;bottom:3.6em;width:100%;height:28%}
+.dv-chart .fl{fill:rgba(255,157,87,.28);animation:dvfl 6s ease-in-out infinite}
+.dv-chart .ln{fill:none;stroke:#ff9d57;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:100;animation:dvln 6s ease-in-out infinite}
+@keyframes dvln{0%{stroke-dashoffset:100}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes dvfl{0%,10%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+@keyframes dvp{50%{opacity:.35}}
+
+/* Pille */
+.dv-pill{position:absolute;left:1.4em;bottom:1.3em;display:inline-flex;align-items:center;gap:.55em;max-width:calc(100% - 2.2em);padding:.55em .6em .55em 1em;border-radius:99px;background:var(--lime,#d9f43b);color:#111;font-weight:700;font-size:.95em;line-height:1.1;white-space:nowrap;pointer-events:none}
+.dv-pill u{flex:none;width:.5em;height:.5em;border-radius:50%;background:#111}
+.dv-pill b{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#111;color:var(--lime,#d9f43b);font-size:1em;line-height:1;transition:transform .35s}
+.dv-z:hover .dv-pill b,.dv-z.an .dv-pill b{transform:rotate(135deg)}
+
+/* Ring, der den Bereich von beiden Seiten umkreist */
+.dv-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.dv-ring path{fill:none;stroke:var(--lime,#d9f43b);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .75s cubic-bezier(.5,.1,.2,1);filter:drop-shadow(0 0 6px rgba(217,244,59,.55))}
+.dv-z:hover .dv-ring path,.dv-z:focus-visible .dv-ring path,.dv-z.an .dv-ring path{stroke-dashoffset:0}
+.dv-z::after{content:"";position:absolute;inset:0;background:rgba(217,244,59,0);transition:background .5s;pointer-events:none}
+.dv-z:hover::after,.dv-z.an::after{background:rgba(217,244,59,.05)}
+
+/* Erklaerung: feste Leiste direkt unter dem Bild */
+.dv-pop{position:relative;margin-top:14px;min-height:8.2em;border-radius:20px;background:#fff;color:#111;box-shadow:0 14px 36px rgba(17,17,17,.12);overflow:hidden}
+.dv-pop article,.dv-pop-leer{padding:1.1rem 1.4rem;transition:opacity .3s,transform .3s}
+.dv-pop article{position:absolute;inset:0;opacity:0;transform:translateY(10px);pointer-events:none}
+.dv-pop article.an{opacity:1;transform:none}
+.dv-pop-leer{display:flex;flex-direction:column;gap:.25rem;justify-content:center;min-height:8.2em;color:rgba(17,17,17,.6)}
+.dv-pop-leer b{color:#111}
+.dv-pop.hat .dv-pop-leer{opacity:0}
+.dv-pop h3{margin:0 0 .3rem;font-size:1.25rem;color:#111;background:none;-webkit-text-fill-color:#111;font-weight:700}
+.dv-pop p{margin:0;max-width:60em;font-size:.97rem;line-height:1.45;color:rgba(17,17,17,.78)}
+.dv-pop p.m{margin-top:.4rem;color:rgba(17,17,17,.62)}
+
+@media (max-width:820px){
+  .dv{--u:13.5px}
+  .dv-grid{display:block;height:auto}
+  .dv-z{padding:1.3em 1.3em 4.2em;min-height:12em;border-width:0 0 1px!important}
+  .dv-feed{height:11em}
+  .dv-chart{position:relative;bottom:auto;height:4.5em;margin-top:.8em}
+  .dv-pop{min-height:13.5em}.dv-pop article{position:absolute}
+  .dv-pop-leer{min-height:13.5em}
+}
+@media (prefers-reduced-motion:reduce){.dv *{animation:none!important}.dv-ok .b{opacity:1}.dv-zeile{transform:none}.dv-chart .ln{stroke-dashoffset:0}}
+.ruhig .dv *{animation:none!important}
+
+/* Feinschliff: mehr Platz, nichts ueberlappt die Pille */
+.dv-grid{height:clamp(460px,47vw,580px)}
+.dv-z{padding:1.3em 1.6em 4.6em}
+.dv-regeln li{padding:.38em 0}
+.dv-chart{left:1.6em;right:1.6em;width:auto;bottom:4.8em;height:30%}
+.dv-ton{margin-top:.5em}

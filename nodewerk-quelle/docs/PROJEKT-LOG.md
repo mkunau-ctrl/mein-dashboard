@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-08 – Runde 8 (lokal, nicht live)
+
+**Was:** Prisma dreht fließend (Scroll 1:1, kein Sprung), Fortschrittskreis füllt sich mit, Kamera mittig leicht von oben mit limettenfarbener Dreieckskante, Schritt-Nummer dreht sich bei Hover einmal und wird zum Haken. Dashboard (#vorteile) ist jetzt EIN bewegtes Bild (src/dv.css, dv.js, Markup in index.html): vier Bereiche mit Dauerschleife, Ring umkreist den Bereich von beiden Seiten, Erklärung steht in fester Leiste darunter.
+
+**Offen:** Handy-Ansicht prüfen, Erde dreht dauerhaft, Sternbild neu, Veröffentlichung nach OK.
+
 ## 2026-12-07 – Runde 7 (WIP, Limit erreicht)
 
 **Fertig (lokal, nicht live):** scharfe CSS-Lichtstrahlen im Hero, Erde (Canvas) als Horizont ab Start sichtbar (Reveal=1, CSS-Bogen entfernt), Akzent in der Weltraum-Buehne wieder Orange/Blau (Limette nur in Buttons), vier Karten als ein Dashboard-Bild (src/assets/dashboard.svg, Ausschnitte per JS, Popup beim Daraufzeigen/Antippen).
