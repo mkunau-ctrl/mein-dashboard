@@ -85,3 +85,7 @@ die Tabellen kommen: `flipping_funde` (status `neu`), `verkaufs_nachrichten`, `t
   `berichtsheft_eintraege` (fehlende Pflichtfelder nachfragen).
 - Migrationen ohne `drop`/`revoke` schreiben (sonst hängt der Supabase-Connector an einer Rückfrage).
 - Nie kaufen, überweisen oder Nachrichten an Dritte senden ohne Marks ausdrückliches OK.
+
+## Bestellagent im Dashboard (2026-12-07, Demo-Anbindung)
+
+Modul `js/module/bestellagent/` (`#/bestellagent`): nur Lesen. Tabelle `bestellagent_anfragen` (Migration `2026-12-07-bestellagent.sql`), Meldungen über `meldungen` (art `bestellagent`). Befüllt vom lokalen Agenten (`Projekte/motoren-bestellagent/sync_dashboard.py`, Umgebungsvariablen SUPABASE_URL/SUPABASE_SERVICE_KEY/DASHBOARD_USER_ID, `--trocken`). Keine Demo-Daten in der echten Datenbank. Tests: `test/bestellagent-berechnung.test.js`.

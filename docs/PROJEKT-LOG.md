@@ -4,6 +4,9 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
+
+**Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v24 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
 ## 2026-12-07 – CLAUDE.md gekürzt, Wissen in Obsidian
 
 - `CLAUDE.md` von 1145 auf rund 90 Zeilen gekürzt (Marks Wunsch: Wissen in Obsidian statt im Repo). Die vollständige alte Fassung liegt im Vault unter `Projekte/mein-dashboard.md` (privat gesichert) und bleibt im Git-Verlauf.
@@ -54,6 +57,11 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 **Entscheidungen:** Der Wechsel folgt der gesamten Rangliste, nicht dem aktiven Filter. Die Wischgeste reagiert nur auf klare horizontale Bewegungen und wird in Formularfeldern sowie auf Links und Schaltflächen ignoriert.
 
+**Stand danach:** Erstversion auf `main` veröffentlicht und live geprüft. Tests wurden in dieser schnellen Änderung nicht ausgeführt; die mobile Nachbesserung steht noch aus.
+
+**Offene Punkte / Nächste Schritte:** Mobile Nachbesserung auf `main` veröffentlichen.
+
+**Nachbesserung 2026-12-04:** Rangnummer im Wechselkopf explizit anzeigen, Suche und Navigationsknöpfe vertikal untereinander setzen, damit sie auf kleinen Displays nicht am Rand liegen. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.
 **Stand danach:** Implementiert und dokumentiert. Tests wurden in dieser schnellen Änderung nicht ausgeführt. GitHub Pages veröffentlicht `main`.
 
 **Offene Punkte / Nächste Schritte:** GitHub-Pages-Veröffentlichung abwarten, dann auf dem Laptop laden.

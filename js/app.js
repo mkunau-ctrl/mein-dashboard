@@ -30,6 +30,7 @@ import './module/ki/index.js';
 import './module/agenten/index.js';
 import './module/webseiten/index.js';
 import './module/pc-hub/index.js';
+import './module/bestellagent/index.js';
 import './module/akquise/index.js';
 import { uebernimmTokenAusAdresse } from './module/akquise/aufnahme.js';
 

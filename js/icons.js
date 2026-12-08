@@ -28,12 +28,13 @@ export const ICONS = {
   agenten: k('<circle cx="9" cy="8" r="3.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.5 15.2A4.5 4.5 0 0 1 21 20"/>'),
   'pc-hub': k('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h4M7 12h2M15 8h2M15 12h2"/>'),
   akquise: k('<path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.9a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.7a2 2 0 0 1-.4 2.1L7.7 9.4a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.7.8a2 2 0 0 1 1.8 2.1z"/><path d="M15 2.5a6.5 6.5 0 0 1 6.5 6.5M15 6a3 3 0 0 1 3 3"/>'),
+  bestellagent: k('<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/><circle cx="18" cy="18" r="3"/>'),
   marke: k('<path d="M5 20V12M12 20V5M19 20v-9"/>'),
 };
 
 // Gruppen der Seitenleiste: Titel und Seiten (Modul-IDs).
 export const NAV_GRUPPEN = [
-  { titel: 'Überblick', ids: ['home', 'akquise', 'woche', 'ki', 'agenten', 'pc-hub', 'suche'] },
+  { titel: 'Überblick', ids: ['home', 'akquise', 'woche', 'ki', 'agenten', 'bestellagent', 'pc-hub', 'suche'] },
   { titel: 'Geld', ids: ['finanzen', 'rechnungen'] },
   { titel: 'Handel', ids: ['flipping', 'handyreparatur', 'sendungen'] },
   { titel: 'Organisation', ids: ['todos', 'kalender', 'notizen', 'berichtsheft'] },
