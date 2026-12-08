@@ -33,7 +33,7 @@ export function bereinigeStatus(d) {
     aktiv: d.aktiv === true,
     partial: text(d.partial, 400),
     segmente: (Array.isArray(d.segmente) ? d.segmente : []).slice(-80)
-      .map((s) => ({ t: Math.max(0, Math.floor(Number(s && s.t) || 0)), text: text(s && s.text, 600) }))
+      .map((s) => ({ t: Math.max(0, Math.floor(Number(s && s.t) || 0)), text: text(s && s.text, 600), wer: s && (s.wer === 'sie' || s.wer === 'ich') ? s.wer : '' }))
       .filter((s) => s.text),
     vorschlag: v ? {
       hinweis: text(v.hinweis, 120), sag: text(v.sag, 300), frage: text(v.frage, 200), einwand, unklar: v.unklar === true,
@@ -42,6 +42,10 @@ export function bereinigeStatus(d) {
     vorschlagNr: Number.isInteger(d.vorschlag_nr) ? d.vorschlag_nr : 0,
     llm: Object.hasOwn(LLM_TEXTE, d.llm) ? d.llm : 'bereit',
     kartenAnzahl: Number.isInteger(d.karten_anzahl) ? d.karten_anzahl : 0,
+    pegelDb: Number.isFinite(d.pegel_db) ? Math.max(-120, Math.min(0, d.pegel_db)) : null,
+    demo: d.demo === true,
+    gegen: d.gegen === true,
+    pegelGegenDb: Number.isFinite(d.pegel_gegen_db) ? Math.max(-120, Math.min(0, d.pegel_gegen_db)) : null,
     berichtStand: BERICHT_STAENDE.includes(d.bericht_stand) ? d.bericht_stand : 'keiner',
     berichtNr: Number.isInteger(d.bericht_nr) ? d.bericht_nr : 0,
     bericht: bereinigeBericht(d.bericht),
@@ -89,4 +93,24 @@ export function kartenFuerDienst(karten) {
         };
       }),
   };
+}
+
+// Prüfliste für den Testmodus: ok = true (passt), false (Problem), null (noch nicht geprüft / nicht nötig).
+export const LEISE_DB = -55;
+export function pruefliste(status, erreichbar) {
+  const s = status || null;
+  const lauf = Boolean(s && s.aktiv);
+  const echt = lauf && !s.demo;
+  return [
+    { name: 'Assistent erreichbar', ok: erreichbar ? true : false,
+      hinweis: erreichbar ? '' : 'Läuft er? starten.ps1 ausführen, oder Kürzel fehlt (registrieren.ps1 -Verbinden).' },
+    { name: 'Aufnahme läuft', ok: echt ? true : null, hinweis: echt ? '' : 'Noch nicht gestartet.' },
+    { name: 'Ton kommt an', ok: !echt || s.pegelDb === null ? null : s.pegelDb > LEISE_DB,
+      hinweis: echt && s.pegelDb !== null && s.pegelDb <= LEISE_DB ? 'Kaum Ton: Windows-Mikrofon auf 100 %, Handy-Lautsprecher nah ans Mikro.' : '' },
+    { name: 'Gegenseite wird getrennt gehört', ok: !echt ? null : s.gegen ? (s.pegelGegenDb !== null && s.pegelGegenDb > LEISE_DB ? true : null) : false,
+      hinweis: echt && !s.gegen ? 'Nur Mikrofon: Anruf über den Laptop (AirPods) führen, dann hört er die Gegenseite direkt.' : '' },
+    { name: 'Text wird erkannt', ok: lauf && s.segmente.length > 0 ? true : null, hinweis: '' },
+    { name: 'KI schlägt vor', ok: !s ? null : (s.llm === 'nicht angemeldet' || s.llm === 'fehler') ? false : (s.vorschlag ? true : null),
+      hinweis: s && (s.llm === 'nicht angemeldet' || s.llm === 'fehler') ? llmHinweis(s.llm) : '' },
+  ];
 }

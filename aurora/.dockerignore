@@ -1,0 +1,26 @@
+# Build-Kontext klein und geheimnisfrei halten (Etappe E9, T2).
+.env
+.env.*
+!.env.example
+
+.git
+.gitignore
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info
+
+logs/*
+!logs/.gitkeep
+backups/*
+!backups/.gitkeep
+
+docs
+tests
+knowledge/projects
+knowledge/research
+
+# Docker-Dateien selbst werden nicht in das Image kopiert.
+infrastructure/docker/docker-compose.yml

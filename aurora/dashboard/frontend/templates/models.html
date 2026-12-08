@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Modelle{% endblock %}
+{% block content %}
+  <h1>Modelle</h1>
+  <section class="karte">
+    {% if modelle %}
+      <table>
+        <thead>
+          <tr>
+            <th>Modell-ID</th><th>Anbieter</th><th>Frei</th><th>Kontext</th>
+            <th>Tools</th><th>JSON</th><th>Bild</th><th>Minimaltest</th>
+            <th>Platzhalter</th><th>Preis je 1M (in/out/cache, USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for modell in modelle %}
+          <tr>
+            <td class="mono">{{ modell.id }}</td>
+            <td>{{ modell.provider }}</td>
+            <td>{{ "ja" if modell.is_free else "nein" }}</td>
+            <td>{{ modell.context_window }}</td>
+            <td>{{ "ja" if modell.supports_tools else "nein" }}</td>
+            <td>{{ "ja" if modell.supports_json else "nein" }}</td>
+            <td>{{ "ja" if modell.supports_vision else "nein" }}</td>
+            <td>{{ "ok" if modell.minimaltest_ok else "offen" }}</td>
+            <td>{{ "ja" if modell.platzhalter else "nein" }}</td>
+            <td>
+              {{ modell.price_in_usd if modell.price_in_usd is not none else "–" }} /
+              {{ modell.price_out_usd if modell.price_out_usd is not none else "–" }} /
+              {{ modell.price_cache_usd if modell.price_cache_usd is not none else "–" }}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Kein Modellkatalog geladen.</p>
+    {% endif %}
+  </section>
+{% endblock %}

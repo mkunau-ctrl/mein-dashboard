@@ -1,0 +1,14 @@
+# Konfiguration von Research (Etappe E7).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID.
+version: 1
+agent: research
+beschreibung: "Recherche, Quellen, Unsicherheiten"
+task_class: recherche_einfach
+complex_task_class: recherche_komplex
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 20000
+  max_calls_per_run: 1

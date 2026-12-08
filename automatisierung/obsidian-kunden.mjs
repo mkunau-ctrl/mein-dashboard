@@ -28,19 +28,19 @@ if (e1 || e2) { console.error(e1 ?? e2); process.exit(1); }
 
 const proFirma = new Map();
 for (const a of anrufe) (proFirma.get(a.firma_id) ?? proFirma.set(a.firma_id, []).get(a.firma_id)).push(a);
-await mkdir(join(vault, 'Kunden'), { recursive: true });
-await mkdir(join(vault, 'Gespräche'), { recursive: true });
+await mkdir(join(vault, 'Akquise', 'Firmen'), { recursive: true });
+await mkdir(join(vault, 'Akquise', 'Gespräche'), { recursive: true });
 
 let kunden = 0, neuG = 0, geaendert = 0;
 for (const f of firmen) {
   const liste = proFirma.get(f.id) ?? [];
-  const pfad = join(vault, 'Kunden', `${kundenDateiName(f.firma)}.md`);
+  const pfad = join(vault, 'Akquise', 'Firmen', `${kundenDateiName(f.firma)}.md`);
   const alt = await lies(pfad);
   const neu = mischeKundenNotiz(alt, baueKundenBlock(f, liste), f);
   kunden++;
   if (neu !== alt) { geaendert++; if (!trocken) await writeFile(pfad, neu, 'utf8'); }
   for (const a of liste) {
-    const gp = join(vault, 'Gespräche', gespraechDateiName(a, f));
+    const gp = join(vault, 'Akquise', 'Gespräche', gespraechDateiName(a, f));
     if (await gibtEs(gp)) continue; // nie überschreiben
     neuG++;
     if (!trocken) await writeFile(gp, baueGespraechNotiz(a, f), 'utf8');

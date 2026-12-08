@@ -1,0 +1,201 @@
+# AURORA – Docker Compose für WSL2 mit 6 GB (Etappe E9, T2).
+#
+# Sicherheit:
+# * feste Image-Tags, kein "latest", kein Docker-Socket, kein privileged,
+# * nur der API-Port wird veröffentlicht – ausschließlich an 127.0.0.1,
+# * Geheimnisse stehen in der git-ignorierten .env (env_file), nie hier,
+# * Log-Rotation und Ressourcenlimits für die 6-GB-WSL,
+# * kein Redis (Ereignisse/Queue laufen über PostgreSQL).
+#
+# Im Container lauscht die API auf 0.0.0.0, damit die Docker-NAT-Regel
+# 127.0.0.1:8000:8000 sie erreicht. Aus dem Netz erreichbar ist nur der
+# Loopback-Port des Hosts; die API-Konfiguration erzwingt "127.0.0.1",
+# solange AURORA_API_CONTAINER nicht ausdrücklich gesetzt ist.
+
+name: aurora
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-security: &app-security
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  postgres:
+    image: postgres:16.4
+    restart: unless-stopped
+    # Bewusst KEIN env_file: Postgres braucht nur sein Passwort, nicht die API-Schlüssel.
+    # Start mit: docker compose --env-file ../../.env up -d   (Interpolation)
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aurora}
+      POSTGRES_USER: ${POSTGRES_USER:-aurora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Migrationen laufen nur bei einem leeren Datenvolume (Erststart).
+      - ../database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER:-aurora}" -d "$${POSTGRES_DB:-aurora}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    mem_limit: 1536m
+    cpus: 1.0
+    logging: *default-logging
+    networks:
+      - intern
+
+  aurora-api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    image: aurora-app:0.1.0
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    environment:
+      AURORA_API_CONTAINER: "1"
+      AURORA_API_HOST: "0.0.0.0"
+      AURORA_API_PORT: "8000"
+      # Nur Loopback-Verkehr, deshalb ist das Secure-Flag aus (kein TLS).
+      # Bei einem TLS-Proxy auf "1" setzen.
+      AURORA_COOKIE_SECURE: "${AURORA_COOKIE_SECURE:-0}"
+    command: ["python", "-m", "dashboard.backend.bootstrap"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - app-logs:/app/logs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    <<: *app-security
+    mem_limit: 512m
+    cpus: 0.5
+    logging: *default-logging
+    networks:
+      - intern
+
+  aurora-worker:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    image: aurora-app:0.1.0
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    command: ["python", "-m", "scripts.worker_runtime"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    environment:
+      AURORA_WORKER_HEARTBEAT: "/tmp/aurora-worker.heartbeat"
+      AURORA_WORKER_INTERVAL_S: "30"
+      AURORA_WORKSPACE_ROOT: /workspaces
+      AURORA_SANDBOX_JOBS: /sandbox-jobs
+      HOME: /tmp
+    volumes:
+      # Getrennte Logdatei: zwei Prozesse dürfen nicht dieselbe Datei rotieren.
+      - worker-logs:/app/logs
+      - app-knowledge:/app/knowledge
+      - workspaces:/workspaces
+      - sandbox-jobs:/sandbox-jobs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import os,time; p='/tmp/aurora-worker.heartbeat'; raise SystemExit(0 if os.path.exists(p) and time.time()-os.stat(p).st_mtime < 120 else 1)
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    <<: *app-security
+    mem_limit: 2048m
+    cpus: 2.0
+    logging: *default-logging
+    networks:
+      - intern
+
+  # Sandbox (E15): fuehrt Tests fuer Workspaces aus, ohne Netz, ohne Schluessel, ohne Rechte.
+  # Verbindung zum Worker nur ueber zwei Volumes (Dateien), nie ueber Netz oder Docker-Socket.
+  aurora-sandbox:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.sandbox
+    image: aurora-sandbox:0.1.0
+    restart: unless-stopped
+    network_mode: "none"
+    environment:
+      AURORA_WORKSPACE_ROOT: /workspaces
+      AURORA_SANDBOX_JOBS: /sandbox-jobs
+      AURORA_SANDBOX_HEARTBEAT: /tmp/aurora-sandbox.heartbeat
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+    volumes:
+      # NUR LESEND: Testcode darf den Workspace (insbesondere .git) nie verändern.
+      - workspaces:/workspaces:ro
+      - sandbox-jobs:/sandbox-jobs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import os,time; p='/tmp/aurora-sandbox.heartbeat'; raise SystemExit(0 if os.path.exists(p) and time.time()-os.stat(p).st_mtime < 30 else 1)
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    # Runner = root nur zum Rechteabgeben: alles droppen, genau SETUID/SETGID zurückgeben.
+    user: "0:0"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID    # Rechte vor jedem Befehl abgeben (Kind = UID 10001)
+      - SETGID
+      - CHOWN     # Arbeitskopie dem Kind übereignen (0700)
+      - KILL      # nach jedem Job alle Prozesse der Kind-UID beenden
+      - DAC_OVERRIDE  # root ohne diese Capability darf die Verzeichnisse der Worker-UID nicht beschreiben
+    pids_limit: 256
+    mem_limit: 1024m
+    cpus: 1.0
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  app-logs:
+  worker-logs:
+  app-knowledge:
+  workspaces:
+  sandbox-jobs:
+
+networks:
+  intern:
+    driver: bridge

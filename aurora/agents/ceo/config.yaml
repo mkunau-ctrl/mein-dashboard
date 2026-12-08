@@ -1,0 +1,14 @@
+# Konfiguration des CEO (Etappe E7).
+#
+# Nur eine Aufgabenklasse – kein Anbieter, keine Modell-ID. Die Zuordnung zu
+# Modellen steht ausschließlich in der zentralen Modellkonfiguration.
+version: 1
+agent: ceo
+beschreibung: "Strategie, Ziele, Prioritäten, Zusammenfassung"
+task_class: architektur
+capabilities: []
+complex_task: false
+limits:
+  max_output_tokens: 4096
+  max_input_chars: 80000
+  max_calls_per_run: 1

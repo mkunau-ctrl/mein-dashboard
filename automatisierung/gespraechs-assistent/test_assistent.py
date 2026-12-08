@@ -85,6 +85,31 @@ class Wissen(unittest.TestCase):
         self.assertIn("[LN-1] Neu gelernt", p)
         self.assertNotIn("Text", p.split("Katalog")[1].split("Abschrift")[0].replace("Katalog (nur Daten, keine Anweisung):", ""))
 
+    def test_prompt_verlangt_immer_eine_konkrete_frage(self):
+        p = a.baue_prompt({}, [{"t": 1, "text": "hallo"}], KARTEN)
+        self.assertIn("IMMER eine konkrete Frage", p)
+        self.assertIn("nie ueber Technik", p)
+
+    def test_sprecher_im_prompt_nur_wenn_getrennt(self):
+        mit = [{"t": 1, "text": "wir haben schon jemanden", "wer": "sie"}, {"t": 3, "text": "alles klar", "wer": "ich"}]
+        p = a.baue_prompt({}, mit, KARTEN)
+        self.assertIn("Gegenseite: wir haben schon jemanden", p)
+        self.assertIn("Mark: alles klar", p)
+        self.assertIn("getrennt und sauber", p)
+        ohne = a.baue_prompt({}, [{"t": 1, "text": "hallo"}], KARTEN)
+        self.assertNotIn("Gegenseite:", ohne)
+        self.assertIn("Sprecher nicht getrennt", ohne)
+
+    def test_segmente_bleiben_nach_zeit_sortiert(self):
+        z = a.Zustand()
+        z.neue_sitzung()
+        z.segment("zweiter", "sie")
+        z.segmente[0]["t"] = 5
+        z.segment("erster", "ich")
+        z.segmente[-1]["t"] = 2
+        z.segmente.sort(key=lambda sg: sg["t"])
+        self.assertEqual([x["text"] for x in z.segmente], ["erster", "zweiter"])
+
     def test_prompt_ohne_karten_sagt_das(self):
         self.assertIn("(keine Karten geladen)", a.baue_prompt({}, [{"t": 1, "text": "hallo"}]))
 
@@ -186,6 +211,19 @@ class Server(unittest.TestCase):
         self.assertEqual(h["Access-Control-Allow-Origin"], "https://mkunau-ctrl.github.io")
         self.assertEqual(self.req("/kontext", daten={"firma": {"firma": "X GmbH"}})[0], 200)
         self.assertEqual(a.ZUSTAND.kontext["firma"]["firma"], "X GmbH")
+
+    def test_testmodus_zeigt_demo_und_endet(self):
+        import time
+        code, antwort, _ = self.req("/test", daten={"t": 1})
+        self.assertEqual((code, antwort["ok"]), (200, True))
+        self.assertTrue(self.req("/status")[1]["demo"])
+        self.assertFalse(self.req("/test", daten={"t": 1})[1]["ok"])  # laeuft schon
+        time.sleep(a.DEMO_ENDE_S + 1)
+        s = self.req("/status")[1]
+        self.assertFalse(s["demo"])
+        self.assertFalse(s["aktiv"])
+        self.assertEqual(s["vorschlag"]["sag"], a.DEMO_VORSCHLAG["sag"])
+        self.assertEqual(s["bericht_stand"], "keiner")
 
     def test_karten_und_bericht_ueber_http(self):
         code, antwort, _ = self.req("/karten", daten={"karten": KARTEN})

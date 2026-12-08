@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Projekte{% endblock %}
+{% block content %}
+  <h1>Projekte</h1>
+  <section class="karte">
+    {% if projekte %}
+      <table>
+        <thead><tr><th>Name</th><th>Pfad</th><th>Status</th><th>Beschreibung</th><th>Angelegt</th></tr></thead>
+        <tbody>
+        {% for projekt in projekte %}
+          <tr>
+            <td>{{ projekt.name }}</td>
+            <td class="mono">{{ projekt.path or "–" }}</td>
+            <td>{{ projekt.status }}</td>
+            <td>{{ projekt.description or "–" }}</td>
+            <td>{{ projekt.created_at|zeit }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="leise-text">Noch keine Projekte.</p>
+    {% endif %}
+  </section>
+{% endblock %}

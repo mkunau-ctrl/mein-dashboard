@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
+import { pruefliste, bereinigeStatus, liveZustand, kontextFuerDienst, kartenFuerDienst, minutenText, llmHinweis } from '../js/module/akquise/live-logik.js';
 
 test('minutenText: mm:ss', () => {
   assert.equal(minutenText(75), '01:15');
@@ -106,4 +106,35 @@ test('kartenFuerDienst: gelernte Karten ohne Freigabe gehen nur als Titel an den
   assert.equal(r[1].antwort, 'Okay');
   assert.equal(r[2].antwort, 'Normal');
   assert.equal(r[2].quelle, null);
+});
+
+test('bereinigeStatus: Pegel und Testmodus', () => {
+  const s = bereinigeStatus({ pegel_db: -30.5, demo: true });
+  assert.equal(s.pegelDb, -30.5);
+  assert.equal(s.demo, true);
+  assert.equal(bereinigeStatus({ pegel_db: 'x' }).pegelDb, null);
+  assert.equal(bereinigeStatus({ pegel_db: -500 }).pegelDb, -120);
+});
+
+test('pruefliste: offline, leiser Ton, alles gut', () => {
+  assert.equal(pruefliste(null, false)[0].ok, false);
+  const leise = pruefliste(bereinigeStatus({ aktiv: true, pegel_db: -70 }), true);
+  assert.equal(leise[2].ok, false);
+  assert.match(leise[2].hinweis, /Mikrofon/);
+  const gut = pruefliste(bereinigeStatus({
+    aktiv: true, pegel_db: -30, segmente: [{ t: 1, text: 'hallo' }], vorschlag: { sag: 'x' },
+  }), true);
+  assert.equal(gut[3].ok, false); // nur Mikrofon, keine Gegenseite getrennt
+  const getrennt = pruefliste(bereinigeStatus({ aktiv: true, gegen: true, pegel_gegen_db: -30, pegel_db: -30, segmente: [{ t: 1, text: 'hallo', wer: 'sie' }], vorschlag: { sag: 'x' } }), true);
+  assert.deepEqual(getrennt.map((p) => p.ok), [true, true, true, true, true, true]);
+  const demo = pruefliste(bereinigeStatus({ aktiv: true, demo: true }), true);
+  assert.equal(demo[1].ok, null);
+  assert.equal(pruefliste(bereinigeStatus({ llm: 'nicht angemeldet' }), true)[5].ok, false);
+});
+
+test('bereinigeStatus: Sprecher nur sie oder ich, sonst leer', () => {
+  const s = bereinigeStatus({ gegen: true, pegel_gegen_db: -20, segmente: [{ t: 1, text: 'a', wer: 'sie' }, { t: 2, text: 'b', wer: '<x>' }, { t: 3, text: 'c' }] });
+  assert.deepEqual(s.segmente.map((x) => x.wer), ['sie', '', '']);
+  assert.equal(s.gegen, true);
+  assert.equal(s.pegelGegenDb, -20);
 });

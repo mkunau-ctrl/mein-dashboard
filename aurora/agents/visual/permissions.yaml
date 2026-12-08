@@ -1,0 +1,16 @@
+# Rechte von Visual QA. Der Core setzt sie durch, nicht der Prompt.
+#
+# Visual QA liest Projektdaten und Bilder, schreibt aber nicht.
+version: 1
+agents:
+  visual:
+    tools:
+      - read_file
+    path_roots:
+      - projects
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      spend: true

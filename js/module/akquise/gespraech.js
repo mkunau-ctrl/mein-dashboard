@@ -16,10 +16,12 @@ import {
 import { weicheHtml, phasenHtml, schnellwahlHtml, karteHtml, kartenListeHtml, kartenPaneHtml } from './karten.js';
 
 import { starteLive } from './live.js';
+import { hole } from './dienst.js';
 
 let overlay = null;
 let imVollbild = false;
 let zeitgeber = null;
+let dienstTimer = null;
 let stoppeLive = () => {};
 let aktuelleFirma = null;
 let aktuellerZustand = null;
@@ -32,11 +34,36 @@ let gs = neuerAnruf();
 
 const karten = () => aktuellerZustand?.situationen || [];
 
+// Wahrer Zustand laut Dienst (true/false), null wenn der Dienst nicht antwortet. Der Browser-Speicher allein kann falsch liegen
+// (anderer Tab, andere Adresse, Neuladen), dann schickte der Knopf "start" statt "stopp".
+let dienstAktiv = null;
+let dienstSeit = null;
+async function fragDienst() {
+  const t = gespeichertesToken();
+  if (!t) { dienstAktiv = null; return; }
+  const st = await hole('/status', t);
+  if (!st || typeof st.aktiv !== 'boolean') { dienstAktiv = null; return; }
+  if (st.aktiv && !dienstAktiv) dienstSeit = aufnahmeSeit() ?? Date.now();
+  dienstAktiv = st.aktiv;
+}
+function laeuftAufnahme() {
+  return dienstAktiv !== null ? dienstAktiv : aufnahmeSeit() !== null;
+}
+async function warteAufZustand(soll, maxMs) {
+  const ende = Date.now() + maxMs;
+  while (Date.now() < ende) {
+    await fragDienst();
+    if (dienstAktiv === soll || dienstAktiv === null) return;
+    await new Promise((r) => setTimeout(r, 600));
+  }
+}
+
 // Aufnahme-Knopf (Text, Laufzeit, Zustand) nach dem aktuellen Stand aktualisieren.
 function zeigeAufnahme() {
   const knopf = overlay && overlay.querySelector('[data-aufnahme]');
   if (!knopf) return;
-  const seit = aufnahmeSeit();
+  const laeuft = laeuftAufnahme();
+  const seit = laeuft ? (aufnahmeSeit() ?? dienstSeit ?? Date.now()) : null;
   knopf.classList.toggle('laeuft', seit !== null);
   knopf.setAttribute('aria-pressed', seit !== null ? 'true' : 'false');
   knopf.querySelector('[data-aufnahme-text]').textContent = seit !== null
@@ -179,15 +206,24 @@ function beiTaste(e) {
   if (karte) { e.preventDefault(); oeffneKarte(karte.id); }
 }
 
+// Der Aufnahme-Knopf öffnet einen Windows-Link; der Browser beendet dabei oft das Vollbild. Das darf den Modus nicht schließen.
+let vollbildPauseBis = 0;
+
 function beiVollbildWechsel() {
   // Esc beendet im Vollbild zuerst das Vollbild (die Taste erreicht die Seite nicht): dann auch den Modus schließen.
-  if (imVollbild && !document.fullscreenElement) { imVollbild = false; schliesseGespraech(); }
+  if (imVollbild && !document.fullscreenElement) {
+    imVollbild = false;
+    if (Date.now() < vollbildPauseBis) return;
+    schliesseGespraech();
+  }
 }
 
 export function schliesseGespraech() {
   if (!overlay) return;
   clearInterval(zeitgeber);
   zeitgeber = null;
+  clearInterval(dienstTimer);
+  dienstTimer = null;
   stoppeLive();
   stoppeLive = () => {};
   overlay.remove();
@@ -282,6 +318,11 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
           <button type="button" class="chip" data-reiter="texte">Texte</button>
         </nav>
         <div class="akq-gs-pane akq-live" data-pane="live" aria-live="polite">
+          <details class="akq-live-test"><summary>Testmodus</summary>
+            <ul class="akq-live-pruef" data-live-check></ul>
+            <button type="button" class="chip" data-live-test>Test starten</button>
+            <p class="akq-klein">Zeigt in ein paar Sekunden erfundene Sätze und einen Vorschlag, auch ohne Aufnahme.</p>
+          </details>
           <div class="akq-live-pin" data-live-pin></div>
           <p class="akq-klein akq-live-bericht" data-live-bericht aria-live="polite"></p>
           <div class="akq-live-abschrift" data-live-text></div>
@@ -305,21 +346,34 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
       if (eingabe === null) return;
       if (!speichereToken(eingabe)) { window.alert('Das Kürzel ist ungültig (32 Zeichen, 0-9 und a-f).'); return; }
     }
-    if (aufnahmeSeit() !== null) stoppeAufnahme(); else starteAufnahme();
+    vollbildPauseBis = Date.now() + 5000;
+    if (laeuftAufnahme()) { stoppeAufnahme(); dienstAktiv = false; } else { starteAufnahme(); dienstAktiv = true; dienstSeit = Date.now(); }
     zeigeAufnahme();
   });
   zeigeAufnahme();
   if (!zeitgeber) zeitgeber = setInterval(zeigeAufnahme, 1000);
+  if (!dienstTimer) dienstTimer = setInterval(fragDienst, 2000);
+  fragDienst();
   const form = overlay.querySelector('.akq-formular');
   overlay.querySelector('[data-ergebnis-oeffnen]').addEventListener('click', () => {
     form.hidden = false;
     form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
-  overlay.querySelector('[data-naechste]').addEventListener('click', () => {
+  overlay.querySelector('[data-naechste]').addEventListener('click', async () => {
     const naechste = naechsteFaellige(zustand.firmen, firma.id, heute);
     if (!naechste) { zeichne(firma, zustand, neuLaden, 'Gerade ist niemand sonst dran.'); return; }
+    // Ein Klick: laufende Aufnahme beenden, zur nächsten Firma wechseln und dort neu aufnehmen.
+    const warAn = laeuftAufnahme();
     location.hash = `#/akquise/firma/${naechste.id}`;
-    zeichne(naechste, zustand, neuLaden, '');
+    zeichne(naechste, zustand, neuLaden, warAn ? 'Nächste Firma, Aufnahme wird neu gestartet …' : '');
+    if (!warAn || !gespeichertesToken()) return;
+    vollbildPauseBis = Date.now() + 15000;
+    stoppeAufnahme();
+    await warteAufZustand(false, 12000);
+    if (overlay && aktuelleFirma && aktuelleFirma.id === naechste.id) {
+      starteAufnahme(); dienstAktiv = true; dienstSeit = Date.now();
+      zeigeAufnahme();
+    }
   });
 
   formSteuerung = verbindeFormular(form, firma, zustand, heute, async (eingabe, naechste) => {

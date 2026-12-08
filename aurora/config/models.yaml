@@ -1,0 +1,224 @@
+# Modellkatalog, Anbieter und Profile. Echte Werte, Stand 2026-11-20.
+# Quelle: OpenRouter /api/v1/models (öffentlich abgefragt am 2026-11-20); Kurs Frankfurter/EZB 0,90992
+# Preise gelten hier als Anzeige; verbindlich ist config/pricing.yaml.
+# Free-Modelle: Eingaben können vom Anbieter protokolliert werden -> nur für Aufgaben ohne
+# sensible Daten. Bezahlte Aufrufe laufen über OpenRouter mit dem Konto-Schlüssel.
+
+stand: '2026-11-20'
+geprueft_am: '2026-11-20'
+quelle: OpenRouter /api/v1/models (öffentlich abgefragt am 2026-11-20); Kurs Frankfurter/EZB
+  0,90992. Fähigkeiten (Tools/JSON/Bild) sind Angaben des Katalogs, noch nicht einzeln
+  getestet; minimaltest_ok erst nach scripts/modell_probe.py --live.
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_setting: openrouter_api_key
+    timeout_s: 30.0
+  deepseek:
+    base_url: https://openrouter.ai/api/v1
+    api_key_setting: openrouter_api_key
+    timeout_s: 60.0
+model_catalog:
+  google/gemma-4-26b-a4b-it:free:
+    provider: openrouter
+    is_free: true
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: false
+    context_window: 262144
+    max_output_tokens: 32768
+    supports_tools: true
+    supports_json: true
+    supports_vision: true
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.0000'
+      ausgabe_usd_pro_1m: '0.0000'
+      cache_lesen_usd_pro_1m: '0.0000'
+    rate_limit_hinweis: Live-Test 2026-11-20 zweimal HTTP 429 (Limit beim Anbieter,
+      geteilter Pool); nicht verifiziert
+  google/gemma-4-31b-it:free:
+    provider: openrouter
+    is_free: true
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: false
+    context_window: 262144
+    max_output_tokens: 32768
+    supports_tools: true
+    supports_json: true
+    supports_vision: true
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.0000'
+      ausgabe_usd_pro_1m: '0.0000'
+      cache_lesen_usd_pro_1m: '0.0000'
+    rate_limit_hinweis: Live-Test 2026-11-20 zweimal HTTP 429 (Limit beim Anbieter,
+      geteilter Pool); nicht verifiziert
+  nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:
+    provider: openrouter
+    is_free: true
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: false
+    context_window: 256000
+    max_output_tokens: 65536
+    supports_tools: true
+    supports_json: false
+    supports_vision: true
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.0000'
+      ausgabe_usd_pro_1m: '0.0000'
+      cache_lesen_usd_pro_1m: '0.0000'
+    rate_limit_hinweis: 'Live-Test 2026-11-20: HTTP 404, Konto erzwingt Zero Data
+      Retention, dieser Endpunkt ist ausgeschlossen; nicht nutzbar'
+  inclusionai/ling-3.2-flash:free:
+    provider: openrouter
+    is_free: true
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: false
+    context_window: 1048576
+    max_output_tokens: 262144
+    supports_tools: true
+    supports_json: true
+    supports_vision: true
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.0000'
+      ausgabe_usd_pro_1m: '0.0000'
+      cache_lesen_usd_pro_1m: '0.0000'
+    rate_limit_hinweis: Live-Test 2026-11-20 zweimal HTTP 429 (rpm_limit_exceeded);
+      nicht verifiziert
+  deepseek/deepseek-v4-flash:
+    provider: deepseek
+    is_free: false
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: true
+    context_window: 1048576
+    max_output_tokens: 393216
+    supports_tools: true
+    supports_json: true
+    supports_vision: false
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.0900'
+      ausgabe_usd_pro_1m: '0.1800'
+      cache_lesen_usd_pro_1m: '0.0180'
+    rate_limit_hinweis: 'Live 2026-11-20: Antwort korrekt (Anbieter mit ZDR); ca.
+      0,002 Cent je Kleinaufruf'
+    supports_reasoning_control: false
+  deepseek/deepseek-v4.1-flash:
+    provider: deepseek
+    is_free: false
+    platzhalter: false
+    geprueft_am: '2026-11-20'
+    minimaltest_ok: true
+    context_window: 1048576
+    max_output_tokens: 943718
+    supports_tools: true
+    supports_json: true
+    supports_vision: true
+    supports_streaming: true
+    preis:
+      eingabe_usd_pro_1m: '0.3000'
+      ausgabe_usd_pro_1m: '1.2000'
+      cache_lesen_usd_pro_1m: '0.0060'
+    rate_limit_hinweis: 'Live 2026-11-20: Antwort korrekt (Anbieter mit ZDR); denkt
+      vor der Antwort, Mindest-Ausgabe >= 100 Token einplanen'
+    supports_reasoning_control: true
+profiles:
+  free_fast:
+    modelle:
+    - google/gemma-4-26b-a4b-it:free
+    - inclusionai/ling-3.2-flash:free
+  free_general:
+    modelle:
+    - google/gemma-4-31b-it:free
+    - google/gemma-4-26b-a4b-it:free
+  free_reasoning:
+    modelle:
+    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  free_coding:
+    modelle:
+    - inclusionai/ling-3.2-flash:free
+  free_vision:
+    modelle:
+    - google/gemma-4-26b-a4b-it:free
+  deepseek_flash:
+    modelle:
+    - deepseek/deepseek-v4-flash
+  deepseek_stark:
+    modelle:
+    - deepseek/deepseek-v4.1-flash
+routing:
+  max_parallel_paid: 2
+  free_limit_pro_minute: 8
+  free_limit_pro_tag: 200
+  max_input_chars_per_task: 40000
+  max_input_tokens_per_task: 8000
+  zeichen_pro_token: 4
+  max_output_tokens_per_task: 4096
+  probe_max_output_tokens: 8
+  backoff:
+    basis_s: 0.5
+    maximum_s: 8.0
+    versuche: 3
+    jitter: 0.25
+  bezahlter_fallback:
+    free_fast: deepseek_flash
+    free_general: deepseek_flash
+    free_reasoning: deepseek_stark
+    free_coding: deepseek_stark
+    free_vision: deepseek_stark
+  aufgabenklassen:
+    klassifizierung:
+      erste_wahl: free_fast
+      fallback: deepseek_flash
+      denken: aus
+    zusammenfassung_einfach:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+      denken: aus
+    recherche_einfach:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+      denken: niedrig
+    recherche_komplex:
+      erste_wahl: deepseek_stark
+      fallback: pausieren
+      denken: standard
+    code_klein:
+      erste_wahl: free_coding
+      fallback: deepseek_stark
+      braucht:
+      - tools
+      denken: niedrig
+    code_komplex:
+      erste_wahl: deepseek_stark
+      fallback: manuell
+      denken: standard
+    architektur:
+      erste_wahl: deepseek_stark
+      fallback: manuell
+      denken: standard
+    qa_review:
+      erste_wahl: free_general
+      fallback: deepseek_stark
+      denken: niedrig
+    bildanalyse:
+      erste_wahl: free_vision
+      fallback: deepseek_stark
+      braucht:
+      - vision
+      denken: aus
+    memory:
+      erste_wahl: free_general
+      fallback: deepseek_flash
+      denken: aus
+    planung:
+      erste_wahl: deepseek_stark
+      fallback: pausieren
+      denken: niedrig

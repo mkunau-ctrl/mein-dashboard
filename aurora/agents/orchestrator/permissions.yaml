@@ -1,0 +1,15 @@
+# Rechte des Orchestrators. Der Core setzt sie durch, nicht der Prompt.
+version: 1
+agents:
+  orchestrator:
+    tools:
+      - read_file
+      - list_tasks
+    path_roots:
+      - projects
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      spend: true

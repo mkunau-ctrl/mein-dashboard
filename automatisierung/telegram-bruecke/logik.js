@@ -81,3 +81,16 @@ export function istErlaubt(update, erlaubteChatId) {
   const id = update?.message?.chat?.id ?? update?.callback_query?.message?.chat?.id;
   return id !== undefined && String(id) === erlaubt;
 }
+
+// Setzt oder ersetzt eine KEY=Wert-Zeile in einem .env-Text (für einrichten.mjs/.ps1).
+export function setzeEnvZeile(inhalt, key, wert) {
+  const zeile = `${key}=${wert}`;
+  const zeilen = String(inhalt ?? '').split(/\r?\n/);
+  const i = zeilen.findIndex((z) => z.startsWith(`${key}=`));
+  if (i >= 0) zeilen[i] = zeile;
+  else {
+    while (zeilen.length && zeilen[zeilen.length - 1] === '') zeilen.pop();
+    zeilen.push(zeile);
+  }
+  return zeilen.join('\n').replace(/\n*$/, '\n');
+}

@@ -1,0 +1,21 @@
+# Rechte des CEO. Der Core setzt sie durch, nicht der Prompt.
+#
+# Der CEO darf lesen und Aufgaben einsehen, aber nicht schreiben und keine
+# Rechte ändern. Rechts- und Budgetänderungen lehnt der Core technisch ab.
+version: 1
+agents:
+  ceo:
+    tools:
+      - read_file
+      - list_tasks
+      - audit_read
+    path_roots:
+      - knowledge
+    actions:
+      read: true
+      write_workspace: false
+      external: false
+      irreversible: false
+      # Ausgaben sind erlaubt, aber nur innerhalb des Budgets und der
+      # Router-Regeln; die Grenze selbst darf der CEO nicht ändern.
+      spend: true

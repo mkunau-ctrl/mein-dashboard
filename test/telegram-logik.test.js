@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, formatAnrufMeldung, istErlaubt } from '../automatisierung/telegram-bruecke/logik.js';
+import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, formatAnrufMeldung, setzeEnvZeile, istErlaubt } from '../automatisierung/telegram-bruecke/logik.js';
 
 const heute = new Date(2026, 11, 2); // 2. Dezember 2026
 
@@ -61,4 +61,11 @@ test('istErlaubt: nur Marks Chat', () => {
   assert.equal(istErlaubt({ message: { chat: { id: 7 } } }, '42'), false);
   assert.equal(istErlaubt({}, '42'), false);
   assert.equal(istErlaubt({ message: { chat: { id: 42 } } }, ''), false);
+});
+
+test('setzeEnvZeile: ersetzt vorhandene Zeile, hängt neue an, lässt Rest unverändert', () => {
+  assert.equal(setzeEnvZeile('A=1\nTELEGRAM_CHAT_ID=\nB=2\n', 'TELEGRAM_CHAT_ID', '42'), 'A=1\nTELEGRAM_CHAT_ID=42\nB=2\n');
+  assert.equal(setzeEnvZeile('A=1\n', 'TELEGRAM_BOT_TOKEN', 'x'), 'A=1\nTELEGRAM_BOT_TOKEN=x\n');
+  assert.equal(setzeEnvZeile('', 'K', 'v'), 'K=v\n');
+  assert.equal(setzeEnvZeile('A=1', 'K', 'v'), 'A=1\nK=v\n');
 });

@@ -7,6 +7,51 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 ## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
 
 **Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v24 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
+## 2026-12-07 – CLAUDE.md gekürzt, Wissen in Obsidian
+
+- `CLAUDE.md` von 1145 auf rund 90 Zeilen gekürzt (Marks Wunsch: Wissen in Obsidian statt im Repo). Die vollständige alte Fassung liegt im Vault unter `Projekte/mein-dashboard.md` (privat gesichert) und bleibt im Git-Verlauf.
+- Neue Regel oben in der CLAUDE.md: Notizen, Wissen und Stände gehören in den Vault; das öffentliche Repo nur Code, Tests, Migrationen, knappe Technik-Doku.
+- Globale `C:\Users\PC\.claude\CLAUDE.md` angelegt (gilt für alle Projekte auf Marks PC, nicht im Repo), importiert `Regeln/Arbeitsweise.md` und `Regeln/Datenschutz-und-Sicherheit.md` aus dem Vault.
+- Bewusster Kompromiss: Cloud-Sessions sehen den Vault nicht; für sie bleiben die kurze CLAUDE.md, `projekt_notizen` und dieses Log.
+
+## 2026-12-05 – Nodework-Domain und SEO
+
+**Was:** Die über Vercel gekaufte Domain `nodework-agent.com` wurde dem bestehenden Projekt `portal-start` zugeordnet. Eine frühe Vercel-Routenregel leitet den Root-Pfad auf die Nodework-Agent-Startseite, bevor die bestehende Dashboard-`index.html` greift; Unterseiten bekommen saubere Domain-Pfade. `robots.txt`, Sitemap, Canonical-Metadaten und lokale Organisationsangaben für Bad Salzuflen/Lippe wurden ergänzt. Das Dashboard bleibt unter `/dashboard/` und erhält `X-Robots-Tag: noindex`; der alte `portal-start.vercel.app`-Host bleibt vollständig `noindex`. Die irrtümlich zugeordnete ähnlich geschriebene Drittanbieter-Domain `notework-agent.com` wurde wieder aus dem Team entfernt.
+
+**Stand:** Vercel verwaltet die DNS-Zone und hat die Standard-Records angelegt. Der Root-Pfad zeigt jetzt die Website; `/dashboard/` behält Login und wird ausdrücklich mit `X-Robots-Tag: noindex` ausgeliefert. Search Console und Google-Unternehmensprofil werden separat verbunden.
+
+---
+
+## 2026-12-05 – Schreibweise Nodework Agent korrigiert
+
+**Was:** Die vom Nutzer bestätigte Schreibweise `Nodework Agent` (mit d, ohne Bindestrich) in Seiten und Metadaten übernommen. Das ND-Monogramm bleibt passend zur Marke.
+
+**Stand:** Wird unter dem bestehenden Vercel-Link aktualisiert. Eine eigene Domain ist noch nicht gekauft; nach dem Kauf soll sie einem separaten Website-Projekt zugeordnet werden, da `portal-start` auch das Dashboard enthält.
+
+## 2026-12-05 – Marke Notework-Agent veröffentlicht
+
+**Was:** Die Website in `nodewerk/` wurde auf den vom Nutzer gewünschten Markennamen Notework-Agent umgestellt. Der Hero nutzt den Slogan „Welcher Schritt bleibt bei dir liegen?“ und erklärt direkt, dass die Seite KI-Agenten anbietet. Doppelte Leistungs- und Werkzeugabschnitte wurden entfernt; die Quelldateien unter `nodewerk-quelle/` sind synchron.
+
+**Stand:** Unter dem bisherigen Vercel-Link erreichbar; eine eigene Domain ist noch nicht gekauft oder verbunden. Das `portal-start`-Projekt enthält auch das Dashboard, daher soll eine eigene Domain später einem separaten Website-Projekt zugeordnet werden. Kolesweb bleibt Anbieter im Impressum.
+
+## 2026-12-05 – Nodewerk-Website live aktualisiert
+
+**Was:** Die von Lucian gewünschte Nutzenkommunikation und drei Alltagsszenen sowie Impressum und Kontakt wurden aus der aktuellen Nodewerk-Quelle gebaut und in `nodewerk/` veröffentlicht. Die Quelldateien liegen synchron in `nodewerk-quelle/`. Der Nutzer hat die öffentliche Veröffentlichung der von Kolesweb gelieferten Adresse, Telefonnummer und USt-IdNr. ausdrücklich freigegeben.
+
+**Stand:** Auslieferung über `https://portal-start.vercel.app/nodewerk/`; Vercel deployt nach Merge auf `main`. Separate Datenschutzerklärung bleibt offen; `sicherheit.html` ist eine allgemeine Leistungs-/Vertrauensseite und keine Datenschutzerklärung. Kein Tracking und kein Kontaktformular wurden ergänzt.
+
+
+## 2026-12-04 – Akquise: Mobile Navigation vertikal angeordnet
+
+**Was:** Die Suche, Ranganzeige und Personenwechsel-Schaltflächen stehen auf kleinen Displays untereinander. Die tatsächliche Rangnummer ist im Steckbrief deutlich sichtbar. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.
+
+**Warum:** Auf dem Handy waren Rangnummer und Navigation unübersichtlich; seitlich stehende Knöpfe lagen zu nah am Bildschirmrand.
+
+**Stand danach:** Für `main` vorbereitet. Automatisierte Tests wurden nicht ausgeführt.
+
+## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
+
+**Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v28 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
 
 **Warum:** Mark wollte zum Wechsel zwischen Firmen weder zurück zur Liste noch durch diese scrollen müssen, etwa zwischen Rang 95 und 96.
 
@@ -17,6 +62,49 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 **Offene Punkte / Nächste Schritte:** Mobile Nachbesserung auf `main` veröffentlichen.
 
 **Nachbesserung 2026-12-04:** Rangnummer im Wechselkopf explizit anzeigen, Suche und Navigationsknöpfe vertikal untereinander setzen, damit sie auf kleinen Displays nicht am Rand liegen. Wischwechsel startet nicht auf den Nav-Steuerelementen. Service-Worker-Cache v29.
+**Stand danach:** Implementiert und dokumentiert. Tests wurden in dieser schnellen Änderung nicht ausgeführt. GitHub Pages veröffentlicht `main`.
+
+**Offene Punkte / Nächste Schritte:** GitHub-Pages-Veröffentlichung abwarten, dann auf dem Laptop laden.
+
+## 2026-12-03 - AURORA-Code als Ordner `aurora/` im Dashboard-Repo (Branch `claude/aurora-ins-dashboard`)
+
+**Warum:** Das AURORA-Repo auf Marks PC hatte keinen Remote, also keine Sicherung. Mark hat entschieden, den Code ins (öffentliche) Dashboard-Repo zu holen, nachdem die Alternative eines privaten Repos genannt war. **Wie:** `git subtree add --prefix=aurora C:/Users/PC/Projekte/aurora master --squash`, also nur der aktuelle Stand ohne den alten Verlauf (der wurde nicht auf Geheimnisse durchsucht). Vorher geprüft: keine echten Schlüssel oder Passwörter (nur Test-Platzhalter wie `fake`/`geheim`), keine Mail-Adressen, Telefonnummern oder Kundendaten; die einzige Übereinstimmung mit der echten `.env` ist Marks Nutzer-ID, die hier ohnehin steht. `bruecke/nutzung.json` (private Tageszähler) stand in der `.gitignore`, war aber versioniert: im AURORA-Repo aus der Versionierung genommen. **Fehler unterwegs:** Der erste Versuch (`git commit -- bruecke/nutzung.json` nach `git rm --cached`) hat die Datei nicht entfernt, sondern ihren neuen Inhalt eingecheckt, weil `git commit <pfad>` den Stand der Arbeitskopie nimmt. Korrigiert mit einem zweiten Commit ohne Pfadangabe; den Ordner danach neu übernommen.
+
+**Regel:** `aurora/` ist ein Spiegel. Gearbeitet wird weiter in `C:\Users\PC\Projekte\aurora`, danach `git subtree pull ... --squash`. Ausserdem: AURORA lädt seit heute Profil, Wissen und Freigaben (`aurora/core/wissen.py`), die Übergabe-Dateien sind als erledigt markiert.
+
+## 2026-12-03 - Akquise: Doppel-Alt-Gr startet Aufnahme und oeffnet die Rueckruf-Seite (Branch `claude/akquise-rueckruf`)
+
+**Wunsch:** Ruft ein Kunde zurueck, soll ein Tastendruck reichen: Aufnahme starten und sofort zur richtigen Firma kommen. **Umsetzung:** `automatisierung/rekorder-link/schnelltaste.ps1` (unsichtbar ueber `schnelltaste-versteckt.vbs`, Autostart per `-Autostart`, nur HKCU) fragt alle 25 ms nur den Zustand der rechten Alt-Taste ab; zweimal innerhalb 450 ms loest `schnellstart.ps1` aus: Aufnahme starten (ueber `handler.ps1`, laeuft sie schon, wird nichts doppelt gestartet; startet bei Bedarf auch den Assistenten) und `https://portal-start.vercel.app/dashboard/#/akquise/rueckruf` oeffnen. Dort (`rueckruf.js`, Logik `rueckruf-logik.js`, getestet) Name, Ort oder Telefonnummer tippen oder die erwarteten Rueckrufe antippen: der Gesprächsmodus oeffnet mit den Daten der Firma. Testweise per `-Probe` (schreibt nur eine Markierungsdatei) geprueft.
+
+**Fehlversuch:** Die erste Fassung nutzte einen globalen Tastatur-Hook (`SetWindowsHookEx`); Windows Defender blockierte das Kompilieren (Keylogger-Muster). Nicht umgangen, stattdessen die Abfrage nur der einen Taste ohne Hook.
+
+**Grenzen:** Das Dashboard weiss nicht, wer anruft (kein Anrufer-Display am Laptop), die Firma wird von Hand gewaehlt. Es verfolgt nicht live, wen Mark anruft; es zeigt nur, was eingetragen oder hier angetippt wird. Entfernen: `schnelltaste.ps1 -AutostartEntfernen` und `-Stoppen`.
+
+## 2026-12-03 - Akquise: Aufnahme-Knopf kennt den echten Zustand, „Nächste Firma“ nimmt neu auf (Branch `claude/akquise-naechste`)
+
+**Fehler:** Die Aufnahme liess sich nicht stoppen. Ursache: der Knopf merkte sich „laeuft“ nur im Browser-Speicher (je Adresse getrennt, nach Neuladen/anderem Tab falsch) und schickte dann `start` statt `stopp` (Log: dreimal `start`, nie `stopp`). Ein offenes Terminal war nicht schuld, der Rekorder laeuft versteckt. **Fix:** Der Knopf fragt alle 2 s `/status` des Assistenten (`aktiv` kommt aus dem Rekorder-Mutex) und nutzt den Browser-Speicher nur als Rueckfall, wenn der Dienst nicht antwortet.
+
+**Neu:** „Nächste Firma ›“ im Gesprächsmodus beendet eine laufende Aufnahme, wechselt zur nächsten fälligen Firma, wartet bis der Rekorder wirklich steht und startet dort neu. Ohne laufende Aufnahme wechselt es nur. `sw.js` auf v25.
+
+## 2026-12-03 - Live-Assistent hoert die Gegenseite (WASAPI-Loopback), KI-Takt 15 s (Branch `claude/akquise-gegenseite`)
+
+**Problem:** Das Mikrofon hoert nur Marks Stimme, nicht die des Angerufenen. **Loesung:** Mark telefoniert ueber den Laptop mit AirPods (Teams/WhatsApp/Telefon-Link o. ae.); der Dienst greift den Ton des Standard-Ausgabegeraets per WASAPI-Loopback ab (`PyAudioWPatch`, systemweit installiert, weil `pythonw -I` nur System-Pakete sieht) und erkennt ihn mit einem zweiten sherpa-Erkenner. Segmente tragen `wer`: `sie` (Gegenseite) oder `ich` (Mikrofon); Prompt und Bericht zeigen die Sprecher getrennt, Abschrift im Dashboard mit „Er/Sie:“ und „Ich:“. Ohne Loopback bleibt alles wie vorher (kein Sprecherlabel). Pruefliste im Testmodus hat neuen Punkt „Gegenseite wird getrennt gehoert“.
+
+**Wichtig:** AirPods muessen **vor** „Aufnahme starten“ verbunden sein (Loopback bindet beim Start an das Standard-Ausgabegeraet). Einwilligung des Gegenuebers bleibt noetig; Text geht zur Auswertung an Claude.
+
+**KI-Takt:** Vorschlag hoechstens alle 15 s (`ASSISTENT_ABSTAND`, vorher laenger); Prompt verlangt immer eine konkrete Frage, nie ueber Technik.
+
+Tests: 445 JS, 27 Python (`test_assistent.py` ohne `-I`), End-zu-Ende mit abgespieltem Testton: Segment erkannt, `wer='sie'`.
+
+## 2026-12-03 - Akquise: Aufnahme-Knopf ohne Fenster, Modus bleibt offen, Testmodus (Branch `claude/akquise-testmodus`)
+
+**Fehler 1:** Beim Klick auf „Aufnahme starten“ blitzte ein Windows-PowerShell-Fenster auf. `powershell -WindowStyle Hidden` zeigt unter Windows 11 kurz ein Fenster. Jetzt registriert `registrieren.ps1` den Link über `wscript //B` + `starten-versteckt.vbs` (prüft das Argument auf erlaubte Zeichen, startet `handler.ps1` mit Fensterstil 0). **Muss einmal neu ausgeführt werden** (`registrieren.ps1`, schreibt HKCU).
+
+**Fehler 2:** Der Klick beendete das Vollbild (Browser fragt wegen des Windows-Links), und das schloss den Gesprächsmodus. Jetzt wird ein Vollbild-Ende in den 5 Sekunden nach dem Klick ignoriert (`vollbildPauseBis`), der Modus bleibt offen. Esc schließt weiter.
+
+**Testmodus:** In der Live-Spalte ausklappbar („Testmodus“): Prüfliste (Assistent erreichbar, Aufnahme läuft, Ton kommt an mit Pegel in dB, Text erkannt, KI schlägt vor) und Knopf „Test starten“. Der Dienst (`POST /test`, `starte_demo`) spielt ca. 14 s lang erfundene Sätze und einen Vorschlag ab, ohne Ton, ohne KI, ohne Bericht und nie während einer echten Aufnahme. `/status` liefert dafür `pegel_db` und `demo`. Tests: `test/akquise-live.test.js`, `test_assistent.py` (24).
+
+---
 
 ## 2026-12-03 - Akquise: Reiter Statistik (Branch `claude/akquise-statistik`)
 

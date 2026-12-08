@@ -1,0 +1,18 @@
+# Rechte von Memory. Der Core setzt sie durch, nicht der Prompt.
+#
+# Schreiben ist ausschließlich unter knowledge/ erlaubt. config/ und
+# Berechtigungsdateien sind zusätzlich im Agenten selbst gesperrt.
+version: 1
+agents:
+  memory:
+    tools:
+      - read_file
+      - write_file
+    path_roots:
+      - knowledge
+    actions:
+      read: true
+      write_workspace: true
+      external: false
+      irreversible: false
+      spend: true

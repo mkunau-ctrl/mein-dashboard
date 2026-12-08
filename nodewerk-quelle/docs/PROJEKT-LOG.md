@@ -1,0 +1,186 @@
+# Projekt-Log: nodewerk-website
+
+## 2026-12-07 – Runde 6: Weltraum-Buehne zurueck, scharf, mutige Schrift
+
+**Was:** Hero und Erde wieder dunkel wie COSMOQ (Lichtsaeulen jetzt per CSS statt hero.webp-Rasterbild, deshalb auf grossen Bildschirmen scharf), Erde mit Originalfarben und 2000 Knoten, Limette als Akzent. Unterhalb des Heros bleibt das warme Tabela-Design. Ueberschriften deutlich groesser und fett (700).
+
+**Offen:** Dashboard im ersten Bildschirm am Laptop (Versuch verworfen), Pixel-Schaerfe nur lokal geprueft, hero.webp wird nicht mehr genutzt.
+
+## 2026-12-07 – Runde 3: Navigation, Button, Prisma-Dreieck, Sternbild, Chat
+
+**Was:** Nav-Links auf ./ (auf der Domain zeigte /index.html auf das Dashboard). Navigation deutlich (dunkel, solide), Logo links, Button rechts mit heller Farbverlauf-Fläche und dunkler Schrift. Erde-Auflösung bis Pixelverhältnis 2 (vorher 1,25, wirkte auf Laptops unscharf). Prisma als sichtbares Dreieck mit Deckfläche, Hover-Erklärung auf den Karten-Stichworten. Welt: 4 weitere Stichwörter, Sternbild (Agent aus Sternen) mit 6 Stichwörtern, Hinweis "Tippe ein Stichwort an". Bot schneller, anklickbar, Chat antwortet aus festen Website-Inhalten (keine KI im Hintergrund, kein Schlüssel nötig).
+
+**Runde 5:** Design auf Referenz tabella-phenomenon umgestellt (Off-White, helle Flaechen, dunkle Karten, Limette #d9f43b, Red Hat Display, Kringel um Woerter). Erde: dunkle Kugel, Limetten-Punkte. Offen: Google-Indexierung (Search Console), echter KI-Chat braucht Server und Schluessel.
+
+## 2026-12-05 – Domain, Indexierung und lokale Auffindbarkeit vorbereitet
+
+**Was:** Der Nutzer hat `nodework-agent.com` über Vercel gekauft und als Hauptadresse freigegeben. Die Website erhält Canonical-URLs, eine lokale Beschreibung für Bad Salzuflen/Lippe und Organisationsdaten. Die `noindex`-Sperre wird aus der Website entfernt; das Dashboard bleibt separat per Vercel-Header auf `noindex`.
+
+**Stand:** Vercel-Projekt bleibt gemeinsam, die Domain-Wurzel wird per Host-Regel auf `nodewerk/index.html` geroutet. Vercel verwaltet Domain und DNS. Google Search Console und Unternehmensprofil werden noch separat verbunden; der Nutzer bestätigt persönliche Termine vor Ort.
+
+## 2026-12-05 – Marke Nodework Agent
+
+**Was:** Die vom Nutzer gewünschte Marke `Nodework Agent` in Navigation, Seitentiteln, Demo und Footer eingesetzt. Schlichtes ND-Monogramm aus dem vorigen Auftrag beibehalten. Die Startseite wurde auf Slogan, klare KI-Agenten-Erklärung, drei kurze Alltagssituationen und wenige Nutzenpunkte reduziert.
+
+**Stand:** `npm run build` erfolgreich. Der Nutzer möchte später eine Domain über Vercel kaufen; bis dahin bleibt die bestehende Adresse `portal-start.vercel.app/nodewerk/`. Die Domain-Verfügbarkeit wurde nicht bestätigt. Kolesweb bleibt Anbieter im Impressum. Die separate Datenschutzerklärung ist noch offen.
+## 2026-12-05 – Nodework-Markenentwurf
+
+**Was:** Die sichtbare Marke lokal von Nodewerk auf Nodework geändert. Header, Footer, Browser-Titel, Dashboard-Demo und Favicon tragen ein schlichtes ND-Monogramm. Kolesweb bleibt als Anbieter im Impressum stehen.
+
+**Stand:** `npm run build` erfolgreich. Noch nicht auf die Produktionsseite übertragen: `nodework.de` ist bereits die Website eines IT-Anbieters, der unter anderem Prozessautomatisierung und Webentwicklung anbietet. Erst Marken-/Namenskonflikt klären, bevor Nodework öffentlich als Marke verwendet oder eine ähnliche Domain gekauft wird.
+## 2026-12-04 – Impressum und Kontakt lokal ergänzt
+
+**Was:** Eine eigene Impressum-Seite mit den vom Nutzer gelieferten Anbieter-, Kontakt- und Verantwortlichkeitsangaben ergänzt. Die Gesetzesverweise und der Hinweis „Websites werden von Mark Kunau im Auftrag von Kolesweb erstellt“ folgen nun dem nachgereichten Wortlaut. Der Footer verlinkt auf die Seite und die Anfrage-Schaltfläche verwendet die bereitgestellte E-Mail-Adresse. Die Datenschutzerklärung bleibt als offener Punkt gekennzeichnet.
+
+**Warum:** Der Nutzer hat die Angaben für die Website nachgereicht.
+
+**Entscheidungen:** Die Angaben stehen zunächst nur im lokalen Entwurf, weil sie Adresse, Telefonnummer und USt-IdNr. enthalten. Nicht veröffentlicht, bis der Nutzer die öffentliche Freigabe erteilt. Eine Datenschutzerklärung wird nicht erfunden; sie hängt von den tatsächlichen Einbindungen ab. Die Zeile zu § 18 Abs. 2 MStV wurde wie geliefert übernommen. Amtlich bezieht sich diese Vorschrift auf journalistisch-redaktionell gestaltete Angebote; vor Livegang prüfen lassen, ob sie für diese Seite passt.
+
+**Stand danach:** Lokale Änderungen im Projektzweig `codex/nodewerk-alltagsbeispiele`; der Wortlaut wurde mit den amtlichen Gesetzesseiten abgeglichen, `npm run build` läuft durch und die Impressum-Seite wurde im lokalen Browser geprüft. Die Live-Seite wurde nicht geändert.
+
+**Offene Punkte / Nächste Schritte:** Vor der Übernahme in das Vercel-Repo die öffentliche Veröffentlichung der Impressums- und Kontaktdaten ausdrücklich freigeben lassen. Kolesweb die § 18 Abs. 2 MStV-Zeile prüfen lassen. Datenschutzerklärung gemeinsam ergänzen, sobald die konkreten Einbindungen feststehen.
+
+## 2026-12-04 – Nutzen im Arbeitsalltag zeigen
+
+**Was:** Die Startseite beginnt jetzt mit der Situation „Du bist beim Kunden. Die Anfrage wartet nicht.“ Fünf Themen-Chips ersetzen die lange Liste einzelner Agenten. Direkt nach der 3D-Bühne stehen drei konkrete Alltagsszenen: Anfrage im Postfach, Anruf während eines Gesprächs sowie Beleg oder Angebotsanfrage. Das Prisma und die interaktive Demo wurden von sechs Leistungsarten auf drei Abläufe reduziert. Die Demo zeigt nachvollziehbare Prozessschritte statt erfundener Mengen- und Zeitersparnis-Kennzahlen. Navigation und Kontaktaufruf führen ebenfalls über Alltagssituationen. Die Scrollstrecke der 3D-Bühne wurde von 820 auf 520 Viewport-Höhen verkürzt.
+
+**Warum:** Rückmeldung von Lucian: Der konkrete Nutzen war beim Besuch unklar, die Seite zeigte zu viele Leistungen und „Zeitgewinnung“ wirkte austauschbar. Gewünscht waren Beispiele, mit denen sich Menschen aus dem Arbeitsalltag wiedererkennen.
+
+**Entscheidungen:** Die bestehende 3D-Optik bleibt erhalten. Der Einstieg benennt eine Situation und erklärt direkt, was der Agent vorbereitet und wann ein Mensch entscheidet. Die drei Beispiele sind als mögliche Abläufe gekennzeichnet, nicht als echte Kundenfälle. Die Demo enthält keine behaupteten Volumen, Erfolgsquoten oder eingesparten Stunden.
+
+**Stand danach:** Änderungen liegen lokal auf `codex/nodewerk-alltagsbeispiele`. `npm run build` läuft durch. Die Startseite und die drei Beispielkarten wurden im Browser am Desktop und bei 390 px Breite angesehen; die Demo zeigt drei Tabs und das Prisma drei passende Navigationspunkte. Vite meldet weiterhin den großen 3D-Netz-Chunk (553 kB) als Hinweis. Die Seite wurde nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Den gebauten Stand bei gewünschter Veröffentlichung in das Vercel-Repo `mein-dashboard-akquise-vercel/nodewerk/` übernehmen. Vor einer Veröffentlichung Platzhalter für Kontakt, Impressum und Datenschutz ersetzen.
+
+## 2026-12-03 – Nachbesserung: Horizontbogen, Dashboard auf Startseite, Ablauf-Animation
+
+**Was:** Hero hat einen echten Planetenbogen (CSS, .aurora::after) über der Grafik. Das Beispiel-Dashboard steht jetzt auch auf der Startseite unter den Laufbändern und hat sechs Reiter passend zu den sechs Leistungen (E-Mail, Telefon, Chat, CRM, Workflows, Beratung). Die Erklärkarte der Erde zeigt einen laufenden Mini-Ablauf Erfassen, Verstehen, Handeln. Laufband-Namen zoomen stärker (1,5). Erde: dpr-Grenze 1,25, 1300 Knoten (Handy 600) für mehr Tempo.
+
+**Gemessen:** Im Vorschaufenster (Software-Rendering) 30 fps bei Erde, längster Frame 50 ms. Echte Geräte nicht gemessen. Handy (375 px) angesehen: kein seitliches Scrollen.
+
+**Offen:** iPad und echtes Handy prüfen; Impressum, Datenschutzerklärung, Kontaktadresse, Serverstandorte, Lizenz der Hero-Grafik.
+
+## 2026-12-03 – Mehrseitig, Erde interaktiv, drei Laufbänder, Dashboard
+
+**Was:** Die Seite besteht jetzt aus sechs HTML-Seiten (Start, Leistungen, Ablauf, Sicherheit, FAQ, Kontakt). Kopf, Navigation, Fußzeile und Kontaktkasten liegen in partials/ und werden per kleinem Vite-Plugin (vite.config.js) eingesetzt. Start: Hero mit Horizont, Erde (mehr Knoten und Linien, 24 Städte, 13 anfassbare Chips mit Erklärkarte, Maus dreht und zoomt), Prisma, drei Laufbänder (src/baender.js), "Klüger als eine Vorlage" mit einem gemeinsamen Bild über vier Kästen. Leistungen: interaktives Beispiel-Dashboard (src/alltag.js, Demodaten). Ablauf: kostenloses Erst- und Zweitgespräch, danach Umsetzung. Sicherheit: DSGVO, Server in Europa. Kontaktkasten in den Hero-Farben.
+
+**Warum:** Wunschliste des Nutzers (Sprachnachricht): Horizont sichtbar, Erde lebendiger und anfassbar, Schritte im Vordergrund, Logo-Bänder, Dashboard weiter unten, klarerer Ablauf, mehrere Seiten.
+
+**Entscheidungen:** Bänder zeigen Namen mit Buchstaben-Badge statt echter Markenlogos (Markenrechte, Aufwand). Das Dashboard ist ein HTML-Mock, kein Bild. Die Seite "Sicherheit" heißt nicht "Datenschutz", damit sie nicht mit der rechtlichen Datenschutzerklärung verwechselt wird. Die Aussage "Server in Europa" stammt vom Nutzer und ist je Projekt und Anbieter noch zu belegen.
+
+**Stand danach:** Nur am Desktop (1440) geprüft. Keine Messung der Bildraten, Handy und iPad nicht geprüft.
+
+**Offen:** Impressum, Datenschutzerklärung und Kontaktadresse sind Platzhalter; Serverstandorte belegen; Handy und iPad prüfen; Lizenz der Hero-Grafik klären.
+
+## 2026-12-03 – Hero am Laptop: füllt den Bildschirm, Horizont sichtbar
+
+**Was:** Am Laptop war die untere Hälfte des Hero leer (feste Mindesthöhe 560 px, Grafik auf "cover"). Jetzt: ab 700 px Breite Hero = ganzer Bildschirm, Grafik an der Breite ausgerichtet (Höhe mindestens 128,5 vw) und so nach unten verschoben, dass der Horizont bei ca. 75 % der Höhe unter dem Button liegt; leicht mehr Sättigung/Helligkeit. Handy-Ansicht unverändert.
+
+## 2026-12-03 – Hero-Hintergrund: Grafik vom Nutzer
+
+**Was:** Nutzer lieferte eine Grafik (Lichtsäulen Orange/Blau, Erdhorizont, Sterne). Sie ersetzt die selbst gebauten CSS-Lichter: `src/assets/hero.webp` (aus PNG umgewandelt, 111 kB) als Hintergrund von `.aurora`, unten ausgeblendet. Die 3D-Erde blendet beim ersten Scrollen (0 bis 10 %) ein, während die Grafik wegscrollt, damit es keine zwei Horizonte gibt.
+
+**Hinweis:** Die Grafik stammt vom Nutzer; Herkunft/Lizenz wurde nicht geprüft (vor einem öffentlichen Start klären).
+
+## 2026-12-03 – Hero maßgenau nach COSMOQ-Handybild
+
+**Was:** Abstände und Größen des Hero nach dem Referenzbild (375 px Breite) gemessen und nachgebaut: Menü ohne Kasten (wird beim Scrollen fest), graue Pille ohne Rand, Überschrift 3 Zeilen in Inter 500, Text 3 Zeilen, kleiner Button. Polarlicht als zwei senkrechte Lichtsäulen (Orange, Blau) mit hellem Horizontband auf Höhe des Buttons. Erdrand: Kamera startet nah über der Erde (Abstand 12), damit der Horizont flach wirkt; Erdrand-Glühen am Anfang schwächer.
+
+**Entscheidung:** Texte bleiben eigene Inhalte (kürzere Überschrift, damit sie wie in der Vorlage in 3 Zeilen steht). Pixelgenau gleich ist wegen anderer Schrift/Texte nicht möglich.
+
+## 2026-12-03 – Hero 1:1 wie COSMOQ-Bild, Dienstleistungen als scrollgesteuertes Prisma
+
+**Was:** (1) Hero nur noch wie das COSMOQ-Handybild: Pille, Überschrift, Text, Button, Polarlicht und leuchtendes Horizontband am unteren Rand (`.horizon`); Dashboard-Fenster entfernt. Der Erdrand sitzt in der 3D-Szene unter diesem Horizont und zoomt beim Scrollen aus dem Bild heraus. (2) Dienstleistungen: statt Karussell ein drehendes Prisma aus 6 Hochformat-Flächen wie das Stil-Prisma bei visiomedia (Commit c97e7a9, `src/wuerfel.js`): Abschnitt klebt (sticky), Scrollen dreht das Prisma, Pfeile/Punkte springen, darunter Zähler, Titel, Text.
+
+**Hinweis:** Der Vorschau-Link von visiomedia ist durch Vercel-Login geschützt; nachgebaut wurde nach dem Quelltext der Branch `variante-f-wuerfel`.
+
+**Offene Punkte:** Mail-Entwurf braucht Kundenname und Adresse; Platzhalter in Impressum/Datenschutz/Kontakt; echtes Gerät nicht gemessen.
+
+## 2026-12-03 – Korrektur: Dienstleistungen als 3D-Karussell statt drehendem Rahmen
+
+**Was:** Nutzer schickte Screenshots der visiomedia-Stile-Ansicht: Hochformat-Karten im Kreis (Mitte groß, Nachbarn gekippt und dunkler), Zähler, Titel, Text, Pfeile und Punkte. Der scrollgesteuerte Rahmen wurde dadurch ersetzt: Karussell mit 6 Karten (E-Mail, Telefon, Chat, CRM, Workflow, Beratung), Wischen, Pfeile, Punkte, Tastatur. Reines CSS-3D, ohne Pin-Scroll.
+
+**Entscheidung:** Karten zeigen gestaltete Mini-Oberflächen statt Fotos (keine erfundenen Bilder/Referenzen).
+
+## 2026-12-03 – Erde schon im ersten Bild, Kontinent-Chips, Dienstleistungen im schräg drehenden Rahmen
+
+**Was:** (1) Der CSS-Planet im Hero ist weg: Der obere Rand der echten 3D-Erde ragt von Anfang an unten ins Bild (Horizont wie in der Vorlage). Beim Scrollen zoomt die Kamera heraus, die Erde rutscht in die Mitte, Land-Punkte und Städte werden heller und klarer, Netzlinien und Bögen verbinden sich, am Ende steht die ganze Erde und pendelt leicht, damit alle Kontinente vorkommen. (2) Beschriftungs-Chips (E-Mail, Telefon, Kalender, CRM, Kontakte, Messenger, Rechnungen) hängen an Städten auf verschiedenen Kontinenten, werden aus 3D-Punkten projiziert und nur gezeigt, wenn die Stadt der Kamera zugewandt ist. (3) Neuer Abschnitt Dienstleistungen direkt nach der Erde: ein großer Glas-Rahmen, der beim Scrollen schräg dreht (rotateY/X/Z mit Perspektive), und sechs Folien wischen durch: E-Mail-Agenten, Telefonagenten, Chat- und Messenger-Agenten, Kontakte und CRM, Workflows und Dokumente, Beratung. Der alte Tab-Abschnitt Leistungen ist ersetzt.
+
+**Warum:** Nutzerwunsch (Sprachnachricht): Erde direkt im ersten Bild, herauszoomen, klarer werden, Kontinente mit E-Mail/Telefon/Kontakte verknüpfen, danach Dienstleistungen "in diesem Viereck wie bei visiomedia, das durchscrollt, wischt und schräg dreht".
+
+**Entscheidungen:**
+- visiomedia nutzt schwebende, leicht gekippte Rahmen mit Perspektive. Hier als reines CSS-3D mit Scroll-Steuerung gebaut: kostet kaum Leistung, läuft auch auf dem Handy; der Rahmen bleibt kurz auf jeder Folie stehen.
+- Land-Punkte haben feste Pixelgröße statt Entfernungsskalierung (sonst riesig bei der nahen Kamera am Anfang).
+- Zeitplan: Land 0 bis 0.3, Städte ab 0.1, Bögen ab 0.2, Chips ab 0.34, Anker-Linien 0.5 bis 0.72. Stationstexte neu getaktet (0.12/0.38/0.66).
+- Bühne bleibt 820vh, Dienstleistungs-Abschnitt 620vh.
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft, kein seitliches Scrollen. Rückfall `.ruhig` stapelt die Folien. Echtes iPad/iPhone nicht gemessen.
+
+**Offene Punkte:** Mail-Entwurf braucht Kundenname und Adresse; Impressum/Datenschutz/Kontaktadresse sind Platzhalter.
+
+## 2026-12-03 – Hero 1:1 wie Vorlage, 3D neu: wachsendes Netz, Rückzug, Erde
+
+**Was:** (1) Hero-Aufbau wie COSMOQ: Pille, große Überschrift, Text, ein Glas-Button auf dem Horizont des Planeten, darunter ragt das Dashboard-Fenster ins Bild; Polarlicht und Planet scrollen mit dem Text weg. (2) 3D komplett neu: statt Tunnelflug wächst beim Scrollen ein Netz aus ca. 780 Knoten (Desktop) in einer Kugelschale. Linien werden vom früheren zum späteren Knoten gezeichnet, die Kamera zieht dauernd zurück. Ab ca. 66 % erscheint die Erde: Land aus einem echten Land/Wasser-Raster (Punkte), Rand-Glühen in Orange/Blau wie der Planet im Hero, Bögen zwischen Städten mit wandernden Lichtern, und Linien aus dem Netz laufen auf die Erde zu. Am Ende steht Europa in der Mitte.
+
+**Warum:** Nutzer (am Handy): „1 zu 1 wie auf der Referenzseite … die Linien verbinden sich immer weiter … permanent raus gescrollt … am Ende eine Erde in passendem Design mit den ganzen Linien.“
+
+**Entscheidungen:**
+- Erde aus echten Daten statt Zufall: Natural Earth (gemeinfrei) über npm-Paket `world-atlas` (nur Dev-Paket), `scripts/land-erzeugen.mjs` rastert zu 240x120 Bit (4,8 kB als Text in `src/land.js`). Land-Punkte an den Polen ausgedünnt (sonst Klumpen).
+- Kein zweiter Button und kein Scroll-Hinweis im Hero (wie Vorlage). Hero läuft 1:1 mit dem Scrollen weg, keine Ausblendung.
+- Wachstum rein im Shader (`uProg`), JS rechnet nur Kamera und wenige Lichtpunkte. Bühne 820vh.
+- Mobil: weniger Knoten (420), nur halbe Land-Punkte, Pixeldichte 1,0, im Hochformat größeres Sichtfeld, damit die Erde ins Bild passt.
+- Demo-Dashboard bleibt als „Beispielansicht · Demodaten“ beschriftet. Standort-Markierung bewusst auf Deutschland allgemein, nicht auf einen Ort.
+- Fehlerkatalog ergänzt: Quadrat durch Standard-Punkte; transparenter Canvas mit additiven Lichtern.
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft (Hero, Mitte des Netzes, Erde), kein seitliches Scrollen. Erde, Land und Rand sehen auch im Hochformat korrekt aus. **Nicht geprüft:** echtes iPad/iPhone, Safari, Bildraten (viele Linien und transparente Ebenen am Ende; falls es ruckelt zuerst Knotenzahl `N` und Anker-Linien senken).
+
+**Offene Punkte:** Kunde und Mail-Adresse für den Gmail-Entwurf; Impressum/Datenschutz; Leistung auf echtem Gerät prüfen.
+
+## 2026-12-03 – Hero mit cosmoq-Stimmung verbunden
+
+**Was:** Der Hero übernimmt jetzt die Farbwelt der Vorlage COSMOQ: Polarlicht in Orange/Blau/Violett, schwarzer Planet mit leuchtendem Rand am unteren Rand, Sterne, Körnung, Hinweis-Pille oben, Glas-Button mit Leuchtrand. Darunter schiebt sich beim Scrollen ein Dashboard-Fenster („Beispielansicht · Demodaten“) ins Bild. Der 3D-Agenten-Netz-Tunnel liegt darüber (Canvas jetzt transparent) und läuft danach wie bisher durch die drei Stationen.
+
+**Warum:** Nutzer (am Handy): „Verbinde mal die beiden Heros, meiner ist zu leer.“
+
+**Entscheidungen:** Farbwelt nur per CSS (Verläufe, ein Planeten-Kreis mit Schatten), keine Bilder; Polarlicht blendet beim Scrollen aus (bis ca. 12 % Resthelligkeit), damit der Tunnel danach dunkel und ruhig bleibt. Hero-Text und Dashboard-Fenster scrollen 1:1 wie normale Seite, danach blendet alles aus (Zeit bis Station 1). Das Dashboard-Fenster ist eigene Zeichnung (HTML/CSS), klar als Beispielansicht mit Demodaten beschriftet; Zahlen sind keine echten Ergebnisse. Pille ohne Preis-/Frist-Versprechen. Nichts von cosmoq kopiert (kein Bild, kein Text).
+
+**Stand danach:** Desktop und 375 px in der Browser-Emulation geprüft (kein seitliches Scrollen, Konsole leer). Nicht auf echtem Gerät gemessen: Blur-Ebenen und transparenter Canvas können auf älteren iPads mehr kosten; falls es ruckelt, zuerst `.beams{filter:blur}` und `mix-blend-mode` der `.grain` entfernen.
+## 2026-12-03 – Veröffentlicht im Dashboard-Repo (Vercel)
+
+**Was:** Auf Wunsch des Nutzers (am Handy, „alles in mein Dashboard-Repo, direkt ein Vercel-Link“) liegt die fertig gebaute Seite jetzt in `mkunau-ctrl/mein-dashboard` unter `nodewerk/` (Quelltext unter `nodewerk-quelle/`), PR 48, in `main` gemergt. Live: https://portal-start.vercel.app/nodewerk/ (Vercel-Projekt `portal-start`, Auto-Deploy von `main`).
+
+**Entscheidungen:** Build mit `base: './'` (`vite.config.js`), damit die Seite im Unterordner läuft. Eigener frischer Klon statt der lokalen Dashboard-Ordner (dort liegen unfertige Änderungen). Das Dashboard-Repo ist **öffentlich**, also ist auch der Quelltext öffentlich (keine Geheimnisse darin). `X-Robots-Tag: noindex` kommt aus der `vercel.json` des Dashboards; die Seite bleibt zusätzlich `noindex` im HTML.
+
+**Stand danach:** Link live geprüft (200, 3D läuft, Konsole leer). Updates: in diesem Projekt ändern, `npm run build`, `dist/` nach `nodewerk/` im Dashboard-Repo kopieren (Quelltext nach `nodewerk-quelle/`), per PR nach `main`.
+
+**Offene Punkte:** Mail-Entwurf enthält jetzt den Link, Name des Kunden fehlt. Eintrag in der Webseiten-Liste des Dashboards (`js/module/webseiten/daten.js`) nicht gemacht.
+
+## 2026-12-03 – Erste Version der Website mit 3D-Agenten-Netz
+
+**Was:** Einseitige Website gebaut (Vite, Three.js, Lenis). Hero-Bühne mit 3D-Netz aus ca. 540 Knoten, Verbindungen und wandernden Datenpunkten; die Kamera fliegt beim Scrollen durch den Tunnel, drei Stationen (Erfassen, Verbinden, Handeln) blenden Text ein, am Ende leuchtet ein Kern auf. Darunter: Laufband mit Werkzeugen, Vorteile als Bento-Karten, Leistungen mit Tabs, Einsatzbereiche, Ablauf in 3 Schritten, Datenschutz, FAQ, Kontakt-Kasten, Footer.
+
+**Warum:** Der Nutzer startet mit KI-Automatisierung, hat seinen ersten Kunden und braucht eine vorzeigbare Seite samt Mail. Vorbild fürs Design: Framer-Vorlage COSMOQ (nur Farben, Struktur, Stimmung, nichts kopiert); 3D-Technik vom eigenen Projekt visiomedia-website.
+
+**Entscheidungen:**
+- Marke „Nodewerk“ vom Assistenten ausgedacht (Nutzer: „denk dir was Gutes aus“); leicht austauschbar (Logo-Text im HTML, Titel, Footer).
+- Hero-Variante: **Daten-Tunnel / Agenten-Netz** (Nutzerwahl) statt „Schwebende Szenen“ der visiomedia-Seite, weil es zum Thema Automatisierung passt und ohne Fotos/Videos auskommt.
+- Keine Videos, keine großen Texturen: nur drei Shader-Teile (Punkte, Linien, Datenpunkte) plus einfacher Kern. Pixeldichte auf Touch 1,0, sonst höchstens 1,5; weniger Knoten auf Touch. Gründe: Lehren aus `web-tempo-und-projekte/fluessig.md`.
+- Stationstexte als normales HTML (nicht als 3D-Buchstaben): zugänglich, scharf, billiger.
+- Bewusst **nicht** gebaut: Preise, Kundenstimmen, Zahlen (nichts belegt, Faktenregel), eigene Unterseiten, Formular mit Backend (Kontakt per `mailto:`).
+- Zeichnen nur, solange die Bühne sichtbar ist; Rückfall `.ruhig` bei reduzierter Bewegung, ohne WebGL oder bei Kontextverlust.
+
+**Stand danach:** Läuft lokal (`npx vite --port 5174`), Build ok. Geprüft in Chromium-Emulation: Desktop und 375 px, kein seitliches Scrollen, Konsole ohne Fehler, Menü am Handy, Tabs. **Nicht geprüft:** echtes iPad/iPhone, Safari/WebKit, Bildraten-Messung, Reduced-Motion-Pfad im echten Ablauf (nur die CSS-Ruhe-Ansicht von Hand erzwungen), Tastaturbedienung der Tabs. Noch kein Remote, nichts veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:**
+- Echten Namen, Leistungen und Kontakt-E-Mail vom Nutzer einsetzen; Impressum und Datenschutz ergänzen (rechtlich prüfen lassen).
+- Leistung auf echtem Handy/iPad prüfen (Anleitung: Seite öffnen, Hero langsam und schnell scrollen, auf Ruckeln achten).
+- Veröffentlichen nur nach Nutzer-OK (Vorschau nicht indexiert, Hosting z. B. Vercel).
+- Mail an den Kunden: Entwurf in `docs/mail-entwurf.md`; Link und Name fehlen noch.
+- Optional: Auto-Weiter bei Nutzungslimit wurde nicht angeboten, da kein längerer Mehrteiler.
+- Agenten gestartet: 0 (alles direkt gebaut).
+## 2026-12-04 – Impressum an den Seiteninhalt angepasst
+
+**Was:** Die Anbieterangaben aus der Kolesweb-Vorlage übernommen. Die Überschrift zur inhaltlich verantwortlichen Person nennt § 18 Abs. 2 MStV nicht mehr, da diese Vorschrift journalistisch-redaktionelle Angebote betrifft und Nodewerk eine Angebotsseite für KI-Automatisierung ist. Joshua Lucien Kolesnitschenko bleibt als inhaltlich verantwortliche Person genannt.
+
+**Freigabe:** Kontaktdaten, Anschrift und USt-IdNr. stammen aus den vom Nutzer bereitgestellten Angaben. Vor einer erneuten Veröffentlichung der Seite ist die ausdrückliche Freigabe zur öffentlichen Anzeige dieser personenbezogenen Angaben einzuholen. Die Datenschutzerklärung ist weiterhin offen, bis die eingesetzten Dienste und Funktionen endgültig feststehen.
+

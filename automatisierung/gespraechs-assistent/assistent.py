@@ -22,6 +22,7 @@ import ctypes
 import hmac
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
@@ -40,9 +41,9 @@ APP_ORDNER = APPDATA / "gespraechs-rekorder"
 TOKEN_DATEI = APP_ORDNER / "link-token.txt"
 LOG_DATEI = APP_ORDNER / "assistent.log"
 PORT = int(os.environ.get("ASSISTENT_PORT", "47831"))
-ERLAUBTE_HERKUENFTE = {"https://mkunau-ctrl.github.io", "http://localhost:8000", "http://127.0.0.1:8000"}
+ERLAUBTE_HERKUENFTE = {"https://mkunau-ctrl.github.io", "https://portal-start.vercel.app", "http://localhost:8000", "http://127.0.0.1:8000"}
 RATE = 16000
-MIN_ABSTAND_S = 8          # frueheste naechste KI-Anfrage nach der letzten
+MIN_ABSTAND_S = float(os.environ.get("ASSISTENT_ABSTAND", "15"))  # fruehestens alle so viele Sekunden eine neue KI-Anfrage (schont das Limit)
 FENSTER_S = 150            # so viel Gespraech bekommt die KI zu sehen
 MAX_SEGMENTE = 400
 LLM_TIMEOUT_S = 60
@@ -96,6 +97,11 @@ class Zustand:
         self.bericht = None         # fertiger Bericht, bis das Dashboard ihn quittiert
         self.bericht_nr = 0
         self.bericht_stand = "keiner"   # keiner | schreibt | fertig | zu_kurz | fehler
+        self.gegen = False          # Ton der Gegenseite kommt direkt aus dem Laptop (Loopback), getrennt von Marks Mikro
+        self.pegel_gegen_db = None
+        self.partials = {}
+        self.pegel_db = None        # Lautstaerke des Tons, der gerade ankommt (zum Pruefen, ob das Mikro etwas hoert)
+        self.demo = False           # Testmodus laeuft (erfundene Saetze, kein Ton, keine KI)
 
     def neue_sitzung(self):
         with self.lock:
@@ -107,7 +113,8 @@ class Zustand:
 
     def ende(self):
         with self.lock:
-            self.aktiv, self.partial = False, ""
+            self.aktiv, self.partial, self.pegel_db = False, "", None
+            self.gegen, self.pegel_gegen_db, self.partials = False, None, {}
 
     def merke_karte(self, karten_id):
         with self.lock:
@@ -136,15 +143,23 @@ class Zustand:
                 return True
         return False
 
-    def segment(self, text):
+    def segment(self, text, wer=None):
+        """wer: 'sie' (Gegenseite, Loopback), 'ich' (Marks Mikro) oder None (ungetrennt)."""
         text = text.strip()
         if not text:
             return
         with self.lock:
-            self.segmente.append({"t": int(time.time() - (self.seit or time.time())), "text": text})
+            self.segmente.append({"t": int(time.time() - (self.seit or time.time())), "text": text, **({"wer": wer} if wer else {})})
+            self.segmente.sort(key=lambda sg: sg["t"])
             del self.segmente[:-MAX_SEGMENTE]
             self.neue_segmente += 1
-            self.partial = ""
+            self.partials[wer or "ich"] = ""
+            self.partial = self.partials.get("sie") or self.partials.get("ich") or ""
+
+    def setze_partial(self, wer, text):
+        with self.lock:
+            self.partials[wer or "ich"] = text
+            self.partial = self.partials.get("sie") or self.partials.get("ich") or ""
 
     def ausschnitt(self):
         with self.lock:
@@ -160,6 +175,10 @@ class Zustand:
                 "bericht_stand": self.bericht_stand,
                 "bericht_nr": self.bericht_nr,
                 "bericht": self.bericht,
+                "pegel_db": self.pegel_db,
+                "gegen": self.gegen,
+                "pegel_gegen_db": self.pegel_gegen_db,
+                "demo": self.demo,
             }
 
 
@@ -247,7 +266,11 @@ def lauf_aufnahme(rec):
         log("Aufnahme laeuft, aber kein Anruf-Ordner gefunden")
         return
     ZUSTAND.neue_sitzung()
-    log("Mitschrift gestartet")
+    gegen = Gegenseite()
+    wer_mic = "ich" if gegen.start() else None
+    with ZUSTAND.lock:
+        ZUSTAND.gegen = wer_mic is not None
+    log("Mitschrift gestartet" + (" (mit Gegenseite aus dem Laptop)" if wer_mic else ""))
     folger, pegel, st = WavFolger(ordner / "aufnahme.wav"), Pegel(), rec.create_stream()
     gelesen = 0
     while nimmt_auf():
@@ -259,17 +282,19 @@ def lauf_aufnahme(rec):
             time.sleep(0.15)
             continue
         gelesen += len(roh)
-        x = pegel.an(np.frombuffer(roh, dtype=np.int16).astype(np.float32) / 32768.0)
+        roh_f = np.frombuffer(roh, dtype=np.int16).astype(np.float32) / 32768.0
+        with ZUSTAND.lock:
+            ZUSTAND.pegel_db = round(20 * float(np.log10(max(float(np.sqrt(np.mean(roh_f ** 2))), 1e-6))), 1)
+        x = pegel.an(roh_f)
         st.accept_waveform(RATE, x)
         while rec.is_ready(st):
             rec.decode_stream(st)
         t = text_von(rec, st)
         if rec.is_endpoint(st):
-            ZUSTAND.segment(t)
+            ZUSTAND.segment(t, wer_mic)
             rec.reset(st)
         else:
-            with ZUSTAND.lock:
-                ZUSTAND.partial = t
+            ZUSTAND.setze_partial(wer_mic, t)
     try:  # Rest aus dem Puffer holen
         try:
             rest = folger.lies()  # was ffmpeg beim Stopp noch geschrieben hat
@@ -282,13 +307,144 @@ def lauf_aufnahme(rec):
         st.input_finished()
         while rec.is_ready(st):
             rec.decode_stream(st)
-        ZUSTAND.segment(text_von(rec, st))
+        ZUSTAND.segment(text_von(rec, st), wer_mic)
     except Exception:
         pass
+    gegen.beenden()
     ZUSTAND.ende()
     dauer = gelesen // 2 // RATE
     ZUSTAND.bericht_beauftragen(dauer)
     log(f"Mitschrift beendet ({dauer} s Ton)")
+
+
+class Gegenseite:
+    """Ton der Gegenseite direkt aus dem Laptop: WASAPI-Loopback des Standard-Lautsprechers (z. B. AirPods bei einem
+    Anruf ueber den Laptop). Getrennt von Marks Stimme, nicht abhaengig vom Handy-Lautsprecher. Nur waehrend der Aufnahme."""
+
+    def __init__(self):
+        self.q = queue.Queue(maxsize=300)
+        self.stop_ev = threading.Event()
+        self.thread = None
+        self.p = None
+        self.stream = None
+
+    def start(self):
+        try:
+            import pyaudiowpatch as pa
+            self.p = pa.PyAudio()
+            dev = self.p.get_default_wasapi_loopback()
+            self.rate = int(dev["defaultSampleRate"])
+            self.kanaele = max(1, int(dev["maxInputChannels"]))
+
+            def cb(in_data, frame_count, time_info, status):
+                try:
+                    self.q.put_nowait(in_data)
+                except queue.Full:
+                    pass
+                return (None, pa.paContinue)
+
+            self.stream = self.p.open(format=pa.paInt16, channels=self.kanaele, rate=self.rate, input=True,
+                                      input_device_index=dev["index"], frames_per_buffer=self.rate // 10, stream_callback=cb)
+        except Exception as e:  # kein Loopback (Paket fehlt, kein Lautsprecher): dann wie bisher nur das Mikrofon
+            log(f"Gegenseite nicht verfuegbar: {type(e).__name__}")
+            self.beenden()
+            return False
+        self.thread = threading.Thread(target=self.lauf, daemon=True)
+        self.thread.start()
+        return True
+
+    def lauf(self):
+        import numpy as np
+        try:
+            rec = erkenner_gegen()
+            st, pegel = rec.create_stream(), Pegel()
+            while not self.stop_ev.is_set():
+                try:
+                    roh = self.q.get(timeout=0.2)
+                except queue.Empty:
+                    continue
+                x = np.frombuffer(roh, dtype=np.int16).astype(np.float32) / 32768.0
+                if self.kanaele > 1:
+                    x = x[: len(x) // self.kanaele * self.kanaele].reshape(-1, self.kanaele).mean(axis=1)
+                with ZUSTAND.lock:
+                    ZUSTAND.pegel_gegen_db = round(20 * float(np.log10(max(float(np.sqrt(np.mean(x ** 2))), 1e-6))), 1)
+                st.accept_waveform(self.rate, pegel.an(x))
+                while rec.is_ready(st):
+                    rec.decode_stream(st)
+                t = text_von(rec, st)
+                if rec.is_endpoint(st):
+                    ZUSTAND.segment(t, "sie")
+                    rec.reset(st)
+                else:
+                    ZUSTAND.setze_partial("sie", t)
+            st.accept_waveform(self.rate, np.zeros(self.rate // 2, dtype=np.float32))
+            st.input_finished()
+            while rec.is_ready(st):
+                rec.decode_stream(st)
+            ZUSTAND.segment(text_von(rec, st), "sie")
+        except Exception as e:
+            log(f"Fehler bei der Gegenseite: {type(e).__name__}")
+
+    def beenden(self):
+        self.stop_ev.set()
+        try:
+            if self.stream:
+                self.stream.stop_stream()
+                self.stream.close()
+            if self.p:
+                self.p.terminate()
+        except Exception:
+            pass
+        if self.thread:
+            self.thread.join(timeout=5)
+
+
+_REC_GEGEN = None
+
+
+def erkenner_gegen():
+    global _REC_GEGEN
+    if _REC_GEGEN is None:
+        _REC_GEGEN = erkenner()
+    return _REC_GEGEN
+
+
+DEMO_SAETZE = [
+    "Guten Tag, hier ist die Zentrale.",
+    "Ja, worum geht es denn?",
+    "Das haben wir eigentlich alles im Griff.",
+]
+DEMO_TAKT_S = float(os.environ.get("ASSISTENT_DEMO_TAKT", "2.5"))
+DEMO_ENDE_S = len(DEMO_SAETZE) * DEMO_TAKT_S + 6
+DEMO_VORSCHLAG = {"hinweis": "Testmodus: so sieht ein Vorschlag aus", "sag": "Das glaube ich Ihnen. Darf ich kurz fragen, wie Sie das heute erledigen?",
+                  "frage": "Wer bei Ihnen kuemmert sich um E-Mails und Anfragen?",
+                  "einwand": {"erkannt": "Haben wir im Griff", "antwort": "Super, dann nehme ich Ihnen nichts weg, ich zeige nur, was noch Zeit spart."},
+                  "unklar": False, "karte": None}
+
+
+def starte_demo():
+    """Testmodus: zeigt im Dashboard in ca. 12 Sekunden erfundene Saetze und einen Vorschlag. Nur wenn keine echte Aufnahme laeuft."""
+    with ZUSTAND.lock:
+        if ZUSTAND.aktiv or ZUSTAND.demo:
+            return False
+    ZUSTAND.neue_sitzung()
+    with ZUSTAND.lock:
+        ZUSTAND.demo, ZUSTAND.pegel_db = True, -30.0
+
+    def ablauf():
+        for satz in DEMO_SAETZE:
+            time.sleep(DEMO_TAKT_S)
+            ZUSTAND.segment(satz)
+        with ZUSTAND.lock:
+            ZUSTAND.vorschlag, ZUSTAND.vorschlag_nr = dict(DEMO_VORSCHLAG), ZUSTAND.vorschlag_nr + 1
+            ZUSTAND.neue_segmente = 0  # kein echter KI-Aufruf fuer erfundene Saetze
+        time.sleep(DEMO_ENDE_S - len(DEMO_SAETZE) * DEMO_TAKT_S)
+        with ZUSTAND.lock:
+            ZUSTAND.demo = False
+        ZUSTAND.ende()
+        # kein Bericht: es gab kein echtes Gespraech
+    threading.Thread(target=ablauf, daemon=True).start()
+    return True
 
 
 def haupt_schleife():
@@ -307,6 +463,22 @@ def haupt_schleife():
 
 
 # ---------------------------------------------------------------- Vorschlaege (claude -p)
+
+WER_NAMEN = {"sie": "Gegenseite", "ich": "Mark"}
+
+
+def zeile(sg):
+    """Eine Abschrift-Zeile; mit Sprecher, wenn die Gegenseite getrennt aufgenommen wurde."""
+    wer = WER_NAMEN.get(sg.get("wer"))
+    return f"[{minuten(sg['t'])}] " + (f"{wer}: " if wer else "") + sg["text"]
+
+
+def sprecher_text(segmente):
+    if any(sg.get("wer") for sg in segmente):
+        return ("Gegenseite = der Angerufene, getrennt und sauber aus dem Laptop aufgenommen; Mark = der Anrufer, ueber sein "
+                "Mikrofon, kann Fehler enthalten")
+    return "beide Stimmen in einer Spur, Sprecher nicht getrennt, die Gegenseite ist oft leise und unvollstaendig"
+
 
 def minuten(t):
     return f"{t // 60:02d}:{t % 60:02d}"
@@ -363,18 +535,22 @@ def firmenzeilen(kontext):
 def baue_prompt(kontext, segmente, karten=None):
     zeilen = firmenzeilen(kontext)
     jetzt = segmente[-1]["t"] if segmente else 0
-    gespraech = "\n".join(f"[{minuten(s['t'])}] {s['text']}" for s in segmente if jetzt - s["t"] <= FENSTER_S)
+    gespraech = "\n".join(zeile(s) for s in segmente if jetzt - s["t"] <= FENSTER_S)
     ausgewaehlt = kartenauswahl(karten or [], segmente)
     kartenblock = ("\n".join(kartenzeile(k) for k in ausgewaehlt)) if ausgewaehlt else "(keine Karten geladen)"
     return (
         "Anleitung: Der Anrufer verkauft KI-Assistenten, die Betrieben in Lippe die Buerofarbeit abnehmen. "
         "Er telefoniert gerade kalt mit einer Firma. Unten steht die automatische Abschrift der letzten Minuten "
-        "(beide Stimmen in einer Spur, Sprecher nicht getrennt, die Gegenseite ist oft leise und unvollstaendig).\n"
+        "(" + sprecher_text(segmente) + ").\n"
         "Gib NUR dieses JSON-Objekt zurueck:\n"
         '{"hinweis": "Lage in hoechstens 12 Woertern", "sag": "der naechste Satz woertlich, hoechstens 2 kurze Saetze, '
         'gesprochenes Deutsch", "frage": "eine gute naechste Frage oder null", '
         '"einwand": {"erkannt": "kurz", "antwort": "kurze Antwort dazu"} oder null, '
         '"karte": "ID der Karte, aus der sag/einwand stammt, oder null", "unklar": true oder false}\n'
+        "WICHTIG: \"frage\" ist IMMER eine konkrete Frage, die Mark als Naechstes woertlich stellen kann (nie null, nie leer), "
+        "passend zur Phase des Gespraechs (Einstieg: Ansprechpartner klaeren; danach: wie laeuft das heute ab, wer macht es, "
+        "was kostet es sie Zeit; am Ende: Termin vorschlagen). \"hinweis\" hoechstens 8 Woerter und nie ueber Technik, "
+        "Aufnahme oder Abschrift-Qualitaet sprechen. Hoert man die Gegenseite nicht, nimm trotzdem den naechsten Schritt aus dem Skript.\n"
         "Regeln: Die Karten unten sind Marks Wissensdatenbank und die EINZIGE Quelle fuer Formulierungen. Waehle die "
         "Karte, die zur Lage passt, und formuliere sag und einwand.antwort aus ihrem Wortlaut (Platzhalter wie "
         "{anrede} mit den Firmendaten fuellen oder weglassen, nicht erfinden). Beachte NICHT sagen. Passt keine "
@@ -455,7 +631,7 @@ def vorschlags_schleife():
     while True:
         time.sleep(0.5)
         with ZUSTAND.lock:
-            bereit = ZUSTAND.aktiv and ZUSTAND.neue_segmente > 0 and time.time() - letzte >= MIN_ABSTAND_S
+            bereit = ZUSTAND.aktiv and not ZUSTAND.demo and ZUSTAND.neue_segmente > 0 and time.time() - letzte >= MIN_ABSTAND_S
             kontext, segmente, karten = dict(ZUSTAND.kontext), list(ZUSTAND.segmente), list(ZUSTAND.karten)
             if bereit:
                 ZUSTAND.neue_segmente = 0
@@ -481,12 +657,11 @@ def vorschlags_schleife():
 # ---------------------------------------------------------------- Bericht nach dem Anruf
 
 def baue_bericht_prompt(kontext, segmente, karten, genutzte, dauer_s):
-    gespraech = "\n".join(f"[{minuten(sg['t'])}] {sg['text']}" for sg in segmente)
+    gespraech = "\n".join(zeile(sg) for sg in segmente)
     katalog = "\n".join(f"[{k['id']}] {k.get('titel') or ''}" for k in karten if k.get("status") != "archiv")
     return (
         "Anleitung: Der Anrufer verkauft KI-Assistenten, die Betrieben in Lippe die Buerofarbeit abnehmen. Unten steht "
-        "die automatische Abschrift eines beendeten Kaltakquise-Telefonats (beide Stimmen in einer Spur, Sprecher nicht "
-        "getrennt, die Gegenseite ist oft leise und unvollstaendig) und der Katalog seiner Karten (Wissensdatenbank).\n"
+        "die automatische Abschrift eines beendeten Kaltakquise-Telefonats (" + sprecher_text(segmente) + ") und der Katalog seiner Karten (Wissensdatenbank).\n"
         "Gib NUR dieses JSON-Objekt zurueck:\n"
         '{"zusammenfassung": "hoechstens 4 kurze Saetze: was ist passiert, wie ging es aus", '
         '"ergebnis": "eines von nicht_erreicht, mailbox, vorzimmer, rueckruf, gespraech, termin, kein_interesse, '
@@ -689,7 +864,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._host_ok() or not self._erlaubt():
             return self._senden(401, {"fehler": "nicht erlaubt"})
         pfad = self.path.split("?")[0]
-        grenzen = {"/kontext": 20000, "/karten": 600000, "/bericht-erhalten": 1000}
+        grenzen = {"/kontext": 20000, "/karten": 600000, "/bericht-erhalten": 1000, "/test": 100}
         if pfad not in grenzen:
             return self._senden(404, {"fehler": "unbekannt"})
         n = int(self.headers.get("Content-Length", "0") or 0)
@@ -703,6 +878,8 @@ class Handler(BaseHTTPRequestHandler):
             with ZUSTAND.lock:
                 ZUSTAND.kontext = kontext_bereinigen(daten)
             return self._senden(200, {"ok": True})
+        if pfad == "/test":
+            return self._senden(200, {"ok": starte_demo()})
         if pfad == "/karten":
             karten = karten_bereinigen(daten)
             with ZUSTAND.lock:
