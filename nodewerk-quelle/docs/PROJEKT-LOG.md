@@ -1,5 +1,11 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-07 – Runde 7 (WIP, Limit erreicht)
+
+**Fertig (lokal, nicht live):** scharfe CSS-Lichtstrahlen im Hero, Erde (Canvas) als Horizont ab Start sichtbar (Reveal=1, CSS-Bogen entfernt), Akzent in der Weltraum-Buehne wieder Orange/Blau (Limette nur in Buttons), vier Karten als ein Dashboard-Bild (src/assets/dashboard.svg, Ausschnitte per JS, Popup beim Daraufzeigen/Antippen).
+
+**Offen:** Opus-Agent baut Prisma neu (src/prisma.css, Bereich #leistungen) - Stand pruefen, nicht geprueft; Erde soll sich dauernd drehen (noch nicht); Sternbild neu gestalten (noch nicht); Horizont-Look/Bogen am Start feinjustieren; Bento nicht visuell geprueft; nichts veroeffentlicht.
+
 ## 2026-12-07 – Runde 6: Weltraum-Buehne zurueck, scharf, mutige Schrift
 
 **Was:** Hero und Erde wieder dunkel wie COSMOQ (Lichtsaeulen jetzt per CSS statt hero.webp-Rasterbild, deshalb auf grossen Bildschirmen scharf), Erde mit Originalfarben und 2000 Knoten, Limette als Akzent. Unterhalb des Heros bleibt das warme Tabela-Design. Ueberschriften deutlich groesser und fett (700).

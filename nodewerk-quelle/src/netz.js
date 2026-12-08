@@ -429,8 +429,8 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     U.uTime.value = t;
     U.uProg.value = 0.03 + pS * 0.97;
     const klar = sm(pS, 0, 0.7);
-    reveal.value = sm(pS, 0.0, 0.1);   // Erde blendet ein, während die Hero-Grafik wegscrollt
-    atmoR.value = reveal.value * (0.2 + 0.8 * sm(pS, 0.05, 0.45));
+    reveal.value = 1;   // Erde blendet ein, während die Hero-Grafik wegscrollt
+    atmoR.value = 0.75 + 0.25 * sm(pS, 0.05, 0.45);
     U2.uClar.value = klar;
     U2.uPx.value = dpr * (1 + 0.55 * klar);
 

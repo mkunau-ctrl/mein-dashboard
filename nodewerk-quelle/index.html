@@ -164,19 +164,20 @@
     </header>
     <div class="kar" id="kar">
       <ol class="kar-ring" id="karRing">
-        <li class="kk" data-i="0" style="--h:20"><span class="kk-art" aria-hidden="true"><b>01</b><i data-tip="Der Agent liest die Nachricht und erkennt, worum es geht: Terminwunsch, Preisfrage oder Beschwerde. Danach legt er sie in den passenden Ordner." tabindex="0">Anfrage eingeordnet</i><i data-tip="Fehlt eine Telefonnummer oder ein Datum, markiert der Agent die Lücke und fragt gezielt nach." tabindex="0">Fehlende Angaben erkannt</i><i data-tip="Aus deinen Vorgaben entsteht ein Entwurf. Du liest ihn, änderst ihn oder gibst ihn frei." tabindex="0">Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Anfragen</span></li>
-        <li class="kk" data-i="1" style="--h:200"><span class="kk-art" aria-hidden="true"><b>02</b><i data-tip="Fragen wie Öffnungszeiten beantwortet der Agent nach Regeln, die du vorher festlegst." tabindex="0">Standardfrage beantwortet</i><i data-tip="Der Agent schaut in den Kalender und nennt freie Zeiten. Gebucht wird erst, wenn der Kunde zusagt." tabindex="0">Termin vorgeschlagen</i><i data-tip="Name, Nummer und Anliegen werden festgehalten, damit du gezielt zurückrufen kannst." tabindex="0">Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon &amp; Termine</span></li>
-        <li class="kk" data-i="2" style="--h:260"><span class="kk-art" aria-hidden="true"><b>03</b><i data-tip="Der Agent liest Betrag, Datum und Absender aus dem Beleg, zum Beispiel aus einem PDF oder Foto, und trägt sie in eine Liste ein." tabindex="0">Beleg ausgelesen</i><i data-tip="Anhand von Namen oder Nummern ordnet er den Beleg dem passenden Kunden oder Projekt zu." tabindex="0">Vorgang zugeordnet</i><i data-tip="Passt etwas nicht, etwa ein anderer Betrag als im Angebot, hebt er es hervor. Du prüfst es." tabindex="0">Abweichung markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Ablage</span></li>
+        <li class="kk" data-i="0" style="--h:20"><span class="kk-art"><b aria-hidden="true">01</b><i data-tip="Der Agent liest die Nachricht und erkennt, worum es geht: Terminwunsch, Preisfrage oder Beschwerde. Danach legt er sie in den passenden Ordner." tabindex="0">Anfrage eingeordnet</i><i data-tip="Fehlt eine Telefonnummer oder ein Datum, markiert der Agent die Lücke und fragt gezielt nach." tabindex="0">Fehlende Angaben erkannt</i><i data-tip="Aus deinen Vorgaben entsteht ein Entwurf. Du liest ihn, änderst ihn oder gibst ihn frei." tabindex="0">Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Anfragen</span></li>
+        <li class="kk" data-i="1" style="--h:200"><span class="kk-art"><b aria-hidden="true">02</b><i data-tip="Fragen wie Öffnungszeiten beantwortet der Agent nach Regeln, die du vorher festlegst." tabindex="0">Standardfrage beantwortet</i><i data-tip="Der Agent schaut in den Kalender und nennt freie Zeiten. Gebucht wird erst, wenn der Kunde zusagt." tabindex="0">Termin vorgeschlagen</i><i data-tip="Name, Nummer und Anliegen werden festgehalten, damit du gezielt zurückrufen kannst." tabindex="0">Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon &amp; Termine</span></li>
+        <li class="kk" data-i="2" style="--h:260"><span class="kk-art"><b aria-hidden="true">03</b><i data-tip="Der Agent liest Betrag, Datum und Absender aus dem Beleg, zum Beispiel aus einem PDF oder Foto, und trägt sie in eine Liste ein." tabindex="0">Beleg ausgelesen</i><i data-tip="Anhand von Namen oder Nummern ordnet er den Beleg dem passenden Kunden oder Projekt zu." tabindex="0">Vorgang zugeordnet</i><i data-tip="Passt etwas nicht, etwa ein anderer Betrag als im Angebot, hebt er es hervor. Du prüfst es." tabindex="0">Abweichung markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Ablage</span></li>
       </ol>
     </div>
     <div class="kar-info" aria-live="polite">
       <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Beispiel 01 von 03</span></p>
       <h3 id="karTitel"></h3>
       <p id="karText"></p>
+      <p class="kar-hinweis"><span class="h-maus">Zeig auf einen Schritt der Karte: Du siehst, was der Agent dabei macht.</span><span class="h-touch">Tippe auf einen Schritt der Karte: Du siehst, was der Agent dabei macht.</span></p>
       <div class="kar-nav">
-        <button type="button" id="karZu" aria-label="Zurück">←</button>
-        <span class="kar-dots" id="karDots"><i></i><i></i><i></i></span>
-        <button type="button" id="karVor" aria-label="Weiter">→</button>
+        <button type="button" id="karZu" aria-label="Vorheriges Beispiel">←</button>
+        <span class="kar-dots" id="karDots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button type="button" id="karVor" aria-label="Nächstes Beispiel">→</button>
       </div>
     </div>
     <script type="application/json" id="karDaten">[{"t":"E-Mail & Anfragen","p":"Eingehende Nachrichten werden eingeordnet. Der Agent prüft, welche Angaben fehlen, beantwortet geregelte Fragen und legt dir den Entwurf zur Freigabe vor."},{"t":"Telefon & Termine","p":"Der Agent nimmt Standardfragen ab, prüft freie Zeiten und hält Terminwünsche fest. Bei Sonderfällen bekommst du eine Rückrufnotiz mit Gesprächskontext."},{"t":"Belege & Ablage","p":"Angaben aus Rechnungen und Formularen werden übernommen und dem passenden Vorgang zugeordnet. Abweichungen markiert der Agent für deine Prüfung."}]</script>
@@ -201,21 +202,31 @@
 
 <section class="sec" id="vorteile">
   <header class="sec-head reveal">
-    <p class="eyebrow">Einfach anfangen</p>
-    <h2>Ein Ablauf. Ein Agent.</h2>
-    <p>Wir beginnen mit einer Aufgabe, die dich regelmäßig aufhält.</p>
+    <p class="eyebrow">Das Dashboard</p>
+    <h2>Ein Bild. Vier Blickwinkel.</h2>
+    <p>So kann dein Agent-Dashboard aussehen. Fahr mit der Maus über einen Bereich oder tippe ihn an.</p>
   </header>
 
   <div class="bento" id="bento">
-    <article class="card card-wide reveal"><i class="bild" aria-hidden="true"></i>
-      <div class="card-visual v-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <h3>Du behältst die Kontrolle.</h3>
-      <p>Wenn der Agent unsicher ist, fragt er dich.</p>
+    <article class="card card-wide reveal" data-region="0,0,0.6667,0.5" tabindex="0">
+      <i class="bild" aria-hidden="true"></i>
+      <span class="card-pill"><u></u>Schnell im Einsatz<b aria-hidden="true">+</b></span>
+      <div class="pop" role="tooltip"><h3>Schnell im Einsatz</h3><p>Wir starten klein, mit einem Ablauf, der dir sofort Zeit spart.</p><p class="pop-mehr">Im Dashboard siehst du jeden Schritt live: Anfrage erkannt, Antwort vorbereitet, Termin vorgemerkt. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit.</p></div>
     </article>
-    <article class="card reveal"><i class="bild" aria-hidden="true"></i>
-      <div class="card-visual v-fit" aria-hidden="true"><b></b><b></b><b></b></div>
-      <h3>Deine Programme bleiben.</h3>
-      <p>Der Agent arbeitet mit den Werkzeugen, die du schon nutzt.</p>
+    <article class="card  reveal" data-region="0.6667,0,0.3333,0.5" tabindex="0">
+      <i class="bild" aria-hidden="true"></i>
+      <span class="card-pill"><u></u>Maßgeschneidert<b aria-hidden="true">+</b></span>
+      <div class="pop" role="tooltip"><h3>Maßgeschneidert</h3><p>Dein Ablauf, deine Regeln, dein Tonfall.</p><p class="pop-mehr">Hier legst du fest, was der Agent darf: welche Fragen er beantwortet, ob er Termine vorschlägt und wie er klingt. Was du nicht freigibst, tut er nicht.</p></div>
+    </article>
+    <article class="card  reveal" data-region="0,0.5,0.3333,0.5" tabindex="0">
+      <i class="bild" aria-hidden="true"></i>
+      <span class="card-pill"><u></u>Du hast die Kontrolle<b aria-hidden="true">+</b></span>
+      <div class="pop" role="tooltip"><h3>Du hast die Kontrolle</h3><p>Entwürfe kommen zur Freigabe zu dir.</p><p class="pop-mehr">Antworten und Terminvorschläge landen bei dir, bevor etwas rausgeht. Jeder Schritt wird protokolliert, damit du ihn nachvollziehen kannst.</p></div>
+    </article>
+    <article class="card card-wide reveal" data-region="0.3333,0.5,0.6667,0.5" tabindex="0">
+      <i class="bild" aria-hidden="true"></i>
+      <span class="card-pill"><u></u>Offen für deine Systeme<b aria-hidden="true">+</b></span>
+      <div class="pop" role="tooltip"><h3>Offen für deine Systeme</h3><p>Der Agent arbeitet mit dem, was du schon nutzt.</p><p class="pop-mehr">Postfach, Kalender, Telefon, Kundenliste, Dateien: Du musst nichts wechseln. Welche Programme sich anbinden lassen, klären wir im ersten Gespräch.</p></div>
     </article>
   </div>
 </section>

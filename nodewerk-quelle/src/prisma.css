@@ -1,0 +1,165 @@
+/* =====================================================================
+   Prisma "Ein Ablauf. Passend zu deinem Alltag." (#leistungen)
+   Ueberstimmt die alten Regeln in style.css (wird nach style.css geladen).
+   Idee: Die vordere Karte steht im Ruhezustand genau frontal und auf z=0
+   (keine Skalierung, Text scharf). Der Raumeindruck kommt aus einem
+   seitlich-oberen Blickpunkt (perspective-origin links oben): man sieht
+   links die naechste Karte als Seitenflaeche und oben das Dreieck.
+   Groessen setzt main.js als Variablen: --w, --hk, --r, --th, --persp,
+   --pox, --poy (alle in px).
+   ===================================================================== */
+
+.dienst{position:relative;height:300vh;background:#ecebe8}
+.dienst-sticky{
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#ecebe8;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head" "kar" "info";
+  padding:clamp(80px,11vh,96px) 20px 14px;
+}
+
+/* Ueberschrift: kein Limettenbalken, zweite Zeile ruhiger */
+.dienst-head{grid-area:head;text-align:left;padding:0}
+.dienst-head .eyebrow{display:inline-block}
+.dienst-head h2{font-style:normal;font-size:clamp(1.75rem,7.4vw,2.4rem);margin-top:.6rem;max-width:14em}
+.dienst-head em{display:block;font-style:normal;background:none!important;color:rgba(17,17,17,.4)!important;-webkit-text-fill-color:rgba(17,17,17,.4)}
+
+/* Buehne */
+.kar{
+  grid-area:kar;position:relative;min-height:0;display:grid;place-items:center;
+  perspective:var(--persp,1000px);
+  perspective-origin:calc(50% + var(--dx,0px) - var(--pox,600px)) calc(50% - var(--poy,400px));
+}
+.kar-ring{
+  list-style:none;position:relative;margin:0;padding:0;
+  width:var(--w,260px);height:var(--hk,330px);
+  transform-style:preserve-3d;will-change:auto;
+  transform:translateX(var(--dx,0px)) translateZ(calc(var(--r,75px) * -1)) rotateY(8deg);
+}
+
+/* Deckflaeche: gleichseitiges Dreieck, liegt waagrecht auf den Karten */
+.kar-ring::before{
+  content:"";position:absolute;left:0;top:calc(var(--th,225px) * -1);
+  width:var(--w,260px);height:var(--th,225px);opacity:1;
+  transform-origin:50% 100%;
+  transform:translateZ(var(--r,75px)) rotateX(90deg);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(0deg,#4a4a4a,#2c2c2c 70%);
+}
+/* weicher Schatten auf dem Boden */
+.kar-ring::after{
+  content:"";position:absolute;left:-30%;top:100%;width:160%;height:calc(var(--w,260px) * 1.6);
+  transform-origin:50% 0;
+  transform:translateZ(calc(var(--w,260px) * -.8)) rotateX(90deg);
+  background:radial-gradient(closest-side,rgba(17,17,17,.26),rgba(17,17,17,.1) 55%,transparent);
+  pointer-events:none;
+}
+
+/* Karten = Seitenflaechen */
+.kk{
+  position:absolute;inset:0;overflow:hidden;border-radius:4px;
+  background:#1d1d1d!important;border:1px solid rgba(255,255,255,.1);box-shadow:none;
+  filter:none!important;transition:none;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:rotateY(var(--a)) translateZ(var(--r,75px));
+  --kf:clamp(12.5px,calc(var(--w,260px) * .041),16.5px);
+  --kp:calc(var(--w,260px) * .075);
+}
+.kk.vorn{filter:none!important}
+/* Abschattung je nach Winkel (main.js setzt --d) */
+.kk::after{content:"";position:absolute;inset:0;background:#060606;opacity:var(--d,0);pointer-events:none}
+.kk:not(.vorn) .kk-art i{pointer-events:none}
+
+.kk-art{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--w,260px) * .03);
+  padding:var(--kp) var(--kp) calc(var(--kp) + var(--kf) * 3.6);counter-reset:schritt;
+}
+.kk-art b{
+  font-size:calc(var(--w,260px) * .23);line-height:.8;font-weight:700;letter-spacing:-.06em;
+  color:var(--lime,#d9f43b);margin:0 0 auto;
+}
+.kk-art i{
+  position:relative;display:flex;align-items:center;gap:.7em;margin:0!important;
+  font-style:normal;font-size:var(--kf);font-weight:600;line-height:1.25;color:#fff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  padding:.72em .8em .72em .72em;counter-increment:schritt;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.kk-art i::before{
+  content:counter(schritt);flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;
+  font-size:.82em;font-weight:700;color:#111;background:var(--lime,#d9f43b);
+}
+.kk-art i::after{
+  content:"?";flex:none;margin-left:auto;display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;
+  font-size:.78em;font-weight:700;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.3);
+}
+.kk-art i[data-tip]{cursor:help}
+.kk-art i[data-tip]:hover,.kk-art i[data-tip]:focus-visible,.kk-art i[data-tip].offen{
+  background:rgba(217,244,59,.14);border-color:var(--lime,#d9f43b);outline:0;
+}
+.kk-art i[data-tip]:hover::after,.kk-art i[data-tip]:focus-visible::after,.kk-art i[data-tip].offen::after{
+  color:#111;background:var(--lime,#d9f43b);border-color:var(--lime,#d9f43b);
+}
+
+.kk-pill{
+  position:absolute;left:var(--kp);right:auto;bottom:var(--kp);display:inline-flex;align-items:center;gap:.55em;
+  padding:.62em 1.05em;border-radius:99px;background:var(--lime,#d9f43b);color:#111;border:0;
+  font-size:var(--kf);font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;
+}
+.kk-pill u{width:.5em;height:.5em;border-radius:50%;background:#111}
+.kk-text{display:none}
+
+/* Info neben/unter dem Prisma */
+.kar-info{grid-area:info;text-align:left;padding:0;max-width:none;margin:0}
+.kar-nr{display:none;justify-content:flex-start;align-items:center;gap:.8rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#111}
+.kar-ring-no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid rgba(17,17,17,.15);border-top-color:var(--lime-d,#b9d21f);color:#111;letter-spacing:0;font-weight:700}
+.kar-info h3{font-size:clamp(1.3rem,5.4vw,1.6rem);margin:0 0 .25rem;padding:0}
+.kar-info #karText{color:var(--muted);font-size:.93rem;line-height:1.45;min-height:0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kar-info>p.kar-hinweis{display:none;min-height:0}
+.kar-nav{justify-content:flex-start;margin:.7rem 0 0;padding:6px;gap:.7rem;background:#fff;border:0;border-radius:99px}
+.kar-nav button{width:44px;height:44px;border-radius:50%;background:#ecebe8;color:#111;font-size:1.15rem}
+.kar-nav button:hover{background:var(--lime,#d9f43b)}
+.kar-nav button:disabled{opacity:.35;cursor:default;background:#ecebe8}
+.kar-dots i{width:8px;height:8px;background:rgba(17,17,17,.22)}
+.kar-dots i.on{width:28px;background:#111}
+
+/* Erklaerung beim Daraufzeigen */
+.tipp{
+  max-width:290px;padding:.85rem 1rem;border-radius:14px;background:#1d1d1d;color:#fff;
+  font-size:.9rem;line-height:1.45;border-top:3px solid var(--lime,#d9f43b);
+  box-shadow:0 16px 40px rgba(17,17,17,.35);
+}
+
+/* Laptop und groesser: Text links, Prisma rechts */
+@media (min-width:960px){
+  .dienst-sticky{
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows:1fr auto auto 1fr;
+    grid-template-areas:". kar" "head kar" "info kar" ". kar";
+    column-gap:clamp(24px,4vw,80px);
+    max-width:1360px;margin:0 auto;padding:88px clamp(28px,5vw,80px) 28px;
+  }
+  .dienst-head h2{font-size:clamp(2.6rem,4.4vw,4.6rem);margin-top:.9rem}
+  .kar-info{padding-top:clamp(20px,4vh,40px)}
+  .kar-nr{display:flex}
+  .kar-info h3{font-size:clamp(1.6rem,2.4vw,2.4rem);margin:.7rem 0 .4rem}
+  .kar-info #karText{font-size:clamp(1rem,1.2vw,1.15rem);max-width:32em;-webkit-line-clamp:4}
+  .kar-info>p.kar-hinweis{display:block;margin-top:.8rem;font-size:.86rem;color:rgba(17,17,17,.55)}
+  .kar-nav{margin-top:1.1rem}
+}
+.h-touch{display:none}
+@media (hover:none){.h-maus{display:none}.h-touch{display:inline}}
+
+/* Ruhige Ansicht (Bewegung reduziert / kein 3D): Karten untereinander */
+.ruhig .dienst{height:auto!important}
+.ruhig .dienst-sticky{position:relative;height:auto;display:block;max-width:1180px;margin:0 auto;padding:96px 22px 56px}
+.ruhig .kar{display:block;perspective:none;margin:28px 0 0}
+.ruhig .kar-ring{width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;transform:none!important}
+.ruhig .kar-ring::before,.ruhig .kar-ring::after,.ruhig .kk::after{display:none}
+.ruhig .kk{position:relative;transform:none;height:auto;border-radius:22px;--w:300px;--kf:15px;--kp:22px}
+.ruhig .kk-art{position:relative;inset:auto;padding:22px 22px 0}
+.ruhig .kk-art b{margin-bottom:.4rem}
+.ruhig .kk .kk-art i{pointer-events:auto}
+.ruhig .kk-pill{position:relative;left:auto;bottom:auto;margin:16px 22px 0}
+.ruhig .kk-text{display:block;padding:14px 22px 24px;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.5}
+.ruhig .kar-info{display:none}
