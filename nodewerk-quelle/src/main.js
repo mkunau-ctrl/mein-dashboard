@@ -1,4 +1,5 @@
 import './style.css';
+import './prisma.css';
 import Lenis from 'lenis';
 
 const root = document.documentElement;
@@ -210,27 +211,43 @@ if (stage && canvas && heroCopy) start3D();
 import('./bot.js').then((b) => b.starteBot());
 
 /* ---------- Dienstleistungen: Prisma dreht beim Scrollen (sticky), Pfeile und Punkte springen ---------- */
+/* Ruhezustand: vordere Karte genau frontal auf z=0 (scharf). Den Raum zeigt der Blickpunkt links oben
+   (perspective-origin), dadurch schaut die naechste Karte links hervor und oben sieht man das Dreieck. */
 {
   const sec = document.getElementById('leistungen');
+  const kar = document.getElementById('kar');
   const ring = document.getElementById('karRing');
   const faces = ring ? [...ring.querySelectorAll('.kk')] : [];
   const N = faces.length;
-  if (N) {
+  if (N && sec && kar) {
     const daten = JSON.parse(document.getElementById('karDaten').textContent);
     const dots = [...document.querySelectorAll('#karDots i')];
     const titel = document.getElementById('karTitel'), text = document.getElementById('karText');
     const no = document.getElementById('karNo'), von = document.getElementById('karVon');
+    const zu = document.getElementById('karZu'), vor = document.getElementById('karVor');
     const winkel = 360 / N;
-    const VERSATZ = 40; /* Dreieck von der Kante aus sehen: naechste Karte schaut hervor */
-    faces.forEach((f, i) => f.style.setProperty('--a', `${i * winkel}deg`));
+    const RUHE = 8; /* leichte Drehung, damit die naechste Seite sichtbar wird */
+    const ruhigAn = () => root.classList.contains('ruhig');
+    faces.forEach((f, i) => {
+      f.style.setProperty('--a', `${-i * winkel}deg`);
+      const p = document.createElement('p'); p.className = 'kk-text'; p.textContent = daten[i].p; f.appendChild(p);
+    });
     let ist = 0, soll = 0, aktiv = -1, sichtbar = false, laeuft = false;
     const messen = () => {
-      const W = Math.round(Math.max(210, Math.min(innerWidth < 820 ? innerWidth * 0.52 : innerWidth * 0.2, 320)));
-      const r = (W / (2 * Math.tan(Math.PI / N))) * 1.0;
+      if (ruhigAn()) { sec.style.height = ''; return; }
+      const kw = kar.clientWidth, kh = kar.clientHeight, gross = innerWidth >= 960;
+      const W = Math.round(gross ? Math.min(kh * 0.8 * 0.74, kw * 0.64, 470) : Math.min(kh * 0.86 * 0.8, kw * 0.76, 330));
+      const H = Math.round(W / (gross ? 0.74 : 0.8));
+      const r = W / (2 * Math.tan(Math.PI / N));
       sec.style.setProperty('--w', W + 'px');
+      sec.style.setProperty('--hk', H + 'px');
       sec.style.setProperty('--r', r.toFixed(1) + 'px');
-      sec.style.setProperty('--persp', Math.round(W * 3.2 + r) + 'px');
-      if (!root.classList.contains('ruhig')) sec.style.height = innerHeight * (1 + (N - 1) * 0.6) + 'px';
+      sec.style.setProperty('--th', (W * Math.sqrt(3) / 2).toFixed(1) + 'px');
+      sec.style.setProperty('--persp', Math.round(W * 2.6) + 'px');
+      sec.style.setProperty('--pox', Math.round(W * 1.45) + 'px');
+      sec.style.setProperty('--poy', Math.round(H * 0.95) + 'px');
+      sec.style.setProperty('--dx', Math.round(W * (gross ? 0.12 : 0.1)) + 'px');
+      sec.style.height = innerHeight * (1 + (N - 1) * 0.85) + 'px';
     };
     const setzeAktiv = (i) => {
       if (i === aktiv) return;
@@ -239,55 +256,131 @@ import('./bot.js').then((b) => b.starteBot());
       titel.textContent = daten[i].t; text.textContent = daten[i].p;
       no.textContent = z2; von.textContent = `Beispiel ${z2} von ${String(N).padStart(2, '0')}`;
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
-      faces.forEach((f, k) => f.classList.toggle('vorn', k === i));
+      faces.forEach((f, k) => {
+        f.classList.toggle('vorn', k === i);
+        f.querySelectorAll('[data-tip]').forEach((c) => { c.tabIndex = (k === i || ruhigAn()) ? 0 : -1; });
+      });
+      zu.disabled = i === 0; vor.disabled = i === N - 1;
     };
     const zeichne = () => {
-      ist += (soll - ist) * 0.12;
-      if (Math.abs(soll - ist) < 0.0008) ist = soll;
-      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-26deg) rotateY(${(-ist * winkel + VERSATZ).toFixed(3)}deg)`;
-      setzeAktiv(((Math.round(ist) % N) + N) % N);
+      ist += (soll - ist) * 0.14;
+      if (Math.abs(soll - ist) < 0.0006) ist = soll;
+      const dreh = RUHE + ist * winkel;
+      ring.style.transform = `translateX(var(--dx)) translateZ(calc(var(--r) * -1)) rotateY(${dreh.toFixed(3)}deg)`;
+      faces.forEach((f, i) => {
+        const c = Math.cos(((-i * winkel + dreh) * Math.PI) / 180);
+        f.style.setProperty('--d', (0.62 * (1 - c) / 2).toFixed(3));
+      });
+      setzeAktiv(Math.min(N - 1, Math.max(0, Math.round(ist))));
       if (ist !== soll && sichtbar) requestAnimationFrame(zeichne); else laeuft = false;
     };
     const antreiben = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); } };
+    /* Scrollweg -> Karte mit Haltezonen: jede Karte bleibt eine Weile stehen und frontal */
+    const glatt = (x) => x * x * (3 - 2 * x);
     const vomScroll = () => {
-      if (root.classList.contains('ruhig')) return;
-      const r = sec.getBoundingClientRect();
+      if (ruhigAn()) { sec.style.height = ''; return; }
       const weg = sec.offsetHeight - innerHeight;
-      soll = Math.min(N - 1, Math.max(0, (-r.top / weg) * (N - 1)));
+      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / weg));
+      const u = Math.min(N - 1, Math.max(0, p * N - 0.5));
+      const k = Math.min(N - 2, Math.floor(u)), f = u - k;
+      soll = k + glatt(Math.min(1, Math.max(0, (f - 0.22) / 0.56)));
       antreiben();
     };
     const geheZu = (i) => {
       i = Math.min(N - 1, Math.max(0, i));
       const weg = sec.offsetHeight - innerHeight;
-      const oben = sec.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: oben + (i / (N - 1)) * weg + 2, behavior: 'smooth' });
+      const y = sec.getBoundingClientRect().top + scrollY + ((i + 0.5) / N) * weg;
+      if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' });
     };
-    document.getElementById('karZu').addEventListener('click', () => geheZu(Math.round(soll) - 1));
-    document.getElementById('karVor').addEventListener('click', () => geheZu(Math.round(soll) + 1));
+    zu.addEventListener('click', () => geheZu(aktiv - 1));
+    vor.addEventListener('click', () => geheZu(aktiv + 1));
     dots.forEach((d, k) => d.addEventListener('click', () => geheZu(k)));
     new IntersectionObserver(([en]) => { sichtbar = en.isIntersecting; if (sichtbar) antreiben(); }, { rootMargin: '10% 0px' }).observe(sec);
     addEventListener('scroll', vomScroll, { passive: true });
-    addEventListener('resize', () => { messen(); vomScroll(); }, { passive: true });
-    messen(); setzeAktiv(0);
-    ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateX(-26deg) rotateY(' + VERSATZ + 'deg)';
-    vomScroll();
+    let lastW = innerWidth, lastH = innerHeight;
+    addEventListener('resize', () => {
+      /* iOS: Adressleiste aendert die Hoehe beim Scrollen; nur bei echter Groessenaenderung neu messen */
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;
+      lastW = innerWidth; lastH = innerHeight; messen(); vomScroll();
+    }, { passive: true });
+    messen(); setzeAktiv(0); vomScroll();
+    if (document.fonts) document.fonts.ready.then(() => { messen(); vomScroll(); });
   }
 }
 
 /* ---------- Erklaerung beim Daraufzeigen (Prisma-Karten) ---------- */
+/* Maus: folgt dem Zeiger. Tastatur/Touch: Fokus oder Tippen auf einen Schritt zeigt die Erklaerung darunter. */
 {
   const ring = document.getElementById('karRing');
   if (ring) {
     const tip = document.createElement('div');
-    tip.className = 'tipp'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
-    const zeige = (e) => {
-      const i = e.target.closest && e.target.closest('.kk-art i[data-tip]');
-      if (!i) { tip.classList.remove('an'); return; }
-      tip.textContent = i.dataset.tip; tip.classList.add('an');
-      const x = Math.min(innerWidth - 300, Math.max(12, e.clientX + 16));
-      tip.style.left = x + 'px'; tip.style.top = Math.min(innerHeight - 120, e.clientY + 16) + 'px';
+    tip.className = 'tipp'; tip.id = 'karTipp'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+    let offen = null;
+    const chip = (t) => t && t.closest && t.closest('.kk-art i[data-tip]');
+    const setze = (x, y) => {
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px';
+      tip.style.top = Math.max(10, Math.min(innerHeight - h - 10, y)) + 'px';
     };
-    ring.addEventListener('pointermove', zeige);
-    ring.addEventListener('pointerleave', () => tip.classList.remove('an'));
+    const zeigeAn = (c) => {
+      if (offen && offen !== c) { offen.classList.remove('offen'); offen.removeAttribute('aria-describedby'); }
+      offen = c; c.classList.add('offen'); c.setAttribute('aria-describedby', 'karTipp');
+      tip.textContent = c.dataset.tip; tip.classList.add('an');
+    };
+    const zu = () => {
+      tip.classList.remove('an');
+      if (offen) { offen.classList.remove('offen'); offen.removeAttribute('aria-describedby'); offen = null; }
+    };
+    const unterChip = (c) => {
+      zeigeAn(c);
+      const r = c.getBoundingClientRect();
+      const unten = r.bottom + 10 + tip.offsetHeight < innerHeight;
+      setze(r.left, unten ? r.bottom + 10 : r.top - tip.offsetHeight - 10);
+    };
+    ring.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const c = chip(e.target);
+      if (!c) { if (offen && document.activeElement !== offen) zu(); return; }
+      zeigeAn(c); setze(e.clientX + 16, e.clientY + 18);
+    });
+    ring.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && (!offen || document.activeElement !== offen)) zu(); });
+    ring.addEventListener('focusin', (e) => { const c = chip(e.target); if (c) unterChip(c); });
+    ring.addEventListener('focusout', zu);
+    ring.addEventListener('click', (e) => { const c = chip(e.target); if (c && e.pointerType !== 'mouse') unterChip(c); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
+    addEventListener('scroll', () => { if (offen && document.activeElement !== offen) zu(); }, { passive: true });
+  }
+}
+
+/* ---------- Vier Karten zeigen je einen Ausschnitt desselben Dashboard-Bildes und ruecken beim Scrollen zusammen ---------- */
+{
+  const bento = document.getElementById('bento');
+  if (bento) {
+    const karten = [...bento.querySelectorAll('.card')];
+    const reg = karten.map((k) => k.dataset.region.split(',').map(Number));
+    const zeichne = () => {
+      karten.forEach((k, i) => {
+        const [fx, fy, fw, fh] = reg[i];
+        const w = k.clientWidth, h = k.clientHeight;
+        if (!w || !h) return;
+        const bw = w / fw, bh = h / fh;
+        const b = k.querySelector('.bild');
+        b.style.backgroundSize = bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px';
+        b.style.backgroundPosition = (-fx * bw).toFixed(1) + 'px ' + (-fy * bh).toFixed(1) + 'px';
+      });
+    };
+    const lueckePerScroll = () => {
+      const r = bento.getBoundingClientRect();
+      const mitte = r.top + r.height / 2;
+      const t = Math.min(1, Math.max(0, (mitte - innerHeight * 0.45) / (innerHeight * 0.45)));
+      bento.style.setProperty('--bgap', (innerWidth < 820 ? 10 : 8 + 40 * t).toFixed(1) + 'px');
+      zeichne();
+    };
+    addEventListener('scroll', lueckePerScroll, { passive: true });
+    addEventListener('resize', lueckePerScroll, { passive: true });
+    lueckePerScroll();
+    /* Antippen (Handy): Erklaerung auf/zu */
+    karten.forEach((k) => k.addEventListener('click', () => { const an = k.classList.contains('offen'); karten.forEach((x) => x.classList.remove('offen')); if (!an) k.classList.add('offen'); }));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') karten.forEach((x) => x.classList.remove('offen')); });
   }
 }
