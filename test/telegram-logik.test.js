@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, istErlaubt } from '../automatisierung/telegram-bruecke/logik.js';
+import { parseBefehl, parseErinnerung, formatStatus, formatFirma, findeFirmen, formatAnrufMeldung, istErlaubt } from '../automatisierung/telegram-bruecke/logik.js';
 
 const heute = new Date(2026, 11, 2); // 2. Dezember 2026
 
@@ -47,6 +47,12 @@ test('findeFirmen und formatFirma', () => {
   assert.equal(findeFirmen(l, '').length, 0);
   const t = formatFirma({ firma: 'Müller', telefon: '0123', status: 'neu', naechster_schritt: 'Anrufen' }, [{ erstellt_am: '2026-12-01T10:00:00Z', ergebnis: 'Mailbox' }]);
   assert.match(t, /0123/); assert.match(t, /Mailbox/);
+});
+
+test('formatAnrufMeldung: Firma, Ergebnis, nächster Schritt, Wiedervorlage', () => {
+  const t = formatAnrufMeldung({ ergebnis: 'rueckruf', notiz: 'Chef im Termin', naechster_schritt: 'Dienstag anrufen', wiedervorlage: '2026-12-08' }, { firma: 'Ahrens' });
+  assert.match(t, /Ahrens/); assert.match(t, /rueckruf/); assert.match(t, /Dienstag anrufen/); assert.match(t, /2026-12-08/);
+  assert.match(formatAnrufMeldung({}, null), /unbekannte Firma/i);
 });
 
 test('istErlaubt: nur Marks Chat', () => {
