@@ -67,7 +67,7 @@ export default async function handler(req, res) {
           body: JSON.stringify({ model: MODELL_GATEWAY, max_tokens: 450, temperature: 0.4, messages }),
           signal: AbortSignal.timeout(25000),
         });
-    if (!r.ok) { console.error('chat upstream', r.status); return res.status(502).json({ fehler: 'Der Agent ist gerade nicht erreichbar.' }); } // nur Statuscode, kein Inhalt
+    if (!r.ok) { console.error('chat upstream', r.status, (await r.text().catch(() => '')).slice(0, 300)); return res.status(502).json({ fehler: 'Der Agent ist gerade nicht erreichbar.' }); } // nur Statuscode, kein Inhalt
     const d = await r.json();
     const text = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
     if (!text) return res.status(502).json({ fehler: 'Keine Antwort erhalten.' });
