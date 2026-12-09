@@ -61,7 +61,7 @@ export function starteBot() {
   }).observe(el);
 }
 
-/* ---------- Chat mit dem Beispiel-Agenten: antwortet aus den Inhalten dieser Website (keine KI im Hintergrund) ---------- */
+/* ---------- Ersatzantworten, falls die Serverfunktion nicht erreichbar ist ---------- */
 const WISSEN = [
   [/kost|preis|teuer|angebot|bezahl|euro|\u20ac/, 'Der Preis hängt von Umfang und Systemen ab. Nach dem ersten Gespräch bekommst du ein klares Angebot, bevor irgendetwas gebaut wird.'],
   [/dauer|lange|wann|schnell|zeit/, 'Das hängt vom Ablauf ab. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit. Nach dem ersten Gespräch nennen wir dir eine realistische Einschätzung.'],
@@ -76,38 +76,54 @@ const WISSEN = [
   [/kontakt|erreich|sprechen|anrufen|melden|gespr/, 'Am einfachsten über die Seite „Kontakt“. Dort kannst du ein Gespräch anfragen.'],
   [/hallo|hi\b|guten|moin|servus/, 'Hallo! Ich bin ein kleiner Beispiel-Agent. Frag mich zum Beispiel, wie ein Gespräch abläuft, was ein Agent kann oder wie es mit dem Datenschutz aussieht.'],
 ];
-const VORSCHLAEGE = ['Wie läuft ein Gespräch ab?', 'Was kann ein Agent?', 'Was kostet das?', 'Datenschutz?'];
+const VORSCHLAEGE = ['Was ist ein KI-Agent?', 'Was kann er in meinem Betrieb tun?', 'Wie läuft ein Projekt ab?', 'Wie sicher sind meine Daten?'];
 
+// Runde 10: Chat fährt von rechts herein (bedeckt nicht den ganzen Bildschirm). Antworten kommen von der
+// Serverfunktion /api/nodework-chat (OpenRouter, DeepSeek). Fällt sie aus, antwortet die lokale Wissensliste oben.
+const API = '/api/nodework-chat';
 function baueChat(host) {
-  const box = document.createElement('div');
-  box.className = 'bot-chat'; box.hidden = true;
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Chat mit dem Beispiel-Agenten');
-  box.innerHTML = `<div class="bc-kopf"><b>Beispiel-Agent</b><span>antwortet aus den Inhalten dieser Seite</span><button type="button" class="bc-zu" aria-label="Chat schließen">×</button></div>
+  const box = document.createElement('aside');
+  box.className = 'bot-chat'; box.setAttribute('aria-hidden', 'true'); box.inert = true;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Chat mit dem Nodework Agent');
+  box.innerHTML = `<header class="bc-kopf"><span class="bc-avatar" aria-hidden="true">${SVG}</span><div><b>Nodework Agent</b><span><i></i>Frag mich alles rund um KI-Agenten</span></div><button type="button" class="bc-zu" aria-label="Chat schließen">×</button></header>
     <div class="bc-log" aria-live="polite"></div>
     <div class="bc-tipps"></div>
-    <form class="bc-form"><input type="text" name="frage" autocomplete="off" maxlength="200" placeholder="Deine Frage …" aria-label="Deine Frage"><button type="submit">Senden</button></form>`;
+    <form class="bc-form"><input type="text" name="frage" autocomplete="off" maxlength="600" placeholder="Deine Frage …" aria-label="Deine Frage"><button type="submit" aria-label="Senden">↑</button></form>
+    <p class="bc-fuss">Bitte keine persönlichen Daten eingeben. Antworten können Fehler enthalten.</p>`;
   document.body.appendChild(box);
-  const log = box.querySelector('.bc-log'), tipps = box.querySelector('.bc-tipps'), form = box.querySelector('form'), eingabe = form.frage;
-  let schliessen = () => {};
+  const log = box.querySelector('.bc-log'), tipps = box.querySelector('.bc-tipps'), form = box.querySelector('form'), eingabe = form.frage, senden = form.querySelector('button');
+  let schliessen = () => {}, offen = false, busy = false;
+  const verlauf = [];
   const zeile = (txt, wer) => { const d = document.createElement('div'); d.className = 'bc-' + wer; d.textContent = txt; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
-  const antwort = (frage) => {
+  const lokal = (frage) => {
     const q = frage.toLowerCase();
     const t = WISSEN.find(([re]) => re.test(q));
     return t ? t[1] : 'Das beantworte ich dir lieber persönlich. Schreib uns über die Seite „Kontakt“, dann melden wir uns.';
   };
-  const frageStellen = (f) => {
-    f = f.trim(); if (!f) return;
+  const frageStellen = async (f) => {
+    f = f.trim(); if (!f || busy) return;
+    busy = true; senden.disabled = true; tipps.hidden = true;
     zeile(f, 'ich'); eingabe.value = '';
-    const d = zeile('…', 'bot');
-    setTimeout(() => { d.textContent = antwort(f); log.scrollTop = log.scrollHeight; }, 450);
+    verlauf.push({ rolle: 'nutzer', text: f });
+    const d = zeile('', 'bot'); d.classList.add('denkt');
+    let text;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verlauf: verlauf.slice(-8) }) });
+      const j = await r.json().catch(() => ({}));
+      text = r.ok && j.antwort ? j.antwort : (r.status === 429 && j.fehler) || lokal(f);
+    } catch { text = lokal(f); }
+    d.classList.remove('denkt'); d.textContent = text; log.scrollTop = log.scrollHeight;
+    verlauf.push({ rolle: 'agent', text });
+    busy = false; senden.disabled = false;
   };
   VORSCHLAEGE.forEach((v) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = v; k.addEventListener('click', () => frageStellen(v)); tipps.appendChild(k); });
   form.addEventListener('submit', (e) => { e.preventDefault(); frageStellen(eingabe.value); });
-  const zu = () => { box.hidden = true; schliessen(); };
+  const setze = (an) => { offen = an; box.classList.toggle('offen', an); box.setAttribute('aria-hidden', String(!an)); box.inert = !an; };
+  const zu = () => { setze(false); schliessen(); };
   box.querySelector('.bc-zu').addEventListener('click', zu);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) zu(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) zu(); });
   return {
-    toggle(an) { box.hidden = !an; if (an) { if (!log.children.length) zeile('Hallo! Ich bin ein kleiner Beispiel-Agent. Was möchtest du wissen?', 'bot'); eingabe.focus({ preventScroll: true }); } },
+    toggle(an) { setze(an); if (an) { if (!log.children.length) zeile('Hallo! Ich bin der Nodework Agent. Frag mich, was ein KI-Agent für deinen Betrieb tun kann, wie ein Projekt abläuft oder wie es mit dem Datenschutz aussieht.', 'bot'); if (matchMedia('(pointer:fine)').matches) eingabe.focus({ preventScroll: true }); } },
     onClose(fn) { schliessen = fn; },
   };
 }

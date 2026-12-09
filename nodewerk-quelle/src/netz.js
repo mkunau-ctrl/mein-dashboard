@@ -390,7 +390,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     if (el.dataset.sky) return { el, sky: true, t0: 0.5 + i * 0.012, v: -1, phi: 0, th: 0 };
     const c = STAEDTE[+el.dataset.city];
     const u = ballPunkt(c[0], c[1], 1);
-    return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.3 + i * 0.035, v: -1, phi: Math.atan2(u.y, u.z), th: -Math.asin(u.x) };
+    return { el, p: ballPunkt(c[0], c[1], R * 1.012), t0: 0.3 + (i / tagEls.length) * 0.4, v: -1, phi: Math.atan2(u.y, u.z), th: -Math.asin(u.x) };
   });
 
   /* Chip anfassen: Erde dreht die Stadt nach vorn, Kamera zoomt heran, Karte erklärt */
@@ -416,6 +416,18 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     addEventListener('pointermove', (e) => { if (drag.an) { drag.vy = e.movementX * 0.006; drag.vx = e.movementY * 0.004; drag.y += drag.vy; drag.x = Math.max(-0.7, Math.min(0.7, drag.x + drag.vx)); } }, { passive: true });
     addEventListener('pointerup', () => { drag.an = false; if (buehne) buehne.style.cursor = ''; });
   }
+  if (buehne) {
+    let start = null;
+    buehne.addEventListener('pointerdown', (e) => { start = { x: e.clientX, y: e.clientY }; });
+    buehne.addEventListener('click', (e) => {
+      if (pS < 0.55 || e.target.closest('.tag,a,button,.station,.fokus')) return;
+      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) return; // war ein Ziehen
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, bd = Math.min(r.width, r.height) * 0.45;
+      tags.forEach((tg, i) => { if (tg.v < 25) return; const d = Math.hypot(tg.sx - x, tg.sy - y); if (d < bd) { bd = d; best = i; } });
+      if (best >= 0) setzeFokus(best, 7000);
+    });
+  }
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
   function render(ms, progress) {
@@ -437,7 +449,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     // Anfang: nur der obere Erdrand ragt unten ins Bild (wie ein Horizont).
     // Dann zoomt die Kamera heraus, die Erde rutscht in die Mitte und steht am Ende ganz im Bild.
     const portrait = camera.aspect < 0.8;
-    const d0 = 12, d1 = portrait ? 58 : 62, y0 = 10.8;
+    const d0 = 12, d1 = portrait ? 46 : 50, y0 = 10.8; // Runde 10: Erde bleibt groß im Bild
     const z = 1 - Math.pow(1 - pS, 1.7);                 // anfangs schneller, am Ende ruhig
     const dist = d0 + (d1 - d0) * z;
     // Fokus auf einen Chip: sanft zu- und abblenden
@@ -449,7 +461,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     camera.position.set(pm.x * 1.6, 0.6 * (1 - pS) - pm.y * 1.0, dist2);
     camera.lookAt(0, 0, 0);
     camera.rotation.z += (1 - pS) * 0.03;
-    welt.position.y = -y0 * (1 - sm(pS, 0.02, 0.62));
+    welt.position.y = -y0 * (1 - sm(pS, 0.02, 0.62)) + (portrait ? 4.2 * sm(pS, 0.3, 0.75) : 0); // Handy: Erde über der Karte
 
     // Welt dreht sich beim Rückzug, landet mit Europa in der Mitte und pendelt am Ende leicht (alle Kontinente kommen vor)
     const pendel = sm(pS, 0.8, 1) * Math.sin(t * 0.22) * 0.75;
@@ -462,7 +474,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     // Erklärkarte
     if (karte) {
       const an = fa > 0.55 && fokus >= 0;
-      if (an !== karteAn) karteAn = an, karte.classList.toggle('an', an);
+      if (an !== karteAn) { karteAn = an; karte.classList.toggle('an', an); if (buehne) buehne.classList.toggle('fokus-an', an); }
       if (an && gezeigt !== fokus) {
         gezeigt = fokus;
         karte.querySelector('h3').textContent = tags[fokus].el.dataset.t || '';
@@ -489,6 +501,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     // Beschriftungen (HTML) an Städten: nur sichtbar, wenn die Stadt der Kamera zugewandt ist
     if (skySvg) skySvg.style.opacity = sm(pS, 0.5, 0.78).toFixed(2);
     if (hinweis) hinweis.style.opacity = (sm(pS, 0.6, 0.8) * (1 - sm(pS, 0.97, 1)) * (fokus >= 0 ? 0 : 1)).toFixed(2);
+    const belegt = []; // Chips dürfen sich nicht überdecken: wer später kommt, wartet
     for (const tg of tags) {
       if (tg.sky) {
         const o2 = sm(pS, tg.t0, tg.t0 + 0.1), v2 = Math.round(o2 * 50);
@@ -503,10 +516,13 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       const cl = Math.hypot(cx, cy, cz) || 1;
       const facing = (nx * cx + ny * cy + nz * cz) / (nl * cl);
       tmp.project(camera);
-      const o = sm(pS, tg.t0, tg.t0 + 0.08) * sm(facing, 0.18, 0.42);
+      let o = sm(pS, tg.t0, tg.t0 + 0.08) * sm(facing, 0.18, 0.42);
+      const sx = (tmp.x * 0.5 + 0.5) * bw, sy = (-tmp.y * 0.5 + 0.5) * bh;
+      if (o > 0.3) { if (belegt.some(([x, y]) => Math.abs(x - sx) < 120 && Math.abs(y - sy) < 40)) o = 0; else belegt.push([sx, sy]); }
       const v = Math.round(o * 50);
       if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
-      if (v > 0) tg.el.style.transform = `translate3d(${((tmp.x * 0.5 + 0.5) * bw).toFixed(1)}px,${((-tmp.y * 0.5 + 0.5) * bh).toFixed(1)}px,0) translate(-50%,-135%)`;
+      tg.sx = (tmp.x * 0.5 + 0.5) * bw; tg.sy = (-tmp.y * 0.5 + 0.5) * bh;
+      if (v > 0) tg.el.style.transform = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0) translate(-50%,-135%)`;
     }
   }
 

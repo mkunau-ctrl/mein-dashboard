@@ -1,6 +1,18 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-09 – Runde 9: Roboter ins Hero-Bild, Handy-Lücke gefüllt (lokal, nicht live)
+## 2026-12-09 – Runde 10: Logos, Erde mit Standorten, KI-Chat (lokal, nicht live)
+
+**Was:** Laufbänder mit echten Logos (Simple Icons, lokal gebündelt; Marken ohne freies Logo behalten ein Buchstaben-Abzeichen, z. B. Microsoft, Slack, Salesforce). Prisma steht auf dem Handy fest mittig und dreht nur beim Scrollen. Die drei Stationskarten erklären jetzt „So funktioniert ein KI-Agent“; Karte 2 enthält den Mantel-Satz. Roboter-Sternbild entfernt, seine Stichworte plus neun weitere Einsätze sind Standorte auf der Erde (24 insgesamt). Die Erde bleibt am Ende größer, steht auf dem Handy über der Karte, Chips weichen einander aus, Antippen der Erde erklärt den nächsten Standort, mit Hinweis „Jede Lösung bauen wir individuell“. Der Chat fährt von rechts herein (max. 420 px, Handy 88 % Breite) und fragt die Serverfunktion `/api/nodework-chat` (Quelle `server/api/`, wird beim Veröffentlichen nach `mein-dashboard/api/` kopiert). Diese ruft OpenRouter mit dem Modell `deepseek/deepseek-chat` auf.
+
+**Sicherheit/Datenschutz:** Schlüssel nur als Vercel-Umgebungsvariable `OPENROUTER_API_KEY`, nie im Code. Nur Aufrufe von nodework-agent.com, Längen- und Mengenbegrenzung, Drosselung 20 Fragen je 10 Minuten und IP, `data_collection: deny`, keine Protokollierung von Inhalten. Der Agent kennt nur `server/api/nodework-wissen.js` (öffentliche Website-Inhalte) und hat keinen Zugriff auf Obsidian; feste Regel: keine Kunden, Projekte oder Preise nennen. Ohne Schlüssel antwortet der Chat aus der lokalen Ersatzliste.
+
+**Entscheidungen:** Schlüssel legt Mark selbst an und trägt ihn ein (Claude gibt keine Schlüssel in Formulare ein); bei OpenRouter ein Ausgabenlimit setzen.
+
+**Stand danach:** Lokal gebaut, Handy 375 px im Browser-Pane geprüft (Erde, Karten, Chat, Prisma, Logos). Serverfunktion nur lokal geladen, nicht gegen OpenRouter getestet.
+
+**Offene Punkte:** `OPENROUTER_API_KEY` in Vercel setzen; Live-Test des Chats; Laptop-Ansicht der neuen Erde prüfen.
+
+## 2026-12-09 – Runde 9: Roboter ins Hero-Bild, Handy-Lücke gefüllt (live seit PR 91)
 
 **Was:** Der laufende Roboter unten am Bildschirmrand ist entfernt. Der Roboter steht jetzt als Bild im Hero unter dem Knopf „Alltagsbeispiele ansehen“, schwebt auf einem leuchtenden Ring, tippt Statusmeldungen in eine Sprechblase und hat schwebende Chips (E-Mail, Termin, Beleg). Antippen öffnet den Chat. Animiert wird nur, solange der Hero sichtbar ist. Außerdem: Stationstitel erschienen auf dem iPhone als bunter Balken, weil die background-Kurzform background-clip zurücksetzte; jetzt background-image. Der Hinweis „Tippe ein Stichwort an“ ist auf dem Handy ausgeblendet, er lag über der Stationskarte.
 
