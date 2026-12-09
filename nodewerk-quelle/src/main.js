@@ -248,7 +248,7 @@ import('./bot.js').then((b) => b.starteBot());
       sec.style.setProperty('--persp', Math.round(W * 2.6) + 'px');
       sec.style.setProperty('--pox', Math.round(W * 1.45) + 'px');
       sec.style.setProperty('--poy', Math.round(H * 0.95) + 'px');
-      sec.style.setProperty('--dx', Math.round(W * (gross ? 0.12 : 0.1)) + 'px');
+      sec.style.setProperty('--dx', (gross ? Math.round(W * 0.12) : 0) + 'px'); // Handy: fest mittig
       sec.style.height = innerHeight * (1 + (N - 1) * 0.85) + 'px';
     };
     const setzeAktiv = (i) => {
