@@ -8,8 +8,9 @@ import { zeigeListe } from './liste.js';
 import { zeigeText } from './texte.js';
 import { zeigeStatistik } from './statistik.js';
 import { zeigeRueckruf } from './rueckruf.js';
+import { zeigeKanzleien } from './kanzleien/index.js';
 
-const TABS = [['liste', 'Anrufliste'], ['skript', 'Skript'], ['angebot', 'Mein Angebot'], ['statistik', 'Statistik']];
+const TABS = [['liste', 'Anrufliste'], ['kanzleien', 'Kanzleien'], ['skript', 'Skript'], ['angebot', 'Mein Angebot'], ['statistik', 'Statistik']];
 
 let zustand = null;
 let containerRef = null;
@@ -47,6 +48,7 @@ function zeigeAktuelleAnsicht() {
     if (unterseite === 'rueckruf') zeigeRueckruf(inhalt, zustand, neuLaden);
     else if (tab === 'liste') zeigeListe(inhalt, zustand, unterseite === 'firma' ? detail : null, neuLaden);
     else if (tab === 'statistik') zeigeStatistik(inhalt, zustand);
+    else if (tab === 'kanzleien') zeigeKanzleien(inhalt, unterseite === 'kanzleien' ? detail : null);
     else zeigeText(inhalt, zustand, tab);
   } catch (e) {
     inhalt.innerHTML = '<p class="lade"></p>';

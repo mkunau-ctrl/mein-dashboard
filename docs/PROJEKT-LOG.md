@@ -4,6 +4,16 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-09 – Akquise: Bereich „Kanzleien“ (Steuerkanzleien OWL)
+
+**Was:** Neuer Reiter „Kanzleien“ im Akquise-Bereich. Eine Liste mit Suche und Status-Filter, darunter der Steckbrief pro Kanzlei: Telefon mit Prüfstand (offiziell, Verzeichnis, widersprüchlich, ungeprüft), Ansprechpartner mit eigenem Prüfstand, Status, Interesse, Hauptproblem, nächster Schritt, Wiedervorlage und Notiz. Jeder Anruf wird als eigene Zeile im Verlauf gespeichert; auf Wunsch setzt er den passenden Status. Tabellen `akquise_kanzleien` und `akquise_kanzlei_kontakte` (Migration `2026-12-09-akquise-kanzleien.sql`, mit RLS nach dem Muster der übrigen Akquise-Tabellen). Der Bereich ist bewusst neu gebaut und nicht auf die bestehende Firmenliste (`akquise_firmen`) aufgesetzt, weil die alte Struktur viele Fehler hat.
+
+**Warum:** Für die Telefonakquise bei Steuerkanzleien braucht es einen klar gegliederten Arbeitsplatz mit geprüften Nummern. Die Stammdaten stehen nur in der Datenbank, nicht im Repo.
+
+**Stand:** Die 19 Kanzleien aus dem Leitfaden sind eingetragen. Der Leitfaden und die Datenbank-Notiz mit Prüfstand liegen im Vault unter `Nodework-Agent/Akquise/`. Tests: `npm test` grün (471). Noch nicht im Browser geprüft; der Service-Worker-Cache ist auf v30 erhöht. Nicht committet.
+
+---
+
 ## 2026-12-04 – Akquise: Personen direkt auswählen und per Wisch wechseln
 
 **Was:** Oben in der Akquise-Liste gibt es eine Suche nach Firmenname oder Rang. Im Steckbrief führen Zurück/Weiter-Schaltflächen und eine horizontale Wischgeste zur vorherigen oder nächsten Firma nach Rang. Der Service-Worker-Cache wurde auf v24 erhöht, damit die Oberfläche nach Veröffentlichung aktualisiert wird.
