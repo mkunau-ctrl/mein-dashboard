@@ -1,6 +1,16 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-08 – Runde 8 (lokal, nicht live)
+## 2026-12-09 – Runde 9: Roboter ins Hero-Bild, Handy-Lücke gefüllt (lokal, nicht live)
+
+**Was:** Der laufende Roboter unten am Bildschirmrand ist entfernt. Der Roboter steht jetzt als Bild im Hero unter dem Knopf „Alltagsbeispiele ansehen“, schwebt auf einem leuchtenden Ring, tippt Statusmeldungen in eine Sprechblase und hat schwebende Chips (E-Mail, Termin, Beleg). Antippen öffnet den Chat. Animiert wird nur, solange der Hero sichtbar ist. Außerdem: Stationstitel erschienen auf dem iPhone als bunter Balken, weil die background-Kurzform background-clip zurücksetzte; jetzt background-image. Der Hinweis „Tippe ein Stichwort an“ ist auf dem Handy ausgeblendet, er lag über der Stationskarte.
+
+**Warum:** Wunsch von Mark nach Handy-Screenshots: Roboter weg, leere Fläche unten im Hero sah schlecht aus, dort soll ein Bild hin.
+
+**Stand danach:** Lokal gebaut und auf 375 px im Browser-Pane geprüft. Nicht auf einem echten iPhone geprüft (Titel-Fix besonders).
+
+**Offene Punkte:** Live schalten nach OK; Text für „Welcher Schritt bleibt bei dir liegen?“; Erde dauerhaft drehen; Sternbild.
+
+## 2026-12-08 – Runde 8 (live seit PR 86)
 
 **Was:** Prisma dreht fließend (Scroll 1:1, kein Sprung), Fortschrittskreis füllt sich mit, Kamera mittig leicht von oben mit limettenfarbener Dreieckskante, Schritt-Nummer dreht sich bei Hover einmal und wird zum Haken. Dashboard (#vorteile) ist jetzt EIN bewegtes Bild (src/dv.css, dv.js, Markup in index.html): vier Bereiche mit Dauerschleife, Ring umkreist den Bereich von beiden Seiten, Erklärung steht in fester Leiste darunter.
 

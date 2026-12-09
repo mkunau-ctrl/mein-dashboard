@@ -829,3 +829,31 @@ h1,h2,h3{font-weight:500;letter-spacing:-.03em}
 .stage .aurora{background:transparent!important}
 .stage .aurora .beams{bottom:30%!important}
 .stage .aurora .horizon{bottom:calc(30% - 40px)!important;height:90px!important;filter:blur(14px)!important;opacity:.9}
+
+/* ======================= Runde 9: Roboter als Bild im Hero statt laufend, Handy-Lücke gefüllt ======================= */
+/* iPhone zeigte die Stationstitel als bunten Balken: die background-Kurzform setzte background-clip zurück */
+.stage .station h2{background:none!important;background-image:linear-gradient(90deg,#ffb070,#fff 45%,#8fb0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.held-bot{position:relative;z-index:2;width:min(330px,86vw);height:clamp(220px,35svh,300px);margin:18px auto 0;display:flex;align-items:flex-end;justify-content:center}
+.hb-figur{position:relative;z-index:2;width:clamp(104px,17svh,140px);aspect-ratio:64/84;background:none;border:0;padding:0;cursor:pointer;margin-bottom:26px;filter:drop-shadow(0 0 18px rgba(255,150,70,.45)) drop-shadow(0 0 22px rgba(110,150,255,.45))}
+.hb-figur:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:16px}
+.held-bot.laeuft .hb-figur{animation:hbSchwebe 3.2s ease-in-out infinite}
+.held-bot.tippt .b-arm-l{animation:botTipp .22s ease-in-out infinite;transform-origin:12px 47px}
+.held-bot.tippt .b-arm-r{animation:botTipp .22s ease-in-out infinite .11s;transform-origin:52px 47px}
+.held-bot.laeuft .b-auge{animation:botBlick 3s infinite}
+.held-bot:not(.laeuft) .b-licht,.held-bot:not(.laeuft) .b-ant{animation-play-state:paused}
+.hb-boden{position:absolute;left:50%;bottom:4px;width:210px;height:48px;transform:translateX(-50%);border-radius:50%;border:1.5px solid rgba(217,244,59,.55);background:radial-gradient(closest-side,rgba(217,244,59,.28),rgba(255,150,70,.12) 60%,transparent);box-shadow:0 0 30px rgba(217,244,59,.25)}
+.held-bot.laeuft .hb-boden{animation:hbRing 3.2s ease-in-out infinite}
+.hb-blase{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);min-width:210px;max-width:92%;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:linear-gradient(180deg,rgba(20,23,34,.92),rgba(8,10,15,.95));box-shadow:0 0 30px rgba(255,150,70,.22),0 0 30px rgba(70,130,255,.25);color:#fff;font-size:.84rem;line-height:1.35;white-space:nowrap;text-align:center;min-height:2.3em}
+.hb-blase:after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:#0b0e16;border-right:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+.hb-blase span:after{content:"▍";margin-left:1px;color:#ffb070;animation:botBlinken .8s steps(2) infinite}
+.hb-chip{position:absolute;z-index:1;font-size:.72rem;font-weight:500;color:#fff;padding:.3rem .7rem;border-radius:99px;border:1px solid rgba(255,190,130,.45);background:rgba(12,14,22,.8);box-shadow:0 0 16px rgba(255,150,70,.25)}
+.hb-c1{left:2%;top:44%}.hb-c2{right:2%;top:38%}.hb-c3{left:10%;bottom:4%}
+.held-bot.laeuft .hb-chip{animation:hbChip 4.8s ease-in-out infinite}
+.held-bot.laeuft .hb-c2{animation-delay:-1.6s}.held-bot.laeuft .hb-c3{animation-delay:-3.2s}
+.hb-hinweis{position:absolute;right:4%;bottom:6%;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);opacity:.85}
+@keyframes hbSchwebe{50%{transform:translateY(-8px)}}
+@keyframes hbRing{50%{transform:translateX(-50%) scale(.9);opacity:.7}}
+@keyframes hbChip{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-10px);opacity:1}}
+@media(min-width:900px){.held-bot{height:200px;margin-top:10px}.hb-figur{width:96px}}
+@media(prefers-reduced-motion:reduce){.held-bot *{animation:none!important}}
+@media(max-width:820px){.stage .hinweis-welt{display:none}}

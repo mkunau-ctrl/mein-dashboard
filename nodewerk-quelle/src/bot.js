@@ -1,4 +1,4 @@
-// Kleiner Beispiel-Agent: läuft unten von links nach rechts durchs Bild, bleibt stehen, tippt und zeigt, was ein Agent tut.
+// Beispiel-Agent: steht als Bild im Hero, tippt Statusmeldungen und öffnet einen kleinen Chat.
 const ZEILEN = [
   'Neue Anfrage erkannt …',
   'Antwort wird verfasst …',
@@ -21,60 +21,44 @@ const SVG = `<svg viewBox="0 0 64 84" width="100%" height="100%" aria-hidden="tr
   <rect class="b-bein b-bein-r" x="35" y="66" width="8" height="15" rx="4" fill="#ffb070"/>
 </svg>`;
 
+// Runde 9: kein laufender Roboter mehr. Der Agent steht als Bild im Hero (unter dem Knopf), tippt dort
+// Statusmeldungen und öffnet beim Antippen den Chat. Animiert nur, solange der Hero sichtbar ist.
 export function starteBot() {
-  if (document.getElementById('bot')) return;
+  const host = document.querySelector('.hero-top');
+  if (!host || document.getElementById('heldBot')) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = document.createElement('div');
-  el.id = 'bot';
-  el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Beispiel-Agent');
-  el.innerHTML = `<div class="bot-blase" aria-hidden="true"><span></span><i></i></div><button type="button" class="bot-figur" aria-label="Fragen an den Beispiel-Agenten stellen" aria-expanded="false">${SVG}</button>`;
-  document.body.appendChild(el);
+  el.id = 'heldBot'; el.className = 'held-bot';
+  el.innerHTML = `<div class="hb-blase" aria-hidden="true"><span></span></div>
+    <span class="hb-chip hb-c1" aria-hidden="true">E-Mail</span><span class="hb-chip hb-c2" aria-hidden="true">Termin</span><span class="hb-chip hb-c3" aria-hidden="true">Beleg</span>
+    <button type="button" class="hb-figur" aria-label="Fragen an den Beispiel-Agenten stellen" aria-expanded="false">${SVG}</button>
+    <i class="hb-boden" aria-hidden="true"></i>
+    <small class="hb-hinweis">Tipp mich an</small>`;
+  host.appendChild(el);
+  const figur = el.querySelector('.hb-figur'), txt = el.querySelector('.hb-blase span');
   let chatOffen = false;
-  const blase = el.querySelector('.bot-blase'), txt = blase.querySelector('span'), figur = el.querySelector('.bot-figur');
-
   const chat = baueChat(el);
-  figur.addEventListener('click', () => { chatOffen = !chatOffen; chat.toggle(chatOffen); figur.setAttribute('aria-expanded', String(chatOffen)); if (chatOffen) { el.classList.remove('geht', 'tippt'); blase.classList.remove('an'); } });
-  chat.onClose(() => { chatOffen = false; figur.setAttribute('aria-expanded', 'false'); modus = 'gehen'; warte = 2; });
-  const breite = () => (innerWidth < 700 ? 44 : 58);
-  let x = 14, dir = 1, modus = 'gehen', warte = 1.2, zeile = 0, zeichen = 0, pause = 0;
-  const setze = () => {
-    el.style.setProperty('--x', x.toFixed(1) + 'px');
-    figur.style.transform = `scaleX(${dir})`;
-    blase.classList.toggle('rechts', x > innerWidth - 290);
+  figur.addEventListener('click', () => { chatOffen = !chatOffen; chat.toggle(chatOffen); figur.setAttribute('aria-expanded', String(chatOffen)); });
+  chat.onClose(() => { chatOffen = false; figur.setAttribute('aria-expanded', 'false'); });
+  if (reduce) { txt.textContent = ZEILEN[5]; return; }
+  let zeile = -1, timer = 0, sichtbar = false;
+  const naechste = () => {
+    if (!sichtbar) return;
+    zeile = (zeile + 1) % ZEILEN.length;
+    const t = ZEILEN[zeile]; let n = 0;
+    el.classList.add('tippt');
+    const schreib = () => {
+      if (!sichtbar) return;
+      txt.textContent = t.slice(0, ++n);
+      if (n < t.length) timer = setTimeout(schreib, 38);
+      else { el.classList.remove('tippt'); timer = setTimeout(naechste, 1700); }
+    };
+    schreib();
   };
-  setze();
-  if (reduce) { el.classList.add('still'); return; }
-  el.dataset.lauf = '1';
-
-  let last = 0, an = true;
-  document.addEventListener('visibilitychange', () => { an = !document.hidden; if (an) { last = 0; requestAnimationFrame(tick); } });
-  function tick(ms) {
-    if (!an) return;
-    requestAnimationFrame(tick);
-    if (chatOffen) { last = 0; return; }
-    const dt = last ? Math.min((ms - last) / 1000, 0.08) : 0.016; last = ms;
-    if (modus === 'gehen') {
-      x += dir * 120 * dt;
-      const max = innerWidth - breite() - 14;
-      if (x >= max) { x = max; dir = -1; }
-      if (x <= 14) { x = 14; dir = 1; }
-      warte -= dt;
-      if (warte <= 0) {
-        modus = 'tippen'; zeichen = 0; pause = 0; zeile = (zeile + 1) % ZEILEN.length;
-        el.classList.remove('geht'); el.classList.add('tippt'); blase.classList.add('an'); txt.textContent = '';
-        dir = x > innerWidth / 2 ? -1 : 1; // schaut zur Seitenmitte
-      } else el.classList.add('geht');
-    } else {
-      const text = ZEILEN[zeile];
-      if (zeichen < text.length) { zeichen += dt * 30; txt.textContent = text.slice(0, Math.min(text.length, Math.floor(zeichen))); }
-      else {
-        pause += dt;
-        if (pause > 0.8) { modus = 'gehen'; warte = 1.5 + Math.random() * 2.5; el.classList.remove('tippt'); blase.classList.remove('an'); dir = dir || 1; }
-      }
-    }
-    setze();
-  }
-  requestAnimationFrame(tick);
+  new IntersectionObserver(([e]) => {
+    sichtbar = e.isIntersecting; el.classList.toggle('laeuft', sichtbar);
+    clearTimeout(timer); if (sichtbar) naechste();
+  }).observe(el);
 }
 
 /* ---------- Chat mit dem Beispiel-Agenten: antwortet aus den Inhalten dieser Website (keine KI im Hintergrund) ---------- */
