@@ -12,6 +12,8 @@ const DEMO_TEXTE = [
   { schluessel: 'skript', titel: 'Gesprächsskript', inhalt: '## Ablauf\n> Demo-Satz.\n## Einwände\n| Er sagt | Du sagst |\n|---|---|\n| „Kein Interesse.“ | „Verstanden.“ |', aktualisiert_am: '2026-12-01T10:00:00Z' },
   { schluessel: 'bestaetigung', titel: 'Terminbestätigung', inhalt: 'Betreff: Unser Termin am {termin_datum}\n\nGuten Tag {anrede},\n\n{termin_datum}, {termin_uhrzeit} Uhr, {termin_ort}\n\nViele Grüße\nMark', aktualisiert_am: '2026-12-01T10:00:00Z' },
   { schluessel: 'nicht_sagen', titel: 'Nicht sagen', inhalt: '| Nicht sagen | Besser |\n|---|---|\n| „Ich will Ihnen etwas verkaufen.“ | „Ich habe eine Frage.“ |', aktualisiert_am: '2026-12-01T10:00:00Z' },
+  { schluessel: 'mail_1_kurz', titel: 'E-Mail: kurz vorab', inhalt: 'Betreff: Wie besprochen, {firma}\n\nGuten Tag {anrede},\n\nDemo-Text.\n{zusammenfassung}\n\nViele Grüße', aktualisiert_am: '2026-12-14T10:00:00Z' },
+  { schluessel: 'mail_2_termin', titel: 'E-Mail: Termin mit Meet-Link', inhalt: 'Betreff: Unser Termin am {termin_datum}\nTermin: ja\n\nGuten Tag {anrede},\n\n{termin_datum}, {termin_uhrzeit} Uhr\nVideo: {meet}\n\nViele Grüße', aktualisiert_am: '2026-12-14T10:00:00Z' },
   { schluessel: 'angebot', titel: 'Mein Angebot', inhalt: '## Was ich verkaufe\nDemo-Text.\n## Bevor du loslegst\n- [ ] Preise festlegen', aktualisiert_am: '2026-12-01T10:00:00Z' },
 ];
 

@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-14 – Akquise: E-Mail mit Vorlage und Google-Meet-Link, ein Klick
+
+**Was:** Im Steckbrief und im Gesprächsmodus gibt es den Block „E-Mail senden“: Adresse (wird an der Firma gespeichert), Vorlage, bei Terminvorlagen Datum und Uhrzeit, änderbarer Betreff und Text, ein Klick auf Senden. Das Dashboard legt nur einen Auftrag in `mail_auftraege` an. Der lokale Dienst `automatisierung/mail-senden.mjs` holt ihn ab, erzeugt bei Terminvorlagen den Meet-Link (Google Calendar) und sendet über Gmail. Keine KI beim Senden. Vorlagen (`mail_1_kurz`, `mail_2_termin`, `mail_3_danke`) liegen privat in `akquise_texte` (Quelle: `kaltakquise/_technik/dashboard`), Platzhalter u. a. `{termin_datum}`, `{termin_uhrzeit}`, `{meet}`, `{zusammenfassung}` (letzter Recap der Firma).
+
+**Sicherheit:** Gesendet wird nur nach Klick. Aufträge älter als 30 Minuten werden nie gesendet, jeder Auftrag wird per Statuswechsel reserviert (kein Doppelversand), Kopfzeilen werden von Zeilenumbrüchen befreit, im Log stehen keine Adressen oder Texte. Schlüssel nur in `automatisierung/.env`.
+
+**Einrichtung (Mark, einmalig):** Google Cloud: Projekt anlegen, Calendar API und Gmail API aktivieren, OAuth-Zustimmungsbildschirm, Status auf „In Produktion“ stellen (sonst läuft der Token nach 7 Tagen ab), OAuth-Client Typ „Desktop-App“ erstellen. `GOOGLE_CLIENT_ID` und `GOOGLE_CLIENT_SECRET` in `automatisierung/.env` eintragen, dann `node automatisierung/google-einrichten.mjs` (schreibt `GOOGLE_REFRESH_TOKEN`), danach `node automatisierung/mail-senden.mjs` starten (läuft dauerhaft; Autostart noch nicht eingerichtet).
+
+**Stand:** Migration `2026-12-14-akquise-mail.sql` eingespielt, Vorlagen in Supabase. `npm test` grün (491). Oberfläche im Harness geprüft. Nicht geprüft: echter Versand (Google-Zugang fehlt noch). Offen: Autostart des Dienstes, Entwurf automatisch aus dem Recap-Termin vorbefüllen.
+
+---
+
 ## 2026-12-14 – Aufräumen: weniger Kästen, eine Zeile statt drei
 
 **Was:** Am Handy stand über jedem Steckbrief noch die Listen-Suche, die Zahlen und die Filter; die sind jetzt dort versteckt, sobald eine Firma offen ist. Der Kopf des Steckbriefs ist eine Zeile (‹ Liste, Rang, Pfeile) statt Link, Text und zwei breiter Knöpfe untereinander. Die Personensuche ist eine Zeile mit neutralem „Öffnen“. Reiter „Mein Angebot“ heißt „Angebot“, die Leiste blendet rechts aus und holt den aktiven Reiter in die Mitte. Home: überfällige To-dos als „überfällig seit 28.11.“ (kurz, ein Stück), TalkMe-Kosten und Wetter je drei Kacheln in einer Reihe, „Gesamt“ über die volle Breite statt einsam. Nur Oberfläche, Design-System „Liquid Glass“ unverändert. Service Worker v32.
