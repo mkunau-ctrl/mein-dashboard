@@ -42,9 +42,9 @@ export function zeigeListe(container, zustand, auswahlId, neuLaden) {
     <section class="akq-schnellnavigation" aria-label="Person direkt auswählen">
       <label for="akq-person-suche">Direkt zu Person oder Rang</label>
       <div class="akq-schnellnavigation-zeile">
-        <input id="akq-person-suche" type="search" list="akq-personen" placeholder="z. B. 95 oder Firmenname" autocomplete="off">
+        <input id="akq-person-suche" type="search" list="akq-personen" placeholder="Rang oder Firmenname, z. B. 95" autocomplete="off">
         <datalist id="akq-personen">${personen.map((f) => `<option value="${esc(`#${Number(f.rang) || ''} · ${f.firma}`)}"></option>`).join('')}</datalist>
-        <button type="button" data-person-oeffnen>Öffnen</button>
+        <button type="button" class="knopf-neutral" data-person-oeffnen>Öffnen</button>
       </div>
       <small data-person-hinweis role="status" aria-live="polite"></small>
     </section>

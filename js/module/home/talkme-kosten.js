@@ -18,7 +18,7 @@ function html(s) {
     .map(([id, name]) => `${name} ${formatiereKosten(s.proArtHeute[id])}`).join(' · ');
   return `
     <div class="section-head"><h2>TalkMe-Kosten</h2><span class="akq-klein tk-live">live</span></div>
-    <div class="stat-grid">
+    <div class="stat-grid stat-grid-drei">
       <div class="stat"><div class="stat-lbl">Heute</div><div class="stat-val">${formatiereKosten(s.heute)}</div></div>
       <div class="stat"><div class="stat-lbl">7 Tage</div><div class="stat-val">${formatiereKosten(s.woche)}</div></div>
       <div class="stat"><div class="stat-lbl">Monat</div><div class="stat-val">${formatiereKosten(s.monat)}</div></div>

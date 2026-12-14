@@ -50,12 +50,13 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
 
   el.innerHTML = `
     <article class="akq-steckbrief">
-      <a class="link-muted akq-zurueck" href="#/akquise/liste">‹ Zur Liste</a>
-      <nav class="akq-personenwechsel" aria-label="Zwischen Personen wechseln">
-        <strong>Rang #${rangAnzeige}</strong>
-        <span>Person ${personenIndex >= 0 ? `${personenIndex + 1} von ${personen.length}` : ''}</span>
-        <button type="button" data-person-vorher ${vorherige ? '' : 'disabled'} aria-label="Vorherige Person">← Zurück</button>
-        <button type="button" data-person-naechste ${naechste ? '' : 'disabled'} aria-label="Nächste Person">Weiter →</button>
+      <nav class="akq-sb-leiste" aria-label="Zwischen Personen wechseln">
+        <a class="link-muted akq-zurueck" href="#/akquise/liste">‹ Liste</a>
+        <span class="akq-sb-stelle"><strong>Rang ${rangAnzeige}</strong>${personenIndex >= 0 ? ` · ${personenIndex + 1} von ${personen.length}` : ''}</span>
+        <span class="akq-sb-pfeile">
+          <button type="button" class="knopf-neutral" data-person-vorher ${vorherige ? '' : 'disabled'} aria-label="Vorherige Person">←</button>
+          <button type="button" class="knopf-neutral" data-person-naechste ${naechste ? '' : 'disabled'} aria-label="Nächste Person">→</button>
+        </span>
       </nav>
       <header class="akq-karte akq-sb-kopf">
         <p class="akq-oberzeile">#${Number(firma.rang) || ''} · Prio ${esc(firma.prio)} · ${esc(firma.ort || '')}</p>

@@ -10,7 +10,7 @@ import { zeigeStatistik } from './statistik.js';
 import { zeigeRueckruf } from './rueckruf.js';
 import { zeigeKanzleien } from './kanzleien/index.js';
 
-const TABS = [['liste', 'Anrufliste'], ['kanzleien', 'Kanzleien'], ['skript', 'Skript'], ['angebot', 'Mein Angebot'], ['statistik', 'Statistik']];
+const TABS = [['liste', 'Anrufliste'], ['kanzleien', 'Kanzleien'], ['skript', 'Skript'], ['angebot', 'Angebot'], ['statistik', 'Statistik']];
 
 let zustand = null;
 let containerRef = null;
@@ -40,8 +40,12 @@ async function neuLaden(zielHash) {
 function zeigeAktuelleAnsicht() {
   const { unterseite, detail } = parseHash(location.hash);
   const tab = TABS.some(([id]) => id === unterseite) ? unterseite : 'liste';
-  containerRef.querySelectorAll('.tab-leiste button')
-    .forEach((b) => b.classList.toggle('aktiv', b.dataset.tab === tab));
+  containerRef.querySelectorAll('.tab-leiste button').forEach((b) => {
+    const aktiv = b.dataset.tab === tab;
+    b.classList.toggle('aktiv', aktiv);
+    // Am Handy ist die Leiste breiter als der Bildschirm: den gewählten Reiter in die Mitte holen (nur waagerecht).
+    if (aktiv && b.scrollIntoView) b.scrollIntoView({ inline: 'center', block: 'nearest' });
+  });
   const inhalt = containerRef.querySelector('#akq-inhalt');
   if (!zustand) return;
   try {

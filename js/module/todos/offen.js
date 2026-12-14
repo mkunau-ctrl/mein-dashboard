@@ -10,6 +10,12 @@ function esc(s) {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
+// "2026-11-28" -> "28.11." (kurz und deutsch statt Datum im ISO-Format)
+export function datumTagMonat(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  return m ? `${m[3]}.${m[2]}.` : String(iso || '');
+}
+
 function heute() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -49,8 +55,8 @@ export async function zeigeOffen(container, zustand, aktualisieren, _zeitraum, _
         <input type="checkbox">
         <span>${esc(t.text)}${t.faellig
           ? (ueberfaellig
-              ? ` <span class="badge-ueberfaellig">überfällig, ${t.faellig}</span>`
-              : ` <small>(${t.faellig})</small>`)
+              ? ` <span class="badge-ueberfaellig">überfällig seit ${datumTagMonat(t.faellig)}</span>`
+              : ` <small>(${datumTagMonat(t.faellig)})</small>`)
           : ''}</span>
       </label>
       <div class="punkt-aktionen"><button data-a="weg">✕</button></div>`;

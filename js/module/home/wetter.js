@@ -36,7 +36,7 @@ export async function zeigeWetter(container) {
   try {
     const tage = await holeTage();
     if (!container.isConnected) return;
-    container.innerHTML = `<div class="stat-grid">${tage.map((t, i) => {
+    container.innerHTML = `<div class="stat-grid stat-grid-drei">${tage.map((t, i) => {
       const w = wettercodeZuText(t.code);
       return `<div class="stat"><div class="stat-lbl">${wochentag(t.datum, i)}</div>
         <div class="stat-val">${w.symbol} ${t.max}°</div>

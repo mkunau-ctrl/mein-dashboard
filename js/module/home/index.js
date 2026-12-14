@@ -115,7 +115,7 @@ function renderHome(container) {
       <span>${gesetzt ? stand.toFixed(2) + ' €' : '–'}</span>
       ${gesetzt ? `<small>${inklWarenwert.toFixed(2)} € inkl. Warenwert</small>` : ''}
     </div>
-    <div class="stat-grid">
+    <div class="stat-grid stat-grid-finanz">
       <div class="stat" data-ziel="warenwert" style="cursor:pointer;">
         <div class="stat-lbl">Warenwert</div>
         <div class="stat-val gruen">${eur(wertErwartet)}</div>
