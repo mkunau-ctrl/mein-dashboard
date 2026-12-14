@@ -40,7 +40,7 @@ Private Web-App für Mark (Handy: „Zum Home-Bildschirm“), Vanilla HTML/CSS/J
 
 | Modul | Kurz |
 |---|---|
-| `akquise/` | Marks Hauptplatz: Anrufliste, Steckbrief, Gesprächsmodus, Live-Assistent, Berichte. Tabellen `akquise_*`. Firmen/Texte ändern nur in `C:\Users\PC\Projekte\kaltakquise\_technik\dashboard\` + `nach_supabase.py`. |
+| `akquise/` | Marks Hauptplatz: Anrufliste, Steckbrief, Gesprächsmodus (nimmt von allein auf, danach Recap mit Skript-Treue und automatischem Termin), Berichte. Tabellen `akquise_*`. Firmen/Texte ändern nur in `C:\Users\PC\Projekte\kaltakquise\_technik\dashboard\` + `nach_supabase.py`. |
 | `home/` | Akquise-Karte, Bericht vom letzten Anruf, alle offenen To-dos, Kontostand, Wetter. |
 | `finanzen/` | Konten, Ausgaben (`expenses`, `konto_id` Pflicht), Einnahmen, Schulden, Teile, Paper-Trading-Kachel. |
 | `ki/` | AURORA-Spiegel (`aurora_*`), Chat und Aufträge. |

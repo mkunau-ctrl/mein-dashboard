@@ -21,3 +21,7 @@ automatisierung/letzter-lauf.json
 # Manuell angelegte Git-Worktrees fuer laengere Bau-Vorhaben
 .worktrees/
 automatisierung/telegram-bruecke/zustand.json
+
+# Python
+__pycache__/
+*.pyc

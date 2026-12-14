@@ -1,13 +1,18 @@
-// Kurzbericht nach einem Anruf: reine Logik (ohne DOM, ohne Netz), getestet in test/akquise-bericht.test.js.
-// Der Live-Assistent (automatisierung/gespraechs-assistent) schreibt den Bericht nach dem Stopp und hält ihn im Arbeitsspeicher,
+// Recap nach einem Anruf: reine Logik (ohne DOM, ohne Netz), getestet in test/akquise-bericht.test.js.
+// Der Assistent (automatisierung/gespraechs-assistent) schreibt den Recap nach dem Stopp und hält ihn im Arbeitsspeicher,
 // bis das Dashboard ihn holt, in Supabase ablegt (akquise_berichte) und quittiert. Die Abschrift selbst wird nie gespeichert.
+// Der Recap enthält Zusammenfassung, Ergebnis, Skript-Treue und einen vereinbarten Termin; der Termin wird automatisch eingetragen.
 // Neue Kartenvorschläge aus dem Gespräch kommen als status "vorschlag", quelle "gelernt" in akquise_situationen.
+
+import { berlinZuIso } from './zeit.js';
 
 const GRUPPEN = ['VB', 'LT', 'WE', 'VZ', 'ST', 'EW', 'FR', 'ER', 'TE', 'RE', 'NA', 'RZ'];
 const ERGEBNISSE = ['nicht_erreicht', 'mailbox', 'vorzimmer', 'rueckruf', 'gespraech', 'termin', 'kein_interesse',
   'gesperrt', 'unterlagen', 'spaeter', 'ungueltig'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KARTEN_ID = /^[A-Za-z0-9-]{1,24}$/;
+const DATUM = /^\d{4}-\d{2}-\d{2}$/;
+const UHRZEIT = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const BERICHT_SPEICHER = 'akq-bericht-gespeichert';
 
@@ -15,6 +20,25 @@ function text(wert, max) {
   if (typeof wert !== 'string') return null;
   const t = wert.trim().slice(0, max);
   return t || null;
+}
+
+// Skript-Treue: Note 1 bis 5 und kurze Listen. null, wenn nichts Brauchbares drinsteht.
+export function bereinigeSkript(w) {
+  if (!w || typeof w !== 'object') return null;
+  const note = Number.isInteger(w.note) && w.note >= 1 && w.note <= 5 ? w.note : null;
+  const liste = (l, n) => (Array.isArray(l) ? l : []).slice(0, n).map((x) => text(x, 160)).filter(Boolean);
+  const aus = { note, gehalten: liste(w.gehalten, 4), abgewichen: liste(w.abgewichen, 4), fehlte: liste(w.fehlte, 3) };
+  return note || aus.gehalten.length || aus.abgewichen.length || aus.fehlte.length ? aus : null;
+}
+
+// Vereinbarter Termin: nur ein echtes Datum (JJJJ-MM-TT), Uhrzeit nur als HH:MM. Sonst null (kein Termin).
+export function bereinigeTermin(t) {
+  if (!t || typeof t !== 'object' || typeof t.datum !== 'string' || !DATUM.test(t.datum.trim())) return null;
+  const datum = t.datum.trim();
+  const d = new Date(`${datum}T12:00:00Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== datum) return null;
+  const zeit = typeof t.zeit === 'string' && UHRZEIT.test(t.zeit.trim()) ? t.zeit.trim() : null;
+  return { datum, zeit, ort: text(t.ort, 120), eingetragen: t.eingetragen === true };
 }
 
 // Nimmt den Bericht aus dem Dienst und gibt eine sichere, gekürzte Form zurück (null bei Unsinn).
@@ -32,6 +56,8 @@ export function bereinigeBericht(b) {
     naechster_schritt: text(b.naechster_schritt, 200),
     gut: text(b.gut, 200),
     besser: text(b.besser, 200),
+    skript: bereinigeSkript(b.skript),
+    termin: bereinigeTermin(b.termin),
     einwaende: liste(b.einwaende).slice(0, 6)
       .map((e) => ({ erkannt: text(e && e.erkannt, 120), lief_gut: Boolean(e && e.lief_gut === true) }))
       .filter((e) => e.erkannt),
@@ -78,12 +104,39 @@ export function mitBeispielen(vorhanden, neue) {
   return [...alt, ...dazu].slice(0, 8);
 }
 
-export function berichtZeile(b, neueKartenIds) {
+export function berichtZeile(b, neueKartenIds, terminEingetragen = false) {
   return {
     firma_id: b.firma_id, dauer_s: b.dauer_s, zusammenfassung: b.zusammenfassung, ergebnis: b.ergebnis,
     naechster_schritt: b.naechster_schritt, gut: b.gut, besser: b.besser, einwaende: b.einwaende,
     karten_genutzt: b.karten_genutzt, neue_karten: neueKartenIds,
+    skript: b.skript, termin: b.termin ? { ...b.termin, eingetragen: terminEingetragen } : null,
   };
+}
+
+// Ergebnisse, die der Recap selbst eintragen darf. "Nicht mehr anrufen" und "Nummer falsch" setzen eine Firma dauerhaft
+// aus der Liste und bleiben Marks Entscheidung.
+const AUTO_ERGEBNISSE = new Set(['nicht_erreicht', 'mailbox', 'vorzimmer', 'gespraech', 'termin', 'kein_interesse', 'unterlagen', 'spaeter']);
+
+// Die Eingabe für trageErgebnisEin (wie aus dem Formular), oder null, wenn der Recap nichts eintragen soll.
+// Ein Termin braucht ein echtes Datum, sonst zählt das Gespräch nur als geführt; ein Rückruf ohne Datum ebenso.
+export function eingabeAusBericht(b) {
+  if (!b || !b.firma_id) return null;
+  let ergebnis = b.termin ? 'termin' : b.ergebnis;
+  if (ergebnis === 'termin' && !b.termin) ergebnis = 'gespraech';
+  if (ergebnis === 'rueckruf') ergebnis = 'gespraech';
+  if (!AUTO_ERGEBNISSE.has(ergebnis)) return null;
+  const termin = ergebnis === 'termin' ? { datum: b.termin.datum, zeit: b.termin.zeit, ort: b.termin.ort || 'noch offen' } : null;
+  return {
+    ergebnis, mit_wem: '', notiz: `Automatisch aus dem Recap: ${b.zusammenfassung}`.slice(0, 600),
+    naechster_schritt: b.naechster_schritt || '', empfang_name: '',
+    wiedervorlage: termin ? termin.datum : '', rueckruf_um: termin && termin.zeit ? berlinZuIso(termin.datum, termin.zeit) : null,
+    termin, interesse: null, dauer_s: b.dauer_s, einwaende: [], variante: null, phase_ende: null, kontakt_mail: '', durchwahl: '',
+  };
+}
+
+// Kurzer Text für die Startseite: wie gut hat sich Mark ans Skript gehalten?
+export function skriptNoteText(note) {
+  return ({ 1: 'kaum am Skript', 2: 'wenig am Skript', 3: 'teilweise am Skript', 4: 'meist am Skript', 5: 'sehr nah am Skript' })[note] || '';
 }
 
 // Für die Startseite: der neueste Bericht zuerst.
@@ -98,9 +151,9 @@ export function dauerKurz(sekunden) {
 }
 
 const BERICHT_HINWEISE = {
-  schreibt: 'Bericht wird geschrieben …',
-  zu_kurz: 'Die Aufnahme war zu kurz für einen Bericht.',
-  fehler: 'Der Bericht ging schief, die KI hat nicht geantwortet.',
+  schreibt: 'Recap wird geschrieben …',
+  zu_kurz: 'Die Aufnahme war zu kurz für einen Recap.',
+  fehler: 'Der Recap ging schief, die KI hat nicht geantwortet.',
 };
 export function berichtHinweis(stand) {
   return BERICHT_HINWEISE[stand] || '';
