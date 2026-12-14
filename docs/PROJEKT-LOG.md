@@ -4,6 +4,22 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-14 – Akquise: Recap statt Live-Ansicht, Termin trägt sich selbst ein
+
+**Was:** Die Live-Ansicht im Gesprächsmodus ist weg (Vorschläge, mitlaufende Abschrift, Testmodus). Stattdessen läuft nur noch die Aufnahme, und nach dem Auflegen schreibt der Assistent einen Recap: Zusammenfassung, Ergebnis, **Skript-Treue** (Note 1 bis 5 mit „gehalten / abgewichen / fehlte“) und, falls einer vereinbart wurde, den **Termin**. Das Dashboard trägt Anruf und Termin selbst ein (Tabellen `akquise_anrufe`, `termine`, Firma auf „Termin“), ohne etwas doppelt anzulegen. „Nicht mehr anrufen“ und „Nummer falsch“ trägt der Recap nie selbst ein. Der Gesprächsmodus startet die Aufnahme beim Öffnen und beim Tippen auf die Nummer von allein und stoppt sie beim Schließen. Der Recap steht auf der Startseite („Recap vom letzten Anruf“) und wird auch nach dem Schließen noch abgeholt.
+
+**Warum:** Mark braucht beim Anrufen keine Vorschläge am Bildschirm, sondern hinterher eine ehrliche Auswertung, wie nah er am Skript geblieben ist, und keine Handarbeit beim Termin.
+
+**Dienst (`assistent.py`):** keine Vorschlags-Schleife und kein `/test` mehr; `/status` liefert nie Abschrift, nur Zustand, Wortzahl und den fertigen Recap. Neu: `POST /skript` (Soll-Ablauf, nur Arbeitsspeicher), Skript-Treue und Termin im Recap-Prompt mit Datum „heute“, Prüfung von Datum (nicht in der Vergangenheit, höchstens ein Jahr) und Uhrzeit. Behoben: bei „Nächste Firma“ bekam der Recap des alten Gesprächs die neue Firma, wenn der Kontext ankam, solange der Stopp noch lief (jetzt `kontext_naechste`).
+
+**Handy:** Der Gesprächsmodus war am Handy nach rechts verschoben, weil die Kopfleiste 570 px breit war, und die Spalten überlagerten sich. Kopfleiste bricht um, Raster hat feste Zeilenhöhe nach Inhalt. Zoomen ist gesperrt (Viewport, `touch-action: manipulation`, Gesten abgefangen in `js/zoom-sperre.js`). Service Worker v31.
+
+**Skript:** Einstieg und Empfang locker und menschlich (privat in `kaltakquise\_technik\dashboard`, nicht im Repo), inklusive kurzer Frage nach der Aufnahme wegen § 201 StGB.
+
+**Stand:** Migration `2026-12-14-akquise-berichte-recap.sql` (Spalten `skript`, `termin`) ist eingespielt. Tests: `npm test` grün (476), Python-Tests grün (23). Im Browser (Harness) geprüft: Handy ohne Überlauf, Desktop mit Aufnahme-Block. Nicht geprüft: ein echter Anruf mit Recap, weil dafür der Dienst neu starten muss. Grenzen: Der Ton der Gegenseite kommt nur bei Anrufen über den Laptop (Loopback), nicht bei einem iPhone mit AirPods; das Dashboard erfährt keinen Anrufbeginn vom Telefon, die Aufnahme startet beim Öffnen des Modus oder beim Tippen auf die Nummer.
+
+---
+
 ## 2026-12-09 – Akquise: Bereich „Kanzleien“ (Steuerkanzleien OWL)
 
 **Was:** Neuer Reiter „Kanzleien“ im Akquise-Bereich. Eine Liste mit Suche und Status-Filter, darunter der Steckbrief pro Kanzlei: Telefon mit Prüfstand (offiziell, Verzeichnis, widersprüchlich, ungeprüft), Ansprechpartner mit eigenem Prüfstand, Status, Interesse, Hauptproblem, nächster Schritt, Wiedervorlage und Notiz. Jeder Anruf wird als eigene Zeile im Verlauf gespeichert; auf Wunsch setzt er den passenden Status. Tabellen `akquise_kanzleien` und `akquise_kanzlei_kontakte` (Migration `2026-12-09-akquise-kanzleien.sql`, mit RLS nach dem Muster der übrigen Akquise-Tabellen). Der Bereich ist bewusst neu gebaut und nicht auf die bestehende Firmenliste (`akquise_firmen`) aufgesetzt, weil die alte Struktur viele Fehler hat.

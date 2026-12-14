@@ -1,3 +1,4 @@
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* ==========================================================================
    Mein Dashboard – Liquid Glass (2026-11-20, v3)
    Leitidee wie bei Apples Keynotes: Inhalte schweben auf durchscheinendem Glas
@@ -903,7 +904,15 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-gs-hilfe .akq-sag { font-size: .9rem; }
 .akq-gs-hilfe .akq-tabelle td:first-child { width: 38%; }
 @media (max-width: 999px) {
-  .akq-gs-raster { grid-template-columns: 1fr; overflow-y: auto; }
+  .akq-gespraech { overflow-x: hidden; max-width: 100vw; }
+  .akq-gs-leiste { flex-wrap: wrap; gap: 8px 10px; padding: 8px 12px; }
+  .akq-gs-leiste > strong { flex: 1 1 auto; }
+  .akq-gs-leiste .akq-klein { display: none; }
+  .akq-gs-leiste .akq-aufnahme { margin-left: 0; flex: 1 1 100%; justify-content: center; order: 3; }
+  .akq-gs-leiste .akq-uhr { margin-left: 0; }
+  .akq-gs-leiste .knopf-neutral { margin-left: 0; }
+  .akq-gs-raster { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; overflow-y: auto; overflow-x: hidden; }
+  .akq-gs-spalte { min-width: 0; min-height: auto; }
   .akq-gs-spalte { overflow: visible; }
   .akq-gs-spalte + .akq-gs-spalte { border-left: none; border-top: 1px solid var(--glas-linie); }
 }
@@ -932,31 +941,28 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-gs-pane[hidden] { display: none; }
 .akq-gs-pane .akq-gs-sprung { top: 0; }
 .akq-gs-pane h2 { top: 42px; }
-.akq-live { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
-.akq-live-pin { flex: none; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--glas-rand); border-radius: var(--radius); background: var(--glas-feld); max-height: 46%; overflow-y: auto; }
-.akq-live-pin.neu { border-left: 3px solid var(--akzent-text, var(--text)); animation: akq-neu .9s ease-out; }
-@keyframes akq-neu { from { background: var(--glas-hover); } }
-.akq-live-pin p { margin: 0 0 6px; }
-.akq-live-pin span { font-weight: 650; color: var(--text-2); }
-.akq-live-lage { font-size: .8rem; color: var(--text-2); }
-.akq-live-sag { font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.4; font-weight: 600; }
-.akq-live-frage { font-size: .98rem; }
-.akq-live-einwand { font-size: .92rem; }
-.akq-live-abschrift { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 20px; font-size: .88rem; color: var(--text-2); }
-.akq-live-abschrift p { margin: 0 0 6px; }
-.akq-live-abschrift time { font-variant-numeric: tabular-nums; opacity: .6; margin-right: 6px; font-size: .78rem; }
-.akq-live-partial { opacity: .65; font-style: italic; }
-.akq-live-karte { margin-top: 2px; }
-.akq-live-bericht { flex: none; margin: 0 0 6px; min-height: 0; }
-.akq-live-bericht:empty { display: none; }
+/* Aufnahme-Status und Recap im Gesprächsmodus */
+.akq-recap { flex: none; margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--glas-rand); border-radius: var(--radius); background: var(--glas-feld); }
+.akq-recap p { margin: 0 0 4px; }
+.akq-recap-titel { font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.akq-recap-punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--text-2); opacity: .5; flex: none; }
+.akq-recap-laeuft { background: #e5484d; opacity: 1; animation: akq-puls 1.6s ease-in-out infinite; }
+.akq-recap-schreibt { opacity: 1; animation: akq-puls 1.2s ease-in-out infinite; }
+.akq-recap-fehler { background: #e5484d; opacity: 1; }
+.akq-recap-meldung { margin-top: 6px; font-size: .88rem; border-top: 1px solid var(--glas-linie); padding-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .akq-recap-punkt { animation: none; } }
 /* Bericht vom letzten Anruf (Startseite) */
 .akq-bericht p { margin: 0 0 6px; }
 .akq-bericht-kopf { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .akq-bericht-kopf small { color: var(--text-2); }
 .akq-bericht-text { line-height: 1.45; }
 .akq-bericht p > span { font-weight: 650; color: var(--text-2); }
-@media (prefers-reduced-motion: reduce) { .akq-live-pin.neu { animation: none; } }
-@media (max-width: 999px) { .akq-gs-hilfe { overflow: visible; } .akq-gs-pane { overflow: visible; } .akq-live { height: 70vh; } }
+.akq-termin-neu { padding: 6px 10px; border-left: 3px solid var(--akzent-text, var(--text)); background: var(--glas-feld); border-radius: 6px; }
+.akq-skript { margin: 0 0 8px; }
+.akq-skript ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: .88rem; }
+.akq-skript li { margin: 0 0 3px; color: var(--text-2); }
+.akq-skript li span, .akq-skript-kopf span { font-weight: 650; color: var(--text-2); }
+@media (max-width: 999px) { .akq-gs-hilfe { overflow: visible; } .akq-gs-pane { overflow: visible; } }
 
 /* ---------- Akquise: Situationskarten, Weiche, Formular v2 (2026-12-02) ---------- */
 .akq-uhr { margin-left: auto; font-variant-numeric: tabular-nums; cursor: pointer; }
@@ -1012,17 +1018,6 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-stat-wert { color: var(--text-muted, #6b7280); font-variant-numeric: tabular-nums; text-align: right; }
 .akq-balken { display: block; height: 8px; border-radius: 4px; background: rgba(127, 127, 127, .18); overflow: hidden; }
 .akq-balken > span { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .55; }
-.akq-live-test { flex: none; margin-bottom: 8px; font-size: .85rem; }
-.akq-live-test summary { cursor: pointer; color: var(--text-2); }
-.akq-live-pruef { list-style: none; margin: 6px 0; padding: 0; }
-.akq-live-pruef li { padding: 2px 0; color: var(--text-2); }
-.akq-live-pruef li.ok { color: var(--text); }
-.akq-live-pruef li.fehler { color: #e5484d; }
-.akq-live-pruef b { display: inline-block; width: 1.2em; }
-.akq-live-pruef small { display: block; margin-left: 1.2em; opacity: .85; }
-.akq-live-abschrift .wer-sie { color: var(--text); }
-.akq-live-abschrift .wer-ich { opacity: .75; }
-.akq-live-abschrift b { font-weight: 650; }
 
 /* Rückruf-Seite (Doppel-Alt-Gr) */
 .akq-rueckruf-suche { width: 100%; font-size: 1.15rem; padding: 12px 14px; margin: 8px 0 12px; box-sizing: border-box; }

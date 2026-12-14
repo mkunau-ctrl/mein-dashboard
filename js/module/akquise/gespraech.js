@@ -1,6 +1,8 @@
 // Gesprächsmodus (Laptop): alles für einen Anruf auf einem Bildschirm, im Vollbild.
 // Links die Firma und das Ergebnis-Formular, in der Mitte der Anruf: Weiche "Wer ist dran?", Phasenband,
-// Schnellwahl und die geöffnete Situationskarte über dem Skript, rechts Live-Assistent, Karten und Texte.
+// Schnellwahl und die geöffnete Situationskarte über dem Skript, rechts Aufnahme-Status, Karten und Texte.
+// Der Modus nimmt von allein auf (beim Öffnen und beim Tippen auf die Nummer); nach dem Auflegen schreibt der Assistent
+// einen Recap (Skript-Treue, Termin), der Anruf und Termin selbst einträgt. Es gibt keine Live-Anzeige des Gesprächs.
 // Tasten (nicht im Eingabefeld): C B K M W N = Weiche, 1-0/F1/F2 = Schnellwahl, / = Suche, Esc = Karte zu, Strg+Enter = Speichern.
 import {
   telLink, fuelleVorlage, teileGespraech, statusText, heuteIso, ergebnisLabel, datumKurz, naechsteFaellige,
@@ -15,17 +17,18 @@ import {
 } from './karten-logik.js';
 import { weicheHtml, phasenHtml, schnellwahlHtml, karteHtml, kartenListeHtml, kartenPaneHtml } from './karten.js';
 
-import { starteLive } from './live.js';
+import { starteRecap, bereiteDienstVor, warteAufRecap } from './recap.js';
 import { hole } from './dienst.js';
 
 let overlay = null;
 let imVollbild = false;
 let zeitgeber = null;
 let dienstTimer = null;
-let stoppeLive = () => {};
+let stoppeRecap = () => {};
 let aktuelleFirma = null;
 let aktuellerZustand = null;
 let formSteuerung = null;
+let neuLadenFunktion = null;
 
 const neuerAnruf = (firmaId = '') => ({
   firmaId, phase: 'wer', offen: null, genutzt: [], start: Date.now(), suche: '', gruppe: '', status: '', weiche: '',
@@ -218,14 +221,23 @@ function beiVollbildWechsel() {
   }
 }
 
-export function schliesseGespraech() {
+// stoppeAuch: Beendet der Modus ein Gespräch (Schließen, Esc), hört die Aufnahme auf und der Recap entsteht. Beim erneuten
+// Öffnen (oeffneGespraech) läuft sie dagegen weiter.
+export function schliesseGespraech(stoppeAuch = true) {
   if (!overlay) return;
+  const warAn = stoppeAuch === true && laeuftAufnahme() && Boolean(gespeichertesToken());
   clearInterval(zeitgeber);
   zeitgeber = null;
   clearInterval(dienstTimer);
   dienstTimer = null;
-  stoppeLive();
-  stoppeLive = () => {};
+  stoppeRecap();
+  stoppeRecap = () => {};
+  if (warAn) {
+    vollbildPauseBis = Date.now() + 5000;
+    stoppeAufnahme();
+    dienstAktiv = false;
+    warteAufRecap(nachEintrag);  // der Recap kommt nach dem Schließen; er wird trotzdem abgeholt und eingetragen
+  }
   overlay.remove();
   overlay = null;
   formSteuerung = null;
@@ -236,7 +248,7 @@ export function schliesseGespraech() {
 }
 
 export function oeffneGespraech(firma, zustand, neuLaden) {
-  schliesseGespraech();
+  schliesseGespraech(false);
   gs = neuerAnruf(firma.id);
   overlay = document.createElement('div');
   overlay.className = 'akq-gespraech';
@@ -252,6 +264,31 @@ export function oeffneGespraech(firma, zustand, neuLaden) {
     wurzel.requestFullscreen().then(() => { imVollbild = true; }).catch(() => { /* ohne Vollbild: Overlay reicht */ });
   }
   zeichne(firma, zustand, neuLaden, '');
+  starteAufnahmeVonAllein(firma);
+}
+
+// Der Recap hat Anruf oder Termin eingetragen: die gemeinsamen Daten neu laden, damit "Nächste Firma" und die Liste stimmen.
+async function nachEintrag() {
+  if (!neuLadenFunktion) return;
+  try {
+    const neu = await neuLadenFunktion();
+    if (neu && aktuellerZustand && neu !== aktuellerZustand) Object.assign(aktuellerZustand, neu);
+  } catch { /* nur Komfort: der Recap selbst ist gespeichert */ }
+}
+
+// Beim Öffnen: Firma, Skript und Karten an den Assistenten geben und die Aufnahme starten, wenn nicht schon eine läuft
+// (z. B. per Doppel-Alt-Gr gestartet). Ohne Kürzel (z. B. am Handy) passiert nichts.
+async function starteAufnahmeVonAllein(firma) {
+  if (!gespeichertesToken()) return;
+  try {
+    await fragDienst();
+    if (!overlay || aktuelleFirma?.id !== firma.id) return;
+    await bereiteDienstVor(firma, karten(), skriptText());
+    if (!overlay || aktuelleFirma?.id !== firma.id || dienstAktiv === true) return;
+    vollbildPauseBis = Date.now() + 5000;
+    starteAufnahme(); dienstAktiv = true; dienstSeit = Date.now();
+    zeigeAufnahme();
+  } catch { /* Aufnahme-Knopf bleibt als Handarbeit */ }
 }
 
 function texteFuer(firma, zustand) {
@@ -261,8 +298,16 @@ function texteFuer(firma, zustand) {
   return { mitte: spick ? fuelleVorlage(spick, firma) : '', rechts: '' };
 }
 
+// Marks Soll-Ablauf für den Vergleich im Recap: der Gesprächsablauf (Mitte) und darunter die Hilfen (Einwände, Vorzimmer).
+function skriptText() {
+  if (!aktuelleFirma || !aktuellerZustand) return '';
+  const { mitte, rechts } = texteFuer(aktuelleFirma, aktuellerZustand);
+  return [mitte, rechts].filter(Boolean).join('\n\n');
+}
+
 function zeichne(firma, zustand, neuLaden, hinweis) {
   if (!overlay) return;
+  neuLadenFunktion = neuLaden;
   if (gs.firmaId !== firma.id) gs = neuerAnruf(firma.id);
   aktuellerZustand = zustand;
   aktuelleFirma = firma;
@@ -311,23 +356,13 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
         <div class="akq-karte-offen" data-karte-offen hidden></div>
         <div data-skript>${zuHtml(mitte)}</div>
       </section>
-      <section class="akq-gs-spalte akq-gs-hilfe" aria-label="Live-Assistent, Karten und Texte">
+      <section class="akq-gs-spalte akq-gs-hilfe" aria-label="Aufnahme, Karten und Texte">
+        <div class="akq-recap" data-recap aria-live="polite"></div>
         <nav class="akq-gs-reiter" aria-label="Rechte Spalte">
-          <button type="button" class="chip aktiv" data-reiter="live">Live</button>
-          <button type="button" class="chip" data-reiter="karten">Karten</button>
+          <button type="button" class="chip aktiv" data-reiter="karten">Karten</button>
           <button type="button" class="chip" data-reiter="texte">Texte</button>
         </nav>
-        <div class="akq-gs-pane akq-live" data-pane="live" aria-live="polite">
-          <details class="akq-live-test"><summary>Testmodus</summary>
-            <ul class="akq-live-pruef" data-live-check></ul>
-            <button type="button" class="chip" data-live-test>Test starten</button>
-            <p class="akq-klein">Zeigt in ein paar Sekunden erfundene Sätze und einen Vorschlag, auch ohne Aufnahme.</p>
-          </details>
-          <div class="akq-live-pin" data-live-pin></div>
-          <p class="akq-klein akq-live-bericht" data-live-bericht aria-live="polite"></p>
-          <div class="akq-live-abschrift" data-live-text></div>
-        </div>
-        <div class="akq-gs-pane" data-pane="karten" hidden></div>
+        <div class="akq-gs-pane" data-pane="karten"></div>
         <div class="akq-gs-pane" data-pane="texte" hidden>${rechts
     ? `<nav class="akq-gs-sprung" aria-label="Springen zu">${abschnitte(rechts).map((a) => `<button type="button" class="chip" data-ziel="${esc(a.id)}">${esc(a.titel)}</button>`).join('')}</nav>${zuHtml(rechts)}`
     : '<p class="lade">Der Text „Gesprächsmodus“ fehlt noch. Bis dahin stehen Einwände und Vorzimmer im Reiter „Skript“.</p>'}</div>
@@ -335,10 +370,19 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
     </div>`;
 
   overlay.querySelectorAll('[data-reiter]').forEach((b) => b.addEventListener('click', () => zeigeReiter(b.dataset.reiter)));
-  stoppeLive();
-  stoppeLive = starteLive(overlay.querySelector('[data-pane="live"]'), () => aktuelleFirma, karten);
+  stoppeRecap();
+  stoppeRecap = starteRecap(overlay.querySelector('[data-recap]'), {
+    holeFirma: () => aktuelleFirma, holeKarten: karten, holeSkript: skriptText, beiEintrag: nachEintrag,
+  });
 
-  overlay.querySelector('[data-schliessen]').addEventListener('click', schliesseGespraech);
+  overlay.querySelector('[data-schliessen]').addEventListener('click', () => schliesseGespraech());
+  // Ein Tipp auf die Nummer startet auch die Aufnahme, falls sie nicht schon läuft (Anruf wird so mit aufgezeichnet).
+  overlay.querySelector('.akq-gs-nummer')?.addEventListener('click', () => {
+    if (!gespeichertesToken() || laeuftAufnahme()) return;
+    vollbildPauseBis = Date.now() + 5000;
+    starteAufnahme(); dienstAktiv = true; dienstSeit = Date.now();
+    zeigeAufnahme();
+  });
   overlay.querySelector('[data-uhr]').addEventListener('click', () => { gs.start = Date.now(); zeigeAufnahme(); });
   overlay.querySelector('[data-aufnahme]').addEventListener('click', () => {
     if (!gespeichertesToken()) {

@@ -8,6 +8,7 @@ import { wendeSchriftgroesseAn } from './module/einstellungen/schriftgroesse.js'
 import { starteGlocke } from './glocke.js';
 import { ICONS, NAV_GRUPPEN, gruppeVon } from './icons.js';
 import { starteBefehlsleiste } from './palette.js';
+import { sperreZoom } from './zoom-sperre.js';
 import './module/ernaehrung/index.js';
 import './module/todos/index.js';
 import './module/finanzen/index.js';
@@ -34,6 +35,7 @@ import './module/bestellagent/index.js';
 import './module/akquise/index.js';
 import { uebernimmTokenAusAdresse } from './module/akquise/aufnahme.js';
 
+sperreZoom(); // starr und fest: kein Zoomen am Handy
 uebernimmTokenAusAdresse(); // Aufnahme-Knopf: Kürzel aus dem Einrichtungs-Link übernehmen (vor dem Routing)
 
 // Untere Leiste am Handy: vier feste Seiten (Home in der Mitte) plus ganz rechts "Profil" (Seite "Mein Profil", dort sind alle Bereiche auswählbar).

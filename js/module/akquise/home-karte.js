@@ -2,7 +2,7 @@
 import { anrufListe, aufwaermPlaetze, kennzahlen, heuteIso, telLink, ergebnisLabel, zeitpunktText, kurz, statusText, datumKurz } from './logik.js';
 import { esc } from './markdown.js';
 import { zahlenHtml, TEL_ICON } from './teile.js';
-import { neuesterBericht, dauerKurz, berichtHinweis } from './bericht.js';
+import { neuesterBericht, dauerKurz, berichtHinweis, skriptNoteText } from './bericht.js';
 import { pruefeBerichtImDienst } from './bericht-dienst.js';
 import { ladeBerichte } from './daten.js';
 import { gespeichertesToken } from './aufnahme.js';
@@ -12,7 +12,23 @@ const SICHTBAR = 5;
 const WARTE_MS = 5000;
 const WARTE_MAX_MS = 180000;
 
-// Der neueste Anruf-Bericht ganz oben: Zusammenfassung, was gut lief, was besser geht, nächster Schritt, neue Karten.
+// Der neueste Recap ganz oben: Zusammenfassung, Skript-Treue, eingetragener Termin, was gut lief, was besser geht, nächster Schritt.
+// Skript-Treue als kleine Zeile mit Note und kurzen Listen; ohne Skript-Auswertung bleibt sie weg.
+function skriptHtml(sk) {
+  if (!sk || typeof sk !== 'object') return '';
+  const liste = (label, w) => (Array.isArray(w) && w.length ? `<li><span>${label}</span> ${w.map(esc).join('; ')}</li>` : '');
+  const kopf = sk.note ? `<strong>${Number(sk.note)} von 5</strong> · ${esc(skriptNoteText(sk.note))}` : 'Skript-Treue';
+  return `<div class="akq-skript"><p class="akq-skript-kopf"><span>Skript:</span> ${kopf}</p>
+    <ul>${liste('Gehalten:', sk.gehalten)}${liste('Abgewichen:', sk.abgewichen)}${liste('Fehlte:', sk.fehlte)}</ul></div>`;
+}
+
+// Ein vom Recap vereinbarter Termin; sagt dazu, ob er schon in den Terminen steht.
+function terminHtml(t) {
+  if (!t || typeof t !== 'object' || !t.datum) return '';
+  const wann = `${datumKurz(t.datum)}${t.zeit ? ` um ${esc(t.zeit)} Uhr` : ''}${t.ort ? ` · ${esc(t.ort)}` : ''}`;
+  return `<p class="akq-termin-neu"><span>Termin:</span> ${wann} · ${t.eingetragen ? 'automatisch eingetragen' : 'bitte selbst eintragen'}</p>`;
+}
+
 function berichtHtml(b, namen, hinweis) {
   if (!b && !hinweis) return '';
   if (!b) return `<div class="akq-bericht"><p class="akq-klein">${esc(hinweis)}</p></div>`;
@@ -21,17 +37,18 @@ function berichtHtml(b, namen, hinweis) {
   const genutzt = Array.isArray(b.karten_genutzt) ? b.karten_genutzt.length : 0;
   const zeile = (label, wert) => (wert ? `<p><span>${label}</span> ${esc(wert)}</p>` : '');
   return `
-    <div class="section-head"><h2>Bericht vom letzten Anruf</h2><a href="${b.firma_id ? `#/akquise/firma/${esc(b.firma_id)}` : '#/akquise'}" class="link-muted">Öffnen</a></div>
+    <div class="section-head"><h2>Recap vom letzten Anruf</h2><a href="${b.firma_id ? `#/akquise/firma/${esc(b.firma_id)}` : '#/akquise'}" class="link-muted">Öffnen</a></div>
     <div class="akq-karte akq-bericht">
       <p class="akq-bericht-kopf"><strong>${esc(firma)}</strong><small>${esc(zeitpunktText(b.erstellt_am))}${b.dauer_s ? ` · ${esc(dauerKurz(b.dauer_s))}` : ''}${b.ergebnis ? ` · ${esc(ergebnisLabel(b.ergebnis))}` : ''}</small></p>
       <p class="akq-bericht-text">${esc(b.zusammenfassung)}</p>
+      ${terminHtml(b.termin)}${skriptHtml(b.skript)}
       ${zeile('Gut:', b.gut)}${zeile('Besser:', b.besser)}${zeile('Als Nächstes:', b.naechster_schritt)}
       <p class="akq-klein">${genutzt ? `${genutzt} Karte${genutzt === 1 ? '' : 'n'} genutzt` : 'Keine Karte genutzt'}${neue ? ` · ${neue} neue Karte${neue === 1 ? '' : 'n'} als Vorschlag gelernt` : ''}</p>
       ${hinweis ? `<p class="akq-klein">${esc(hinweis)}</p>` : ''}
     </div>`;
 }
 
-// Zeigt den neuesten Bericht und holt, falls der Live-Assistent gerade einen geschrieben hat oder noch schreibt, ihn selbst ab.
+// Zeigt den neuesten Bericht und holt, falls der Assistent gerade einen Recap geschrieben hat oder noch schreibt, ihn selbst ab.
 function beobachteBericht(el, daten, namen) {
   const ziel = el.querySelector('[data-bericht]');
   if (!ziel) return;

@@ -3,7 +3,7 @@ import { supabase } from '../../supabase.js';
 import { aenderungNachAnruf } from './logik.js';
 import { anrufZeile } from './formular-logik.js';
 import { terminZeile } from './termin-logik.js';
-import { bereinigeBericht, karteAusNeu, berichtZeile, mitBeispielen } from './bericht.js';
+import { bereinigeBericht, karteAusNeu, berichtZeile, mitBeispielen, eingabeAusBericht } from './bericht.js';
 
 function fehler(kontext, error) {
   return new Error(`${kontext}: ${error?.message ?? 'unbekannter Fehler'}`);
@@ -79,8 +79,8 @@ export async function ladeBerichte() {
   return error ? [] : data;
 }
 
-// Legt den Bericht aus dem Live-Assistenten ab und die neu gelernten Kartenvorschläge dazu (status 'vorschlag', quelle 'gelernt').
-// Ein Fehler bei den Karten ist nur eine Warnung: der Bericht wird trotzdem gespeichert.
+// Legt den Recap aus dem Assistenten ab, trägt Anruf und Termin ein und legt die neu gelernten Kartenvorschläge dazu
+// (status 'vorschlag', quelle 'gelernt'). Fehler bei Karten oder beim Eintragen sind nur Warnungen: der Recap wird trotzdem gespeichert.
 export async function speichereBericht(roh) {
   const b = bereinigeBericht(roh);
   if (!b) throw new Error('Bericht unbrauchbar');
@@ -91,10 +91,57 @@ export async function speichereBericht(roh) {
     const { error } = await supabase.from('akquise_situationen').upsert(karten, { onConflict: 'user_id,id', ignoreDuplicates: true });
     if (error) { kartenFehler = error.message; angelegt = []; }
   }
-  const { error } = await supabase.from('akquise_berichte').insert(berichtZeile(b, angelegt.map((k) => k.id)));
+  const eintrag = await traegeAusBerichtEin(b);
+  const { error } = await supabase.from('akquise_berichte').insert(berichtZeile(b, angelegt.map((k) => k.id), eintrag.termin));
   if (error) throw fehler('Bericht speichern', error);
   const beispieleFehler = await ergaenzeBeispiele(b.beispiele);
-  return { neueKarten: angelegt.length, kartenFehler: kartenFehler || beispieleFehler };
+  return {
+    neueKarten: angelegt.length, kartenFehler: kartenFehler || beispieleFehler,
+    anruf: eintrag.anruf, termin: eintrag.termin, eintragFehler: eintrag.fehler,
+  };
+}
+
+// Trägt den Anruf und, wenn einer vereinbart wurde, den Termin ein. Nichts doppelt: gibt es für die Firma schon einen Anruf
+// aus der Zeit dieser Aufnahme (Mark hat selbst eingetragen), kommt nur ein fehlender Termin dazu; ein gleicher Termin
+// (Titel und Tag) wird nie ein zweites Mal angelegt. Gibt { anruf, termin, fehler } zurück, wirft nie.
+async function traegeAusBerichtEin(b) {
+  const aus = { anruf: false, termin: false, fehler: '' };
+  const eingabe = eingabeAusBericht(b);
+  if (!eingabe) return aus;
+  try {
+    const { data: firma, error: firmaFehler } = await supabase.from('akquise_firmen').select('*').eq('id', b.firma_id).maybeSingle();
+    if (firmaFehler || !firma) { aus.fehler = firmaFehler ? firmaFehler.message : 'Firma nicht gefunden'; return aus; }
+    const seit = new Date(b.erzeugt - ((b.dauer_s || 0) + 600) * 1000).toISOString();
+    const { data: vorhanden, error: anrufFehler } = await supabase.from('akquise_anrufe')
+      .select('id').eq('firma_id', firma.id).gte('erstellt_am', seit).limit(1);
+    if (anrufFehler) { aus.fehler = anrufFehler.message; return aus; }
+    const schonAngerufen = Array.isArray(vorhanden) && vorhanden.length > 0;
+    let terminSchonDa = false;
+    if (eingabe.termin) {
+      const zeile = terminZeile(firma, eingabe.termin);
+      const { data: gleich } = await supabase.from('termine').select('id').eq('titel', zeile.titel).eq('faellig_am', zeile.faellig_am).limit(1);
+      terminSchonDa = Array.isArray(gleich) && gleich.length > 0;
+      aus.termin = true; // der Termin steht danach im Kalender, egal ob dieser Lauf ihn anlegt oder er schon da war
+      if (schonAngerufen) {
+        if (!terminSchonDa) {
+          const { data, error } = await supabase.from('termine').insert(zeile).select('id').single();
+          if (error) { aus.termin = false; aus.fehler = error.message; return aus; }
+          const { error: upErr } = await supabase.from('akquise_firmen').update({
+            status: 'termin', wiedervorlage: eingabe.termin.datum, rueckruf_um: eingabe.rueckruf_um, termin_id: data.id,
+            aktualisiert_am: new Date().toISOString(),
+          }).eq('id', firma.id);
+          if (upErr) aus.fehler = upErr.message;
+        }
+        return aus;
+      }
+    }
+    if (schonAngerufen) return aus;
+    const ergebnis = await trageErgebnisEin(firma, terminSchonDa ? { ...eingabe, termin: null } : eingabe);
+    aus.anruf = true;
+    aus.fehler = ergebnis.terminFehler;
+    if (ergebnis.terminFehler) aus.termin = false;
+  } catch (e) { aus.fehler = e.message; aus.termin = false; }
+  return aus;
 }
 
 // Echte Formulierungen der Gegenseite an die passenden Karten hängen (nur anhängen, nichts löschen). Fehler hier sind nur Warnungen.
