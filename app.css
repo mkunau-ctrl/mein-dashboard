@@ -741,11 +741,13 @@ button:disabled { opacity: .45; cursor: default; transform: none; filter: none; 
 .akq-fortschritt span { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--akzent-fill); }
 
 /* Anrufliste: links Liste, rechts Steckbrief (Laptop), am Handy nacheinander */
-.akq-schnellnavigation { margin: 0 0 12px; padding: 14px 16px; border-radius: var(--r-m); background: var(--glas);
+.akq-schnellnavigation { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--r-m); background: var(--glas);
   border: 1px solid var(--glas-rand); box-shadow: var(--glas-schatten); }
-.akq-schnellnavigation > label { display: block; margin: 0 0 7px; color: var(--text-2); font-size: .84rem; font-weight: 600; }
-.akq-schnellnavigation-zeile { display: flex; flex-direction: column; gap: 8px; }
-.akq-schnellnavigation-zeile input, .akq-schnellnavigation-zeile button { width: 100%; }
+/* Beschriftung nur für Screenreader: der Platzhalter im Feld sagt dem Auge, was gemeint ist */
+.akq-schnellnavigation > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.akq-schnellnavigation-zeile { display: flex; align-items: center; gap: 8px; }
+.akq-schnellnavigation-zeile input { flex: 1; min-width: 0; width: auto; }
+.akq-schnellnavigation-zeile button { flex: none; width: auto; }
 .akq-schnellnavigation [data-person-hinweis] { display: block; min-height: 0; margin-top: 4px; color: var(--text-2); font-size: .8rem; }
 .akq-schnellnavigation [data-person-hinweis]:empty { display: none; }
 .akq-filter { margin: 4px 0 14px; }
@@ -778,11 +780,14 @@ button:disabled { opacity: .45; cursor: default; transform: none; filter: none; 
 
 /* Steckbrief */
 .akq-steckbrief { min-width: 0; touch-action: pan-y; }
-.akq-personenwechsel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 10px; }
-.akq-personenwechsel strong, .akq-personenwechsel span { text-align: center; font-variant-numeric: tabular-nums; }
-.akq-personenwechsel strong { font-size: 1rem; }
-.akq-personenwechsel span { color: var(--text-2); font-size: .82rem; }
-.akq-personenwechsel button { width: 100%; min-height: 42px; padding: 8px 14px; }
+/* Eine Zeile oben im Steckbrief: ‹ Liste · Rang · Pfeile (statt Link, Text und zwei breiter Knöpfe untereinander) */
+.akq-sb-leiste { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.akq-sb-leiste .akq-zurueck { margin: 0; padding: 8px 6px; white-space: nowrap; }
+.akq-sb-stelle { flex: 1; min-width: 0; text-align: center; color: var(--text-2); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.akq-sb-stelle strong { color: var(--text); font-size: .95rem; }
+.akq-sb-pfeile { display: flex; gap: 6px; }
+.akq-sb-pfeile button { width: 46px; min-height: 40px; padding: 0; font-size: 1.05rem; }
+@media (min-width: 1000px) { .akq-sb-stelle { text-align: left; } }
 .akq-sb-kopf h2 { font-size: 1.45rem; letter-spacing: -.03em; margin: 2px 0 2px; }
 .akq-oberzeile { font-size: .8rem; color: var(--text-2); }
 .akq-branche { color: var(--text-2); font-size: .9rem; }
@@ -1028,3 +1033,27 @@ body.akq-gespraech-offen { overflow: hidden; }
 .home-talkme { margin: 0 0 14px; }
 .home-talkme .tk-live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--akzent, #fff); opacity: .8; animation: tk-puls 1.8s ease-in-out infinite; }
 @keyframes tk-puls { 50% { opacity: .2; } }
+
+/* ---------- Aufräumen (2026-12-14): weniger Kästen übereinander, eine Zeile statt drei ---------- */
+/* Am Handy, sobald eine Firma offen ist: Suche, Zahlen und Filter gehören zur Liste und stehen nicht mehr über dem Steckbrief. */
+@media (max-width: 999px) {
+  #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-schnellnavigation,
+  #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-kopf,
+  #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-filter { display: none; }
+}
+/* Akquise-Reiter am Handy: etwas enger, rechter Rand blendet aus, damit klar ist, dass es weitergeht */
+@media (max-width: 560px) {
+  #modul-detail:has(#akq-inhalt) .tab-leiste { margin-bottom: 14px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
+  #modul-detail:has(#akq-inhalt) .tab-leiste button { padding: 8px 12px; font-size: .85rem; }
+}
+/* Drei Kennzahlen nebeneinander statt zwei plus einer einsamen */
+.stat-grid-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat-grid-drei .stat { padding: 14px; }
+/* "überfällig seit 28.11." bleibt eine Marke und bricht nicht mitten im Datum um */
+.badge-ueberfaellig { white-space: nowrap; }
+/* Warenwert, Schulden, Gesamt: drei nebeneinander, am Handy zwei und "Gesamt" über die ganze Breite (statt einer einsamen Kachel) */
+.stat-grid-finanz { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 559px) {
+  .stat-grid-finanz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-grid-finanz .stat:last-child { grid-column: 1 / -1; }
+}

@@ -4,6 +4,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-14 – Aufräumen: weniger Kästen, eine Zeile statt drei
+
+**Was:** Am Handy stand über jedem Steckbrief noch die Listen-Suche, die Zahlen und die Filter; die sind jetzt dort versteckt, sobald eine Firma offen ist. Der Kopf des Steckbriefs ist eine Zeile (‹ Liste, Rang, Pfeile) statt Link, Text und zwei breiter Knöpfe untereinander. Die Personensuche ist eine Zeile mit neutralem „Öffnen“. Reiter „Mein Angebot“ heißt „Angebot“, die Leiste blendet rechts aus und holt den aktiven Reiter in die Mitte. Home: überfällige To-dos als „überfällig seit 28.11.“ (kurz, ein Stück), TalkMe-Kosten und Wetter je drei Kacheln in einer Reihe, „Gesamt“ über die volle Breite statt einsam. Nur Oberfläche, Design-System „Liquid Glass“ unverändert. Service Worker v32.
+
+**Stand:** `npm test` grün (476). Im Browser-Harness am Handy (375 px) und Desktop geprüft, kein Überlauf. Andere Module (Finanzen, KI …) nicht angefasst, weil sie ohne Login nicht ansehbar sind.
+
+---
+
 ## 2026-12-14 – Akquise: Recap statt Live-Ansicht, Termin trägt sich selbst ein
 
 **Was:** Die Live-Ansicht im Gesprächsmodus ist weg (Vorschläge, mitlaufende Abschrift, Testmodus). Stattdessen läuft nur noch die Aufnahme, und nach dem Auflegen schreibt der Assistent einen Recap: Zusammenfassung, Ergebnis, **Skript-Treue** (Note 1 bis 5 mit „gehalten / abgewichen / fehlte“) und, falls einer vereinbart wurde, den **Termin**. Das Dashboard trägt Anruf und Termin selbst ein (Tabellen `akquise_anrufe`, `termine`, Firma auf „Termin“), ohne etwas doppelt anzulegen. „Nicht mehr anrufen“ und „Nummer falsch“ trägt der Recap nie selbst ein. Der Gesprächsmodus startet die Aufnahme beim Öffnen und beim Tippen auf die Nummer von allein und stoppt sie beim Schließen. Der Recap steht auf der Startseite („Recap vom letzten Anruf“) und wird auch nach dem Schließen noch abgeholt.
