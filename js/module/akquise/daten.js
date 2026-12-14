@@ -161,3 +161,25 @@ async function ergaenzeBeispiele(beispiele) {
     return '';
   } catch (e) { return e.message; }
 }
+
+// ---------- E-Mail an die Firma (Auftrag für den lokalen Versand-Dienst, siehe mail-logik.js) ----------
+export async function speichereEmail(firma, email) {
+  const wert = email ? email : null;
+  const { error } = await supabase.from('akquise_firmen')
+    .update({ email: wert, aktualisiert_am: new Date().toISOString() }).eq('id', firma.id);
+  if (error) throw fehler('E-Mail speichern', error);
+  firma.email = wert;
+}
+
+export async function legeMailAuftragAn(zeile) {
+  const { data, error } = await supabase.from('mail_auftraege').insert(zeile).select('*').single();
+  if (error) throw fehler('Mail-Auftrag anlegen', error);
+  return data;
+}
+
+export async function ladeMailAuftraege(firmaId, anzahl = 5) {
+  const { data, error } = await supabase.from('mail_auftraege').select('*')
+    .eq('firma_id', firmaId).order('erstellt_am', { ascending: false }).limit(anzahl);
+  if (error) return [];
+  return data;
+}
