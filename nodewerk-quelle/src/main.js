@@ -392,3 +392,22 @@ import('./bot.js').then((b) => b.starteBot());
     addEventListener('keydown', (e) => { if (e.key === 'Escape') karten.forEach((x) => x.classList.remove('offen')); });
   }
 }
+
+// FAQ: Antwort gleitet sauber auf und zu, immer nur eine offen
+document.querySelectorAll('.faq details').forEach((d, _, alle) => {
+  const s = d.querySelector('summary'), p = s.nextElementSibling;
+  if (!p) return;
+  const zu = (x) => { const q = x.querySelector('summary').nextElementSibling; const h = q.offsetHeight;
+    q.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.65,0,.35,1)' });
+    setTimeout(() => { x.open = false; delete x.dataset.l; }, 330); };
+  s.addEventListener('click', (ev) => {
+    if (reduce) return;
+    ev.preventDefault();
+    if (d.dataset.l) return; d.dataset.l = '1';
+    if (d.open) return zu(d);
+    alle.forEach((x) => { if (x !== d && x.open && !x.dataset.l) { x.dataset.l = '1'; zu(x); } });
+    d.open = true; const h = p.offsetHeight;
+    p.animate([{ height: '0px', opacity: 0, transform: 'translateY(-10px)' }, { height: h + 'px', opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    setTimeout(() => delete d.dataset.l, 490);
+  });
+});

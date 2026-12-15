@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 16: Handy-Feinschliff nach iPhone-Test
+
+**Was:** FAQ-Antworten gleiten weich auf und zu, immer nur eine offen. Alle Links „Erstgespräch/Termin buchen“ gehen auf ablauf.html ohne Sprungmarke, der Terminblock steht dort direkt unter dem Seitenkopf. Sprungziele haben Abstand zur Kopfleiste. Datenschutz-Kartenstapel: alle Karten gleich hoch (JS), kleiner Versatz, keine durchscheinende Vorkarte mehr. Zusammenspiel-Kartenspiel nur ab 900 px; darunter derselbe saubere Stapel. Agenten am Handy: starten zugeklappt, Antippen öffnet und scrollt die Leiste an den oberen Rand, erneutes Antippen schließt; kompaktere Abstände.
+
+**Warum:** Mark hat auf dem iPhone getestet: Karten lagen nicht sauber übereinander, Agenten-Seite am Handy unübersichtlich, Sprünge landeten an unpassenden Stellen.
+
+**Stand danach:** Build grün. Bei 375 geprüft: Agenten öffnen und landen oben, Stapelkarten 5× gleiche Höhe, FAQ nur eine offen, Ablauf mit Termin oben. Desktop unverändert (Kartenspiel aktiv). Nicht auf echtem iPhone nachgeprüft. Fehlerkatalog ergänzt: Sticky-Kartenstapel.
+
 ## 2026-12-15 – Runde 15: Überschriften-Schrift und Handy-Feinschliff
 
 **Was:** Überschriften (h1, h2, Karten-, Agenten- und Kartentitel, FAQ-Fragen) in Fraunces (Serifenschrift, lokal über @fontsource, opsz + kursiv), Fließtext bleibt Red Hat Display. Zweite Hero-Zeile kursiv. Zu kleine Beschriftungen (10–12 px) auf mindestens 13 px, Fußzeilen-Links und kleine Textlinks mit größerer Tippfläche, Überschriftengrößen am Handy angepasst.

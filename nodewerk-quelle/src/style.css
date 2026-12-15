@@ -1300,3 +1300,35 @@ html body .hero-copy h1 .nb,html body .seite-kopf h1 em,html body .sec-head h2 e
 }
 html body .stage .hero-copy h1,html body .hero-copy h1{letter-spacing:-.012em!important;font-weight:470!important;line-height:1.08}
 html body .seite-kopf h1{letter-spacing:-.018em;font-weight:480}
+
+/* ======================= Runde 16: Handy-Stapel, FAQ, Sprungziele ======================= */
+[id]{scroll-margin-top:96px}
+.faq details p{box-sizing:border-box;overflow:hidden}
+.ab-weiter{display:inline-block;margin-top:1rem;padding:10px 0;font-weight:600;color:#4f5f00;text-decoration:underline;text-underline-offset:4px}
+#termin{padding-top:12px}
+/* Datenschutz-Stapel: alle Karten gleich hoch (JS), Inhalt oben, nächste Karte deckt die vorige ganz ab */
+.stapel li{align-content:start}
+@media(max-width:700px){
+  .stapel li{top:calc(84px + var(--i,0) * 12px);margin-bottom:10vh;padding:26px 24px 30px;border-radius:24px;align-content:start;gap:10px}
+  .stapel b{font-size:2.1rem}
+  .stapel p{font-size:1.02rem;line-height:1.5;margin-top:6px}
+}
+/* Zusammenspiel am Handy: Karten legen sich sauber übereinander */
+.spiel-buehne.stapel-mobil .spiel-tisch{display:block;padding:0 20px}
+.spiel-buehne.stapel-mobil .karte{position:sticky;top:calc(84px + var(--i,0) * 12px);margin:0 auto 12vh;max-width:420px;transform-origin:top center}
+.spiel-buehne.stapel-mobil .karte:last-child{margin-bottom:0}
+.spiel-buehne.stapel-mobil .karte:nth-child(1){--i:0}.spiel-buehne.stapel-mobil .karte:nth-child(2){--i:1}.spiel-buehne.stapel-mobil .karte:nth-child(3){--i:2}.spiel-buehne.stapel-mobil .karte:nth-child(4){--i:3}.spiel-buehne.stapel-mobil .karte:nth-child(5){--i:4}
+.spiel-buehne.stapel-mobil .k-bild{min-height:150px}
+.spiel-buehne.stapel-mobil .karte h3{margin-top:0}
+/* Agenten am Handy: kompakt, klare Leisten */
+@media(max-width:700px){
+  .ag-band{padding:0 16px;gap:10px}
+  .ag-str{border-radius:22px}
+  .ag-name{font-size:1.2rem;line-height:1.2}
+  .ag-inhalt>.agent-kopf{padding:24px 22px 0;margin-bottom:1rem}
+  .ag-inhalt>.agent-spalten{padding:0 22px 26px}
+  .ag-inhalt .agent-kopf h2{font-size:1.65rem}
+  .ag-inhalt .agent-kopf .agent-nr{display:none}
+  .ag-inhalt .agent-spalten li{font-size:.98rem;line-height:1.45;margin-bottom:.5rem}
+  .ag-str.offen:before{top:26px;height:44px}
+}

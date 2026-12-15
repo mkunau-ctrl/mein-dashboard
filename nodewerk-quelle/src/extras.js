@@ -57,17 +57,30 @@ export function starteAgenten(band) {
   str.forEach((s) => {
     s.addEventListener('mouseenter', () => { if (!maus()) return; clearTimeout(t); t = setTimeout(() => oeffne(s), 140); });
     s.addEventListener('mouseleave', () => clearTimeout(t));
-    s.querySelector('.ag-leiste').addEventListener('click', () => oeffne(s, true));
-    s.addEventListener('focusin', () => oeffne(s, true));
+    s.querySelector('.ag-leiste').addEventListener('click', () => {
+      const war = s.classList.contains('offen');
+      if (!maus() && war) { s.classList.remove('offen'); s.querySelector('.ag-leiste').setAttribute('aria-expanded', false); return; }
+      oeffne(s, true);
+      if (!maus()) {
+        // Endlage berechnen: alle Leisten darüber sind danach zugeklappt
+        const i = str.indexOf(s), leiste = str[0].querySelector('.ag-leiste').offsetHeight || 76, gap = 12;
+        const y = band.getBoundingClientRect().top + scrollY + i * (leiste + gap) - 84;
+        scrollTo({ top: y, behavior: ruhig ? 'auto' : 'smooth' });
+      }
+    });
+    s.addEventListener('focusin', () => { if (maus()) oeffne(s, true); });
   });
   const ausHash = () => { const z = str.find((s) => '#' + s.id === location.hash); if (z) oeffne(z, true); };
   addEventListener('hashchange', ausHash); ausHash();
+  // Handy: alles zugeklappt starten (kurze, klare Liste), außer ein Agent ist verlinkt
+  if (!maus() && !location.hash) str.forEach((s) => { s.classList.remove('offen'); s.querySelector('.ag-leiste').setAttribute('aria-expanded', false); });
 }
 
 // Zusammenspiel als Kartenspiel: Scrollen legt die oberste Karte ab. Weich nachgeführt, Schleife läuft nur bis zum Ziel.
 export function starteSpiel(buehne) {
   const karten = [...buehne.querySelectorAll('.karte')], N = karten.length, tisch = buehne.querySelector('.spiel-tisch');
   if (ruhig) return;
+  if (innerWidth < 900) { buehne.classList.add('stapel-mobil'); gleichHoch(karten); return; }
   buehne.classList.add('an');
   let L = null, ziel = 0, ist = 0, laeuft = false;
   const ease = (u) => u * u * (3 - 2 * u);
@@ -128,6 +141,13 @@ export function starteLinie(ol) {
 }
 
 // Kartenstapel: Wörter blenden ein, wenn eine Karte ankommt; verdeckte Karten treten leicht zurück.
+// Alle Karten eines Stapels gleich hoch, damit die nächste die vorige ganz verdeckt
+function gleichHoch(karten) {
+  const mach = () => { karten.forEach((k) => (k.style.minHeight = '')); const h = Math.max(...karten.map((k) => k.offsetHeight)); karten.forEach((k) => (k.style.minHeight = h + 'px')); };
+  mach(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; mach(); } });
+  if (document.fonts) document.fonts.ready.then(mach);
+}
+
 export function starteStapel(ol) {
   const karten = [...ol.children];
   karten.forEach((k) => {
@@ -137,6 +157,7 @@ export function starteStapel(ol) {
     w.forEach((x, i) => { const s = document.createElement('span'); s.textContent = x + ' '; s.style.transitionDelay = `${Math.min(i * 22, 700)}ms`; s.setAttribute('aria-hidden', 'true'); p.append(s); });
   });
   if (ruhig || !('IntersectionObserver' in window)) { karten.forEach((k) => k.classList.add('da')); return; }
+  gleichHoch(karten);
   const io = new IntersectionObserver((e) => e.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('da'); io.unobserve(x.target); } }), { threshold: 0.35 });
   karten.forEach((k) => io.observe(k));
   let wartet = false;
