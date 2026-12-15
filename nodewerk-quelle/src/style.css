@@ -1363,3 +1363,9 @@ h1,h2,h3,h4,p,li,b,summary,.btn,button,a{overflow-wrap:break-word;-webkit-hyphen
   .dv-chart{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:4.5em}
   .dv-pop{display:none}
 }
+
+/* ======================= Runde 22: Erde in Markenfarben ======================= */
+html body .stage .tag{background:#101828!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(16,24,40,.25)!important}
+html body .stage .tag i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+html body .stage .tag::after{background:linear-gradient(rgba(16,24,40,.55),transparent)}
+html body .stage .tag:hover{background:#1e2b45!important}

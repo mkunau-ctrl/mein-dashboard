@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 22: Erde in Markenfarben
+
+**Was:** Erde und Netz auf der Startseite (src/netz.js) einfarbig in Dunkelblau/Grau statt Orange: Netzlinien, Knoten, Stadt-Lichter, Bögen, Rand und Schein der Kugel. Schilder als dunkelblaue Pillen mit weißem Punkt statt weiß mit grünem Punkt. Schilder überdecken sich nicht mehr (Abstand nach echter Schildbreite, auch bei halb eingeblendeten).
+
+**Warum:** Mark: die Erde sah mit dem Grün (und Orange) schlecht aus; Schilder lagen übereinander.
+
+**Stand danach:** Build grün, bei 375 und 1280 angesehen. Nur Farben/Schilder geändert, keine Leistungsänderung. Nicht auf echtem iPhone geprüft.
+
 ## 2026-12-15 – Runde 21: Kartenspiel am Handy volle Breite
 
 **Was:** Am Handy ist die oberste Karte so breit wie der Bildschirm (14 px Rand), Höhe passt zum Platz. Abgelegte Karten liegen nicht mehr auf einem Haufen, sondern unten nebeneinander in einer Reihe über die ganze Breite (4 Plätze, leicht gedreht), wie in der ersten Fassung.

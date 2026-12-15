@@ -6,8 +6,8 @@ import { LAND_W, LAND_H, LAND_B64 } from './land.js';
 
 const R = 10;                       // Erdradius in Einheiten
 const SCHALE_IN = 15, SCHALE_AUS = 74; // Netz liegt in einer Kugelschale um die Erde
-const ORANGE = new THREE.Color('#e2702a');
-const BLAU = new THREE.Color('#2f4f9a');
+const ORANGE = new THREE.Color('#1e2b45'); // Markenfarbe Dunkelblau statt Orange
+const BLAU = new THREE.Color('#8a96ad');
 const STAHL = new THREE.Color('#3b4a6b');
 const HELL = new THREE.Color('#1e2b45');
 const sm = THREE.MathUtils.smoothstep;
@@ -221,7 +221,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
         void main(){
           float r = length(gl_PointCoord - .5) * 2.;
           float a = smoothstep(1., 0., r); a = a*a*a;
-          gl_FragColor = vec4(mix(vC, vec3(.89,.44,.16), .6), min(1., a * vA * 1.4));
+          gl_FragColor = vec4(mix(vC, vec3(.12,.17,.27), .6), min(1., a * vA * 1.4));
         }`,
     });
     welt.add(new THREE.Points(pg, pm));
@@ -232,7 +232,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const atmoR = { value: 0.2 };
   const U2 = { uPx: { value: 3 }, uClar: { value: 0.4 } }; // Land-Punkte: feste Pixelgröße, wird mit dem Scrollen klarer
   const rimFarben = `
-    vec3 rimFarbe(float x){ return mix(vec3(.89,.44,.16), vec3(.2,.34,.72), smoothstep(-.7,.7,x)); }`;
+    vec3 rimFarbe(float x){ return mix(vec3(.12,.17,.27), vec3(.45,.52,.64), smoothstep(-.7,.7,x)); }`;
   const kugel = new THREE.Mesh(
     new THREE.SphereGeometry(R, 64, 48),
     new THREE.ShaderMaterial({
@@ -311,7 +311,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     s: 0.2 + l.h * 0.08, t: -0.1 + l.h * 0.4,
   })), dotMat));
   welt.add(punkte(STAEDTE.map((c, i) => ({
-    p: ballPunkt(c[0], c[1], R * 1.006), c: c[2] ? new THREE.Color('#c4540f') : ORANGE, s: c[2] ? 0.9 : 0.5, t: 0.1 + i * 0.012, pu: 1,
+    p: ballPunkt(c[0], c[1], R * 1.006), c: c[2] ? new THREE.Color('#101828') : ORANGE, s: c[2] ? 0.9 : 0.5, t: 0.1 + i * 0.012, pu: 1,
   })), punkteMaterial(true)));
 
   /* ---------- Bögen zwischen Städten ---------- */
@@ -340,7 +340,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       vertexShader: `attribute float aS; attribute float aT0; uniform float uProg; varying float vS; varying float vG;
         void main(){ vS = aS; vG = clamp((uProg - aT0) / .09, 0., 1.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
       fragmentShader: `varying float vS; varying float vG;
-        void main(){ if (vS > vG) discard; gl_FragColor = vec4(.89, .44, .16, .9); }`,
+        void main(){ if (vS > vG) discard; gl_FragColor = vec4(.12, .17, .27, .75); }`,
     });
     welt.add(new THREE.LineSegments(g, m));
   }
@@ -350,7 +350,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   const weich = document.createElement('canvas'); weich.width = weich.height = 64; // runder, weicher Punkt statt Quadrat
   {
     const cx = weich.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(196,84,15,1)'); gr.addColorStop(0.35, 'rgba(226,112,42,.7)'); gr.addColorStop(1, 'rgba(226,112,42,0)');
+    gr.addColorStop(0, 'rgba(16,24,40,1)'); gr.addColorStop(0.35, 'rgba(30,43,69,.55)'); gr.addColorStop(1, 'rgba(30,43,69,0)');
     cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   }
   const licht = new THREE.Points(lichtGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(weich), color: 0xffffff, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.NormalBlending }));
@@ -518,7 +518,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       tmp.project(camera);
       let o = sm(pS, tg.t0, tg.t0 + 0.08) * sm(facing, 0.18, 0.42);
       const sx = (tmp.x * 0.5 + 0.5) * bw, sy = (-tmp.y * 0.5 + 0.5) * bh;
-      if (o > 0.3) { if (belegt.some(([x, y]) => Math.abs(x - sx) < 120 && Math.abs(y - sy) < 40)) o = 0; else belegt.push([sx, sy]); }
+      if (o > 0.05) { const bw2 = tg.w || (tg.w = tg.el.offsetWidth || 140); if (belegt.some(([x, y, w2]) => Math.abs(x - sx) < (w2 + bw2) / 2 + 10 && Math.abs(y - sy) < 46)) o = 0; else belegt.push([sx, sy, bw2]); }
       const v = Math.round(o * 50);
       if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
       tg.sx = (tmp.x * 0.5 + 0.5) * bw; tg.sy = (-tmp.y * 0.5 + 0.5) * bh;
