@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 19: Texte gekürzt, Wendekarten iOS-sicher
+
+**Was:** Fließtext auf Start, Agenten, Datenschutz, Ablauf, Leistungen, Checkliste, Pilot und CTA etwa halbiert (Bau-Agent Sonnet, 1 Start; Struktur, Klassen und Datenschutz-Kernaussagen unverändert; gestrichen u. a. Nennung des Cloud-Anbieters beim KI-Modell). Wendekarten: Seiten wieder absolut positioniert (die Grid-Variante aus Runde 17 zeigte auf dem iPhone leere schwarze Vorderseiten), Höhe per JS nach dem längeren Text, Umdrehen mit Rückfeder-Kurve, immer nur eine Karte umgedreht.
+
+**Warum:** Mark: weniger Text; auf dem iPhone waren die Wendekarten „weg“; beim Öffnen einer zweiten soll die erste zurückfedern.
+
+**Stand danach:** Build grün, bei 375 geprüft. Nicht gekürzt: Tooltip-Texte in data-Attributen der Startseite. Nicht auf echtem iPhone nachgeprüft.
+
 ## 2026-12-15 – Runde 18: Lesebalken und Dashboard am Handy
 
 **Was:** Lesebalken: 4 px hoher grüner Balken ganz oben, füllt sich mit dem Scrollfortschritt (alle Seiten, main.js, nur bei Scroll per rAF). Dashboard-Grafik der Startseite am Handy (bis 820 px): volle Höhe statt abgeschnitten, Erklärung steht direkt im jeweiligen Bereich (dv.js kopiert sie aus dem Popup), Popup und Maus-Hinweis am Handy ausgeblendet, Pillen nicht mehr über dem Inhalt.

@@ -1334,10 +1334,12 @@ html body .seite-kopf h1{letter-spacing:-.018em;font-weight:480}
 }
 
 /* ======================= Runde 17: Wendekarten passen sich dem Text an ======================= */
-.wende{height:auto}
-.wende-in{display:grid;height:100%;min-height:250px}
-.wende-vorn,.wende-hinten{position:relative;inset:auto;grid-area:1/1}
-@media(max-width:560px){.wende-in{min-height:170px}.wende-vorn,.wende-hinten{padding:24px}.wende-vorn b{font-size:1.9rem}}
+/* Seiten liegen absolut (iOS-sicher), Höhe setzt JS nach dem längeren Text */
+.wende-vorn,.wende-hinten{-webkit-transform-style:flat;will-change:transform}
+.wende-vorn{-webkit-transform:rotateY(0deg) translateZ(1px);transform:rotateY(0deg) translateZ(1px)}
+.wende-hinten{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.wende-in{-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.34,1.45,.5,1)}
+@media(max-width:560px){.wende-vorn,.wende-hinten{padding:24px}.wende-vorn b{font-size:1.9rem}}
 /* Handy: kein Text wird abgeschnitten oder ragt heraus */
 h1,h2,h3,h4,p,li,b,summary,.btn,button,a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .btn,button{white-space:normal;text-align:center}

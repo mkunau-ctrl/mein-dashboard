@@ -175,6 +175,14 @@ export function starteStapel(ol) {
 // Wendekarten: Maus dreht (per CSS), Tippen/Enter schaltet um.
 export function starteWende(raster) {
   const alle = [...raster.querySelectorAll('.wende')];
+  // Höhe nach dem längeren Text (Vorder- oder Rückseite), damit nichts übersteht
+  const hoch = () => alle.forEach((b) => {
+    b.style.height = '';
+    const h = Math.max(b.offsetHeight, ...[...b.querySelectorAll('.wende-vorn,.wende-hinten')].map((s) => s.scrollHeight));
+    b.style.height = h + 'px';
+  });
+  hoch(); let bw = innerWidth; addEventListener('resize', () => { if (innerWidth !== bw) { bw = innerWidth; hoch(); } });
+  if (document.fonts) document.fonts.ready.then(hoch);
   alle.forEach((b) => b.addEventListener('click', () => {
     const an = b.getAttribute('aria-pressed') !== 'true';
     alle.forEach((x) => x.setAttribute('aria-pressed', x === b ? an : false)); // immer nur eine Karte umgedreht
