@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 18: Lesebalken und Dashboard am Handy
+
+**Was:** Lesebalken: 4 px hoher grüner Balken ganz oben, füllt sich mit dem Scrollfortschritt (alle Seiten, main.js, nur bei Scroll per rAF). Dashboard-Grafik der Startseite am Handy (bis 820 px): volle Höhe statt abgeschnitten, Erklärung steht direkt im jeweiligen Bereich (dv.js kopiert sie aus dem Popup), Popup und Maus-Hinweis am Handy ausgeblendet, Pillen nicht mehr über dem Inhalt.
+
+**Warum:** Marks iPhone-Test: Dashboard zeigte kaum etwas, Hinweis „Maus“ passt am Handy nicht; Wunsch nach Fortschrittsbalken.
+
+**Stand danach:** Build grün, bei 375 geprüft (alles sichtbar, kein seitliches Scrollen). Desktop-Dashboard unverändert. Nicht auf echtem iPhone nachgeprüft.
+
 ## 2026-12-15 – Runde 17: Wendekarten und abgeschnittene Texte
 
 **Was:** Datenschutz-Wendekarten: immer nur eine umgedreht (Antippen einer zweiten dreht die erste zurück), Kartenhöhe richtet sich nach dem längeren Text (Vorder- und Rückseite liegen per Grid in derselben Zelle statt absolut). Überall Silbentrennung und Umbruch langer Wörter, Knöpfe dürfen umbrechen. Startseite: Erklärtext der 3D-Karte am Handy nicht mehr auf 3 Zeilen gekürzt, Dashboard-Popup nicht mehr abgeschnitten.

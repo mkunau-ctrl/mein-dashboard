@@ -411,3 +411,12 @@ document.querySelectorAll('.faq details').forEach((d, _, alle) => {
     setTimeout(() => delete d.dataset.l, 490);
   });
 });
+
+// Lesebalken: zeigt, wie weit man auf der Seite ist
+{
+  const b = document.createElement('div'); b.className = 'lesebalken'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i>';
+  document.body.append(b); const i = b.firstChild; let w = false;
+  const r = () => { w = false; const max = document.documentElement.scrollHeight - innerHeight; i.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
+  addEventListener('scroll', () => { if (!w) { w = true; requestAnimationFrame(r); } }, { passive: true });
+  addEventListener('resize', r); r();
+}
