@@ -16,6 +16,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-15 – E-Mail: Termin aus dem Recap vorbefüllt
+
+**Was:** Hat der Recap einen Termin erkannt (und liegt er nicht in der Vergangenheit), steht im Block „E-Mail senden“ schon die Terminvorlage mit Datum und Uhrzeit (ohne Uhrzeit 10:00) und dem Hinweis „Termin aus dem Recap übernommen“. Gesendet wird weiter nur nach Marks Klick. Logik `vorbelegungAusBericht` in `mail-logik.js`, getestet (`npm test` 492 grün).
+
+**Offen:** Autostart des Versand-Dienstes (`mail-senden.mjs`). Der Versuch, die Aufgabe in `automatisierung/aufgaben-registrieren.ps1` zu ergänzen, wurde von Windows Defender blockiert; Mark entscheidet, ob er die Datei zulässt. Ohne Google-Einrichtung (`google-einrichten.mjs`) wäre der Dienst ohnehin sofort beendet.
+
+---
+
 ## 2026-12-14 – Aufräumen: weniger Kästen, eine Zeile statt drei
 
 **Was:** Am Handy stand über jedem Steckbrief noch die Listen-Suche, die Zahlen und die Filter; die sind jetzt dort versteckt, sobald eine Firma offen ist. Der Kopf des Steckbriefs ist eine Zeile (‹ Liste, Rang, Pfeile) statt Link, Text und zwei breiter Knöpfe untereinander. Die Personensuche ist eine Zeile mit neutralem „Öffnen“. Reiter „Mein Angebot“ heißt „Angebot“, die Leiste blendet rechts aus und holt den aktiven Reiter in die Mitte. Home: überfällige To-dos als „überfällig seit 28.11.“ (kurz, ein Stück), TalkMe-Kosten und Wetter je drei Kacheln in einer Reihe, „Gesamt“ über die volle Breite statt einsam. Nur Oberfläche, Design-System „Liquid Glass“ unverändert. Service Worker v32.

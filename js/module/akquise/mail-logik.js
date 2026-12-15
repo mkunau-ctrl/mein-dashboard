@@ -34,6 +34,16 @@ export function standardTermin(heuteIso) {
   return { datum: d.toISOString().slice(0, 10), zeit: '10:00' };
 }
 
+// Hat der Recap einen Termin erkannt (und liegt er nicht in der Vergangenheit), kommt die Terminvorlage mit Datum
+// und Uhrzeit schon vorausgewählt. Ohne Uhrzeit im Gespräch: 10:00. Gibt null zurück, wenn nichts vorzubelegen ist.
+export function vorbelegungAusBericht(bericht, vorlagen, heuteIso) {
+  const t = bericht && bericht.termin;
+  if (!t || typeof t.datum !== 'string' || t.datum < heuteIso) return null;
+  const vorlage = (vorlagen || []).find((v) => v.mitTermin);
+  if (!vorlage) return null;
+  return { vorlageId: vorlage.id, termin: { datum: t.datum, zeit: t.zeit || '10:00' } };
+}
+
 // Füllt eine Vorlage. {meet} bleibt stehen: den Link erzeugt erst der Dienst beim Senden.
 // Ohne Zusammenfassung verschwindet der Platzhalter samt seiner Zeile.
 export function baueMail(vorlage, firma, { termin = null, zusammenfassung = '' } = {}) {

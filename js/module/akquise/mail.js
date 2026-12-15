@@ -3,7 +3,7 @@
 import { esc } from './markdown.js';
 import { heuteIso } from './logik.js';
 import {
-  istEmail, bereinigeEmail, mailVorlagen, standardTermin, baueMail, mailAuftragZeile, statusZeile,
+  istEmail, bereinigeEmail, mailVorlagen, standardTermin, vorbelegungAusBericht, baueMail, mailAuftragZeile, statusZeile,
 } from './mail-logik.js';
 import { speichereEmail, legeMailAuftragAn, ladeMailAuftraege } from './daten.js';
 
@@ -24,6 +24,7 @@ export function mailHtml(firma, zustand) {
       </div>
       <label class="akq-feld"><span>Betreff</span><input type="text" data-mail-betreff></label>
       <label class="akq-feld"><span>Text (du kannst ihn ändern)</span><textarea rows="10" data-mail-text></textarea></label>
+      <p class="akq-klein" data-mail-recaphinweis hidden></p>
       <p class="akq-klein" data-mail-meethinweis hidden>Den Google-Meet-Link setzt der Versand-Dienst beim Senden an der Stelle {meet} ein.</p>
       <p class="akq-meldung" role="status" data-mail-meldung></p>
       <div class="akq-knoepfe"><button type="button" data-mail-senden>Senden</button></div>
@@ -99,6 +100,15 @@ export function verbindeMail(el, firma, zustand) {
     }
   });
 
+  // Termin aus dem Recap: Terminvorlage, Datum und Uhrzeit sind schon gesetzt, du prüfst nur noch und drückst Senden.
+  const vorbelegt = vorbelegungAusBericht(bericht, vorlagen, heuteIso());
+  if (vorbelegt) {
+    feld('vorlage').value = vorbelegt.vorlageId;
+    feld('datum').value = vorbelegt.termin.datum;
+    feld('zeit').value = vorbelegt.termin.zeit;
+    feld('recaphinweis').hidden = false;
+    feld('recaphinweis').textContent = 'Termin aus dem Recap übernommen. Bitte Datum und Uhrzeit prüfen.';
+  }
   fuelle();
   zeigeListe();
 }
