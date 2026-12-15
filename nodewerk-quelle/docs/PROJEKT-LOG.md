@@ -1,6 +1,50 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-09 – Runde 10: Logos, Erde mit Standorten, KI-Chat (lokal, nicht live)
+## 2026-12-14 – Runde 14 (WIP): Agenten untereinander, Zusammenspiel als Kartenspiel
+
+**Was:** Agenten öffnen jetzt von oben nach unten (Höhe weich animiert über grid-template-rows, Absichtsverzögerung 140 ms, Sperre 720 ms während der Bewegung gegen Flackern), Schriften an die übrige Seite angeglichen. Zusammenspiel neu als 5 Spielkarten (Mantel, liest die Post, sortiert, erinnert, Team sagt Ja), die beim Scrollen nacheinander vom Stapel abgelegt werden (sticky Bühne, weich nachgeführt). Einfache Sprache.
+
+**Stand danach:** Build grün. Agenten bei 1280 geprüft (Öffnen per Klick sauber). Kartenspiel noch NICHT im Browser geprüft (Nutzungslimit), Handy nicht geprüft. Nur lokal.
+
+**Offene Punkte / Nächste Schritte:** Kartenspiel bei 1280 und 375 prüfen und Feinschliff; Hover-Wechsel der Agenten mit echter Maus testen.
+
+## 2026-12-14 – Runde 13: Animationen auf Agenten, Ablauf, Datenschutz (Branch steuerberater, nur lokal)
+
+**Was:** Agenten-Seite: die drei Agenten als bildschirmhohe Streifen; mit der Maus (110 ms Absichtsverzögerung, damit nichts flackert) wird ein Agent fast bildschirmbreit, die anderen werden dunkle Leisten mit Nummer; ein grüner Balken nur am offenen Agenten; Hinweis mit Pfeil nach unten. Tastatur, Tippen und Sprunglinks öffnen ebenfalls; auf dem Handy und ohne Maus ein Akkordeon. Zusammenspiel als Scroll-Geschichte: eine Demo-Mail (Mandant M-1042) verändert sich in vier Schritten bis zum Freigabe-Stempel. Ablauf: Linie füllt sich beim Scrollen, erreichte Schritte werden markiert. Datenschutz: Weg einer Mandanten-Mail als gestapelte, farbige Karten (sticky), Text blendet wortweise ein, verdeckte Karten treten zurück; Grundsätze als schwarze Wendekarten mit grüner Schrift (Maus dreht, Tippen schaltet um); Website-Teil auf drei kurze Bausteine plus aufklappbare technische Hinweise reduziert (keine Tabelle mehr, Fokus auf die Agenten).
+
+**Warum:** Mark wollte mehr und sauberere Bewegung und beim Datenschutz den Fokus auf die KI-Agenten statt auf die Website.
+
+**Entscheidungen:** Variante A (Hover-Streifen) statt Scroll-Vollbild. Hosting der Website bleibt unverändert; Vercel steht nur noch in den aufklappbaren technischen Hinweisen. Keine Dauer-Animationen: Scroll-Rechnungen nur per requestAnimationFrame und nur solange sichtbar; prefers-reduced-motion zeigt Endzustände.
+
+**Stand danach:** Build grün; lokal geprüft bei 1280 (Wechsel zwischen den drei Agenten per Maus, Zusammenspiel-Schritte, Linie, Stapel, Wendekarten) und 375 (Akkordeon, kein seitliches Scrollen). Nicht auf echtem iPhone/iPad geprüft. Nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Test auf echten Geräten (Safari); Livegang nur nach OK; weiter offen wie in Runde 12.
+
+## 2026-12-14 – Runde 12: echte Unterseiten, Terminbuchung, Datenschutz, Chat auf EU-Modell (Branch steuerberater, nur lokal)
+
+**Was:** Neue Seiten `agenten.html` (drei Agenten ausführlich: was er tut, Beispiel, was bei der Kanzlei bleibt, welcher Zugriff nötig ist; Zusammenspiel; „Wer dahintersteht“ mit Mark), `datenschutz.html` (Weg einer Mandanten-Mail in fünf Schritten, Grundsätze, Tabelle der Datenflüsse der Website) und `checkliste.html` (7 Routinen zum Abhaken, Auswertung nur im Browser). `ablauf.html` mit Google-Terminbuchung (Buchungsseite in Marks Google-Kalender, 30 Min., Mo–Fr 9–17, Google Meet); der Kalender lädt erst nach Klick. Block „Pilotkanzlei gesucht“ als Partial auf Start, Agenten, Ablauf, Checkliste. Menü: Start, Agenten, Ablauf, Datenschutz, FAQ; alle CTAs führen zur Terminbuchung. `sicherheit.html` leitet auf `datenschutz.html` weiter. Website-Chat von DeepSeek/OpenRouter/AI Gateway auf Mistral (direkte API, EU) umgestellt; Chat-Wissen um Termin, Pilot, Datenweg ergänzt.
+
+**Warum:** Mark wollte keine One-Page-Wirkung, sondern echte Seiten, eine direkte Buchung mit Einsicht im eigenen Kalender und eine ehrliche Datenschutzseite statt „Sicherheit“. Entscheidung „EU-Variante“: Agenten und Chat nur mit KI-Modellen mit Verarbeitung in der EU.
+
+**Entscheidungen:** Über-uns nur mit Mark, mit Foto von Mark (`src/assets/mark.webp`, quadratisch, 480 px, ohne Metadaten); keine erfundenen Lebenslauf-Angaben. Aussagen zu Training/Speicherung bewusst vorsichtig formuliert („vertraglich zusichern“, „wo der Anbieter es anbietet“). Google-Kalender nicht automatisch eingebettet (keine Anfrage an Google ohne Klick). Keine Kanzleinamen aus der Akquise-Datenbank.
+
+**Stand danach:** Build grün, lokal geprüft bei 1280 und 375 (kein seitliches Scrollen, Kalender lädt nach Klick, Checkliste wertet aus). Nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Eigener kurzer Text von Mark für „Wer dahintersteht“ (jetzt Entwurf); `MISTRAL_API_KEY` in Vercel anlegen (Mark selbst, mit Ausgabenlimit); rechtlich geprüfte Datenschutzerklärung (die Seite ersetzt sie nicht) und AVV-Vorlage; Pilot-Konditionen festlegen; danach Livegang nur nach OK.
+
+## 2026-12-14 – Runde 11: Ausrichtung auf Steuerkanzleien, helles Design, Sie-Form (Branch steuerberater)
+
+**Was:** Die ganze Website richtet sich jetzt an Steuerkanzleien in Ostwestfalen-Lippe. Hero „Weniger Postfach. Mehr Zeit für Mandanten.“, 24 Kanzlei-Beispiele auf der Erde, drei Stationen (liest mit / arbeitet mit Ihren Programmen, Mantel-Satz mit DATEV, Lexware, Outlook / Kanzlei behält das letzte Wort), drei Alltagsmomente, das Prisma zeigt die drei Agenten aus dem Akquise-Plan (E-Mail und Mandanten, Belege und Dokumente, Workflow), Laufbänder mit Kanzleiprogrammen vorn, Kanzlei-Dashboard. Unterseiten (Ablauf, FAQ mit DATEV/Berufsgeheimnis/steuerliche Entscheidungen, Sicherheit, Beispiele), Menü, CTA, Chat-Wissen, Systemtext und Ersatzantworten umgestellt. Durchgehend „Sie“. Design komplett hell (Off-White, weiße Flächen, Lime nur als Fläche, Akzent-Text dunkles Oliv); Erde mit normalem statt additivem Blending, damit sie auf hellem Grund sichtbar ist.
+
+**Warum:** Marks Plan in Obsidian (`Nodework-Agent/Akquise/Steuerkanzleien-Kaltakquise.md`): Kaltakquise bei Steuerkanzleien in OWL, Ziel Erstgespräch von 15 bis 20 Minuten. Mark wünschte das helle Design.
+
+**Entscheidungen:** Sie-Form, komplett hell, nur Steuerkanzleien (Mark, 2026-12-14). Keine Kanzleinamen, Ansprechpartner oder Telefonnummern aus der Akquise-Datenbank auf die Seite oder ins Chat-Wissen. Keine Versprechen fertiger DATEV-/Lexware-Schnittstellen, keine Aussagen zu Berufsrecht; Chat gibt keine Steuerberatung. Design-Umbau von einem Bau-Agenten (Sonnet) in `src/style.css`/`src/netz.js`, Texte parallel in den übrigen Dateien.
+
+**Stand danach:** Lokal auf Branch `steuerberater` committet, Build grün. Noch nicht live.
+
+**Offene Punkte / Nächste Schritte:** Live stellen nach OK; Handy und Laptop prüfen; Chat braucht weiterhin `OPENROUTER_API_KEY` oder Karte im AI Gateway; Obsidian-Projektseite aktualisieren; Datenschutzerklärung fehlt weiterhin (für Kanzleien besonders wichtig).
+
+## 2026-12-09 – Runde 10: Logos, Erde mit Standorten, KI-Chat (live seit PR 92/93)
 
 **Was:** Laufbänder mit echten Logos (Simple Icons, lokal gebündelt; Marken ohne freies Logo behalten ein Buchstaben-Abzeichen, z. B. Microsoft, Slack, Salesforce). Prisma steht auf dem Handy fest mittig und dreht nur beim Scrollen. Die drei Stationskarten erklären jetzt „So funktioniert ein KI-Agent“; Karte 2 enthält den Mantel-Satz. Roboter-Sternbild entfernt, seine Stichworte plus neun weitere Einsätze sind Standorte auf der Erde (24 insgesamt). Die Erde bleibt am Ende größer, steht auf dem Handy über der Karte, Chips weichen einander aus, Antippen der Erde erklärt den nächsten Standort, mit Hinweis „Jede Lösung bauen wir individuell“. Der Chat fährt von rechts herein (max. 420 px, Handy 88 % Breite) und fragt die Serverfunktion `/api/nodework-chat` (Quelle `server/api/`, wird beim Veröffentlichen nach `mein-dashboard/api/` kopiert). Diese ruft OpenRouter mit dem Modell `deepseek/deepseek-chat` auf.
 
@@ -10,7 +54,9 @@
 
 **Stand danach:** Lokal gebaut, Handy 375 px im Browser-Pane geprüft (Erde, Karten, Chat, Prisma, Logos). Serverfunktion nur lokal geladen, nicht gegen OpenRouter getestet.
 
-**Offene Punkte:** `OPENROUTER_API_KEY` in Vercel setzen; Live-Test des Chats; Laptop-Ansicht der neuen Erde prüfen.
+**Nachtrag:** Standard ist jetzt Vercel AI Gateway (Modell `deepseek/deepseek-v3.2`), Anmeldung über das OIDC-Token der Funktion, also ohne gespeicherten Schlüssel; OpenRouter nur, falls `OPENROUTER_API_KEY` gesetzt ist. Claude legt keine API-Schlüssel an und trägt keine ein. Live-Test: Gateway antwortet 403 `customer_verification_required`, weil im Vercel-Team (mkunau-ctrls-projects → AI Gateway) noch keine Kreditkarte hinterlegt ist. Bis dahin antwortet der Chat aus der lokalen Ersatzliste.
+
+**Offene Punkte:** Mark hinterlegt die Karte im Vercel-Dashboard (AI Gateway), danach Chat live testen; Laptop-Ansicht der neuen Erde prüfen; Protokollzeile für Gateway-Fehler kann bleiben (enthält keine Nutzereingaben).
 
 ## 2026-12-09 – Runde 9: Roboter ins Hero-Bild, Handy-Lücke gefüllt (live seit PR 91)
 

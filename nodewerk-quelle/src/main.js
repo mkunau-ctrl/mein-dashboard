@@ -37,6 +37,10 @@ nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
   const b = document.getElementById('baender');
   if (b) import('./baender.js').then((m) => m.starteBaender(b));
   if (d) import('./alltag.js').then((m) => m.starteDashboard(d));
+  const tk = document.getElementById('terminKalender'), ck = document.getElementById('check');
+  const ab = document.getElementById('agentenBand'), zs = document.getElementById('spiel'), az = document.getElementById('ablaufZeit');
+  const st = document.querySelector('.stapel'), we = document.querySelector('.wende-raster');
+  if (tk || ck || ab || zs || az || st || we) import('./extras.js').then((m) => { if (tk) m.starteTermin(tk); if (ck) m.starteCheckliste(ck); if (ab) m.starteAgenten(ab); if (zs) m.starteSpiel(zs); if (az) m.starteLinie(az); if (st) m.starteStapel(st); if (we) m.starteWende(we); });
 }
 
 /* Vorteile: ein gemeinsames Bild über alle vier Kästen */
@@ -256,7 +260,7 @@ import('./bot.js').then((b) => b.starteBot());
       aktiv = i;
       const z2 = String(i + 1).padStart(2, '0');
       titel.textContent = daten[i].t; text.textContent = daten[i].p;
-      no.textContent = z2; von.textContent = `Beispiel ${z2} von ${String(N).padStart(2, '0')}`;
+      no.textContent = z2; von.textContent = `Agent ${z2} von ${String(N).padStart(2, '0')}`;
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       faces.forEach((f, k) => {
         f.classList.toggle('vorn', k === i);

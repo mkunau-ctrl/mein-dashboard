@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="de">
 <head>
-<title>KI-Agenten &amp; Automatisierung in Lippe | Nodework Agent</title>
-<meta name="description" content="KI-Agenten und Automatisierungen für kleine Betriebe in Bad Salzuflen und Lippe. Anfragen sortieren, Rückrufe notieren und Belege auslesen.">
+<title>KI-Agenten für Steuerkanzleien in OWL | Nodework Agent</title>
+<meta name="description" content="KI-Agenten für Steuerkanzleien in Lippe und Ostwestfalen: Mandanten-E-Mails zuordnen, fehlende Unterlagen nachverfolgen, Belege vorbereiten. DATEV und Lexware bleiben.">
 <link rel="canonical" href="https://nodework-agent.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nodework Agent – KI-Agenten für kleine Betriebe">
-<meta property="og:description" content="KI-Agenten und Automatisierungen für kleine Betriebe in Bad Salzuflen und Lippe.">
+<meta property="og:title" content="Nodework Agent – KI-Agenten für Steuerkanzleien">
+<meta property="og:description" content="Weniger Postfach, mehr Zeit für Mandanten: KI-Agenten für Steuerkanzleien in Ostwestfalen-Lippe.">
 <meta property="og:url" content="https://nodework-agent.com/">
 <!--@head-->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Nodework Agent","legalName":"Kolesweb","url":"https://nodework-agent.com/","email":"koleswebsites@gmail.com","telephone":"+4917687656871","address":{"@type":"PostalAddress","streetAddress":"Wasserfuhr 71","postalCode":"32108","addressLocality":"Bad Salzuflen","addressCountry":"DE"},"areaServed":[{"@type":"City","name":"Bad Salzuflen"},{"@type":"AdministrativeArea","name":"Kreis Lippe"}]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nodework Agent","legalName":"Kolesweb","description":"KI-Agenten und Automatisierungen für Steuerkanzleien: E-Mail- und Mandanten-Agent, Beleg- und Dokumenten-Agent, Workflow-Agent.","url":"https://nodework-agent.com/","email":"koleswebsites@gmail.com","telephone":"+4917687656871","address":{"@type":"PostalAddress","streetAddress":"Wasserfuhr 71","postalCode":"32108","addressLocality":"Bad Salzuflen","addressCountry":"DE"},"areaServed":[{"@type":"AdministrativeArea","name":"Kreis Lippe"},{"@type":"AdministrativeArea","name":"Ostwestfalen-Lippe"},{"@type":"City","name":"Lemgo"},{"@type":"City","name":"Detmold"},{"@type":"City","name":"Bad Salzuflen"},{"@type":"City","name":"Bielefeld"}],"audience":{"@type":"BusinessAudience","audienceType":"Steuerkanzleien und Steuerberater"}}
 </script>
 </head>
 <body>
@@ -23,79 +23,79 @@
   <div class="stage-sticky">
     <canvas id="netz" aria-hidden="true"></canvas>
     <div class="stage-vignette" aria-hidden="true"></div>
-    <p class="hinweis-welt" id="hinweisWelt" aria-hidden="true">Tippe auf die Erde</p>
+    <p class="hinweis-welt" id="hinweisWelt" aria-hidden="true">Tippen Sie auf die Erde</p>
     <div class="tags" id="tags">
-      <span class="tag" data-city="3" data-t="Chat und Messenger" data-p="Nachrichten aus Chat, WhatsApp oder Webseite landen an einer Stelle. Der Agent beantwortet Standardfragen."><i></i>Chat & Messenger</span>
-      <span class="tag" data-city="5" data-t="E-Mails sortieren" data-p="Der Agent liest eingehende E-Mails, erkennt das Anliegen und bereitet Antworten vor."><i></i>E-Mails</span>
-      <span class="tag" data-city="6" data-t="Kontakte und CRM" data-p="Neue Kontakte werden angelegt und mit dem bisherigen Verlauf verknüpft, ohne Abtippen."><i></i>Kontakte & CRM</span>
-      <span class="tag" data-city="7" data-t="Abläufe automatisieren" data-p="Wiederkehrende Schritte laufen nach festen Regeln von selbst ab. Bei Unklarheit fragt der Agent nach."><i></i>Workflows</span>
-      <span class="tag" data-city="9" data-t="Dokumente ablegen" data-p="Dokumente werden benannt, einem Vorgang zugeordnet und dort abgelegt, wo du sie suchst."><i></i>Dokumente</span>
-      <span class="tag" data-city="10" data-t="Rückrufe festhalten" data-p="Verpasste Anrufe werden mit Anliegen notiert, damit du gezielt zurückrufen kannst."><i></i>Rückrufe</span>
-      <span class="tag" data-city="13" data-t="Handwerk: Aufmaß und Auftrag" data-p="Fotos und Notizen von der Baustelle werden einem Auftrag zugeordnet. Der Agent bereitet daraus den nächsten Schritt vor."><i></i>Handwerk</span>
-      <span class="tag" data-city="15" data-t="Praxis: Terminerinnerung" data-p="Patienten oder Kunden bekommen rechtzeitig eine Erinnerung. Absagen landen sofort im Kalender."><i></i>Erinnerungen</span>
-      <span class="tag" data-city="16" data-t="Gastronomie: Reservierungen" data-p="Reservierungsanfragen werden geprüft, bestätigt und eingetragen. Sonderwünsche kommen zu dir."><i></i>Reservierungen</span>
-      <span class="tag" data-city="17" data-t="Lager: Nachbestellung" data-p="Wird ein Artikel knapp, bereitet der Agent eine Bestellung vor. Du gibst sie frei."><i></i>Nachbestellung</span>
-      <span class="tag" data-city="18" data-t="Bewertungen beantworten" data-p="Neue Bewertungen werden gesammelt, Antwortentwürfe liegen bereit, kritische landen direkt bei dir."><i></i>Bewertungen</span>
-      <span class="tag" data-city="19" data-t="Berichte erstellen" data-p="Zahlen aus deinen Programmen werden zusammengefasst, zum Beispiel als Wochenbericht per E-Mail."><i></i>Berichte</span>
-      <span class="tag" data-city="21" data-t="Übersetzen" data-p="Anfragen in anderen Sprachen werden übersetzt und in deiner Sprache vorbereitet beantwortet."><i></i>Übersetzen</span>
-      <span class="tag" data-city="22" data-t="Wissen nachschlagen" data-p="Der Agent findet Antworten in deinen eigenen Unterlagen, etwa Preislisten oder Anleitungen."><i></i>Wissen</span>
-      <span class="tag" data-city="23" data-t="Formulare auswerten" data-p="Eingaben aus Webformularen werden geprüft, ergänzt und ins richtige System übertragen."><i></i>Formulare</span>
-      <span class="tag" data-city="0" data-t="Neue Anfrage" data-p="Während du beim Kunden bist, sammelt der Agent die Anfrage und bereitet eine passende Antwort vor."><i></i>Anfragen</span>
-      <span class="tag" data-city="1" data-t="Verpasster Anruf" data-p="Der Agent beantwortet Standardfragen, schlägt Termine vor und hält Rückrufwünsche fest."><i></i>Anrufe</span>
-      <span class="tag" data-city="4" data-t="Terminabstimmung" data-p="Freie Zeiten werden gefunden und der Termin wird im Kalender vorgemerkt."><i></i>Termine</span>
-      <span class="tag" data-city="12" data-t="Eingehender Beleg" data-p="Rechnungsdaten werden ausgelesen und bei Abweichungen zur Prüfung markiert."><i></i>Belege</span>
-      <span class="tag" data-city="20" data-t="Angebotsanfrage" data-p="Der Agent trägt die vorhandenen Angaben zusammen und bereitet einen Angebotsentwurf vor."><i></i>Angebote</span>
-      <span class="tag" data-city="2" data-t="Bestellungen aufnehmen" data-p="Eingehende Bestellungen werden erfasst, geprüft und an die richtige Stelle weitergegeben."><i></i>Bestellungen</span>
-      <span class="tag" data-city="8" data-t="Bewerbung eingegangen" data-p="Der Agent sortiert Unterlagen, bestätigt den Eingang und legt alles übersichtlich ab."><i></i>Bewerbungen</span>
-      <span class="tag" data-city="11" data-t="Rechnung schreiben" data-p="Aus vorhandenen Angaben entsteht ein Rechnungsentwurf. Du prüfst und gibst frei."><i></i>Rechnungen</span>
-      <span class="tag" data-city="14" data-t="Häufige Kundenfragen" data-p="Wiederkehrende Fragen beantwortet der Agent nach Regeln, die du festlegst. Alles andere kommt zu dir."><i></i>Kundenfragen</span>
+      <span class="tag" data-city="3" data-t="Mandanten-E-Mails zuordnen" data-p="Eingehende Mails werden dem richtigen Mandanten zugeordnet und nach Anliegen sortiert, auch wenn der Absender wechselt."><i></i>Mandanten-Mails</span>
+      <span class="tag" data-city="5" data-t="Fehlende Belege erkennen" data-p="Der Agent sieht, welche Unterlagen für die laufende Buchhaltung noch fehlen, und bereitet eine Erinnerung vor."><i></i>Fehlende Belege</span>
+      <span class="tag" data-city="6" data-t="Rückfragen vorbereiten" data-p="Wiederkehrende Rückfragen an Mandanten liegen als Entwurf bereit. Ihr Team prüft und gibt frei."><i></i>Rückfragen</span>
+      <span class="tag" data-city="7" data-t="Fristen im Blick" data-p="Vorgänge mit nahender Frist werden markiert und der zuständigen Person angezeigt."><i></i>Fristen</span>
+      <span class="tag" data-city="9" data-t="Dokumente zuordnen" data-p="Eingehende Dokumente werden erkannt, sauber benannt und dem richtigen Mandanten und Vorgang zugeordnet."><i></i>Dokumente</span>
+      <span class="tag" data-city="10" data-t="Rückrufe festhalten" data-p="Anrufe außerhalb der Sprechzeiten werden mit Anliegen notiert, damit gezielt zurückgerufen werden kann."><i></i>Rückrufe</span>
+      <span class="tag" data-city="13" data-t="Lohnunterlagen sammeln" data-p="Monatliche Änderungen für die Lohnabrechnung werden gesammelt und vollständig an die Lohnbuchhaltung weitergegeben."><i></i>Lohn</span>
+      <span class="tag" data-city="15" data-t="Bescheide vorsortieren" data-p="Eingehende Steuerbescheide werden erkannt, dem Mandanten zugeordnet und Ihrem Team zur Prüfung vorgelegt."><i></i>Bescheide</span>
+      <span class="tag" data-city="16" data-t="Unterlagen zur Steuererklärung" data-p="Mandanten erhalten eine Checkliste. Der Agent hakt ab, was eingegangen ist, und zeigt, was noch fehlt."><i></i>Steuererklärung</span>
+      <span class="tag" data-city="17" data-t="Doppelte Belege markieren" data-p="Doppelt eingereichte oder unvollständige Belege werden markiert, bevor sie weiterverarbeitet werden."><i></i>Doppelte Belege</span>
+      <span class="tag" data-city="18" data-t="Termine mit Mandanten" data-p="Terminwünsche werden aufgenommen und passende Zeiten aus dem Kanzleikalender vorgeschlagen."><i></i>Termine</span>
+      <span class="tag" data-city="19" data-t="Wochenübersicht für die Leitung" data-p="Die Kanzleileitung erhält eine kurze Übersicht: was offen ist, was fehlt und was diese Woche ansteht."><i></i>Übersicht</span>
+      <span class="tag" data-city="21" data-t="Neue Mandanten aufnehmen" data-p="Unterlagen für die Mandatsaufnahme werden angefordert, gesammelt und vollständig abgelegt."><i></i>Neumandate</span>
+      <span class="tag" data-city="22" data-t="Kanzleiwissen nachschlagen" data-p="Ihr Team findet Antworten in internen Vorlagen und Arbeitsanweisungen schneller."><i></i>Kanzleiwissen</span>
+      <span class="tag" data-city="23" data-t="Fragebögen auswerten" data-p="Angaben aus Fragebögen und Formularen werden auf Vollständigkeit geprüft und übersichtlich übergeben."><i></i>Fragebögen</span>
+      <span class="tag" data-city="0" data-t="Posteingang sortieren" data-p="Der Agent liest neue Nachrichten, erkennt das Anliegen und bereitet einen Antwortentwurf aus Ihren Vorlagen vor."><i></i>Posteingang</span>
+      <span class="tag" data-city="1" data-t="Telefon entlasten" data-p="Standardfragen wie Sprechzeiten beantwortet der Agent. Alles andere wird als Rückruf mit Anliegen notiert."><i></i>Telefon</span>
+      <span class="tag" data-city="4" data-t="Belege per Foto" data-p="Fotografierte Belege werden ausgelesen, geprüft und dem richtigen Monat zugeordnet."><i></i>Belegfotos</span>
+      <span class="tag" data-city="12" data-t="Kontoauszüge anfragen" data-p="Fehlende Kontoauszüge werden erkannt und beim Mandanten angefragt, nach Ihren Vorgaben."><i></i>Kontoauszüge</span>
+      <span class="tag" data-city="20" data-t="Zuständigkeiten klären" data-p="Neue Aufgaben werden der zuständigen Person zugewiesen und im Überblick sichtbar gemacht."><i></i>Zuständigkeiten</span>
+      <span class="tag" data-city="2" data-t="Statusfragen beantworten" data-p="Fragt ein Mandant nach dem Stand, bereitet der Agent eine Antwort aus dem Vorgang vor. Ihr Team gibt sie frei."><i></i>Statusfragen</span>
+      <span class="tag" data-city="8" data-t="Bewerbungen sortieren" data-p="Bewerbungen werden sortiert, der Eingang bestätigt und alles übersichtlich für Sie abgelegt."><i></i>Bewerbungen</span>
+      <span class="tag" data-city="11" data-t="Freundlich erinnern" data-p="Mandanten werden an ausstehende Unterlagen erinnert, in Ihrem Ton und erst nach Ihrer Freigabe."><i></i>Erinnerungen</span>
+      <span class="tag" data-city="14" data-t="Häufige Mandantenfragen" data-p="Wiederkehrende Fragen beantwortet der Agent nach Regeln, die Sie festlegen. Steuerliche Auskünfte bleiben bei Ihnen."><i></i>Mandantenfragen</span>
     </div>
-    <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p><div class="fokus-ablauf" aria-hidden="true"><span>Erfassen</span><i></i><span>Verstehen</span><i></i><span>Handeln</span></div><small class="fokus-indiv">Beispiel. Jede Lösung bauen wir individuell für deinen Betrieb.</small></aside>
+    <aside class="fokus" id="fokus" aria-live="polite"><span class="fokus-no">Was der Agent tut</span><h3></h3><p></p><div class="fokus-ablauf" aria-hidden="true"><span>Erfassen</span><i></i><span>Zuordnen</span><i></i><span>Vorlegen</span></div><small class="fokus-indiv">Beispiel. Jede Lösung bauen wir individuell für Ihre Kanzlei.</small></aside>
 
     <div class="hero-copy" id="heroCopy">
       <div class="hero-top">
         <div class="aurora" aria-hidden="true"><i class="beams"></i><i class="horizon"></i><i class="stars"></i><i class="grain"></i></div>
-        <a class="pill" data-fly="-1,0" href="#einsatz">KI-Agenten für kleine Betriebe in Lippe</a>
-        <h1>Welcher Schritt bleibt <span class="nb">bei dir liegen?</span></h1>
-        <p class="lead" data-fly="1,0">Nodework Agent baut KI-Agenten, die Routine übernehmen: Anfragen sortieren, Rückrufe notieren und Belege auslesen.</p>
+        <a class="pill" data-fly="-1,0" href="#einsatz">KI-Agenten für Steuerkanzleien in Ostwestfalen-Lippe</a>
+        <h1>Weniger Postfach. <span class="nb">Mehr Zeit für Mandanten.</span></h1>
+        <p class="lead" data-fly="1,0">Nodework Agent baut KI-Agenten, die Ihrer Kanzlei Routine abnehmen: Mandanten-E-Mails zuordnen, fehlende Unterlagen nachverfolgen, Belege vorbereiten. DATEV und Lexware bleiben, wie sie sind.</p>
         <div class="cta-row" data-fly="-.6,-1">
-          <a class="btn btn-primary" href="#einsatz">Alltagsbeispiele ansehen</a>
+          <a class="btn btn-primary" href="ablauf.html#termin">Erstgespräch buchen</a>
         </div>
       </div>
       <div class="mock-wrap" data-fly="0,1">
-        <div class="mock" role="img" aria-label="Beispielansicht einer Agenten-Konsole mit Kennzahlen, Verlauf und Aktivitäten (Demodaten)">
+        <div class="mock" role="img" aria-label="Beispielansicht eines Kanzlei-Agenten mit Posteingang, fehlenden Unterlagen und Freigaben (Demodaten)">
           <aside class="mock-side" aria-hidden="true">
             <b class="mock-logo"><span class="mock-logo-mark">ND</span> Nodework Agent</b>
-            <span class="on">Übersicht</span><span>Agenten</span><span>Verbindungen</span><span>Freigaben</span><span>Protokoll</span><span>Einstellungen</span>
+            <span class="on">Übersicht</span><span>Postfach</span><span>Unterlagen</span><span>Fristen</span><span>Freigaben</span><span>Protokoll</span>
           </aside>
           <div class="mock-main" aria-hidden="true">
-            <div class="mock-top"><span class="mock-title">✦ Postfach-Agent</span><span class="mock-search">Suchen …</span><em class="mock-badge">Beispielansicht · Demodaten</em></div>
+            <div class="mock-top"><span class="mock-title">✦ Mandanten-Agent</span><span class="mock-search">Mandant suchen …</span><em class="mock-badge">Beispielansicht · Demodaten</em></div>
             <div class="mock-stats">
-              <div><small>Eingegangen</small><b>Anfrage</b><i>per E-Mail</i></div>
-              <div><small>Zusammengetragen</small><b>Angaben</b><i>für den nächsten Schritt</i></div>
-              <div><small>Vorbereitet</small><b>Antwort</b><i>wartet auf deine Freigabe</i></div>
-              <div><small>Bei dir</small><b>Sonderfall</b><i>mit kurzer Zusammenfassung</i></div>
+              <div><small>Eingegangen</small><b>Mandanten-Mail</b><i>mit zwei Anhängen</i></div>
+              <div><small>Zugeordnet</small><b>Mandant</b><i>am Absender erkannt</i></div>
+              <div><small>Fehlt noch</small><b>Kontoauszug</b><i>Erinnerung vorbereitet</i></div>
+              <div><small>Bei Ihnen</small><b>Freigabe</b><i>Antwortentwurf liegt bereit</i></div>
             </div>
             <div class="mock-grid">
               <div class="mock-card">
-                <small>Verlauf der Woche</small>
+                <small>Offene Unterlagen der Woche</small>
                 <svg viewBox="0 0 300 110" preserveAspectRatio="none" class="mock-chart">
-                  <path class="l1" d="M0 80 C40 60 60 30 100 50 S170 95 210 55 S270 20 300 40"/>
-                  <path class="l2" d="M0 95 C50 85 70 60 110 70 S180 40 220 62 S270 70 300 50"/>
+                  <path class="l1" d="M0 40 C40 52 60 70 100 60 S170 30 210 62 S270 86 300 80"/>
+                  <path class="l2" d="M0 60 C50 70 70 82 110 76 S180 60 220 78 S270 92 300 94"/>
                   <path class="l3" d="M0 100 C40 92 80 98 120 84 S190 80 230 88 S280 80 300 72"/>
                 </svg>
               </div>
               <div class="mock-card">
                 <small>Aktivität</small>
                 <ul class="mock-list">
-                  <li><u></u>Kundenanfrage beantwortet</li>
-                  <li><u></u>Rechnung erkannt und abgelegt</li>
-                  <li><u class="w"></u>Antwort wartet auf Freigabe</li>
-                  <li><u></u>Terminvorschlag gesendet</li>
+                  <li><u></u>Mail dem Mandanten zugeordnet</li>
+                  <li><u></u>Beleg erkannt und abgelegt</li>
+                  <li><u class="w"></u>Erinnerung wartet auf Freigabe</li>
+                  <li><u></u>Frist für Rückfrage vorgemerkt</li>
                 </ul>
               </div>
               <div class="mock-card mock-bars-card">
-                <small>Aufgaben nach Art</small>
+                <small>Eingänge nach Art</small>
                 <div class="mock-bars"><i style="--h:46%"></i><i style="--h:78%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:40%"></i></div>
               </div>
             </div>
@@ -106,18 +106,18 @@
 
     <div class="station" data-from="0.12" data-to="0.34">
       <span class="station-no">01 / 03 · So funktioniert ein KI-Agent</span>
-      <h2>Er versteht, was reinkommt.</h2>
-      <p>Ein KI-Agent ist ein Programm, das mitliest: E-Mails, Anrufe, Chatnachrichten oder Belege. Er erkennt, worum es geht, wer etwas möchte und was noch fehlt, so wie ein aufmerksamer Mitarbeiter, der den Eingang sortiert.</p>
+      <h2>Er liest mit, was reinkommt.</h2>
+      <p>Ein KI-Agent ist ein Programm, das Ihren Eingang mitliest: Mandanten-E-Mails, Anhänge, Belege und Anrufnotizen. Er erkennt, von welchem Mandanten etwas kommt, worum es geht und was noch fehlt, wie eine aufmerksame Kraft am Empfang.</p>
     </div>
     <div class="station" data-from="0.38" data-to="0.62">
       <span class="station-no">02 / 03 · So funktioniert ein KI-Agent</span>
-      <h2>Er arbeitet in deinen Programmen.</h2>
-      <p>Wir bauen dir keine neue Software. Wir legen den Agenten wie einen Mantel um dein CRM und die Programme, die du schon nutzt. Dort trägt er Daten ein, bereitet Antworten vor und stößt den nächsten Schritt an.</p>
+      <h2>Er arbeitet mit Ihren Programmen.</h2>
+      <p>Wir bauen Ihnen keine neue Kanzleisoftware. Wir legen den Agenten wie einen Mantel um die Programme, die Sie schon nutzen, etwa DATEV, Lexware oder Outlook. Dort ordnet er zu, bereitet vor und stößt den nächsten Schritt an.</p>
     </div>
     <div class="station" data-from="0.66" data-to="0.97">
       <span class="station-no">03 / 03 · So funktioniert ein KI-Agent</span>
-      <h2>Du behältst das letzte Wort.</h2>
-      <p>Der Agent handelt nach Regeln, die du festlegst. Ist etwas unklar oder wichtig, legt er es dir zur Freigabe vor, statt zu raten. Jeder Schritt wird protokolliert.</p>
+      <h2>Ihre Kanzlei behält das letzte Wort.</h2>
+      <p>Steuerliche Entscheidungen, Buchungen und unsichere Zuordnungen bleiben bei Ihren Fachleuten. Der Agent legt vor, statt zu raten, und jeder Schritt wird protokolliert.</p>
     </div>
 
     <div class="hud" aria-hidden="true"><i id="hudBar"></i></div>
@@ -127,64 +127,64 @@
 <!-- ============ ALLTAGSBEISPIELE ============ -->
 <section class="sec alltag-sec" id="einsatz">
   <header class="sec-head reveal">
-    <p class="eyebrow">Kommt dir das bekannt vor?</p>
-    <h2>So kann ein KI-Agent helfen.</h2>
+    <p class="eyebrow">Kennen Sie das?</p>
+    <h2>Drei Momente aus dem Kanzleialltag.</h2>
   </header>
   <div class="alltag-grid">
     <article class="alltag-fall reveal">
-      <span class="alltag-kontext">Du bist beim Kunden</span>
-      <h3>Eine Anfrage kommt rein.</h3>
-      <p>Der Agent sortiert die E-Mail und bereitet eine Antwort vor. Du prüfst sie.</p>
+      <span class="alltag-kontext">Montagmorgen</span>
+      <h3>Das Postfach ist voll.</h3>
+      <p>Der Agent ordnet jede Mail dem richtigen Mandanten zu, erkennt das Anliegen und legt Antwortentwürfe bereit.</p>
     </article>
     <article class="alltag-fall reveal">
-      <span class="alltag-kontext">Du bist im Gespräch</span>
-      <h3>Du verpasst einen Anruf.</h3>
-      <p>Der Agent notiert den Rückrufwunsch und worum es geht.</p>
+      <span class="alltag-kontext">Kurz vor der Frist</span>
+      <h3>Unterlagen fehlen noch.</h3>
+      <p>Der Agent sieht, was fehlt, und bereitet eine freundliche Erinnerung an den Mandanten vor.</p>
     </article>
     <article class="alltag-fall reveal">
-      <span class="alltag-kontext">Der Feierabend rückt näher</span>
-      <h3>Ein Beleg wartet auf dich.</h3>
-      <p>Der Agent liest ihn aus und ordnet ihn dem passenden Vorgang zu.</p>
+      <span class="alltag-kontext">Zum dritten Mal</span>
+      <h3>Dieselbe Rückfrage.</h3>
+      <p>Wiederkehrende Rückfragen liegen als Vorlage bereit. Ihr Team prüft sie und verschickt sie mit einem Klick.</p>
     </article>
   </div>
-  <p class="alltag-hinweis">Was genau möglich ist, klären wir anhand deiner vorhandenen Programme.</p>
+  <p class="alltag-hinweis">Wo steht Ihre Kanzlei? <a href="checkliste.html">Machen Sie den 2-Minuten-Check</a>.</p>
 </section>
 
-<!-- ============ DIENSTLEISTUNGEN (drehendes 3D-Prisma, scrollgesteuert wie bei visiomedia) ============ -->
-<section class="dienst" id="leistungen" aria-label="Beispiele für Agentenabläufe">
+<!-- ============ DREI AGENTEN (drehendes 3D-Prisma, scrollgesteuert) ============ -->
+<section class="dienst" id="leistungen" aria-label="Die drei Agenten für Steuerkanzleien">
   <div class="dienst-sticky">
     <header class="dienst-head">
-      <p class="eyebrow">Was sich verbinden lässt</p>
-      <h2>Ein Ablauf. <em>Passend zu deinem Alltag.</em></h2>
+      <p class="eyebrow">Drei Agenten</p>
+      <h2>Drei Agenten. <em>Ein ruhigerer Kanzleialltag.</em></h2>
     </header>
     <div class="kar" id="kar">
       <ol class="kar-ring" id="karRing">
-        <li class="kk" data-i="0" style="--h:20"><span class="kk-art"><b aria-hidden="true">01</b><i data-tip="Der Agent liest die Nachricht und erkennt, worum es geht: Terminwunsch, Preisfrage oder Beschwerde. Danach legt er sie in den passenden Ordner." tabindex="0">Anfrage eingeordnet</i><i data-tip="Fehlt eine Telefonnummer oder ein Datum, markiert der Agent die Lücke und fragt gezielt nach." tabindex="0">Fehlende Angaben erkannt</i><i data-tip="Aus deinen Vorgaben entsteht ein Entwurf. Du liest ihn, änderst ihn oder gibst ihn frei." tabindex="0">Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Anfragen</span></li>
-        <li class="kk" data-i="1" style="--h:200"><span class="kk-art"><b aria-hidden="true">02</b><i data-tip="Fragen wie Öffnungszeiten beantwortet der Agent nach Regeln, die du vorher festlegst." tabindex="0">Standardfrage beantwortet</i><i data-tip="Der Agent schaut in den Kalender und nennt freie Zeiten. Gebucht wird erst, wenn der Kunde zusagt." tabindex="0">Termin vorgeschlagen</i><i data-tip="Name, Nummer und Anliegen werden festgehalten, damit du gezielt zurückrufen kannst." tabindex="0">Rückruf notiert</i></span><span class="kk-pill"><u></u>Telefon &amp; Termine</span></li>
-        <li class="kk" data-i="2" style="--h:260"><span class="kk-art"><b aria-hidden="true">03</b><i data-tip="Der Agent liest Betrag, Datum und Absender aus dem Beleg, zum Beispiel aus einem PDF oder Foto, und trägt sie in eine Liste ein." tabindex="0">Beleg ausgelesen</i><i data-tip="Anhand von Namen oder Nummern ordnet er den Beleg dem passenden Kunden oder Projekt zu." tabindex="0">Vorgang zugeordnet</i><i data-tip="Passt etwas nicht, etwa ein anderer Betrag als im Angebot, hebt er es hervor. Du prüfst es." tabindex="0">Abweichung markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Ablage</span></li>
+        <li class="kk" data-i="0" style="--h:20"><span class="kk-art"><b aria-hidden="true">01</b><i data-tip="Der Agent erkennt anhand von Absender, Mandantennummer oder Inhalt, zu welchem Mandanten eine Nachricht gehört, und sortiert sie nach Anliegen." tabindex="0">Mail zugeordnet</i><i data-tip="Fehlt eine Unterlage oder Angabe, markiert er die Lücke und bereitet eine gezielte Rückfrage vor." tabindex="0">Lücke erkannt</i><i data-tip="Aus Ihren Vorlagen entsteht ein Entwurf. Ihr Team liest ihn, ändert ihn oder gibt ihn frei." tabindex="0">Antwortentwurf bereit</i></span><span class="kk-pill"><u></u>E-Mail &amp; Mandanten</span></li>
+        <li class="kk" data-i="1" style="--h:200"><span class="kk-art"><b aria-hidden="true">02</b><i data-tip="Rechnung, Bescheid oder Kontoauszug: Der Agent erkennt die Art des Dokuments und liest die wichtigsten Angaben aus." tabindex="0">Dokument erkannt</i><i data-tip="Das Dokument landet sauber benannt beim richtigen Mandanten und Vorgang." tabindex="0">Mandant zugeordnet</i><i data-tip="Doppelte oder unvollständige Dokumente werden markiert, bevor sie weiterverarbeitet werden." tabindex="0">Doppelte markiert</i></span><span class="kk-pill"><u></u>Belege &amp; Dokumente</span></li>
+        <li class="kk" data-i="2" style="--h:260"><span class="kk-art"><b aria-hidden="true">03</b><i data-tip="Der Agent behält im Blick, welche Mandanten noch Unterlagen liefern müssen, und zeigt den Stand übersichtlich an." tabindex="0">Unterlagen verfolgt</i><i data-tip="Erinnerungen an Mandanten werden in Ihrem Ton vorbereitet und erst nach Freigabe verschickt." tabindex="0">Erinnerung vorbereitet</i><i data-tip="Offene Vorgänge und nahende Fristen werden der zuständigen Person angezeigt, damit nichts liegen bleibt." tabindex="0">Frist sichtbar</i></span><span class="kk-pill"><u></u>Vorgänge &amp; Fristen</span></li>
       </ol>
     </div>
     <div class="kar-info" aria-live="polite">
-      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Beispiel 01 von 03</span></p>
+      <p class="kar-nr"><span class="kar-ring-no" id="karNo">01</span><span id="karVon">Agent 01 von 03</span></p>
       <h3 id="karTitel"></h3>
       <p id="karText"></p>
-      <p class="kar-hinweis"><span class="h-maus">Zeig auf einen Schritt der Karte: Du siehst, was der Agent dabei macht.</span><span class="h-touch">Tippe auf einen Schritt der Karte: Du siehst, was der Agent dabei macht.</span></p>
+      <p class="kar-hinweis"><span class="h-maus">Zeigen Sie auf einen Schritt der Karte: Sie sehen, was der Agent dabei macht.</span><span class="h-touch">Tippen Sie auf einen Schritt der Karte: Sie sehen, was der Agent dabei macht.</span></p>
       <div class="kar-nav">
-        <button type="button" id="karZu" aria-label="Vorheriges Beispiel">←</button>
+        <button type="button" id="karZu" aria-label="Vorheriger Agent">←</button>
         <span class="kar-dots" id="karDots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <button type="button" id="karVor" aria-label="Nächstes Beispiel">→</button>
+        <button type="button" id="karVor" aria-label="Nächster Agent">→</button>
       </div>
     </div>
-    <script type="application/json" id="karDaten">[{"t":"E-Mail & Anfragen","p":"Eingehende Nachrichten werden eingeordnet. Der Agent prüft, welche Angaben fehlen, beantwortet geregelte Fragen und legt dir den Entwurf zur Freigabe vor."},{"t":"Telefon & Termine","p":"Der Agent nimmt Standardfragen ab, prüft freie Zeiten und hält Terminwünsche fest. Bei Sonderfällen bekommst du eine Rückrufnotiz mit Gesprächskontext."},{"t":"Belege & Ablage","p":"Angaben aus Rechnungen und Formularen werden übernommen und dem passenden Vorgang zugeordnet. Abweichungen markiert der Agent für deine Prüfung."}]</script>
+    <script type="application/json" id="karDaten">[{"t":"E-Mail- und Mandanten-Agent","p":"Eingehende Mails werden dem richtigen Mandanten zugeordnet und nach Anliegen sortiert. Der Agent erkennt fehlende Angaben, bereitet Rückfragen und Antwortentwürfe vor und verfolgt offene Kommunikation nach."},{"t":"Beleg- und Dokumenten-Agent","p":"Eingehende Dokumente werden erkannt, ausgelesen und Mandanten und Vorgängen zugeordnet. Doppelte oder unvollständige Dokumente markiert der Agent, damit Ihr Team sauber weiterarbeiten kann."},{"t":"Workflow-Agent","p":"Offene Vorgänge, fehlende Unterlagen und Fristen bleiben im Blick. Der Agent bereitet Erinnerungen vor und macht Aufgaben und Zuständigkeiten für alle sichtbar."}]</script>
   </div>
 </section>
 
-<!-- ============ DREI LAUFBÄNDER (Werkzeuge): Mitte links, oben und unten rechts; Scroll beschleunigt, Maus hält an und erklärt ============ -->
-<section class="baender" id="baender" aria-label="Werkzeuge, mit denen wir arbeiten">
+<!-- ============ DREI LAUFBÄNDER (Werkzeuge) ============ -->
+<section class="baender" id="baender" aria-label="Programme, mit denen wir arbeiten">
   <header class="baender-kopf">
     <p class="eyebrow">Anbindungen</p>
-    <h2>Wir verbinden dich mit deinen Werkzeugen</h2>
-    <p>Tippe auf ein Werkzeug oder fahr mit der Maus darüber: Die Zeile hält an und du siehst, was ein Agent damit tun kann.</p>
+    <h2>Wir verbinden Ihre Kanzleiprogramme</h2>
+    <p>Tippen Sie auf ein Programm oder fahren Sie mit der Maus darüber: Die Zeile hält an und Sie sehen, was ein Agent damit tun kann.</p>
   </header>
   <div class="baender-reihen">
     <div class="band" data-dir="1"><div class="band-spur"></div></div>
@@ -192,74 +192,83 @@
     <div class="band" data-dir="1"><div class="band-spur"></div></div>
   </div>
   <div class="band-info" id="bandInfo" role="status" aria-live="polite"><b></b><span></span></div>
-  <p class="fine baender-fein">Welche Systeme sich anbinden lassen, hängt von den Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
+  <p class="fine baender-fein">Welche Programme sich anbinden lassen, hängt von deren Schnittstellen ab. Das klären wir im kostenlosen Erstgespräch.</p>
 </section>
 
 <section class="sec" id="vorteile">
   <header class="sec-head reveal">
     <p class="eyebrow">Das Dashboard</p>
     <h2>Ein Bild. Vier Blickwinkel.</h2>
-    <p>So kann dein Agent-Dashboard aussehen, in Bewegung. Fahr mit der Maus über einen Bereich oder tippe ihn an.</p>
+    <p>So kann das Dashboard Ihrer Kanzlei aussehen, in Bewegung. Fahren Sie mit der Maus über einen Bereich oder tippen Sie ihn an.</p>
   </header>
 
   <div class="dv reveal" id="dv">
     <div class="dv-screen">
-      <div class="dv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Nodework Agent · Dashboard</span><em><u></u>live</em></div>
+      <div class="dv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Nodework Agent · Kanzlei-Dashboard</span><em><u></u>live</em></div>
       <div class="dv-grid">
         <section class="dv-z" data-z="0" tabindex="0" aria-label="Schnell im Einsatz">
           <h4 class="dv-k">Aktivität live</h4>
           <div class="dv-feed" aria-hidden="true"><ul>
-            <li><u class="g"></u><span>Neue Anfrage erkannt</span><small>gerade eben</small></li>
-            <li><u class="o"></u><span>Fehlende Angabe markiert</span><small>vor 1 Min.</small></li>
-            <li><u class="g"></u><span>Antwortentwurf vorbereitet</span><small>vor 2 Min.</small></li>
-            <li><u class="b"></u><span>Termin vorgemerkt</span><small>vor 6 Min.</small></li>
-            <li><u class="g"></u><span>Beleg zugeordnet</span><small>vor 9 Min.</small></li>
-            <li><u class="g"></u><span>Neue Anfrage erkannt</span><small>gerade eben</small></li>
-            <li><u class="o"></u><span>Fehlende Angabe markiert</span><small>vor 1 Min.</small></li>
-            <li><u class="g"></u><span>Antwortentwurf vorbereitet</span><small>vor 2 Min.</small></li>
-            <li><u class="b"></u><span>Termin vorgemerkt</span><small>vor 6 Min.</small></li>
-            <li><u class="g"></u><span>Beleg zugeordnet</span><small>vor 9 Min.</small></li>
+            <li><u class="g"></u><span>Mandanten-Mail zugeordnet</span><small>gerade eben</small></li>
+            <li><u class="o"></u><span>Fehlender Beleg markiert</span><small>vor 1 Min.</small></li>
+            <li><u class="g"></u><span>Rückfrage vorbereitet</span><small>vor 2 Min.</small></li>
+            <li><u class="b"></u><span>Frist vorgemerkt</span><small>vor 6 Min.</small></li>
+            <li><u class="g"></u><span>Bescheid abgelegt</span><small>vor 9 Min.</small></li>
+            <li><u class="g"></u><span>Mandanten-Mail zugeordnet</span><small>gerade eben</small></li>
+            <li><u class="o"></u><span>Fehlender Beleg markiert</span><small>vor 1 Min.</small></li>
+            <li><u class="g"></u><span>Rückfrage vorbereitet</span><small>vor 2 Min.</small></li>
+            <li><u class="b"></u><span>Frist vorgemerkt</span><small>vor 6 Min.</small></li>
+            <li><u class="g"></u><span>Bescheid abgelegt</span><small>vor 9 Min.</small></li>
           </ul></div>
           <span class="dv-pill"><u></u>Schnell im Einsatz<b aria-hidden="true">+</b></span>
         </section>
         <section class="dv-z" data-z="1" tabindex="0" aria-label="Maßgeschneidert">
           <h4 class="dv-k">Regeln &amp; Tonfall</h4>
           <ul class="dv-regeln" aria-hidden="true">
-            <li><span>Standardfragen beantworten</span><i class="sw s1"></i></li>
-            <li><span>Termine vorschlagen</span><i class="sw s2"></i></li>
-            <li><span>Preise nennen</span><i class="sw s3"></i></li>
+            <li><span>Mails Mandanten zuordnen</span><i class="sw s1"></i></li>
+            <li><span>Erinnerungen vorbereiten</span><i class="sw s2"></i></li>
+            <li><span>Termine vorschlagen</span><i class="sw s3"></i></li>
           </ul>
           <div class="dv-ton" aria-hidden="true"><b>Tonfall</b><span class="t1">Freundlich</span><span class="t2">Sachlich</span><span class="t3">Kurz</span></div>
           <span class="dv-pill"><u></u>Maßgeschneidert<b aria-hidden="true">+</b></span>
         </section>
-        <section class="dv-z" data-z="2" tabindex="0" aria-label="Du hast die Kontrolle">
+        <section class="dv-z" data-z="2" tabindex="0" aria-label="Sie haben die Kontrolle">
           <h4 class="dv-k">Zur Freigabe</h4>
           <div class="dv-entwurf" aria-hidden="true">
-            <p class="dv-et">Antwort an Anfrage</p>
+            <p class="dv-et">Erinnerung an Mandanten</p>
             <span class="dv-zeile z1"></span><span class="dv-zeile z2"></span><span class="dv-zeile z3"></span>
             <span class="dv-ok"><em class="a">Freigeben</em><em class="b">✓ Freigegeben</em></span>
           </div>
-          <span class="dv-pill"><u></u>Du hast die Kontrolle<b aria-hidden="true">+</b></span>
+          <span class="dv-pill"><u></u>Sie haben die Kontrolle<b aria-hidden="true">+</b></span>
         </section>
-        <section class="dv-z" data-z="3" tabindex="0" aria-label="Offen für deine Systeme">
+        <section class="dv-z" data-z="3" tabindex="0" aria-label="Offen für Ihre Systeme">
           <h4 class="dv-k">Anbindungen</h4>
-          <div class="dv-apps" aria-hidden="true"><i class="a1">M</i><i class="a2">K</i><i class="a3">T</i><i class="a4">C</i><i class="a5">D</i></div>
+          <div class="dv-apps" aria-hidden="true"><i class="a1">D</i><i class="a2">L</i><i class="a3">O</i><i class="a4">P</i><i class="a5">K</i></div>
           <svg class="dv-chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path class="fl" d="M0 70C30 66 50 40 90 46S150 62 190 30 260 22 300 8V80H0Z"/><path class="ln" d="M0 70C30 66 50 40 90 46S150 62 190 30 260 22 300 8" pathLength="100"/></svg>
-          <span class="dv-pill"><u></u>Offen für deine Systeme<b aria-hidden="true">+</b></span>
+          <span class="dv-pill"><u></u>Offen für Ihre Systeme<b aria-hidden="true">+</b></span>
         </section>
       </div>
     </div>
     <div class="dv-pop" id="dvPop" aria-live="polite">
-      <div class="dv-pop-leer"><b>Fahr mit der Maus über einen Bereich oder tippe ihn an.</b><span>Hier erklärt sich das Dashboard.</span></div>
-      <article data-z="0"><h3>Schnell im Einsatz</h3><p>Wir starten klein, mit einem Ablauf, der dir sofort Zeit spart.</p><p class="m">Im Dashboard siehst du jeden Schritt live: Anfrage erkannt, Antwort vorbereitet, Termin vorgemerkt. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit.</p></article>
-      <article data-z="1"><h3>Maßgeschneidert</h3><p>Dein Ablauf, deine Regeln, dein Tonfall.</p><p class="m">Hier legst du fest, was der Agent darf: welche Fragen er beantwortet, ob er Termine vorschlägt und wie er klingt. Was du nicht freigibst, tut er nicht.</p></article>
-      <article data-z="2"><h3>Du hast die Kontrolle</h3><p>Entwürfe kommen zur Freigabe zu dir.</p><p class="m">Antworten und Terminvorschläge landen bei dir, bevor etwas rausgeht. Jeder Schritt wird protokolliert, damit du ihn nachvollziehen kannst.</p></article>
-      <article data-z="3"><h3>Offen für deine Systeme</h3><p>Der Agent arbeitet mit dem, was du schon nutzt.</p><p class="m">Postfach, Kalender, Telefon, Kundenliste, Dateien: Du musst nichts wechseln. Welche Programme sich anbinden lassen, klären wir im ersten Gespräch.</p></article>
+      <div class="dv-pop-leer"><b>Fahren Sie mit der Maus über einen Bereich oder tippen Sie ihn an.</b><span>Hier erklärt sich das Dashboard.</span></div>
+      <article data-z="0"><h3>Schnell im Einsatz</h3><p>Wir starten klein, mit einem Ablauf, der Ihrem Team sofort Zeit spart.</p><p class="m">Im Dashboard sehen Sie jeden Schritt live: Mail zugeordnet, Beleg markiert, Rückfrage vorbereitet. Kleine, klar umrissene Abläufe sind oft nach wenigen Tagen einsatzbereit.</p></article>
+      <article data-z="1"><h3>Maßgeschneidert</h3><p>Ihre Abläufe, Ihre Regeln, Ihr Tonfall.</p><p class="m">Sie legen fest, was der Agent darf: welche Mails er zuordnet, ob er Erinnerungen vorbereitet und wie er klingt. Steuerliche Auskünfte gibt er nicht, und was Sie nicht freigeben, tut er nicht.</p></article>
+      <article data-z="2"><h3>Sie haben die Kontrolle</h3><p>Entwürfe kommen zur Freigabe zu Ihrem Team.</p><p class="m">Antworten und Erinnerungen landen bei Ihnen, bevor etwas an Mandanten rausgeht. Jeder Schritt wird protokolliert, damit Sie ihn nachvollziehen können.</p></article>
+      <article data-z="3"><h3>Offen für Ihre Systeme</h3><p>Der Agent arbeitet mit dem, was Ihre Kanzlei schon nutzt.</p><p class="m">DATEV, Lexware, Outlook, Ihre Ablage: Sie müssen nichts wechseln. Welche Programme sich anbinden lassen, klären wir im ersten Gespräch.</p></article>
     </div>
   </div>
 </section>
 
 
+<section class="sec wege reveal" aria-label="Weiterlesen">
+  <div class="grid3">
+    <a class="mini weg" href="agenten.html"><span class="ico" aria-hidden="true">01</span><h3>Die drei Agenten im Detail</h3><p>Was jeder Agent tut, was er braucht und was bei Ihnen bleibt. Und wer dahintersteht.</p><span class="weg-pfeil">Agenten ansehen →</span></a>
+    <a class="mini weg" href="datenschutz.html"><span class="ico" aria-hidden="true">EU</span><h3>Wo Ihre Daten landen</h3><p>Der Weg einer Mandanten-Mail, Schritt für Schritt. KI-Modelle in der EU, Vertrag zur Auftragsverarbeitung, Verschwiegenheit.</p><span class="weg-pfeil">Datenschutz lesen →</span></a>
+    <a class="mini weg" href="ablauf.html#termin"><span class="ico" aria-hidden="true">✓</span><h3>Termin direkt buchen</h3><p>Kostenloses Erstgespräch per Google Meet. Freien Termin aussuchen, fertig.</p><span class="weg-pfeil">Termin wählen →</span></a>
+  </div>
+</section>
+
+<!--@pilot-->
 <!--@cta-->
 </main>
 
