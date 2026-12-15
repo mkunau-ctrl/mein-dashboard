@@ -1,12 +1,22 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 15: Überschriften-Schrift und Handy-Feinschliff
+
+**Was:** Überschriften (h1, h2, Karten-, Agenten- und Kartentitel, FAQ-Fragen) in Fraunces (Serifenschrift, lokal über @fontsource, opsz + kursiv), Fließtext bleibt Red Hat Display. Zweite Hero-Zeile kursiv. Zu kleine Beschriftungen (10–12 px) auf mindestens 13 px, Fußzeilen-Links und kleine Textlinks mit größerer Tippfläche, Überschriftengrößen am Handy angepasst.
+
+**Warum:** Mark fand die Schriften langweilig und wollte alles handyoptimiert.
+
+**Stand danach:** Build grün. Prüfskript bei 375 auf Start, Agenten, Ablauf, Datenschutz: kein seitliches Scrollen. Sichtprüfung Start und Agenten (Handy) und Start und Datenschutz (Desktop). Nicht auf echtem Gerät geprüft. Vorschau-Branch aktualisiert, nicht live.
+
 ## 2026-12-14 – Runde 14 (WIP): Agenten untereinander, Zusammenspiel als Kartenspiel
 
 **Was:** Agenten öffnen jetzt von oben nach unten (Höhe weich animiert über grid-template-rows, Absichtsverzögerung 140 ms, Sperre 720 ms während der Bewegung gegen Flackern), Schriften an die übrige Seite angeglichen. Zusammenspiel neu als 5 Spielkarten (Mantel, liest die Post, sortiert, erinnert, Team sagt Ja), die beim Scrollen nacheinander vom Stapel abgelegt werden (sticky Bühne, weich nachgeführt). Einfache Sprache.
 
 **Stand danach:** Build grün. Agenten bei 1280 geprüft (Öffnen per Klick sauber). Kartenspiel noch NICHT im Browser geprüft (Nutzungslimit), Handy nicht geprüft. Nur lokal.
 
-**Offene Punkte / Nächste Schritte:** Kartenspiel bei 1280 und 375 prüfen und Feinschliff; Hover-Wechsel der Agenten mit echter Maus testen.
+**Vorschau (2026-12-15):** Kartenspiel bei 1280 und 375 kurz geprüft (läuft). Auf Marks Wunsch als Vercel-Vorschau hochgeladen: Branch `vorschau-steuerberater` im Repo mein-dashboard (nicht gemergt, nodework-agent.com unverändert). Vorschau ist durch Vercel-Anmeldung geschützt.
+
+**Offene Punkte / Nächste Schritte:** Feinschliff Kartenspiel; Hover-Wechsel der Agenten mit echter Maus testen.
 
 ## 2026-12-14 – Runde 13: Animationen auf Agenten, Ablauf, Datenschutz (Branch steuerberater, nur lokal)
 

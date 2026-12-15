@@ -1,5 +1,7 @@
 @import "@fontsource-variable/red-hat-display";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
 
 :root{
   --bg:#000;
@@ -1275,3 +1277,26 @@ html body .bc-ich{background:var(--lime)!important;color:#101828!important}
 .ds-technik summary{cursor:pointer;font-weight:600;color:#101828}
 .ds-technik p{margin-top:.6rem;color:var(--muted);font-size:.9rem}
 @media(max-width:900px){.ds-bausteine{grid-template-columns:1fr}}
+
+/* ======================= Runde 15: Überschriften-Schrift Fraunces, Handy-Feinschliff ======================= */
+:root{--serif:"Fraunces Variable",Georgia,"Times New Roman",serif}
+html body h1,html body h2,html body .sec-head h2,html body .seite-kopf h1,html body .hero-copy h1,
+.karte h3,.stapel b,.wende-vorn b,.ag-name,.agent-kopf h2,.ueber-karte h2,.pilot-box h2,.termin-text h2,.cta-box h2,.spiel-kopf h2,
+.step h3,.check-punkt b,.ds-bausteine b,.zs-schritte h3,.kar-info h3,.station h2,.dienst-head h2,.baender-kopf h2,.mini h3,.faq summary{
+  font-family:var(--serif)!important;font-optical-sizing:auto;font-weight:560;letter-spacing:-.02em}
+html body h1,html body .hero-copy h1,html body .seite-kopf h1{font-weight:520;letter-spacing:-.03em;line-height:1.05}
+html body .hero-copy h1 .nb,html body .seite-kopf h1 em,html body .sec-head h2 em{font-style:italic;font-weight:440}
+.step-no,.agent-nr,.k-ecke,.check-zahl b,.stapel .dw-ort+b{font-family:var(--serif);font-weight:600}
+.faq summary,.mini h3,.check-punkt b,.ds-bausteine b,.step h3{font-weight:600;letter-spacing:-.01em}
+/* Kleine Beschriftungen lesbar machen */
+.eyebrow,.tag,.fokus-no,.station-no,.hinweis-welt,.fokus-indiv,.kk-pill,.badge-frei,.dw-ort,.alltag-hinweis{font-size:max(.8rem,13px)!important}
+/* Fußzeile: größere Tippflächen */
+.footer nav a{display:inline-block;padding:10px 2px}
+@media(max-width:700px){
+  html body .seite-kopf h1{font-size:clamp(2.1rem,9.5vw,3rem)}
+  html body .sec-head h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .termin-neu,.fine a,.alltag-hinweis a{display:inline-block;padding:8px 0}
+}
+html body .stage .hero-copy h1,html body .hero-copy h1{letter-spacing:-.012em!important;font-weight:470!important;line-height:1.08}
+html body .seite-kopf h1{letter-spacing:-.018em;font-weight:480}
