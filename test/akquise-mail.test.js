@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  istEmail, bereinigeEmail, mailVorlagen, standardTermin, baueMail, offeneStellen, mailAuftragZeile, statusZeile,
+  istEmail, bereinigeEmail, mailVorlagen, standardTermin, baueMail, offeneStellen, mailAuftragZeile, statusZeile, vorbelegungAusBericht,
 } from '../js/module/akquise/mail-logik.js';
 
 const firma = { id: 'f1', firma: 'Muster GmbH', anrede: 'Herr Muster', chef: 'Max Muster' };
@@ -74,4 +74,15 @@ test('statusZeile', () => {
   assert.match(statusZeile({ status: 'gesendet', gesendet_am: '2026-12-14T13:32:00Z', empfaenger: 'a@b.de' }), /Gesendet um 14:32 an a@b.de/);
   assert.match(statusZeile({ status: 'fehler', fehler: 'kaputt' }), /Fehler: kaputt/);
   assert.match(statusZeile({ status: 'bereit' }), /Wartet/);
+});
+
+test('vorbelegungAusBericht: Termin aus dem Recap wählt die Terminvorlage vor', () => {
+  const vorlagen = [{ id: 'mail_a', mitTermin: false }, { id: 'mail_b', mitTermin: true }];
+  assert.deepEqual(vorbelegungAusBericht({ termin: { datum: '2026-12-17', zeit: '14:30' } }, vorlagen, '2026-12-15'),
+    { vorlageId: 'mail_b', termin: { datum: '2026-12-17', zeit: '14:30' } });
+  assert.equal(vorbelegungAusBericht({ termin: { datum: '2026-12-17', zeit: null } }, vorlagen, '2026-12-15').termin.zeit, '10:00');
+  assert.equal(vorbelegungAusBericht({ termin: { datum: '2026-12-10', zeit: '10:00' } }, vorlagen, '2026-12-15'), null); // Vergangenheit
+  assert.equal(vorbelegungAusBericht({ termin: null }, vorlagen, '2026-12-15'), null);
+  assert.equal(vorbelegungAusBericht(undefined, vorlagen, '2026-12-15'), null);
+  assert.equal(vorbelegungAusBericht({ termin: { datum: '2026-12-17' } }, [{ id: 'mail_a', mitTermin: false }], '2026-12-15'), null);
 });
