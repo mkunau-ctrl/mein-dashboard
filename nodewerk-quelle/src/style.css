@@ -1332,3 +1332,17 @@ html body .seite-kopf h1{letter-spacing:-.018em;font-weight:480}
   .ag-inhalt .agent-spalten li{font-size:.98rem;line-height:1.45;margin-bottom:.5rem}
   .ag-str.offen:before{top:26px;height:44px}
 }
+
+/* ======================= Runde 17: Wendekarten passen sich dem Text an ======================= */
+.wende{height:auto}
+.wende-in{display:grid;height:100%;min-height:250px}
+.wende-vorn,.wende-hinten{position:relative;inset:auto;grid-area:1/1}
+@media(max-width:560px){.wende-in{min-height:170px}.wende-vorn,.wende-hinten{padding:24px}.wende-vorn b{font-size:1.9rem}}
+/* Handy: kein Text wird abgeschnitten oder ragt heraus */
+h1,h2,h3,h4,p,li,b,summary,.btn,button,a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.btn,button{white-space:normal;text-align:center}
+@media(max-width:700px){
+  html body .kar-info #karText{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:.98rem}
+  .dv-pop{height:auto!important;overflow:visible}
+}
+@media(max-width:420px){html body .hero-copy h1 .nb{white-space:normal}}

@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 17: Wendekarten und abgeschnittene Texte
+
+**Was:** Datenschutz-Wendekarten: immer nur eine umgedreht (Antippen einer zweiten dreht die erste zurück), Kartenhöhe richtet sich nach dem längeren Text (Vorder- und Rückseite liegen per Grid in derselben Zelle statt absolut). Überall Silbentrennung und Umbruch langer Wörter, Knöpfe dürfen umbrechen. Startseite: Erklärtext der 3D-Karte am Handy nicht mehr auf 3 Zeilen gekürzt, Dashboard-Popup nicht mehr abgeschnitten.
+
+**Warum:** Marks iPhone-Test: Text passte nicht auf Karten und Knöpfe, Wendekarten blieben alle umgedreht.
+
+**Stand danach:** Build grün. Prüfskript (alle 9 Seiten bei 375 px in iframes) findet keine abgeschnittenen Texte mehr außer Kleinkram in der Dashboard-Attrappe und kursivem Überhang der Hero-Zeile (sichtbar ok). Nicht auf echtem iPhone nachgeprüft.
+
 ## 2026-12-15 – Runde 16: Handy-Feinschliff nach iPhone-Test
 
 **Was:** FAQ-Antworten gleiten weich auf und zu, immer nur eine offen. Alle Links „Erstgespräch/Termin buchen“ gehen auf ablauf.html ohne Sprungmarke, der Terminblock steht dort direkt unter dem Seitenkopf. Sprungziele haben Abstand zur Kopfleiste. Datenschutz-Kartenstapel: alle Karten gleich hoch (JS), kleiner Versatz, keine durchscheinende Vorkarte mehr. Zusammenspiel-Kartenspiel nur ab 900 px; darunter derselbe saubere Stapel. Agenten am Handy: starten zugeklappt, Antippen öffnet und scrollt die Leiste an den oberen Rand, erneutes Antippen schließt; kompaktere Abstände.

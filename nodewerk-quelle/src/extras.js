@@ -174,5 +174,9 @@ export function starteStapel(ol) {
 
 // Wendekarten: Maus dreht (per CSS), Tippen/Enter schaltet um.
 export function starteWende(raster) {
-  raster.querySelectorAll('.wende').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  const alle = [...raster.querySelectorAll('.wende')];
+  alle.forEach((b) => b.addEventListener('click', () => {
+    const an = b.getAttribute('aria-pressed') !== 'true';
+    alle.forEach((x) => x.setAttribute('aria-pressed', x === b ? an : false)); // immer nur eine Karte umgedreht
+  }));
 }
