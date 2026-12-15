@@ -80,18 +80,19 @@ export function starteAgenten(band) {
 export function starteSpiel(buehne) {
   const karten = [...buehne.querySelectorAll('.karte')], N = karten.length, tisch = buehne.querySelector('.spiel-tisch');
   if (ruhig) return;
-  if (innerWidth < 900) { buehne.classList.add('stapel-mobil'); gleichHoch(karten); return; }
   buehne.classList.add('an');
   let L = null, ziel = 0, ist = 0, laeuft = false;
   const ease = (u) => u * u * (3 - 2 * u);
   const mass = () => {
     const w = tisch.clientWidth, h = tisch.clientHeight, gross = w >= 900;
-    const W = Math.min(gross ? 360 : 300, w * (gross ? 0.3 : 0.74), (h * (gross ? 0.66 : 0.6)) / 1.4);
+    const W = Math.min(gross ? 360 : 290, w * (gross ? 0.3 : 0.76), (h * (gross ? 0.66 : 0.56)) / 1.4);
     const H = W * 1.4;
     const deck = gross ? { x: w * 0.72, y: h * 0.5 } : { x: w / 2, y: h * 0.44 };
     const s = Math.min(0.34, (Math.min(w * (gross ? 0.52 : 0.92), 720) - 4 * 10) / 4 / W);
     const reiheY = h - (H * s) / 2 - (gross ? 28 : 18), start = gross ? 24 + (W * s) / 2 : (w - (4 * W * s + 30)) / 2 + (W * s) / 2;
-    L = { W, H, deck, s, reiheY, start, gross };
+    const sm = 0.3, ablage = { x: w / 2, y: h - (H * sm) / 2 - 14 };
+    if (!gross) { deck.y = Math.min(h * 0.4, (h - H * sm - 30) - H / 2); }
+    L = { W, H, deck, s: gross ? s : sm, reiheY, start, gross, ablage };
     karten.forEach((k) => { k.style.width = W + 'px'; k.style.height = H + 'px'; k.style.marginLeft = -W / 2 + 'px'; k.style.marginTop = -H / 2 + 'px'; });
   };
   const zeichne = () => {
@@ -99,8 +100,9 @@ export function starteSpiel(buehne) {
       const t = ease(Math.min(1, Math.max(0, ist - i)));
       const d = Math.max(0, i - ist);
       const dx = L.deck.x + d * 3, dy = L.deck.y + d * 9, dr = (i % 2 ? 1.6 : -1.6) * Math.min(1, d), ds = 1 - Math.min(d, 4) * 0.035;
-      const lx = L.start + i * (L.W * L.s + 10), ly = L.reiheY, lr = (i % 2 ? 3 : -3), lsz = L.s;
-      const x = dx + (lx - dx) * t, y = dy + (ly - dy) * t - Math.sin(Math.PI * t) * 70;
+      const lx = L.gross ? L.start + i * (L.W * L.s + 10) : L.ablage.x + (i - 1.5) * 16, ly = L.gross ? L.reiheY : L.ablage.y - i * 3;
+      const lr = L.gross ? (i % 2 ? 3 : -3) : [-6, 4, -2, 6, -4][i % 5], lsz = L.s;
+      const x = dx + (lx - dx) * t, y = dy + (ly - dy) * t - Math.sin(Math.PI * t) * (L.gross ? 70 : 40);
       const r = dr + (lr - dr) * t + Math.sin(Math.PI * t) * -8, sc = ds + (lsz - ds) * t;
       k.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${sc})`;
       k.style.zIndex = t > 0 && t < 1 ? 300 : t >= 1 ? 10 + i : 200 - i;

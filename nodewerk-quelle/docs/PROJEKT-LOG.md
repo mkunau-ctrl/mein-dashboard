@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 20: Kartenspiel auch am Handy
+
+**Was:** Der Handy-Stapel aus Runde 16 ist zurückgenommen. Das Zusammenspiel läuft auch unter 900 px als Kartenspiel: Die oberste Karte liegt in der Mitte, beim Scrollen fliegt sie in einem flachen Bogen auf einen Ablagestapel unten in der Mitte (verkleinert, leicht versetzt und gedreht). Die letzte Karte bleibt liegen.
+
+**Warum:** Mark wollte am Handy ausdrücklich das Ablegen der Karten, keinen Scroll-Stapel.
+
+**Stand danach:** Build grün, bei 375 am Anfang, in der Mitte und am Ende geprüft, kein seitliches Scrollen. Nicht auf echtem iPhone geprüft.
+
 ## 2026-12-15 – Runde 19: Texte gekürzt, Wendekarten iOS-sicher
 
 **Was:** Fließtext auf Start, Agenten, Datenschutz, Ablauf, Leistungen, Checkliste, Pilot und CTA etwa halbiert (Bau-Agent Sonnet, 1 Start; Struktur, Klassen und Datenschutz-Kernaussagen unverändert; gestrichen u. a. Nennung des Cloud-Anbieters beim KI-Modell). Wendekarten: Seiten wieder absolut positioniert (die Grid-Variante aus Runde 17 zeigte auf dem iPhone leere schwarze Vorderseiten), Höhe per JS nach dem längeren Text, Umdrehen mit Rückfeder-Kurve, immer nur eine Karte umgedreht.
