@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-15 – Runde 21: Kartenspiel am Handy volle Breite
+
+**Was:** Am Handy ist die oberste Karte so breit wie der Bildschirm (14 px Rand), Höhe passt zum Platz. Abgelegte Karten liegen nicht mehr auf einem Haufen, sondern unten nebeneinander in einer Reihe über die ganze Breite (4 Plätze, leicht gedreht), wie in der ersten Fassung.
+
+**Warum:** Mark: Karten sollen nebeneinander liegen wie am Anfang, größer und volle Handybreite; die schmale Karte schnitt Text ab.
+
+**Stand danach:** Build grün, bei 375 geprüft (Mitte und Ende, kein seitliches Scrollen). Nicht auf echtem iPhone geprüft.
+
 ## 2026-12-15 – Runde 20: Kartenspiel auch am Handy
 
 **Was:** Der Handy-Stapel aus Runde 16 ist zurückgenommen. Das Zusammenspiel läuft auch unter 900 px als Kartenspiel: Die oberste Karte liegt in der Mitte, beim Scrollen fliegt sie in einem flachen Bogen auf einen Ablagestapel unten in der Mitte (verkleinert, leicht versetzt und gedreht). Die letzte Karte bleibt liegen.
