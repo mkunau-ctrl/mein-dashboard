@@ -1397,7 +1397,6 @@ html body .wende-hinten span{font-size:1rem;line-height:1.5;color:rgba(255,255,2
 html body .stage .hero-copy{background:var(--bg);min-height:100svh}
 html body .stage .hero-copy::after{content:"";position:absolute;left:0;right:0;top:100%;height:45vh;pointer-events:none;
   background:linear-gradient(to bottom,rgba(16,24,40,.38),rgba(16,24,40,.16) 45%,rgba(16,24,40,0));
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);
   opacity:calc(1 - var(--vorhang,1))}
 html body .stage #netz{opacity:calc(.3 + var(--vorhang,1) * .7);transform:scale(calc(.9 + var(--vorhang,1) * .1));transform-origin:50% 60%}
@@ -1416,7 +1415,15 @@ html body .stage #netz{opacity:calc(.3 + var(--vorhang,1) * .7);transform:scale(
 @media(prefers-reduced-motion:reduce){.reveal[data-art]{opacity:1;transform:none;filter:none;clip-path:none;transition:none}}
 html body .stage .hero-copy::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38vh;z-index:3;pointer-events:none;
   background:linear-gradient(to bottom,rgba(16,24,40,0),rgba(16,24,40,.18) 50%,rgba(16,24,40,.42));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%);
   opacity:min(1,calc(var(--vorhang,0) * 6))}
 .ruhig .stage .hero-copy::before{display:none}
+
+/* ======================= Runde 26: ruhiger und langsamer ======================= */
+.reveal[data-art]{transition:opacity 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform 1.5s cubic-bezier(.16,.8,.2,1) var(--d,0ms),clip-path 1.4s cubic-bezier(.65,0,.25,1) var(--d,0ms)}
+.reveal[data-art="unscharf"],.reveal[data-art="dreh"]{filter:none;transform:rotate(-3deg) translate3d(0,40px,0);transform-origin:0 100%}
+.reveal[data-art].in{will-change:auto}
+html body .stage #netz{transform:none}
+main,.footer{overflow-x:clip}
+.reveal[data-art="von-links"]{transform:translate3d(-36px,0,0)}
+.reveal[data-art="von-rechts"]{transform:translate3d(36px,0,0)}

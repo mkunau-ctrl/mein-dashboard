@@ -86,28 +86,41 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
   });
 });
 
-/* ---------- Einblenden beim Scrollen: jedes Element auf eigene Art ---------- */
+/* ---------- Einblenden beim Scrollen: wirklich alles, jedes auf eigene Art ---------- */
 {
-  const ziel = '.seite-kopf > *, .sec-head > *, .step, .wende, .haken li, .check-punkt, .faq details, .ueber-karte, .ueber-bild, .termin-text > *, .termin-kalender, .alltag-fall, .mini, .mock-card, .cta-box > *, .pilot-box > *, .site-footer .f-col, .kontakt-box > *';
-  const arten = ['von-links', 'von-rechts', 'zoom', 'unscharf', 'wisch', 'kipp', 'hoch'];
-  const els = [...document.querySelectorAll(ziel)].filter((el) => !el.closest('.stage, .spiel, .stapel, .ag-leiste, .dv'));
-  // Behälter, die selbst als Ganzes einblendeten, geben das an ihre Kinder ab
+  // Bausteine blenden als Ganzes ein, alles andere einzeln (Überschriften, Absätze, Listenpunkte, Knöpfe, Bilder)
+  const BAUSTEIN = '.step, .wende, .faq details, .karte, .mini, .mock-card, .alltag-fall, .ueber-karte, .ueber-bild, .termin-kalender, .check-punkt, .kk, .agent-box, .stapel, .spiel, .dv, .ag-leiste, .band, figure, table, iframe, .cta-box .btn, .pilot-box .btn';
+  const EINZELN = 'h1, h2, h3, h4, p, li, img, .btn, .eyebrow, .ab-weiter, .badge-frei, blockquote, .logo';
+  const AUS = '.stage, .spiel, .stapel, .ag-leiste, .dv, nav, .nav, header.site-nav, .lesebalken, [aria-hidden="true"]';
+  const bereich = [...document.querySelectorAll('main, .footer')];
+  const bau = bereich.flatMap((b) => [...b.querySelectorAll(BAUSTEIN)]).filter((el) => !el.parentElement.closest(BAUSTEIN) && !el.closest('.stage'));
+  // Bühne, Kartenspiel, Stapel, Leisten und Dashboard haben eigene Bewegung: dort nur der Rahmen sanft
+  const einz = bereich.flatMap((b) => [...b.querySelectorAll(EINZELN)]).filter((el) => !el.closest(BAUSTEIN) && !el.closest(AUS) && !el.parentElement.closest(EINZELN));
+  const els = [...new Set([...bau, ...einz])].filter((el) => !el.matches('.spiel, .stapel, .dv, .ag-leiste'));
   document.querySelectorAll('.reveal').forEach((c) => { if (els.some((e) => c !== e && c.contains(e))) c.classList.remove('reveal'); });
+  const arten = ['von-links', 'hoch', 'von-rechts', 'zoom', 'wisch', 'kipp', 'dreh'];
   let n = 0;
   els.forEach((el) => {
-    if (el.classList.contains('reveal') && el.dataset.art) return;
     const geschw = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
     el.classList.add('reveal');
-    el.dataset.art = arten[(n++ * 3 + geschw) % arten.length];
-    el.style.setProperty('--d', Math.min(geschw, 6) * 90 + 'ms');
+    el.dataset.art = el.matches('h1, h2') ? 'wisch' : arten[(n++ * 3 + geschw) % arten.length];
+    el.style.setProperty('--d', Math.min(geschw, 6) * 140 + 'ms');
   });
 }
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !reduce) {
+  // Weggeschnittene Elemente (Wischen) melden keine Sichtbarkeit: dort den umgebenden Block beobachten
+  const zuordnung = new Map();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  reveals.forEach((r) => io.observe(r));
+    if (!e.isIntersecting) return;
+    (zuordnung.get(e.target) || []).forEach((el) => el.classList.add('in'));
+    io.unobserve(e.target);
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  reveals.forEach((r) => {
+    const ziel = r.dataset.art === 'wisch' && r.parentElement ? r.parentElement : r;
+    if (!zuordnung.has(ziel)) { zuordnung.set(ziel, []); io.observe(ziel); }
+    zuordnung.get(ziel).push(r);
+  });
 } else reveals.forEach((r) => r.classList.add('in'));
 
 /* ---------- 3D-Bühne ---------- */
@@ -202,7 +215,7 @@ async function start3D() {
     const fv = Math.round(f * 200);
     if (fv !== vorhangV) {
       vorhangV = fv;
-      root.style.setProperty('--vorhang', f.toFixed(3));   // Nebel und Erde folgen (CSS)
+      stage.style.setProperty('--vorhang', f.toFixed(3));   // nur an der Bühne setzen, nicht an <html> (sonst rechnet die ganze Seite Stile neu)
     }
 
     // Stationstexte: weich ein- und ausblenden

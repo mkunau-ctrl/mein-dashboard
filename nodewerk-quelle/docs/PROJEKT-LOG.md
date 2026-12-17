@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-17 – Runde 26: Alles blendet ein, langsamer, weniger Ruckeln
+
+**Was:** Wirklich alles in Inhalt und Fußzeile blendet jetzt beim Scrollen ein: Bausteine (Karten, Schritte, Bänder, FAQ, Kalender) als Ganzes, sonst jede Überschrift, jeder Absatz, Listenpunkt, Knopf und jedes Bild einzeln, mit sieben Arten (links, rechts, hoch, Zoom, Wischen, Kippen, Drehen) und 140 ms Staffelung. Dauer etwa 1,3–1,5 s statt 0,9 s. Gegen Ruckeln: --vorhang wird nur noch an der Bühne gesetzt (nicht an <html>), backdrop-filter im Nebel und Unschärfe-Einblendung entfernt, Erde wird nicht mehr skaliert. Wisch-Elemente lösen über ihren Elternblock aus. main und Fußzeile schneiden seitliches Überstehen ab.
+
+**Warum:** Mark: langsamer, wirklich alles mit Effekt, vieles ruckelte.
+
+**Stand danach:** Build grün; auf allen 9 Seiten bei 375 px keine Verbreiterung, Einblendungen vorhanden. Optischer Test diesmal nur eingeschränkt (Browser-Pane war ausgeblendet). Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „CSS-Variable pro Bild an <html>“, „Einblendung mit clip-path startet nie“.
+
 ## 2026-12-17 – Runde 25: Vorhang-Hero und abwechslungsreiche Einblendungen
 
 **Was:** (1) Startseite: Der Hero (Überschrift, Roboter) ist jetzt ein Vorhang mit Seitenhintergrund, der 1:1 mit dem Scrollen hochfährt. An seiner Unterkante liegt ein grauer, weichgezeichneter Nebelrand (Verlauf + backdrop-filter), darunter erscheint die Erde, die dabei von leicht verkleinert/blass auf voll wächst (CSS-Variable --vorhang aus main.js). Das alte Wegfliegen der Wörter ist aus. (2) Einblendungen: main.js gibt Köpfen, Schritten, Karten, Listenpunkten, FAQ usw. auf allen Seiten je eine eigene Art (von links, von rechts, Zoom, unscharf, Wischen, Kippen, hoch) und staffelt Geschwister um 90 ms. Bühne, Kartenspiel, Stapel, Agenten-Leisten und Dashboard sind ausgenommen.
