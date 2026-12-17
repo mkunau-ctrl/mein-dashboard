@@ -1,5 +1,15 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-17 – Runde 25: Vorhang-Hero und abwechslungsreiche Einblendungen
+
+**Was:** (1) Startseite: Der Hero (Überschrift, Roboter) ist jetzt ein Vorhang mit Seitenhintergrund, der 1:1 mit dem Scrollen hochfährt. An seiner Unterkante liegt ein grauer, weichgezeichneter Nebelrand (Verlauf + backdrop-filter), darunter erscheint die Erde, die dabei von leicht verkleinert/blass auf voll wächst (CSS-Variable --vorhang aus main.js). Das alte Wegfliegen der Wörter ist aus. (2) Einblendungen: main.js gibt Köpfen, Schritten, Karten, Listenpunkten, FAQ usw. auf allen Seiten je eine eigene Art (von links, von rechts, Zoom, unscharf, Wischen, Kippen, hoch) und staffelt Geschwister um 90 ms. Bühne, Kartenspiel, Stapel, Agenten-Leisten und Dashboard sind ausgenommen.
+
+**Warum:** Mark wollte den Aufdeck-Effekt einer Agentur-Seite (nur die Animation, nicht das Design), am liebsten so, dass die Erde daraus erscheint, und dass nicht alles gleich einblendet.
+
+**Entscheidungen:** Nur das Prinzip nachgebaut (eigener Code, kein fremder Code/Design übernommen). Reduzierte Bewegung: alles sofort sichtbar, kein Nebel.
+
+**Stand danach:** Build grün, 375 und 1280 angesehen, keine Seitenverbreiterung. Risiko: backdrop-filter über der WebGL-Erde kann auf älteren iPhones ruckeln, nicht auf echtem Gerät gemessen; Abhilfe wäre, den Weichzeichner zu entfernen und nur den Verlauf zu behalten.
+
 ## 2026-12-17 – Runde 24: Wende-Karten neu gestaltet
 
 **Was:** Die Grundsatz-Karten auf datenschutz.html sind jetzt hell (weiß, feiner Rand, Schatten) mit Nummer in Lime-Pille und rundem Dreh-Symbol; die Rückseite ist dunkelblau mit Lime-Titel und weißem Text. Auf dem Handy flache Zeilen (128 px) statt großer schwarzer Blöcke; am Rechner 3×2-Raster. Nur CSS (Block „Runde 24“ am Ende von src/style.css).

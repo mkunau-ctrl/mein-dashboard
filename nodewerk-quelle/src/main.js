@@ -86,7 +86,22 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
   });
 });
 
-/* ---------- Einblenden beim Scrollen ---------- */
+/* ---------- Einblenden beim Scrollen: jedes Element auf eigene Art ---------- */
+{
+  const ziel = '.seite-kopf > *, .sec-head > *, .step, .wende, .haken li, .check-punkt, .faq details, .ueber-karte, .ueber-bild, .termin-text > *, .termin-kalender, .alltag-fall, .mini, .mock-card, .cta-box > *, .pilot-box > *, .site-footer .f-col, .kontakt-box > *';
+  const arten = ['von-links', 'von-rechts', 'zoom', 'unscharf', 'wisch', 'kipp', 'hoch'];
+  const els = [...document.querySelectorAll(ziel)].filter((el) => !el.closest('.stage, .spiel, .stapel, .ag-leiste, .dv'));
+  // Behälter, die selbst als Ganzes einblendeten, geben das an ihre Kinder ab
+  document.querySelectorAll('.reveal').forEach((c) => { if (els.some((e) => c !== e && c.contains(e))) c.classList.remove('reveal'); });
+  let n = 0;
+  els.forEach((el) => {
+    if (el.classList.contains('reveal') && el.dataset.art) return;
+    const geschw = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+    el.classList.add('reveal');
+    el.dataset.art = arten[(n++ * 3 + geschw) % arten.length];
+    el.style.setProperty('--d', Math.min(geschw, 6) * 90 + 'ms');
+  });
+}
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -126,6 +141,7 @@ const stations = [...document.querySelectorAll('.station')].map((el) => ({
 }));
 
 let netz = null;
+let vorhangV = -1;
 let lenis = null;
 
 function ruhig() {
@@ -176,19 +192,17 @@ async function start3D() {
     const span = rect.height - innerHeight;
     const p = clamp(-rect.top / span, 0, 1);
 
-    // Hero: beim Scrollen schiessen alle Teile in verschiedene Richtungen aus dem Bild
+    // Hero als Vorhang: fährt 1:1 mit dem Scrollen hoch, darunter kommt die Erde aus dem Nebel
     const sy = Math.max(0, -rect.top);
-    const f = clamp(sy / (innerHeight * 0.5), 0, 1);
-    const e = Math.pow(f, 1.45);
+    const zu = heroH + innerHeight * 0.45;            // bis der Nebelrand ganz durch ist
+    const f = clamp(sy / zu, 0, 1);
     const weg = f >= 1;
     heroCopy.style.visibility = weg ? 'hidden' : '';
-    if (!weg) {
-      const o = (1 - clamp(f * 1.15, 0, 1)).toFixed(3);
-      for (const q of fly) {
-        q.el.style.transform = `translate3d(${(q.dx * e * q.s * innerWidth * 1.15).toFixed(1)}px,${(q.dy * e * q.s * innerHeight * 1.25).toFixed(1)}px,0) rotate(${(q.dx * e * 22).toFixed(1)}deg) scale(${(1 + 0.9 * e * q.s).toFixed(3)})`;
-        q.el.style.opacity = o;
-      }
-      aurora.style.opacity = (1 - f).toFixed(3);
+    if (!weg) heroCopy.style.transform = `translate3d(0,${(-sy).toFixed(1)}px,0)`;
+    const fv = Math.round(f * 200);
+    if (fv !== vorhangV) {
+      vorhangV = fv;
+      root.style.setProperty('--vorhang', f.toFixed(3));   // Nebel und Erde folgen (CSS)
     }
 
     // Stationstexte: weich ein- und ausblenden
