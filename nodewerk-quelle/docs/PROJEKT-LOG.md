@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-17 – Runde 24: Wende-Karten neu gestaltet
+
+**Was:** Die Grundsatz-Karten auf datenschutz.html sind jetzt hell (weiß, feiner Rand, Schatten) mit Nummer in Lime-Pille und rundem Dreh-Symbol; die Rückseite ist dunkelblau mit Lime-Titel und weißem Text. Auf dem Handy flache Zeilen (128 px) statt großer schwarzer Blöcke; am Rechner 3×2-Raster. Nur CSS (Block „Runde 24“ am Ende von src/style.css).
+
+**Warum:** Mark: Design der Karten (große schwarze Flächen, grelle Lime-Rückseite) gefiel nicht.
+
+**Stand danach:** Build grün, bei 375 und 1280 angesehen, längste Rückseite passt. Nicht auf echtem iPhone geprüft.
+
 ## 2026-12-17 – Runde 23: Ablauf zuerst, Termin am Ende
 
 **Was:** Auf ablauf.html stehen die drei Schritte wieder direkt unter dem Kopf, der Buchungsbereich kommt danach mit der schlichten Überschrift „Termin buchen“. Der Link im Kopf heißt „Direkt zum Termin ↓“. Zeitangabe auf „Termine zwischen 15 und 21 Uhr“ geändert, auch im Wissen des Chat-Assistenten (server/api/nodework-wissen.js).

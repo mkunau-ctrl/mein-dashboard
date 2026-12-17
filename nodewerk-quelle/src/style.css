@@ -1369,3 +1369,25 @@ html body .stage .tag{background:#101828!important;color:#fff!important;border:0
 html body .stage .tag i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 html body .stage .tag::after{background:linear-gradient(rgba(16,24,40,.55),transparent)}
 html body .stage .tag:hover{background:#1e2b45!important}
+
+/* ======================= Runde 24: Wende-Karten hell und kompakt ======================= */
+.wende-raster{counter-reset:wende;gap:14px}
+.wende{counter-increment:wende;height:190px}
+html body .wende-vorn,html body .wende-hinten{padding:24px 26px;border-radius:22px}
+html body .wende-vorn{background:#fff;color:#101828;border:1px solid rgba(16,24,40,.1);box-shadow:0 10px 30px -18px rgba(16,24,40,.35);justify-content:space-between}
+.wende-vorn::before{content:counter(wende,decimal-leading-zero);align-self:flex-start;font:600 .8rem/1 var(--sans,inherit);letter-spacing:.08em;color:#101828;background:var(--lime);padding:.45em .75em;border-radius:99px}
+html body .wende-vorn b{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.2vw,1.9rem);line-height:1.1;letter-spacing:-.015em;color:#101828}
+html body .wende-vorn i{position:absolute;right:20px;top:20px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f3f4f1;color:#101828;font-size:1rem}
+html body .wende-hinten{background:#101828;color:#fff;border:1px solid #101828;justify-content:center;gap:.55rem}
+html body .wende-hinten b{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--lime)}
+html body .wende-hinten span{font-size:1rem;line-height:1.5;color:rgba(255,255,255,.85)}
+@media(max-width:560px){
+  .wende{height:128px}
+  html body .wende-vorn{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:20px 64px 20px 20px}
+  .wende-vorn::before{align-self:center;flex:none}
+  html body .wende-vorn b{font-size:1.4rem}
+  html body .wende-vorn i{top:50%;margin-top:-17px;right:18px}
+  html body .wende-hinten{padding:20px 22px}
+  html body .wende-hinten b{font-size:1.1rem}
+  html body .wende-hinten span{font-size:.95rem}
+}
