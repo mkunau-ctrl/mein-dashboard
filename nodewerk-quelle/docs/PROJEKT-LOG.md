@@ -1,5 +1,15 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-17 – Runde 23: Ablauf zuerst, Termin am Ende
+
+**Was:** Auf ablauf.html stehen die drei Schritte wieder direkt unter dem Kopf, der Buchungsbereich kommt danach mit der schlichten Überschrift „Termin buchen“. Der Link im Kopf heißt „Direkt zum Termin ↓“. Zeitangabe auf „Termine zwischen 15 und 21 Uhr“ geändert, auch im Wissen des Chat-Assistenten (server/api/nodework-wissen.js).
+
+**Warum:** Mark: erst der Ablauf, am Ende „Termin buchen“; er hat nur von 15 bis 21 Uhr Zeit.
+
+**Entscheidungen:** Wochentage weggelassen, weil nur die Uhrzeit genannt wurde. Die buchbaren Zeiten im Google-Terminplan selbst muss Mark in Google Kalender umstellen, die Website zeigt nur, was dort eingestellt ist.
+
+**Stand danach:** Build grün, bei 375 px angesehen. Nicht auf echtem iPhone geprüft.
+
 ## 2026-12-15 – Runde 22: Erde in Markenfarben
 
 **Was:** Erde und Netz auf der Startseite (src/netz.js) einfarbig in Dunkelblau/Grau statt Orange: Netzlinien, Knoten, Stadt-Lichter, Bögen, Rand und Schein der Kugel. Schilder als dunkelblaue Pillen mit weißem Punkt statt weiß mit grünem Punkt. Schilder überdecken sich nicht mehr (Abstand nach echter Schildbreite, auch bei halb eingeblendeten).

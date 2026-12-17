@@ -42,7 +42,7 @@ Formulare, Datenbanken und eigene Schnittstellen. Was im Einzelfall geht, kläre
 3. Umsetzung und Start: bauen, mit Beispielen aus dem Kanzleialltag testen, gemeinsam starten. Danach Betreuung und Erweiterung.
 
 ## Termin
-Das Erstgespräch lässt sich direkt online buchen: Seite „Ablauf“, Abschnitt „Termin buchen“. 30-Minuten-Fenster, Montag bis Freitag 9 bis 17 Uhr, per Google Meet.
+Das Erstgespräch lässt sich direkt online buchen: Seite „Ablauf“, Abschnitt „Termin buchen“. 30-Minuten-Fenster, zwischen 15 und 21 Uhr, per Google Meet.
 
 ## Pilotkanzlei
 Nodework Agent ist neu und sucht wenige Pilotkanzleien in OWL: Sonderkonditionen (schriftlich vor dem Start), direkter Draht,
