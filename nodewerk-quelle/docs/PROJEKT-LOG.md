@@ -1,5 +1,33 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-19 – Runde 28: Leistungs-Durchgang (gemessen, alt gegen neu)
+
+**Was:** Messung mit Playwright (Chromium, Handy 390×844, CPU vierfach gedrosselt, CDP-Metriken und Trace mit Invalidierungs-Gründen) gegen den Stand vor der Runde. Dann diese Änderungen:
+- Die 24 Erd-Beschriftungen pulsierten per `box-shadow`. Jetzt pulsiert ein Ring mit transform/opacity, und nur bei sichtbaren Beschriftungen (Klasse `sicht`).
+- Die Schritt-Punkte im Fokus-Kasten, die Dashboard-Schalter und der Live-Punkt laufen jetzt über eine Ebene mit opacity statt über Farbe/Hintergrund/Schatten.
+- Der Bot im Hero hält an, sobald der Vorhang weg ist (`data-ruhe`). Der geschlossene Chat animiert nicht mehr unsichtbar.
+- Der Vorhang setzt die opacity direkt an zwei leeren Nebel-Elementen (`.nebel-a/b`) und an der Zeichenfläche. Vorher hing die geerbte Variable `--vorhang` an der ganzen Bühne.
+- Bild-Kacheln, Prisma, Kartenstapel und Ablauf-Linie rechnen nur noch, wenn sie im Bild sind, und höchstens einmal pro Bild. Lesen und Schreiben sind getrennt (vorher Layout-Thrashing beim Stapel, der Linie und den Wende-Karten).
+- Der Lesebalken misst die Seitenhöhe nur noch bei Größenänderung (ResizeObserver).
+- Die Laufbänder konnten zwei Schleifen gleichzeitig starten. Das ist behoben.
+- Die Erde zeichnet im Stillstand (1,5 s ohne Scrollen und Maus) nur jedes zweite Bild. Die Hauptschleife ruht auf dem Handy, wenn die Bühne nicht im Bild ist.
+- Pixeldichte auf Touch: 1,5 → 1,25.
+- three.js wird erst nach dem Seitenstart geladen (erstes Scrollen/Tippen oder Leerlauf). Der Vorhang läuft auch ohne geladene Erde.
+- Die drei Schriften der ersten Ansicht werden vorgeladen (`partials/head.html`).
+- In der Vorschau-Kopie (`vercel.json` im Dashboard-Repo, Branch vorschau-steuerberater) gilt jetzt für `/nodewerk/assets/*` „immutable“.
+
+**Warum:** Nutzer wünscht „so flüssig wie noch nie“ und eine Stunde Dauer-Optimierung.
+
+**Messwerte (Emulation, kein echtes Gerät):**
+- Stil-Arbeit im Stillstand am Seitenanfang: 335 → 66 ms pro 2 s.
+- Scrollen über die ganze Startseite: Layout-Durchläufe 184 → 46, Layout-Zeit 360 → 107 ms, Bildzeit-Median 50 → 33 ms.
+- Hero-Abschnitt: Bilder 44 → 85.
+- Seitenstart (langsames Netz): Hauptthread blockiert 3,4–4,0 → 2,75 s, LCP im Mittel 4,1 → 3,4 s.
+
+**Entscheidungen:** Kein `content-visibility:auto`, weil das Risiko von Scroll-Sprüngen mit Sticky-Bereichen zu hoch ist. Kein Umbau der SVG-Bot-Animationen (kleine Flächen, laufen nur sichtbar).
+
+**Stand danach:** Handy und Desktop per Screenshot geprüft (Hero, Vorhang, Erde, Prisma, Dashboard), keine Konsolenfehler, keine Verbreiterung, alle 8 Unterseiten ohne Fehler. Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „Attribut-Selektor auf style“, „Animierter box-shadow/Hintergrund in Dauerschleife“.
+
 ## 2026-12-19 – Runde 27: Prisma-Fehler behoben, flüssiger
 
 **Was:** Das Einblend-System aus Runde 26 hatte die Prisma-Karten (`.kk`) erfasst. Es überschrieb ihre 3D-Drehung mit `transform:none`, und seine Verzögerungs-Variable `--d` kollidierte mit der Abschattungs-Variable des Prismas. Ergebnis: Die Karten lagen flach übereinander, das Dreieck war kaputt. Jetzt sind `.kk` und `.kar` ausgenommen, und die Verzögerung heißt `--rd`. Nach dem Einblenden entfernt main.js alle Einblend-Regeln wieder (Klasse, data-art, will-change). Damit gelten wieder die eigenen Hover-Bewegungen der Karten, und die Grafikkarten-Ebenen werden freigegeben. Gewischt wird nur noch bei h1/h2 (clip-path läuft nicht auf der Grafikkarte). Der Weichzeichner (backdrop-filter) ist aus der Navigation, aus allen Bühnen-Elementen und aus dem Menü-Hintergrund entfernt. Dauer-Animationen in Abschnitten außerhalb des Bildes werden per `data-ruhe` angehalten.

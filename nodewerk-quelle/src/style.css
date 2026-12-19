@@ -1470,3 +1470,7 @@ html body .dv .sw.s2::before{animation-delay:-3s}html body .dv .sw.s3::before{an
 html body .dash-status .lebt u{animation:none!important;box-shadow:none!important;position:relative}
 html body .dash-status .lebt u::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(111,211,154,.7);animation:puls2r 2s ease-out infinite}
 @keyframes puls2r{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.6);opacity:0}}
+/* Prisma-Abschattung als leeres Element mit direkter opacity (vorher geerbte Variable --d an der ganzen Karte, pro Bild) */
+html body .kk::after{content:none!important}
+.kk-dunkel{position:absolute;inset:0;z-index:5;background:#1e2b45;opacity:0;pointer-events:none}
+.ruhig .kk-dunkel{display:none}

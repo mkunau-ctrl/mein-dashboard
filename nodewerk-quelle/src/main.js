@@ -179,7 +179,7 @@ const stations = [...document.querySelectorAll('.station')].map((el) => ({
 }));
 
 let netz = null;
-let vorhangV = -1, wegV = null, aus3D = false;
+let vorhangV = -1, wegV = null, aus3D = false, hudV = '', heroV = '';
 let lenis = null;
 
 function ruhig() {
@@ -260,7 +260,7 @@ async function start3D() {
     const f = clamp(sy / zu, 0, 1);
     const weg = f >= 1;
     if (weg !== wegV) { wegV = weg; heroCopy.style.visibility = weg ? 'hidden' : ''; heroCopy.toggleAttribute('data-ruhe', weg); } // weggescrollt: Bot-Animationen anhalten
-    if (!weg) heroCopy.style.transform = `translate3d(0,${(-sy).toFixed(1)}px,0)`;
+    if (!weg) { const ht = (-sy).toFixed(1); if (ht !== heroV) { heroV = ht; heroCopy.style.transform = `translate3d(0,${ht}px,0)`; } }
     const fv = Math.round(f * 200);
     if (fv !== vorhangV) {
       vorhangV = fv;
@@ -283,7 +283,7 @@ async function start3D() {
         s.el.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`;
       }
     }
-    hudBar.style.transform = `scaleY(${p.toFixed(3)})`;
+    const hb = p.toFixed(3); if (hb !== hudV) { hudV = hb; hudBar.style.transform = `scaleY(${hb})`; }
 
     if (netz) netz.render(ms, p);
   }
@@ -316,6 +316,7 @@ import('./bot.js').then((b) => b.starteBot());
     faces.forEach((f, i) => {
       f.style.setProperty('--a', `${-i * winkel}deg`);
       const p = document.createElement('p'); p.className = 'kk-text'; p.textContent = daten[i].p; f.appendChild(p);
+      const dk = document.createElement('i'); dk.className = 'kk-dunkel'; dk.setAttribute('aria-hidden', 'true'); f.appendChild(dk); f._dk = dk;
     });
     let ist = 0, soll = 0, aktiv = -1, sichtbar = false, laeuft = false;
     const messen = () => {
@@ -355,7 +356,8 @@ import('./bot.js').then((b) => b.starteBot());
       ring.style.transform = `translateX(var(--dx)) translateZ(calc(var(--r) * -1)) rotateX(-17deg) rotateY(${dreh.toFixed(3)}deg)`;
       faces.forEach((f, i) => {
         const c = Math.cos(((-i * winkel + dreh) * Math.PI) / 180);
-        f.style.setProperty('--d', (0.62 * (1 - c) / 2).toFixed(3));
+        const dv2 = (0.62 * (1 - c) / 2).toFixed(3);
+        if (dv2 !== f._dv) { f._dv = dv2; f._dk.style.opacity = dv2; }
       });
       setzeAktiv(Math.min(N - 1, Math.max(0, Math.round(ist))));
       if (ist !== soll && sichtbar) requestAnimationFrame(zeichne); else laeuft = false;

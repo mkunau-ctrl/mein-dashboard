@@ -431,6 +431,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
   }
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
+  let letztSky = '', letztHin = '';
   function render(ms, progress) {
     const dt = Math.min((ms - last) / 1000 || 0.016, 0.1);
     last = ms;
@@ -483,7 +484,9 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       }
     }
 
-    // Lichtpunkte auf fertigen Bögen
+    // Lichtpunkte auf fertigen Bögen (nur rechnen und hochladen, wenn sie überhaupt zu sehen sind)
+    licht.visible = pS > 0.5;
+    if (licht.visible) {
     const arr = lichtGeo.attributes.position.array;
     bogenProben.forEach((b, i) => {
       const fertig = pS + 0.03 > b.t0 + 0.09;
@@ -495,13 +498,15 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       arr[i * 3] = tmp.x; arr[i * 3 + 1] = tmp.y; arr[i * 3 + 2] = tmp.z;
     });
     lichtGeo.attributes.position.needsUpdate = true;
-    licht.visible = pS > 0.5;
+    }
 
     renderer.render(scene, camera);
 
     // Beschriftungen (HTML) an Städten: nur sichtbar, wenn die Stadt der Kamera zugewandt ist
-    if (skySvg) skySvg.style.opacity = sm(pS, 0.5, 0.78).toFixed(2);
-    if (hinweis) hinweis.style.opacity = (sm(pS, 0.6, 0.8) * (1 - sm(pS, 0.97, 1)) * (fokus >= 0 ? 0 : 1)).toFixed(2);
+    // nur schreiben, wenn sich der Wert ändert (jeder Schreibzugriff lässt das Element neu berechnen)
+    const so = sm(pS, 0.5, 0.78).toFixed(2), ho = (sm(pS, 0.6, 0.8) * (1 - sm(pS, 0.97, 1)) * (fokus >= 0 ? 0 : 1)).toFixed(2);
+    if (skySvg && so !== letztSky) { letztSky = so; skySvg.style.opacity = so; }
+    if (hinweis && ho !== letztHin) { letztHin = ho; hinweis.style.opacity = ho; }
     const belegt = []; // Chips dürfen sich nicht überdecken: wer später kommt, wartet
     for (const tg of tags) {
       if (tg.sky) {
@@ -523,7 +528,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       const v = Math.round(o * 50);
       if (v !== tg.v) { if ((v > 0) !== (tg.v > 0)) tg.el.classList.toggle('sicht', v > 0); tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
       tg.sx = (tmp.x * 0.5 + 0.5) * bw; tg.sy = (-tmp.y * 0.5 + 0.5) * bh;
-      if (v > 0) tg.el.style.transform = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0) translate(-50%,-135%)`;
+      if (v > 0) { const tr = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0) translate(-50%,-135%)`; if (tr !== tg.tr) { tg.tr = tr; tg.el.style.transform = tr; } }
     }
   }
 
