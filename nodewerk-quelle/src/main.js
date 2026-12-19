@@ -89,31 +89,45 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
 /* ---------- Einblenden beim Scrollen: wirklich alles, jedes auf eigene Art ---------- */
 {
   // Bausteine blenden als Ganzes ein, alles andere einzeln (Überschriften, Absätze, Listenpunkte, Knöpfe, Bilder)
-  const BAUSTEIN = '.step, .wende, .faq details, .karte, .mini, .mock-card, .alltag-fall, .ueber-karte, .ueber-bild, .termin-kalender, .check-punkt, .kk, .agent-box, .stapel, .spiel, .dv, .ag-leiste, .band, figure, table, iframe, .cta-box .btn, .pilot-box .btn';
+  const BAUSTEIN = '.step, .wende, .faq details, .karte, .mini, .mock-card, .alltag-fall, .ueber-karte, .ueber-bild, .termin-kalender, .check-punkt, .agent-box, .stapel, .spiel, .dv, .ag-leiste, .band, figure, table, iframe, .cta-box .btn, .pilot-box .btn';
   const EINZELN = 'h1, h2, h3, h4, p, li, img, .btn, .eyebrow, .ab-weiter, .badge-frei, blockquote, .logo';
-  const AUS = '.stage, .spiel, .stapel, .ag-leiste, .dv, nav, .nav, header.site-nav, .lesebalken, [aria-hidden="true"]';
+  const AUS = '.stage, .kar, .spiel, .stapel, .ag-leiste, .dv, nav, .nav, header.site-nav, .lesebalken, [aria-hidden="true"]';
   const bereich = [...document.querySelectorAll('main, .footer')];
-  const bau = bereich.flatMap((b) => [...b.querySelectorAll(BAUSTEIN)]).filter((el) => !el.parentElement.closest(BAUSTEIN) && !el.closest('.stage'));
+  const bau = bereich.flatMap((b) => [...b.querySelectorAll(BAUSTEIN)]).filter((el) => !el.parentElement.closest(BAUSTEIN) && !el.closest('.stage, .kar'));
   // Bühne, Kartenspiel, Stapel, Leisten und Dashboard haben eigene Bewegung: dort nur der Rahmen sanft
   const einz = bereich.flatMap((b) => [...b.querySelectorAll(EINZELN)]).filter((el) => !el.closest(BAUSTEIN) && !el.closest(AUS) && !el.parentElement.closest(EINZELN));
   const els = [...new Set([...bau, ...einz])].filter((el) => !el.matches('.spiel, .stapel, .dv, .ag-leiste'));
   document.querySelectorAll('.reveal').forEach((c) => { if (els.some((e) => c !== e && c.contains(e))) c.classList.remove('reveal'); });
-  const arten = ['von-links', 'hoch', 'von-rechts', 'zoom', 'wisch', 'kipp', 'dreh'];
+  // Wischen (clip-path) nur für große Überschriften: clip-path wird nicht auf der Grafikkarte animiert
+  const arten = ['von-links', 'hoch', 'von-rechts', 'zoom', 'kipp', 'dreh'];
   let n = 0;
   els.forEach((el) => {
     const geschw = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
     el.classList.add('reveal');
     el.dataset.art = el.matches('h1, h2') ? 'wisch' : arten[(n++ * 3 + geschw) % arten.length];
-    el.style.setProperty('--d', Math.min(geschw, 6) * 140 + 'ms');
+    el.style.setProperty('--rd', Math.min(geschw, 6) * 140 + 'ms');  // eigene Variable: --d nutzt das Prisma für die Abschattung
   });
 }
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !reduce) {
   // Weggeschnittene Elemente (Wischen) melden keine Sichtbarkeit: dort den umgebenden Block beobachten
   const zuordnung = new Map();
+  /* Einblenden, danach alle Einblend-Regeln wieder entfernen: so gelten wieder die eigenen
+     Hover-Bewegungen und Übergänge des Elements, und die Ebene der Grafikkarte wird freigegeben */
+  const zeige = (el) => {
+    el.style.willChange = 'transform, opacity';
+    el.classList.add('in');
+    const warte = (parseFloat(el.style.getPropertyValue('--rd')) || 0) + 1700;
+    setTimeout(() => {
+      el.classList.remove('reveal', 'in');
+      delete el.dataset.art;
+      el.style.removeProperty('--rd');
+      el.style.willChange = '';
+    }, warte);
+  };
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    (zuordnung.get(e.target) || []).forEach((el) => el.classList.add('in'));
+    (zuordnung.get(e.target) || []).forEach(zeige);
     io.unobserve(e.target);
   }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
   reveals.forEach((r) => {
@@ -122,6 +136,14 @@ if ('IntersectionObserver' in window && !reduce) {
     zuordnung.get(ziel).push(r);
   });
 } else reveals.forEach((r) => r.classList.add('in'));
+
+/* ---------- Dauer-Animationen nur im Bild laufen lassen (spart Rechenzeit beim Scrollen) ---------- */
+if ('IntersectionObserver' in window) {
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.removeAttribute('data-ruhe'); else e.target.setAttribute('data-ruhe', '');
+  }), { rootMargin: '150px 0px' });
+  document.querySelectorAll('main > *, .footer').forEach((b) => io2.observe(b));
+}
 
 /* ---------- 3D-Bühne ---------- */
 const stage = document.getElementById('top');

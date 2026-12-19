@@ -1,5 +1,15 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-19 – Runde 27: Prisma-Fehler behoben, flüssiger
+
+**Was:** Das Einblend-System aus Runde 26 hatte die Prisma-Karten (`.kk`) erfasst. Es überschrieb ihre 3D-Drehung mit `transform:none`, und seine Verzögerungs-Variable `--d` kollidierte mit der Abschattungs-Variable des Prismas. Ergebnis: Die Karten lagen flach übereinander, das Dreieck war kaputt. Jetzt sind `.kk` und `.kar` ausgenommen, und die Verzögerung heißt `--rd`. Nach dem Einblenden entfernt main.js alle Einblend-Regeln wieder (Klasse, data-art, will-change). Damit gelten wieder die eigenen Hover-Bewegungen der Karten, und die Grafikkarten-Ebenen werden freigegeben. Gewischt wird nur noch bei h1/h2 (clip-path läuft nicht auf der Grafikkarte). Der Weichzeichner (backdrop-filter) ist aus der Navigation, aus allen Bühnen-Elementen und aus dem Menü-Hintergrund entfernt. Dauer-Animationen in Abschnitten außerhalb des Bildes werden per `data-ruhe` angehalten.
+
+**Warum:** Nutzer meldet einen Fehler am Dreieck und wünscht „so flüssig wie noch nie“.
+
+**Stand danach:** Build grün. Prisma-Karten haben wieder ihre Winkel 0/120/240° (gemessen), der Screenshot zeigt das Prisma mit Deckfläche. Einblendungen und Pausen ließen sich im ausgeblendeten Browser-Pane nicht live prüfen. Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „Einblend-System erfasst 3D-Flächen“.
+
+**Offene Punkte:** Prüfung auf dem iPhone durch den Nutzer.
+
 ## 2026-12-17 – Runde 26: Alles blendet ein, langsamer, weniger Ruckeln
 
 **Was:** Wirklich alles in Inhalt und Fußzeile blendet jetzt beim Scrollen ein: Bausteine (Karten, Schritte, Bänder, FAQ, Kalender) als Ganzes, sonst jede Überschrift, jeder Absatz, Listenpunkt, Knopf und jedes Bild einzeln, mit sieben Arten (links, rechts, hoch, Zoom, Wischen, Kippen, Drehen) und 140 ms Staffelung. Dauer etwa 1,3–1,5 s statt 0,9 s. Gegen Ruckeln: --vorhang wird nur noch an der Bühne gesetzt (nicht an <html>), backdrop-filter im Nebel und Unschärfe-Einblendung entfernt, Erde wird nicht mehr skaliert. Wisch-Elemente lösen über ihren Elternblock aus. main und Fußzeile schneiden seitliches Überstehen ab.

@@ -1427,3 +1427,13 @@ html body .stage #netz{transform:none}
 main,.footer{overflow-x:clip}
 .reveal[data-art="von-links"]{transform:translate3d(-36px,0,0)}
 .reveal[data-art="von-rechts"]{transform:translate3d(36px,0,0)}
+
+/* ===== Runde 27: Prisma-Fehler, flüssiger ===== */
+/* Verzögerung eigene Variable (--rd), --d gehört dem Prisma */
+.reveal[data-art]{transition:opacity 1.3s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform 1.5s cubic-bezier(.16,.8,.2,1) var(--rd,0ms),clip-path 1.4s cubic-bezier(.65,0,.25,1) var(--rd,0ms)}
+/* Weichzeichner hinter Leiste und Bühnen-Elementen kostet bei jedem Scrollbild Rechenzeit: weg, Flächen fast deckend */
+html body .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.97)!important}
+html body .stage,html body .stage *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.menue-offen:before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(16,24,40,.6)!important}
+/* Dauer-Animationen außerhalb des Bildes anhalten (main.js setzt data-ruhe) */
+[data-ruhe],[data-ruhe] *,[data-ruhe] *::before,[data-ruhe] *::after{animation-play-state:paused!important}
