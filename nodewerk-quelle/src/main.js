@@ -47,7 +47,10 @@ nav.querySelectorAll('.nav-links a, .nav-cta').forEach((a) =>
 {
   const bento = document.getElementById('bento');
   if (bento) {
-    const bild = new Image(); bild.src = new URL('./assets/hero.webp', import.meta.url).href;
+    const bild = new Image();
+    // Bild erst laden, wenn die Kacheln in die Nähe kommen (vorher konkurrierte es beim Start mit den Schriften)
+    const ladeBild = new IntersectionObserver(([e]) => { if (e.isIntersecting) { bild.src = new URL('./assets/hero.webp', import.meta.url).href; ladeBild.disconnect(); } }, { rootMargin: '600px 0px' });
+    ladeBild.observe(bento);
     const setze = () => {
       if (!bild.naturalWidth) return;
       const bw = bento.offsetWidth, bh = bento.offsetHeight, k = Math.max(bw / bild.naturalWidth, bh / bild.naturalHeight);
@@ -176,10 +179,11 @@ const stations = [...document.querySelectorAll('.station')].map((el) => ({
 }));
 
 let netz = null;
-let vorhangV = -1, wegV = null;
+let vorhangV = -1, wegV = null, aus3D = false;
 let lenis = null;
 
 function ruhig() {
+  aus3D = true;
   root.classList.add('ruhig');
   stations.forEach((s) => { s.el.style.opacity = ''; s.el.style.transform = ''; });
   heroCopy.style.transform = ''; heroCopy.style.visibility = ''; canvas.style.opacity = '';
@@ -189,14 +193,25 @@ function ruhig() {
 
 async function start3D() {
   if (reduce) return ruhig();
-  try {
-    const { erzeugeNetz } = await import('./netz.js');
-    netz = erzeugeNetz(canvas, { touch, tags: [...document.querySelectorAll('#tags .tag')] });
-    netz.onLost(() => { netz = null; ruhig(); });
-  } catch (e) {
-    console.warn('3D nicht verfügbar, ruhige Ansicht:', e);
-    return ruhig();
-  }
+  /* Erde (three.js, gut 550 KB) erst laden, wenn der Seitenstart durch ist: beim ersten Scrollen, Tippen
+     oder in einer Leerlaufphase. Oben liegt sie ohnehin unter dem deckenden Hero, man sieht keinen Unterschied. */
+  let geladen = false;
+  const ladeNetz = async () => {
+    if (geladen) return; geladen = true;
+    try {
+      const { erzeugeNetz } = await import('./netz.js');
+      if (aus3D) return;
+      netz = erzeugeNetz(canvas, { touch, tags: [...document.querySelectorAll('#tags .tag')] });
+      netz.onLost(() => { netz = null; ruhig(); });
+      letzP = -1; // nächstes Bild sofort zeichnen
+    } catch (e) {
+      console.warn('3D nicht verfügbar, ruhige Ansicht:', e);
+      ruhig();
+    }
+  };
+  addEventListener('scroll', ladeNetz, { once: true, passive: true });
+  addEventListener('pointerdown', ladeNetz, { once: true, passive: true });
+  if ('requestIdleCallback' in window) requestIdleCallback(ladeNetz, { timeout: 1500 }); else setTimeout(ladeNetz, 700);
 
   if (!touch) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
@@ -227,7 +242,7 @@ async function start3D() {
 
   function frame(ms) {
     if (lenis) lenis.raf(ms);
-    if (!netz || !visible) { if (lenis) requestAnimationFrame(frame); else schleife = false; return; }
+    if (aus3D || !visible) { if (lenis) requestAnimationFrame(frame); else schleife = false; return; }
     requestAnimationFrame(frame);
 
     const rect = stage.getBoundingClientRect();
@@ -270,7 +285,7 @@ async function start3D() {
     }
     hudBar.style.transform = `scaleY(${p.toFixed(3)})`;
 
-    netz.render(ms, p);
+    if (netz) netz.render(ms, p);
   }
   requestAnimationFrame(frame);
 }

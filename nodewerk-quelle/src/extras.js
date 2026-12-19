@@ -194,11 +194,12 @@ export function starteStapel(ol) {
 export function starteWende(raster) {
   const alle = [...raster.querySelectorAll('.wende')];
   // Höhe nach dem längeren Text (Vorder- oder Rückseite), damit nichts übersteht
-  const hoch = () => alle.forEach((b) => {
-    b.style.height = '';
-    const h = Math.max(b.offsetHeight, ...[...b.querySelectorAll('.wende-vorn,.wende-hinten')].map((s) => s.scrollHeight));
-    b.style.height = h + 'px';
-  });
+  // erst alle zurücksetzen, dann alle messen, dann alle schreiben (vorher pro Karte Schreiben/Lesen im Wechsel)
+  const hoch = () => {
+    alle.forEach((b) => { b.style.height = ''; });
+    const hs = alle.map((b) => Math.max(b.offsetHeight, ...[...b.querySelectorAll('.wende-vorn,.wende-hinten')].map((s) => s.scrollHeight)));
+    alle.forEach((b, i) => { b.style.height = hs[i] + 'px'; });
+  };
   hoch(); let bw = innerWidth; addEventListener('resize', () => { if (innerWidth !== bw) { bw = innerWidth; hoch(); } });
   if (document.fonts) document.fonts.ready.then(hoch);
   alle.forEach((b) => b.addEventListener('click', () => {

@@ -1466,3 +1466,7 @@ html body .dv .sw{animation:none!important}
 html body .dv .sw::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--lime,#d9f43b);opacity:0;animation:dvswO 9s ease-in-out infinite}
 html body .dv .sw.s2::before{animation-delay:-3s}html body .dv .sw.s3::before{animation-delay:-6s}
 @keyframes dvswO{0%,12%{opacity:0}22%,62%{opacity:1}72%,100%{opacity:0}}
+/* Live-Punkt im Dashboard: Puls über Ring mit transform/opacity statt box-shadow-Animation */
+html body .dash-status .lebt u{animation:none!important;box-shadow:none!important;position:relative}
+html body .dash-status .lebt u::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(111,211,154,.7);animation:puls2r 2s ease-out infinite}
+@keyframes puls2r{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.6);opacity:0}}
