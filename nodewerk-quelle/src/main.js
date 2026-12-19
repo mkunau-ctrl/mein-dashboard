@@ -11,7 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Navigation ---------- */
 const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
-addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+{ let solid = null; addEventListener('scroll', () => { const s2 = scrollY > 40; if (s2 !== solid) { solid = s2; nav.classList.toggle('solid', s2); } }, { passive: true }); }
 const menue = (an) => {
   const open = nav.classList.toggle('open', an);
   document.documentElement.classList.toggle('menue-offen', open);
@@ -176,13 +176,13 @@ const stations = [...document.querySelectorAll('.station')].map((el) => ({
 }));
 
 let netz = null;
-let vorhangV = -1;
+let vorhangV = -1, wegV = null;
 let lenis = null;
 
 function ruhig() {
   root.classList.add('ruhig');
   stations.forEach((s) => { s.el.style.opacity = ''; s.el.style.transform = ''; });
-  heroCopy.style.transform = ''; heroCopy.style.visibility = '';
+  heroCopy.style.transform = ''; heroCopy.style.visibility = ''; canvas.style.opacity = '';
   fly.forEach((q) => { q.el.style.transform = ''; q.el.style.opacity = ''; });
   aurora.style.opacity = '';
 }
@@ -203,7 +203,8 @@ async function start3D() {
   }
 
   let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(stage);
+  let schleife = true; // Schleife ruht auf dem Handy (ohne Lenis), solange die Bühne nicht im Bild ist
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !schleife) { schleife = true; requestAnimationFrame(frame); } }, { rootMargin: '100px' }).observe(stage);
 
   let lastW = innerWidth;
   addEventListener('resize', () => {
@@ -215,29 +216,43 @@ async function start3D() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(misse);
   addEventListener('load', misse);
 
+  const nebelA = document.createElement('i'), nebelB = document.createElement('i');
+  nebelA.className = 'nebel-a'; nebelB.className = 'nebel-b';
+  nebelA.setAttribute('aria-hidden', 'true'); nebelB.setAttribute('aria-hidden', 'true');
+  heroCopy.append(nebelA, nebelB);
+  let letzP = -1, ruheSeit = 0, zeigerZeit = 0, halb = 0;
+  addEventListener('pointermove', (e) => { zeigerZeit = e.timeStamp; }, { passive: true });
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (x) => x * x * (3 - 2 * x);
 
   function frame(ms) {
-    requestAnimationFrame(frame);
     if (lenis) lenis.raf(ms);
-    if (!netz || !visible) return;
+    if (!netz || !visible) { if (lenis) requestAnimationFrame(frame); else schleife = false; return; }
+    requestAnimationFrame(frame);
 
     const rect = stage.getBoundingClientRect();
     const span = rect.height - innerHeight;
     const p = clamp(-rect.top / span, 0, 1);
+
+    // Stillstand (kein Scrollen, keine Maus): nur jedes zweite Bild zeichnen. Die Erde bewegt sich dann
+    // nur langsam, 30 Bilder reichen, und Grafikkarte und Akku haben die halbe Arbeit.
+    if (p !== letzP) { letzP = p; ruheSeit = ms; }
+    if (ms - ruheSeit > 1500 && ms - zeigerZeit > 1500 && (++halb & 1)) return;
 
     // Hero als Vorhang: fährt 1:1 mit dem Scrollen hoch, darunter kommt die Erde aus dem Nebel
     const sy = Math.max(0, -rect.top);
     const zu = heroH + innerHeight * 0.45;            // bis der Nebelrand ganz durch ist
     const f = clamp(sy / zu, 0, 1);
     const weg = f >= 1;
-    heroCopy.style.visibility = weg ? 'hidden' : '';
+    if (weg !== wegV) { wegV = weg; heroCopy.style.visibility = weg ? 'hidden' : ''; heroCopy.toggleAttribute('data-ruhe', weg); } // weggescrollt: Bot-Animationen anhalten
     if (!weg) heroCopy.style.transform = `translate3d(0,${(-sy).toFixed(1)}px,0)`;
     const fv = Math.round(f * 200);
     if (fv !== vorhangV) {
       vorhangV = fv;
-      stage.style.setProperty('--vorhang', f.toFixed(3));   // nur an der Bühne setzen, nicht an <html> (sonst rechnet die ganze Seite Stile neu)
+      // direkt an leeren Elementen setzen: keine geerbte Variable, die alle Bühnen-Elemente neu rechnen lässt
+      nebelA.style.opacity = (1 - f).toFixed(3);
+      nebelB.style.opacity = Math.min(1, f * 6).toFixed(3);
+      canvas.style.opacity = (0.3 + f * 0.7).toFixed(3);
     }
 
     // Stationstexte: weich ein- und ausblenden
@@ -353,7 +368,8 @@ import('./bot.js').then((b) => b.starteBot());
     vor.addEventListener('click', () => geheZu(aktiv + 1));
     dots.forEach((d, k) => d.addEventListener('click', () => geheZu(k)));
     new IntersectionObserver(([en]) => { sichtbar = en.isIntersecting; if (sichtbar) antreiben(); }, { rootMargin: '10% 0px' }).observe(sec);
-    addEventListener('scroll', vomScroll, { passive: true });
+    let kw2 = false; // Prisma: Scroll nur auswerten, solange es im Bild ist, einmal pro Bild
+    addEventListener('scroll', () => { if (sichtbar && !kw2) { kw2 = true; requestAnimationFrame(() => { kw2 = false; vomScroll(); }); } }, { passive: true });
     let lastW = innerWidth, lastH = innerHeight;
     addEventListener('resize', () => {
       /* iOS: Adressleiste aendert die Hoehe beim Scrollen; nur bei echter Groessenaenderung neu messen */
@@ -433,7 +449,11 @@ import('./bot.js').then((b) => b.starteBot());
       bento.style.setProperty('--bgap', (innerWidth < 820 ? 10 : 8 + 40 * t).toFixed(1) + 'px');
       zeichne();
     };
-    addEventListener('scroll', lueckePerScroll, { passive: true });
+    /* nur rechnen, solange die Kacheln im Bild sind, und höchstens einmal pro Bild (vorher bei jedem Scroll-Ereignis) */
+    let bentoSicht = false, bentoW = false;
+    const bentoPlan = () => { if (bentoSicht && !bentoW) { bentoW = true; requestAnimationFrame(() => { bentoW = false; lueckePerScroll(); }); } };
+    new IntersectionObserver(([e]) => { bentoSicht = e.isIntersecting; bentoPlan(); }, { rootMargin: '120px 0px' }).observe(bento);
+    addEventListener('scroll', bentoPlan, { passive: true });
     addEventListener('resize', lueckePerScroll, { passive: true });
     lueckePerScroll();
     /* Antippen (Handy): Erklaerung auf/zu */
@@ -465,7 +485,11 @@ document.querySelectorAll('.faq details').forEach((d, _, alle) => {
 {
   const b = document.createElement('div'); b.className = 'lesebalken'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i>';
   document.body.append(b); const i = b.firstChild; let w = false;
-  const r = () => { w = false; const max = document.documentElement.scrollHeight - innerHeight; i.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
+  // Seitenhöhe nur bei Größenänderung messen, nicht bei jedem Scrollbild (scrollHeight erzwingt sonst ein Layout)
+  let max = 0;
+  const miss = () => { max = document.documentElement.scrollHeight - innerHeight; };
+  const r = () => { w = false; i.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ')'; };
   addEventListener('scroll', () => { if (!w) { w = true; requestAnimationFrame(r); } }, { passive: true });
-  addEventListener('resize', r); r();
+  if ('ResizeObserver' in window) new ResizeObserver(() => { miss(); r(); }).observe(document.body);
+  addEventListener('resize', () => { miss(); r(); }); miss(); r();
 }

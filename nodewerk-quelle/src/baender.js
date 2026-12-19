@@ -48,10 +48,11 @@ export function starteBaender(sec) {
   });
 
   let sichtbar = false, last = 0, lastY = scrollY, vel = 0, boost = 0;
-  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) requestAnimationFrame(tick); }, { rootMargin: '80px' }).observe(sec);
+  let laeuft = false; // verhindert zwei gleichzeitige Schleifen, wenn der Abschnitt schnell raus und wieder rein scrollt
+  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar && !laeuft) { laeuft = true; requestAnimationFrame(tick); } }, { rootMargin: '80px' }).observe(sec);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(ms) {
-    if (!sichtbar) { last = 0; return; }
+    if (!sichtbar) { last = 0; laeuft = false; return; }
     requestAnimationFrame(tick);
     const dt = last ? Math.min((ms - last) / 1000, 0.1) : 0.016; last = ms;
     const dy = scrollY - lastY; lastY = scrollY;

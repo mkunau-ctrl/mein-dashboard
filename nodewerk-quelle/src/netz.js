@@ -44,7 +44,8 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
     canvas, antialias: !touch, alpha: true, powerPreference: 'high-performance',
   });
   const roh = window.devicePixelRatio || 1;
-  const dpr = touch ? Math.min(roh, 1.5) : Math.min(roh, innerWidth * innerHeight * roh * roh > 6e6 ? 1.5 : 2);
+  const dpr = touch ? Math.min(roh, 1.25) :  // Touch: weniger Pixel = flüssiger (Referenz P-002 nutzt 1,0)
+    Math.min(roh, innerWidth * innerHeight * roh * roh > 6e6 ? 1.5 : 2);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
@@ -520,7 +521,7 @@ export function erzeugeNetz(canvas, { touch, tags: tagEls }) {
       const sx = (tmp.x * 0.5 + 0.5) * bw, sy = (-tmp.y * 0.5 + 0.5) * bh;
       if (o > 0.05) { const bw2 = tg.w || (tg.w = tg.el.offsetWidth || 140); if (belegt.some(([x, y, w2]) => Math.abs(x - sx) < (w2 + bw2) / 2 + 10 && Math.abs(y - sy) < 46)) o = 0; else belegt.push([sx, sy, bw2]); }
       const v = Math.round(o * 50);
-      if (v !== tg.v) { tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
+      if (v !== tg.v) { if ((v > 0) !== (tg.v > 0)) tg.el.classList.toggle('sicht', v > 0); tg.v = v; tg.el.style.opacity = (v / 50).toFixed(2); tg.el.style.pointerEvents = v >= 25 ? 'auto' : 'none'; }
       tg.sx = (tmp.x * 0.5 + 0.5) * bw; tg.sy = (-tmp.y * 0.5 + 0.5) * bh;
       if (v > 0) tg.el.style.transform = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0) translate(-50%,-135%)`;
     }

@@ -129,7 +129,9 @@ export function starteSpiel(buehne) {
     if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); }
   };
   mass(); ist = ziel; lies();
-  addEventListener('scroll', lies, { passive: true });
+  let imBild = true;
+  new IntersectionObserver(([e]) => { imBild = e.isIntersecting; if (imBild) lies(); }, { rootMargin: '150px 0px' }).observe(buehne);
+  addEventListener('scroll', () => { if (imBild) lies(); }, { passive: true });
   addEventListener('resize', () => { mass(); zeichne(); });
 }
 
@@ -142,8 +144,9 @@ export function starteLinie(ol) {
     wartet = false;
     const r = ol.getBoundingClientRect(), mitte = innerHeight * 0.6;
     const p = Math.min(1, Math.max(0, (mitte - r.top) / r.height));
+    const dran = steps.map((s) => s.getBoundingClientRect().top < mitte); // erst alles messen, dann schreiben (kein Layout-Hin-und-Her)
     fuell.style.transform = `scaleY(${p})`;
-    steps.forEach((s) => s.classList.toggle('dran', s.getBoundingClientRect().top < mitte));
+    steps.forEach((s, i) => s.classList.toggle('dran', dran[i]));
   };
   const plane = () => { if (sichtbar && !wartet) { wartet = true; requestAnimationFrame(rechne); } };
   new IntersectionObserver((e) => { sichtbar = e[0].isIntersecting; plane(); }).observe(ol);
@@ -173,13 +176,18 @@ export function starteStapel(ol) {
   let wartet = false;
   const rechne = () => {
     wartet = false;
+    // erst alle Lagen messen, dann schreiben (vorher wechselten Lesen und Schreiben pro Karte = erzwungenes Layout)
+    const oben = karten.map((k) => k.getBoundingClientRect().top), hoch = karten.map((k) => k.offsetHeight);
     karten.forEach((k, i) => {
-      const n = karten[i + 1]; if (!n) return;
-      const ueber = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - k.getBoundingClientRect().top) / k.offsetHeight));
-      k.style.setProperty('--zurueck', ueber.toFixed(3));
+      if (i === karten.length - 1) return;
+      const ueber = Math.min(1, Math.max(0, 1 - (oben[i + 1] - oben[i]) / hoch[i]));
+      const v = ueber.toFixed(3);
+      if (k._z !== v) { k._z = v; k.style.setProperty('--zurueck', v); }
     });
   };
-  addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(rechne); } }, { passive: true });
+  let imBild = false;
+  new IntersectionObserver(([e]) => { imBild = e.isIntersecting; }, { rootMargin: '150px 0px' }).observe(ol);
+  addEventListener('scroll', () => { if (imBild && !wartet) { wartet = true; requestAnimationFrame(rechne); } }, { passive: true });
 }
 
 // Wendekarten: Maus dreht (per CSS), Tippen/Enter schaltet um.
