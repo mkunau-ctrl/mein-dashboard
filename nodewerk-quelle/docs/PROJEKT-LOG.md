@@ -1,5 +1,15 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-22 – Runde 29b: „Page not found“, graue Streifen, Wortbruch (live)
+
+**Was:** Auf nodework-agent.com führten „Agenten“, „Datenschutz“ und der 2-Minuten-Check ins Leere (404), weil in `vercel.json` (Repo mein-dashboard) die Rewrites für die drei neuen Seiten fehlten. Ergänzt, dazu dauerhafte Weiterleitungen von Pfaden ohne `.html` und drei Einträge in der Sitemap. Am breiten Bildschirm (>1360 px) hatte der Agenten-Abschnitt graue Seitenstreifen, und „Kanzleiprogramme“ brach mitten im Wort um. Beides per CSS behoben. Die Korrektur am Chat-Log (nur Statuscode) ist ebenfalls live. PRs #100, #101, #102.
+
+**Lehre:** Jede neue Seite braucht drei Einträge: `seiten` in `vite.config.js`, Rewrite in `vercel.json`, Sitemap. Nach einem Livegang immer alle Menü-Links auf der echten Domain klicken, nicht nur die Vorschau (dort gibt es die Rewrites nicht).
+
+**Geprüft live:** Start, Agenten, Datenschutz, Check und Dashboard liefern 200. Menüklicks funktionieren. Überschrift lokal bei 375, 820, 1280 und 1888 px ohne Wortbruch.
+
+**Offen:** Google Search Console (Sitemap einreichen; Google zeigt noch den alten Titel) und Unternehmensprofil, echtes iPhone, Datenschutzerklärung/AVV, `MISTRAL_API_KEY`.
+
 ## 2026-12-22 – Steuerkanzlei-Version live auf nodework-agent.com
 
 **Was:** Auf ausdrückliches OK des Nutzers („Ja, live schalten“) ging der Stand von Runde 29 auf die Hauptadresse. Im Repo mein-dashboard wurde dafür der Branch `live-steuerberater-r29` von `main` abgezweigt. Übernommen wurden nur die Website-Dateien aus `vorschau-steuerberater`: `nodewerk/`, `nodewerk-quelle/`, `api/nodework-chat.js`, `api/nodework-wissen.js` und der Cache-Header für `/nodewerk/assets` in `vercel.json`. Danach PR #99 erstellt und gemergt (Merge e2e0e332).
