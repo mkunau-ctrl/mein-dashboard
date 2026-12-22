@@ -9,6 +9,9 @@ import { zeigeText } from './texte.js';
 import { zeigeStatistik } from './statistik.js';
 import { zeigeRueckruf } from './rueckruf.js';
 import { zeigeKanzleien } from './kanzleien/index.js';
+import { installiereWaehlMerker } from './waehlen.js';
+
+installiereWaehlMerker();
 
 const TABS = [['liste', 'Anrufliste'], ['kanzleien', 'Kanzleien'], ['skript', 'Skript'], ['angebot', 'Angebot'], ['statistik', 'Statistik']];
 

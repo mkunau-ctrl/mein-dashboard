@@ -320,3 +320,38 @@ export function kurz(text, max = 110) {
   const t = String(text || '').trim();
   return t.length <= max ? t : `${t.slice(0, max - 1).trimEnd()}…`;
 }
+
+// ---------- Suche, Liste "nur Steuerberater" und "Nummer gewählt" ----------
+export const BRANCHEN = [{ id: 'alle', label: 'Alle' }, { id: 'steuer', label: 'Steuerberater' }];
+
+export function istSteuerberater(firma) {
+  return /steuer|kanzlei/i.test(`${firma.branche || ''} ${firma.firma || ''}`);
+}
+
+export function nachBranche(firmen, branche) {
+  return branche === 'steuer' ? firmen.filter(istSteuerberater) : firmen;
+}
+
+// Zahl (mit oder ohne #) = Rang; sonst alle Wörter in Name, Ort, Ansprechpartner oder Telefon.
+export function sucheFirmen(firmen, text) {
+  const s = String(text || '').trim().toLocaleLowerCase('de');
+  if (!s) return [];
+  const nachRang = (liste) => [...liste].sort((a, b) => (a.rang ?? 99999) - (b.rang ?? 99999));
+  const rang = /^#?\s*(\d{1,4})$/.exec(s);
+  if (rang) return firmen.filter((f) => Number(f.rang) === Number(rang[1]));
+  const ziffern = s.replace(/[\s/()+-]/g, '');
+  if (/^\d{5,}$/.test(ziffern)) return nachRang(firmen.filter((f) => String(f.telefon || '').replace(/\D/g, '').includes(ziffern.replace(/^49/, '').replace(/^0/, ''))));
+  const woerter = s.split(/\s+/);
+  return nachRang(firmen.filter((f) => {
+    const heuhaufen = `${f.firma || ''} ${f.ort || ''} ${f.chef || ''} ${f.anrede || ''}`.toLocaleLowerCase('de');
+    return woerter.every((w) => heuhaufen.includes(w));
+  }));
+}
+
+export function gewaehltText(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const wann = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(d);
+  return `Gewählt: ${wann}`;
+}

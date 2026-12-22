@@ -101,7 +101,7 @@ export function zeigeAkquiseKarte(el, daten) {
         <div class="akq-home-zeile" data-id="${esc(f.id)}" role="link" tabindex="0">
           <span class="akq-rang">${Number(f.rang) || ''}</span>
           <span class="akq-zeile-text"><strong>${esc(f.firma)}</strong><small>${esc(f.ort || '')} · ${esc(f.anrede || f.chef || '')} · ${esc(statusText(f, heute))}</small></span>
-          ${telLink(f.telefon) ? `<a class="akq-tel-mini" href="${telLink(f.telefon)}" aria-label="${esc(f.firma)} anrufen" title="${esc(f.telefon)}">${TEL_ICON}</a>` : ''}
+          ${telLink(f.telefon) ? `<a class="akq-tel-mini" href="${telLink(f.telefon)}" data-waehlen="${esc(f.id)}" aria-label="${esc(f.firma)} anrufen" title="${esc(f.telefon)}">${TEL_ICON}</a>` : ''}
         </div>`).join('') || '<p class="lade">Für heute ist niemand mehr dran.</p>'}
       </div>
       ${dran.length > SICHTBAR ? `<a class="link-muted akq-mehr" href="#/akquise">und ${dran.length - SICHTBAR} weitere</a>` : ''}

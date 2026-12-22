@@ -1,5 +1,6 @@
 // Akquise → Kanzleien (#/akquise/kanzleien und #/akquise/kanzleien/<id>): Steuerkanzleien OWL.
 // Liste mit Filter und Suche, darunter der Steckbrief mit Prüfstand, Status und Anrufverlauf.
+import { gewaehltText } from '../logik.js';
 import { esc } from '../markdown.js';
 import { ladeKanzleienUndKontakte, speichereKanzlei, legeKontaktAn } from './daten.js';
 import {
@@ -43,8 +44,8 @@ function steckbriefHtml(k) {
     <section class="akq-karte kz-steckbrief">
       <h2>${esc(k.kanzlei)}</h2>
       <p class="akq-klein">${esc([k.ort, k.telefon].filter(Boolean).join(' · '))}
-        ${tel ? ` · <a href="${esc(tel)}">anrufen</a>` : ''}
-        · letzter Kontakt: ${esc(datum(k.letzter_kontakt))}</p>
+        ${tel ? ` · <a href="${esc(tel)}" data-waehlen="${esc(k.id)}" data-waehlen-tabelle="akquise_kanzleien">anrufen</a>` : ''}
+        · letzter Kontakt: ${esc(datum(k.letzter_kontakt))}${k.gewaehlt_am ? ` · ${esc(gewaehltText(k.gewaehlt_am))}` : ''}</p>
 
       <form data-form="kanzlei" class="kz-form">
         <input type="hidden" name="id" value="${esc(k.id)}">

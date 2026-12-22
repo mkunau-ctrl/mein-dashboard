@@ -203,3 +203,8 @@ export async function aendereVertrag(id, aenderung) {
   if (error) throw fehler('Vertrag speichern', error);
   return data;
 }
+
+export async function merkeGewaehlt(tabelle, id, iso = new Date().toISOString()) {
+  const { error } = await supabase.from(tabelle).update({ gewaehlt_am: iso }).eq('id', id);
+  if (error) throw fehler('Anruf merken', error);
+}

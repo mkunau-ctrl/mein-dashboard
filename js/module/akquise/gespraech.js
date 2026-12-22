@@ -336,7 +336,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
         <h1>${esc(firma.firma)}</h1>
         <p class="akq-gs-anrede">${esc(firma.anrede || firma.chef || 'Chef unbekannt')}</p>
         ${firma.chef ? `<p class="akq-klein">${esc(firma.chef)}${firma.chef_rolle ? ` · ${esc(firma.chef_rolle)}` : ''}</p>` : ''}
-        ${tel ? `<a class="akq-gs-nummer" href="${tel}">${TEL_ICON}<span>${esc(firma.telefon)}</span></a>` : '<p>Keine Telefonnummer hinterlegt.</p>'}
+        ${tel ? `<a class="akq-gs-nummer" href="${tel}" data-waehlen="${esc(firma.id)}">${TEL_ICON}<span>${esc(firma.telefon)}</span></a>` : '<p>Keine Telefonnummer hinterlegt.</p>'}
         ${firma.telefon_hinweis ? `<p class="akq-klein">${esc(firma.telefon_hinweis)}</p>` : ''}
         <p class="akq-status"><span>Stand:</span> ${esc(statusText(firma, heute))}${firma.empfang_name ? ` · Empfang: <strong>${esc(firma.empfang_name)}</strong>` : ''}</p>
         ${firma.naechster_schritt ? `<p class="akq-klein">Nächster Schritt: ${esc(firma.naechster_schritt)}</p>` : ''}

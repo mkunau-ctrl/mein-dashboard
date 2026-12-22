@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-22 – Akquise: Suche, Liste „Steuerberater“, Anrufe merken
+
+**Was:** In der Anrufliste sucht ein Feld live über Name, Ort, Chef, Telefon und Rang (statt „Direkt zu Person“). Umschalter „Alle / Steuerberater“ (Branche oder Name enthält Steuer/Kanzlei). Ein Tipp auf eine Telefonnummer (Steckbrief, Gesprächsmodus, Home, Kanzleien) wird gemerkt (`gewaehlt_am`) und als „Gewählt: Datum, Uhrzeit“ angezeigt. Das zählt nicht als Anruf in den Statistiken; das Ergebnis trägt weiter der Recap oder das Formular ein.
+
+---
+
 ## 2026-12-22 – Vertrag per QR-Code, live bearbeiten, Unterschrift am Handy
 
 **Was:** Im Steckbrief und im Gesprächsmodus gibt es den Block „Vertrag“: Felder (Anschrift, Ansprechperson, Leistungen, einmalig/monatlich, Laufzeit, Frist, Start), QR-Code und Link, „Zum Unterschreiben freigeben“. Die Kundenseite `vertrag/` (ohne Login, Token im Link-Fragment) aktualisiert sich alle 2 s; unterschrieben wird mit dem Finger. Danach: Meldung im Dashboard und Mail an die eingetragene eigene Adresse (über den Versand-Dienst). Spec: `docs/specs/2026-12-22-vertrag-qr.md`.
