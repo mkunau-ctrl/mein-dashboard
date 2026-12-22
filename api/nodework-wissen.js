@@ -48,8 +48,9 @@ Das Erstgespräch lässt sich direkt online buchen: Seite „Ablauf“, Abschnit
 Nodework Agent ist neu und sucht wenige Pilotkanzleien in OWL: Sonderkonditionen (schriftlich vor dem Start), direkter Draht,
 klein starten, jederzeit beendbar. Referenzen von Kunden gibt es noch keine; erfinde keine.
 
-## Wer dahintersteht
-Mark Kunau aus Bad Salzuflen baut die Agenten und ist Ansprechpartner vom Erstgespräch bis zum laufenden Betrieb.
+## Weitere Angebote
+Neben KI-Agenten für Steuerkanzleien auch für andere Betriebe: „Service as a Software“ (die Lösung erledigt die Vorarbeit,
+das Team gibt frei) und individuell eingerichtete, KI-gestützte CRM-Systeme. Kein fertiges Produkt.
 
 ## Kosten und Dauer
 Der Preis hängt von Umfang und Programmen ab; nach dem Zweitgespräch gibt es ein klares Angebot, bevor gebaut wird.

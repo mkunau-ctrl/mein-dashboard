@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const seiten = ['index', 'agenten', 'leistungen', 'ablauf', 'datenschutz', 'checkliste', 'sicherheit', 'faq', 'kontakt', 'impressum'];
+const seiten = ['index', 'agenten', 'leistungen', 'ablauf', 'datenschutz', 'checkliste', 'sicherheit', 'faq', 'kontakt', 'impressum', 'ki-agenten', 'service-as-a-software', 'ki-crm'];
 const teile = () => ({
   name: 'html-teile',
   transformIndexHtml: {

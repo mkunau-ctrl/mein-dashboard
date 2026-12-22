@@ -1,5 +1,51 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-22 – Drei Suchseiten (lokal, noch nicht live)
+
+**Was:** Neue Seiten `ki-agenten.html`, `service-as-a-software.html`, `ki-crm.html`, verlinkt in der Fußzeile; Chat-Wissen ergänzt. Fußzeilentext und zugeklappte Antworten blenden nicht mehr ein (der Copyright-Text blieb sonst unsichtbar).
+
+**Entscheidung (Nutzer):** Angebot: KI-Agenten, Service as a Software, KI-gestütztes CRM. Zielgruppe alle Betriebe, freundlich für Steuerkanzleien. Keine Preise, Referenzen oder fertigen Produktfunktionen behauptet.
+
+**Geprüft lokal:** 375 und 1280 px, keine Konsolenfehler, keine Verbreiterung.
+
+**Vor dem Livegang:** Im Repo mein-dashboard Rewrites und Weiterleitungen in `vercel.json` und die Sitemap um die drei Seiten ergänzen.
+
+## 2026-12-22 – „Wer dahintersteht“ entfernt (live)
+
+**Was:** Der Abschnitt steht auf Wunsch nicht mehr auf der Agenten-Seite und nicht im Chat-Wissen (PR #108, live geprüft). Archiv: `docs/archiv/ueber-mich.md`, kommt später wieder.
+
+**Offen:** Eigene Seiten für Themen- und Ortssuchen (noch nicht beauftragt); vorher klären, ob auch CRM oder Websites angeboten werden.
+
+## 2026-12-22 – Google Search Console verbunden, Kontaktadresse geändert (live)
+
+**Was:** Die Domain ist in der Search Console als Domain-Property bestätigt (TXT-Eintrag in Vercel DNS, stehen lassen). Die Sitemap ist eingereicht; die Startseite ist indexiert. Auf Wunsch des Nutzers steht überall auf der Website eine neue Kontakt-E-Mail (PR #105, live geprüft).
+
+**Entscheidung:** Außenauftritt als „Nodework Agent“.
+
+**Offen:** Sitemap-Status in ein paar Tagen prüfen. Google-Unternehmensprofil anlegen. Anbietername im Impressum prüfen (dort noch Kolesweb).
+
+## 2026-12-22 – Runde 29b: „Page not found“, graue Streifen, Wortbruch (live)
+
+**Was:** Auf nodework-agent.com führten „Agenten“, „Datenschutz“ und der 2-Minuten-Check ins Leere (404), weil in `vercel.json` (Repo mein-dashboard) die Rewrites für die drei neuen Seiten fehlten. Ergänzt, dazu dauerhafte Weiterleitungen von Pfaden ohne `.html` und drei Einträge in der Sitemap. Am breiten Bildschirm (>1360 px) hatte der Agenten-Abschnitt graue Seitenstreifen, und „Kanzleiprogramme“ brach mitten im Wort um. Beides per CSS behoben. Die Korrektur am Chat-Log (nur Statuscode) ist ebenfalls live. PRs #100, #101, #102.
+
+**Lehre:** Jede neue Seite braucht drei Einträge: `seiten` in `vite.config.js`, Rewrite in `vercel.json`, Sitemap. Nach einem Livegang immer alle Menü-Links auf der echten Domain klicken, nicht nur die Vorschau (dort gibt es die Rewrites nicht).
+
+**Geprüft live:** Start, Agenten, Datenschutz, Check und Dashboard liefern 200. Menüklicks funktionieren. Überschrift lokal bei 375, 820, 1280 und 1888 px ohne Wortbruch.
+
+**Offen:** Google Search Console (Sitemap einreichen; Google zeigt noch den alten Titel) und Unternehmensprofil, echtes iPhone, Datenschutzerklärung/AVV, `MISTRAL_API_KEY`.
+
+## 2026-12-22 – Steuerkanzlei-Version live auf nodework-agent.com
+
+**Was:** Auf ausdrückliches OK des Nutzers („Ja, live schalten“) ging der Stand von Runde 29 auf die Hauptadresse. Im Repo mein-dashboard wurde dafür der Branch `live-steuerberater-r29` von `main` abgezweigt. Übernommen wurden nur die Website-Dateien aus `vorschau-steuerberater`: `nodewerk/`, `nodewerk-quelle/`, `api/nodework-chat.js`, `api/nodework-wissen.js` und der Cache-Header für `/nodewerk/assets` in `vercel.json`. Danach PR #99 erstellt und gemergt (Merge e2e0e332).
+
+**Warum so:** `main` hatte inzwischen andere Dashboard-Arbeit, die in der Vorschau fehlt (Bestellagent, Mail-Termin). Ein Merge des ganzen Vorschau-Branches hätte diese Arbeit gelöscht. Seit dem Abzweig hat `main` nichts an den Website-Dateien geändert, deshalb gab es keinen Konflikt.
+
+**Geprüft live:** Start-, Leistungs- und Kontaktseite liefern HTTP 200 und den Steuerkanzlei-Titel. Die CSS-Datei ist dieselbe wie im lokalen Build. Assets werden mit `immutable` ausgeliefert, und `/dashboard/` antwortet weiter. Im Testbrowser (Handybreite) gab es keine Konsolenfehler und keine Verbreiterung. Nach dem Durchscrollen lief nur noch eine Endlos-Animation.
+
+**Sicherheitsnachtrag:** Die automatische Prüfung fand im Chat-Server, dass bei Fehlern bis zu 300 Zeichen der Mistral-Antwort protokolliert wurden. Das widerspricht der Regel „keine Inhalte protokollieren“. In der Quelle loggt der Server jetzt nur noch den Statuscode. Live ist diese Korrektur noch nicht. Solange `MISTRAL_API_KEY` fehlt, wird Mistral ohnehin nicht aufgerufen.
+
+**Offen:** Die Log-Korrektur mit dem nächsten Livegang übernehmen. Die Datenschutzerklärung/AVV fehlt, ebenso `MISTRAL_API_KEY` (setzt der Nutzer). Der Text „Wer dahintersteht“ und die Kalenderzeiten sind noch offen. Ebenso offen ist die Prüfung auf dem echten iPhone.
+
 ## 2026-12-22 – Runde 29: Animationen passen zum Inhalt
 
 **Was:** Das Einblenden kennt nur noch eine Art: sanft von unten, eine Kurve (`--ruhe`), Geschwister leicht gestaffelt. Vorher wechselten sechs Arten plus Wischen ohne Bezug zum Inhalt.
@@ -16,7 +62,7 @@
 
 **Entscheidungen:** Erde, Prisma und Laufbänder bleiben, weil sie Inhalt zeigen: wohin die Daten gehen, die drei Agenten, die Anbindungen. Der Live-Punkt bleibt, weil er „live“ bedeutet. Bei „weniger Bewegung“ zeigt das Dashboard sofort das Endbild.
 
-**Offen:** Prüfung auf dem echten iPhone. Ob das auch auf nodework-agent.com live gehen soll, entscheidet der Nutzer.
+**Offen:** Prüfung auf dem echten iPhone. (Live gegangen am selben Tag, siehe oben.)
 
 ## 2026-12-19 – Runde 28: Leistungs-Durchgang (gemessen, alt gegen neu)
 
