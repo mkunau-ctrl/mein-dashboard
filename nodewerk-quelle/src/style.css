@@ -1563,3 +1563,7 @@ html body section.dienst,html body section.dienst .dienst-sticky{background:var(
    Kopf breiter, keine Wort-Zerlegung, Schriftgröße so, dass das längste Wort auch am Handy passt. */
 html body .baender-kopf{max-width:min(1100px,92vw);margin-left:auto;margin-right:auto}
 html body .baender-kopf h2{overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual;text-wrap:balance;font-size:clamp(2rem,min(6.4vw,10.5vw),5.6rem)}
+
+/* Kontaktseite: Seitentitel im Stil der kleinen Oberzeilen */
+html body .seite-kontakt h1.eyebrow{font-family:inherit;font-weight:400}
+html body .seite-kontakt .sec-head{margin-bottom:0}

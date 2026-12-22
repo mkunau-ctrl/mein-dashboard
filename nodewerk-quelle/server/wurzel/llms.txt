@@ -1,0 +1,19 @@
+# Nodework Agent
+
+> Nodework Agent richtet KI-Agenten für Steuerkanzleien in Ostwestfalen-Lippe (OWL) ein. Die Agenten bereiten Routine vor, das Team der Kanzlei prüft und gibt frei. Sitz: Bad Salzuflen.
+
+- Drei Agenten: E-Mail- und Mandanten-Agent, Beleg- und Dokumenten-Agent, Workflow-Agent.
+- DATEV, Lexware und andere Programme bleiben die Kernsysteme. Welche Anbindung möglich ist, wird vorab geklärt.
+- Steuerliche Entscheidungen trifft der Agent nicht.
+- Das Erstgespräch ist kostenlos und dauert 15 bis 20 Minuten.
+- Preise hängen vom Umfang ab; ein Angebot gibt es, bevor gebaut wird.
+
+## Seiten
+
+- [Die drei Agenten](https://nodework-agent.com/agenten.html): Aufgaben, Voraussetzungen, Grenzen
+- [Beispiele](https://nodework-agent.com/leistungen.html): drei Situationen aus dem Kanzleialltag
+- [Ablauf und Termin](https://nodework-agent.com/ablauf.html): vom Erstgespräch zum laufenden Agenten
+- [Datenschutz](https://nodework-agent.com/datenschutz.html): Datenweg, Auftragsverarbeitung, Verschwiegenheit
+- [Häufige Fragen](https://nodework-agent.com/faq.html)
+- [Checkliste](https://nodework-agent.com/checkliste.html): sieben Routinen, die Zeit kosten
+- [Impressum](https://nodework-agent.com/impressum.html)

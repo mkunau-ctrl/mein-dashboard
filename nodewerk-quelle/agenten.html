@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <title>Die drei KI-Agenten für Steuerkanzleien | Nodework Agent</title>
-<meta name="description" content="E-Mail- und Mandanten-Agent, Beleg- und Dokumenten-Agent, Workflow-Agent: was die KI-Agenten in Ihrer Steuerkanzlei tun, was sie brauchen und was bei Ihnen bleibt.">
+<meta name="description" content="E-Mail- und Mandanten-Agent, Beleg- und Dokumenten-Agent, Workflow-Agent: was die drei KI-Agenten in Ihrer Steuerkanzlei tun und was bei Ihnen bleibt.">
 <link rel="canonical" href="https://nodework-agent.com/agenten.html">
 <!--@head-->
 </head>
@@ -92,6 +92,8 @@
   </article>
   <a class="ag-tipp" href="#zusammenspiel"><span>Maus auf einen Agenten. Darunter: wie die drei zusammenarbeiten</span><i aria-hidden="true">↓</i></a>
 </section>
+<!-- Auf Touch-Geräten starten alle Leisten zu. Schon beim Einlesen, sonst springt das Layout, wenn extras.js später lädt. -->
+<script>if(!matchMedia('(hover: hover) and (pointer: fine)').matches&&!location.hash)document.querySelectorAll('#agentenBand .ag-str.offen').forEach(function(s){s.classList.remove('offen');s.querySelector('.ag-leiste').setAttribute('aria-expanded','false')})</script>
 
 <section class="spiel" id="zusammenspiel" aria-label="Zusammenspiel der Agenten">
   <div class="spiel-buehne" id="spiel">

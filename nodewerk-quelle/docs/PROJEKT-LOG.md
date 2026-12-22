@@ -1,5 +1,45 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-22 – SEO/GEO-Technik verbessert (lokal, noch nicht live)
+
+**Was:** Titel und Beschreibungen gekürzt. Vorschau-Daten (Open Graph, Bild `public/teilen.png`), Breadcrumb-, WebSite- und FAQ-Daten erzeugt `seo()` in `vite.config.js` aus dem Seiteninhalt. Kontaktseite hat eine H1. Layoutsprung auf der Agenten-Seite (Touch) behoben: Leisten schließen schon beim Einlesen. Dashboard-Überschriften h3 statt h4, Tooltip mit Namen.
+
+**Domain-Dateien:** `server/wurzel/` (sitemap.xml, llms.txt, 404.html) gehört beim Livegang ins Wurzelverzeichnis von mein-dashboard. `sicherheit.html` ist aus der Sitemap raus, weil sie noindex ist. In `vercel.json` ergänzen: auf nodework-agent.com `/nodewerk/`, `/nodewerk/index.html` und `/nodewerk/<seite>.html` dauerhaft auf die kurze Adresse leiten (nicht `/nodewerk/assets`, nicht andere Hosts).
+
+**Gemessen (Lighthouse mobil, lokaler Testserver):** SEO 100 auf Start, Agenten, FAQ, Kontakt. Agenten-Seite: Leistung 85 → 94, Layoutsprung 0,194 → 0. Barrierefreiheit Start 94 → 100. Leistung Start 80 (3D-Szene bremst). KI-Crawler bekommen auf der Live-Seite 200.
+
+**Entwürfe:** Die drei Suchseiten liegen im lokalen Branch `entwurf-suchseiten` und sind aus der Quelle entfernt. Die Warnung vor toten Links im Pause-Eintrag ist damit erledigt.
+
+**Grenzen:** Sichtbare Texte blieben wegen der Pause unverändert. llms.txt ist ein freiwilliges Extra ohne belegte Wirkung auf Google. Offen außerhalb der Seite: Unternehmensprofil, Verzeichniseinträge, Verweise.
+
+## 2026-12-22 – PAUSE: Umbau für alle Betriebe (später)
+
+**Entscheidung (Nutzer):** Die Live-Seite bleibt vorerst so. Die drei Suchseiten wirken alle gleich und gehen so nicht live. Arbeit pausiert, der Nutzer baut später weiter.
+
+**Wunsch für den nächsten Umbau:**
+- Alle Betriebe ansprechen, nicht mehr „Ihre Kanzlei“.
+- Die Kanzlei-Beispiele trotzdem nennen, als Beispiele dafür, was möglich ist.
+- Das Handwerker-Projekt des Nutzers ebenso als Beispiel aufnehmen.
+- Falls die Angebotsseiten wiederkommen: jede muss sich klar unterscheiden.
+
+**Achtung vor dem nächsten Livegang:** Die Quelle enthält die drei nicht freigegebenen Seiten samt Fußzeilen-Links (Commit f30752b, auch in der Vorschau). Vorher herausnehmen oder überarbeiten, sonst entstehen auf der Domain tote Links.
+
+## 2026-12-22 – Drei Suchseiten (lokal, noch nicht live)
+
+**Was:** Neue Seiten `ki-agenten.html`, `service-as-a-software.html`, `ki-crm.html`, verlinkt in der Fußzeile; Chat-Wissen ergänzt. Fußzeilentext und zugeklappte Antworten blenden nicht mehr ein (der Copyright-Text blieb sonst unsichtbar).
+
+**Entscheidung (Nutzer):** Angebot: KI-Agenten, Service as a Software, KI-gestütztes CRM. Zielgruppe alle Betriebe, freundlich für Steuerkanzleien. Keine Preise, Referenzen oder fertigen Produktfunktionen behauptet.
+
+**Geprüft lokal:** 375 und 1280 px, keine Konsolenfehler, keine Verbreiterung.
+
+**Vor dem Livegang:** Im Repo mein-dashboard Rewrites und Weiterleitungen in `vercel.json` und die Sitemap um die drei Seiten ergänzen.
+
+## 2026-12-22 – „Wer dahintersteht“ entfernt (live)
+
+**Was:** Der Abschnitt steht auf Wunsch nicht mehr auf der Agenten-Seite und nicht im Chat-Wissen (PR #108, live geprüft). Archiv: `docs/archiv/ueber-mich.md`, kommt später wieder.
+
+**Offen:** Eigene Seiten für Themen- und Ortssuchen (noch nicht beauftragt); vorher klären, ob auch CRM oder Websites angeboten werden.
+
 ## 2026-12-22 – Google Search Console verbunden, Kontaktadresse geändert (live)
 
 **Was:** Die Domain ist in der Search Console als Domain-Property bestätigt (TXT-Eintrag in Vercel DNS, stehen lassen). Die Sitemap ist eingereicht; die Startseite ist indexiert. Auf Wunsch des Nutzers steht überall auf der Website eine neue Kontakt-E-Mail (PR #105, live geprüft).
