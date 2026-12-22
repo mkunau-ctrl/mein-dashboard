@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/:seite(leistungen|agenten|ablauf|sicherheit|faq|kontakt|impressum|datenschutz|checkliste)", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/:seite.html", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "destination": "/start/", "permanent": false },
     { "source": "/dashboard", "destination": "/dashboard/", "permanent": false },
     { "source": "/ranglisten", "destination": "/ranglisten/", "permanent": false },
@@ -13,6 +14,9 @@
     { "source": "/faq.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/faq.html" },
     { "source": "/kontakt.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/kontakt.html" },
     { "source": "/impressum.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/impressum.html" },
+    { "source": "/agenten.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/agenten.html" },
+    { "source": "/datenschutz.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/datenschutz.html" },
+    { "source": "/checkliste.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/nodewerk/checkliste.html" },
     { "source": "/dashboard/", "destination": "/index.html" },
     { "source": "/dashboard/:path+", "destination": "/:path+" }
   ],
