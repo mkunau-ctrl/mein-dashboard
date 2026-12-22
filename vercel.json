@@ -1,5 +1,11 @@
 {
   "redirects": [
+    { "source": "/sicherheit.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/datenschutz.html", "permanent": true },
+    { "source": "/nodewerk", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/", "permanent": true },
+    { "source": "/nodewerk/", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/", "permanent": true },
+    { "source": "/nodewerk/index.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/", "permanent": true },
+    { "source": "/nodewerk/sicherheit.html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/datenschutz.html", "permanent": true },
+    { "source": "/nodewerk/:seite(leistungen|agenten|ablauf|faq|kontakt|impressum|datenschutz|checkliste).html", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/:seite.html", "permanent": true },
     { "source": "/:seite(leistungen|agenten|ablauf|sicherheit|faq|kontakt|impressum|datenschutz|checkliste)", "has": [{ "type": "host", "value": "nodework-agent.com" }], "destination": "/:seite.html", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "portal-start.vercel.app" }], "destination": "/start/", "permanent": false },
     { "source": "/dashboard", "destination": "/dashboard/", "permanent": false },

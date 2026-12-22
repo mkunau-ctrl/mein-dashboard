@@ -94,7 +94,7 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
   // Bausteine blenden als Ganzes ein, alles andere einzeln (Überschriften, Absätze, Listenpunkte, Knöpfe, Bilder)
   const BAUSTEIN = '.step, .wende, .faq details, .karte, .mini, .mock-card, .alltag-fall, .ueber-karte, .ueber-bild, .termin-kalender, .check-punkt, .agent-box, .stapel, .spiel, .dv, .ag-leiste, .band, figure, table, iframe, .cta-box .btn, .pilot-box .btn';
   const EINZELN = 'h1, h2, h3, h4, p, li, img, .btn, .eyebrow, .ab-weiter, .badge-frei, blockquote, .logo';
-  const AUS = '.stage, .kar, .spiel, .stapel, .ag-leiste, .dv, nav, .nav, header.site-nav, .lesebalken, [aria-hidden="true"]';
+  const AUS = '.stage, .kar, .spiel, .stapel, .ag-leiste, .dv, nav, .nav, header.site-nav, .lesebalken, .footer, details, [aria-hidden="true"]';
   const bereich = [...document.querySelectorAll('main, .footer')];
   const bau = bereich.flatMap((b) => [...b.querySelectorAll(BAUSTEIN)]).filter((el) => !el.parentElement.closest(BAUSTEIN) && !el.closest('.stage, .kar'));
   // Bühne, Kartenspiel, Stapel, Leisten und Dashboard haben eigene Bewegung: dort nur der Rahmen sanft
@@ -412,7 +412,7 @@ import('./bot.js').then((b) => b.starteBot());
   const ring = document.getElementById('karRing');
   if (ring) {
     const tip = document.createElement('div');
-    tip.className = 'tipp'; tip.id = 'karTipp'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+    tip.className = 'tipp'; tip.id = 'karTipp'; tip.setAttribute('role', 'tooltip'); tip.setAttribute('aria-label', 'Erklärung'); document.body.appendChild(tip);
     let offen = null;
     const chip = (t) => t && t.closest && t.closest('.kk-art i[data-tip]');
     const setze = (x, y) => {
