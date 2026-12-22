@@ -28,6 +28,14 @@ test('mimeNachricht: UTF-8-Betreff, Base64-Text, Kopfzeilen', () => {
   assert.equal(Buffer.from(teile[1].replace(/\r\n/g, ''), 'base64').toString('utf8'), 'Grüße\r\nMark');
 });
 
+test('mimeNachricht: Blindkopie an die eigene Adresse, ungültige Kopie wird ignoriert', () => {
+  const mit = mimeNachricht({ an: 'a@b.de', betreff: 'x', text: 'y', kopie: 'ich@beispiel.de' });
+  assert.match(mit, /\r\nBcc: ich@beispiel\.de\r\n/);
+  assert.doesNotMatch(mimeNachricht({ an: 'a@b.de', betreff: 'x', text: 'y' }), /Bcc:/);
+  assert.doesNotMatch(mimeNachricht({ an: 'a@b.de', betreff: 'x', text: 'y', kopie: 'kein-email' }), /Bcc:/);
+  assert.doesNotMatch(mimeNachricht({ an: 'a@b.de', betreff: 'x', text: 'y', kopie: 'a@b.de\r\nBcc: boese@x.de' }), /boese/);
+});
+
 test('base64url ohne +, / und =', () => {
   assert.equal(base64url(Buffer.from([0xfb, 0xff, 0xfe])), '-__-');
 });

@@ -64,7 +64,7 @@ async function bearbeite(a) {
   }
   if (/\{meet\}/.test(text)) throw new Error('Der Text enthält {meet}, aber die Vorlage hat keinen Termin.');
   await google('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',
-    { method: 'POST', body: JSON.stringify({ raw: base64url(mimeNachricht({ an: a.empfaenger, betreff: a.betreff, text })) }) });
+    { method: 'POST', body: JSON.stringify({ raw: base64url(mimeNachricht({ an: a.empfaenger, betreff: a.betreff, text, kopie: process.env.MAIL_KOPIE_AN })) }) });
   return meet;
 }
 
