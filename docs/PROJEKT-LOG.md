@@ -4,6 +4,18 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-22 – Vertrag per QR-Code, live bearbeiten, Unterschrift am Handy
+
+**Was:** Im Steckbrief und im Gesprächsmodus gibt es den Block „Vertrag“: Felder (Anschrift, Ansprechperson, Leistungen, einmalig/monatlich, Laufzeit, Frist, Start), QR-Code und Link, „Zum Unterschreiben freigeben“. Die Kundenseite `vertrag/` (ohne Login, Token im Link-Fragment) aktualisiert sich alle 2 s; unterschrieben wird mit dem Finger. Danach: Meldung im Dashboard und Mail an die eingetragene eigene Adresse (über den Versand-Dienst). Spec: `docs/specs/2026-12-22-vertrag-qr.md`.
+
+**Sicherheit:** Tabelle `vertraege` mit RLS; der Kunde kommt nur über `vertrag_lesen` / `vertrag_unterschreiben` (security definer). Unterschriebene Verträge lassen sich weder ändern noch löschen, Textänderung erhöht die Version und hebt die Freigabe auf. Geprüft per SQL: anonym 0 Zeilen, keine zweite Unterschrift.
+
+**Vorlage:** `akquise_texte` Schlüssel `vertrag_1` (privat, Quelle `kaltakquise/_technik/dashboard/vertrag_1.md`). Entwurf, keine Rechtsberatung: vor dem ersten echten Einsatz prüfen lassen. QR-Code: lokale MIT-Bibliothek `js/vendor/qrcode.mjs`.
+
+**Ungeprüft:** echtes Handy des Kunden, Unterschrift gegen die echte Datenbank aus dem Browser, Mail-Benachrichtigung bis ins Postfach.
+
+---
+
 ## 2026-12-22 – E-Mail: Blindkopie an Mark
 
 **Was:** Jede vom Versand-Dienst gesendete Mail geht zusätzlich als Blindkopie an die Adresse in `MAIL_KOPIE_AN` (nur in `automatisierung/.env`, leer = keine Kopie). Mark sieht so den genauen Text samt Meet-Link. Die Adresse wird geprüft, Zeilenumbrüche werden entfernt (Test gegen eingeschleuste Kopfzeilen).

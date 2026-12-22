@@ -1063,3 +1063,16 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-mail-termin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .akq-mail-liste { list-style: none; margin: 10px 0 0; padding: 0; font-size: .85rem; color: var(--text-2); }
 .akq-mail-liste li + li { margin-top: 4px; }
+
+/* Vertrag per QR-Code (2026-12-22) */
+.akq-vertrag textarea { font-family: inherit; min-height: 5em; }
+.akq-vertrag-status { margin: 0 0 10px; font-weight: 600; }
+.akq-vertrag-qr { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+.akq-vertrag-svg { flex: 0 0 auto; width: 200px; padding: 6px; background: #fff; border-radius: var(--radius-s, 12px); }
+.akq-vertrag-svg svg { display: block; width: 100%; height: auto; }
+.akq-vertrag-link { flex: 1 1 220px; min-width: 0; }
+.akq-vertrag-link input { width: 100%; }
+.akq-vertrag-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.akq-vertrag-felder .akq-feld:nth-child(1), .akq-vertrag-felder .akq-feld:nth-child(3) { grid-column: 1 / -1; }
+.akq-vertrag-text pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .9rem; margin: 8px 0 0; }
+@media (max-width: 520px) { .akq-vertrag-felder { grid-template-columns: minmax(0, 1fr); } .akq-vertrag-svg { width: 100%; max-width: 260px; } }

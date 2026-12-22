@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Vertrag</title>
+<style>
+  :root { color-scheme: light; --bg: #f2f3f7; --papier: #fff; --text: #14171f; --leise: #5b6475; --linie: #d6dae3; --blau: #0a64d6; --gruen: #1d7a46; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; touch-action: manipulation; }
+  main { max-width: 720px; margin: 0 auto; padding: 14px 14px 40px; }
+  h1 { font-size: 1.15rem; margin: 6px 0 12px; }
+  .banner { padding: 10px 14px; border-radius: 12px; background: #e6eefb; border: 1px solid #bcd0f1; margin-bottom: 12px; }
+  .banner.gut { background: #e4f4ea; border-color: #b4dcc3; }
+  .banner.warn { background: #fdf0dc; border-color: #ebcf9c; }
+  .papier { background: var(--papier); border: 1px solid var(--linie); border-radius: 14px; padding: 16px; }
+  pre#text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0; }
+  form { margin-top: 14px; display: grid; gap: 12px; }
+  label { display: grid; gap: 4px; font-weight: 600; }
+  label.zeile { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  input[type=text] { font: inherit; min-height: 48px; padding: 8px 12px; border: 1px solid var(--linie); border-radius: 12px; }
+  input[type=checkbox] { width: 24px; height: 24px; margin-top: 2px; flex: 0 0 auto; }
+  canvas { width: 100%; height: 180px; border: 1px dashed #8a93a6; border-radius: 12px; background: #fff; touch-action: none; display: block; }
+  .knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { font: inherit; min-height: 48px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--linie); background: #fff; cursor: pointer; }
+  button.primaer { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .klein { font-size: .85rem; color: var(--leise); margin: 0; }
+  .fehler { color: #b3261e; margin: 0; }
+  [hidden] { display: none !important; }
+  @media print { body { background: #fff; } .banner, form, .knoepfe, .klein-druck-aus { display: none !important; } .papier { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titel">Vertrag</h1>
+  <div id="banner" class="banner" role="status" hidden></div>
+  <article class="papier" id="papier" hidden><pre id="text"></pre></article>
+  <form id="formular" hidden novalidate>
+    <label>Ihr vollständiger Name
+      <input type="text" id="name" autocomplete="name" maxlength="120">
+    </label>
+    <div>
+      <label for="pad">Ihre Unterschrift (mit dem Finger zeichnen)</label>
+      <canvas id="pad" aria-label="Unterschriftsfeld"></canvas>
+      <div class="knoepfe" style="margin-top:8px"><button type="button" id="leeren">Neu zeichnen</button></div>
+    </div>
+    <label class="zeile"><input type="checkbox" id="gelesen"> <span>Ich habe den Vertrag gelesen und bin mit dem Inhalt einverstanden.</span></label>
+    <p class="fehler" id="fehler" role="alert"></p>
+    <div class="knoepfe"><button type="submit" class="primaer" id="senden">Verbindlich unterschreiben</button></div>
+    <p class="klein">Mit dem Absenden werden Ihr Name, Ihre Unterschrift und der Zeitpunkt gespeichert. Das Dokument bekommt eine Prüfsumme, damit spätere Änderungen auffallen.</p>
+  </form>
+  <div class="knoepfe" id="druck" hidden style="margin-top:12px"><button type="button" id="drucken">Drucken oder als PDF speichern</button></div>
+</main>
+<script type="module" src="./vertrag.js"></script>
+</body>
+</html>
