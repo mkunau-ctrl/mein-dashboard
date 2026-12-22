@@ -9,6 +9,8 @@ import { esc, zuHtml } from './markdown.js';
 import { TEL_ICON } from './teile.js';
 import { mailHtml, verbindeMail } from './mail.js';
 import { vertragHtml, verbindeVertrag } from './vertrag.js';
+import { gewaehltAm } from './waehlen.js';
+import { gewaehltText } from './logik.js';
 
 function sichereUrl(url) {
   return /^https?:\/\//i.test(String(url || '')) ? url : '';
@@ -66,11 +68,11 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
         <p class="akq-branche">${esc(firma.branche || '')}</p>
         <p class="akq-chef">Chef: <strong>${esc(firma.chef || 'unbekannt')}</strong>${firma.chef_rolle ? ` <small>(${esc(firma.chef_rolle)})</small>` : ''}</p>
         <div class="akq-aktionen">
-          ${tel ? `<a class="akq-anrufen" href="${tel}">${TEL_ICON}<span>${esc(firma.telefon)}</span></a>` : ''}
+          ${tel ? `<a class="akq-anrufen" href="${tel}" data-waehlen="${esc(firma.id)}">${TEL_ICON}<span>${esc(firma.telefon)}</span></a>` : ''}
           ${web ? `<a class="chip" href="${esc(web)}" target="_blank" rel="noopener noreferrer">Website</a>` : ''}
         </div>
         ${firma.telefon_hinweis ? `<p class="akq-klein">${esc(firma.telefon_hinweis)}</p>` : ''}
-        <p class="akq-status"><span>Stand:</span> ${esc(statusText(firma, heute))}${firma.empfang_name ? ` · Empfang: ${esc(firma.empfang_name)}` : ''}</p>
+        <p class="akq-status"><span>Stand:</span> ${esc(statusText(firma, heute))}${gewaehltAm(firma) ? ` · ${esc(gewaehltText(gewaehltAm(firma)))}` : ''}${firma.empfang_name ? ` · Empfang: ${esc(firma.empfang_name)}` : ''}</p>
         ${firma.naechster_schritt ? `<p class="akq-klein">Nächster Schritt: ${esc(firma.naechster_schritt)}</p>` : ''}
         <p class="akq-gespeichert" role="status" hidden></p>
         <div class="akq-knoepfe">

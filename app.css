@@ -1038,6 +1038,7 @@ body.akq-gespraech-offen { overflow: hidden; }
 /* Am Handy, sobald eine Firma offen ist: Suche, Zahlen und Filter gehören zur Liste und stehen nicht mehr über dem Steckbrief. */
 @media (max-width: 999px) {
   #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-schnellnavigation,
+  #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-branchen,
   #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-kopf,
   #akq-inhalt:has(.akq-zweispaltig.hat-auswahl) > .akq-filter { display: none; }
 }
@@ -1063,6 +1064,9 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-mail-termin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .akq-mail-liste { list-style: none; margin: 10px 0 0; padding: 0; font-size: .85rem; color: var(--text-2); }
 .akq-mail-liste li + li { margin-top: 4px; }
+
+.akq-branchen { margin-bottom: 10px; }
+.akq-gewaehlt { display: block; color: var(--text-2); font-size: .8rem; margin-top: 2px; }
 
 /* Vertrag per QR-Code (2026-12-22) */
 .akq-vertrag textarea { font-family: inherit; min-height: 5em; }
