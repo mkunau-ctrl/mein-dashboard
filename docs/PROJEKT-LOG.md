@@ -4,6 +4,12 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-22 – E-Mail: Blindkopie an Mark
+
+**Was:** Jede vom Versand-Dienst gesendete Mail geht zusätzlich als Blindkopie an die Adresse in `MAIL_KOPIE_AN` (nur in `automatisierung/.env`, leer = keine Kopie). Mark sieht so den genauen Text samt Meet-Link. Die Adresse wird geprüft, Zeilenumbrüche werden entfernt (Test gegen eingeschleuste Kopfzeilen).
+
+---
+
 ## 2026-12-22 – E-Mail-Versand eingerichtet, Autostart-Aufgabe
 
 **Was:** Google-Cloud-Projekt mit Calendar- und Gmail-API, OAuth-Client „Desktop-App“, Refresh-Token per `google-einrichten.mjs`; Schlüssel nur in `automatisierung/.env`. Testauftrag an die eigene Adresse wurde mit Meet-Link gesendet. `aufgaben-registrieren.ps1` legt zusätzlich die Aufgabe `MeinDashboard-MailSenden` (beim Anmelden) an, aber nur, wenn `GOOGLE_REFRESH_TOKEN` gesetzt ist.
