@@ -27,4 +27,12 @@ if ($PSCmdlet.ShouldProcess('MeinDashboard-ObsidianSync', 'Aufgabe anlegen')) {
 if ($PSCmdlet.ShouldProcess('MeinDashboard-Telegram', 'Aufgabe anlegen')) {
   Register-ScheduledTask -TaskName 'MeinDashboard-Telegram' -Action $tgAktion -Trigger $tgTrigger -Settings $tgEinst -Force | Out-Null
 }
+# Versand-Dienst fuer E-Mails (Termin-Mail mit Meet-Link): nur anlegen, wenn Google eingerichtet ist.
+if (Select-String -Path (Join-Path $basis 'automatisierung\.env') -Pattern '^GOOGLE_REFRESH_TOKEN=.+' -Quiet) {
+  $mailBefehl = "Set-Location '$basis'; & '$node' automatisierung\mail-senden.mjs"
+  $mailAktion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -Command `"$mailBefehl`""
+  if ($PSCmdlet.ShouldProcess('MeinDashboard-MailSenden', 'Aufgabe anlegen')) {
+    Register-ScheduledTask -TaskName 'MeinDashboard-MailSenden' -Action $mailAktion -Trigger $tgTrigger -Settings $tgEinst -Force | Out-Null
+  }
+}
 Write-Host "Fertig. Basis: $basis"
