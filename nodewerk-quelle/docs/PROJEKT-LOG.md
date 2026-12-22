@@ -1,5 +1,13 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-22 – Google Search Console verbunden, Kontaktadresse geändert (live)
+
+**Was:** Die Domain ist in der Search Console als Domain-Property bestätigt (TXT-Eintrag in Vercel DNS, stehen lassen). Die Sitemap ist eingereicht; die Startseite ist indexiert. Auf Wunsch des Nutzers steht überall auf der Website eine neue Kontakt-E-Mail (PR #105, live geprüft).
+
+**Entscheidung:** Außenauftritt als „Nodework Agent“.
+
+**Offen:** Sitemap-Status in ein paar Tagen prüfen. Google-Unternehmensprofil anlegen. Anbietername im Impressum prüfen (dort noch Kolesweb).
+
 ## 2026-12-22 – Runde 29b: „Page not found“, graue Streifen, Wortbruch (live)
 
 **Was:** Auf nodework-agent.com führten „Agenten“, „Datenschutz“ und der 2-Minuten-Check ins Leere (404), weil in `vercel.json` (Repo mein-dashboard) die Rewrites für die drei neuen Seiten fehlten. Ergänzt, dazu dauerhafte Weiterleitungen von Pfaden ohne `.html` und drei Einträge in der Sitemap. Am breiten Bildschirm (>1360 px) hatte der Agenten-Abschnitt graue Seitenstreifen, und „Kanzleiprogramme“ brach mitten im Wort um. Beides per CSS behoben. Die Korrektur am Chat-Log (nur Statuscode) ist ebenfalls live. PRs #100, #101, #102.
