@@ -1,5 +1,23 @@
 # Projekt-Log: nodewerk-website
 
+## 2026-12-22 – Runde 29: Animationen passen zum Inhalt
+
+**Was:** Das Einblenden kennt nur noch eine Art: sanft von unten, eine Kurve (`--ruhe`), Geschwister leicht gestaffelt. Vorher wechselten sechs Arten plus Wischen ohne Bezug zum Inhalt.
+- Das Dashboard spielt seinen Ablauf einmal vor, sobald es ins Bild kommt: Feed, Schalter, Tonfall, Entwurf mit Freigabe, Apps, Linie. Danach bleibt das Ergebnis stehen. Vorher liefen dort rund 30 Schleifen.
+- Der Hero-Bot atmet nur noch leicht. Ring, schwebende Chips, Antenne und Lämpchen laufen nicht mehr dauernd, die Chips blenden einmal ein.
+- An der Erde pulsieren die Beschriftungen nicht mehr, und die Sterne funkeln langsamer.
+- Die Ablauf-Schritte der Fokus-Karte leuchten einmal nacheinander auf. Der letzte Schritt bleibt an.
+- Hover ist einheitlich: Karten heben sich langsam an, Pfeile rutschen, und Knöpfe geben beim Drücken nach. Primärknöpfe tragen einen Pfeil.
+- Die einzige Dauerschleife mit Ziel ist der Pfeil am Termin-Knopf unten: Er stupst alle 5 s kurz an.
+
+**Warum:** Wunsch des Nutzers. Er nannte eine Referenzseite, deren Animationen zum Inhalt passen. Seine eigene Seite hatte einfach viele. Übernommen wurden nur Prinzipien, kein Code und kein Design.
+
+**Gemessen (Testbrowser, emuliert):** Gleichzeitig laufende Endlos-Animationen auf der Startseite: früher bis 40, jetzt höchstens 4 (Bot atmet, Augen blinzeln, Cursor in der Sprechblase, Live-Punkt, Termin-Pfeil). Es gibt nur noch eine Einblendart. Keine Konsolenfehler, keine Verbreiterung. Alle 8 Unterseiten wurden geprüft.
+
+**Entscheidungen:** Erde, Prisma und Laufbänder bleiben, weil sie Inhalt zeigen: wohin die Daten gehen, die drei Agenten, die Anbindungen. Der Live-Punkt bleibt, weil er „live“ bedeutet. Bei „weniger Bewegung“ zeigt das Dashboard sofort das Endbild.
+
+**Offen:** Prüfung auf dem echten iPhone. Ob das auch auf nodework-agent.com live gehen soll, entscheidet der Nutzer.
+
 ## 2026-12-19 – Runde 28: Leistungs-Durchgang (gemessen, alt gegen neu)
 
 **Was:** Messung mit Playwright (Chromium, Handy 390×844, CPU vierfach gedrosselt, CDP-Metriken und Trace mit Invalidierungs-Gründen) gegen den Stand vor der Runde. Dann diese Änderungen:
@@ -23,6 +41,13 @@
 - Scrollen über die ganze Startseite: Layout-Durchläufe 184 → 46, Layout-Zeit 360 → 107 ms, Bildzeit-Median 50 → 33 ms.
 - Hero-Abschnitt: Bilder 44 → 85.
 - Seitenstart (langsames Netz): Hauptthread blockiert 3,4–4,0 → 2,75 s, LCP im Mittel 4,1 → 3,4 s.
+
+**Nachtrag 28c:**
+- Erde und Prisma schreiben Stile nur noch bei Änderung (Himmel, Hinweis, Beschriftungen, Fortschrittsbalken, Hero-Verschiebung).
+- Die Lichtpunkte auf den Bögen werden nur gerechnet und hochgeladen, wenn sie sichtbar sind.
+- Die Prisma-Abschattung ist ein leeres Element `.kk-dunkel` mit direkter opacity statt der geerbten Variable `--d`.
+- Hero-Abschnitt beim Scrollen danach: 97–109 Bilder statt 36–48 je 3 s, Median 17–33 ms statt 50 ms.
+- Die Selektor-Statistik zeigt: Das Abgleichen der CSS-Selektoren kostet nur etwa 1 ms. Ein CSS-Aufräumen bringt für die Flüssigkeit also nichts.
 
 **Entscheidungen:** Kein `content-visibility:auto`, weil das Risiko von Scroll-Sprüngen mit Sticky-Bereichen zu hoch ist. Kein Umbau der SVG-Bot-Animationen (kleine Flächen, laufen nur sichtbar).
 

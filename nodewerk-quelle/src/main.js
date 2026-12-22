@@ -101,14 +101,13 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
   const einz = bereich.flatMap((b) => [...b.querySelectorAll(EINZELN)]).filter((el) => !el.closest(BAUSTEIN) && !el.closest(AUS) && !el.parentElement.closest(EINZELN));
   const els = [...new Set([...bau, ...einz])].filter((el) => !el.matches('.spiel, .stapel, .dv, .ag-leiste'));
   document.querySelectorAll('.reveal').forEach((c) => { if (els.some((e) => c !== e && c.contains(e))) c.classList.remove('reveal'); });
-  // Wischen (clip-path) nur für große Überschriften: clip-path wird nicht auf der Grafikkarte animiert
-  const arten = ['von-links', 'hoch', 'von-rechts', 'zoom', 'kipp', 'dreh'];
-  let n = 0;
+  // Runde 29: nur noch EINE ruhige Art (sanft von unten), Geschwister leicht gestaffelt.
+  // Vorher wechselten sechs Arten (links, rechts, Zoom, Kippen, Drehen, Wischen) ohne Bezug zum Inhalt.
   els.forEach((el) => {
     const geschw = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
     el.classList.add('reveal');
-    el.dataset.art = el.matches('h1, h2') ? 'wisch' : arten[(n++ * 3 + geschw) % arten.length];
-    el.style.setProperty('--rd', Math.min(geschw, 6) * 140 + 'ms');  // eigene Variable: --d nutzt das Prisma für die Abschattung
+    el.dataset.art = 'hoch';
+    el.style.setProperty('--rd', Math.min(geschw, 5) * 90 + 'ms');  // eigene Variable: --d nutzt das Prisma für die Abschattung
   });
 }
 const reveals = document.querySelectorAll('.reveal');
@@ -120,7 +119,7 @@ if ('IntersectionObserver' in window && !reduce) {
   const zeige = (el) => {
     el.style.willChange = 'transform, opacity';
     el.classList.add('in');
-    const warte = (parseFloat(el.style.getPropertyValue('--rd')) || 0) + 1700;
+    const warte = (parseFloat(el.style.getPropertyValue('--rd')) || 0) + 1300;
     setTimeout(() => {
       el.classList.remove('reveal', 'in');
       delete el.dataset.art;
@@ -134,11 +133,20 @@ if ('IntersectionObserver' in window && !reduce) {
     io.unobserve(e.target);
   }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
   reveals.forEach((r) => {
-    const ziel = r.dataset.art === 'wisch' && r.parentElement ? r.parentElement : r;
+    const ziel = r;
     if (!zuordnung.has(ziel)) { zuordnung.set(ziel, []); io.observe(ziel); }
     zuordnung.get(ziel).push(r);
   });
 } else reveals.forEach((r) => r.classList.add('in'));
+
+/* ---------- Dashboard spielt seinen Ablauf EINMAL, wenn es ins Bild kommt, und bleibt beim Ergebnis stehen ---------- */
+{
+  const dv = document.getElementById('dv');
+  if (dv && 'IntersectionObserver' in window && !reduce) {
+    const io3 = new IntersectionObserver((es) => { if (es[0].isIntersecting) { dv.classList.add('spielt'); io3.disconnect(); } }, { threshold: 0.35 });
+    io3.observe(dv);
+  } else if (dv) dv.classList.add('spielt');
+}
 
 /* ---------- Dauer-Animationen nur im Bild laufen lassen (spart Rechenzeit beim Scrollen) ---------- */
 if ('IntersectionObserver' in window) {

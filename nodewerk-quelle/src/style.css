@@ -1474,3 +1474,84 @@ html body .dash-status .lebt u::after{content:"";position:absolute;inset:0;borde
 html body .kk::after{content:none!important}
 .kk-dunkel{position:absolute;inset:0;z-index:5;background:#1e2b45;opacity:0;pointer-events:none}
 .ruhig .kk-dunkel{display:none}
+
+/* =====================================================================
+   Runde 29: Animationen passen zum Inhalt. Eine Kurve, eine Einblendart,
+   Dauerschleifen nur, wo sie etwas erklären. Ruhe statt Effekt.
+   ===================================================================== */
+:root{--ruhe:cubic-bezier(.2,.8,.2,1)}
+/* Einblenden: nur noch sanft von unten (main.js setzt überall data-art="hoch") */
+html body .reveal[data-art]{transform:translate3d(0,22px,0);filter:none;clip-path:none;transition:opacity 1s var(--ruhe) var(--rd,0ms),transform 1.1s var(--ruhe) var(--rd,0ms)}
+html body .reveal[data-art].in{opacity:1;transform:none}
+
+/* Hover: alles Klickbare hebt sich gleich langsam an, Pfeile rutschen nach rechts */
+html body .btn{transition:transform .5s var(--ruhe),background-color .4s,color .4s,border-color .4s,box-shadow .5s var(--ruhe)}
+html body .btn:active{transform:scale(.97);transition-duration:.12s}
+html body .mini,html body .alltag-fall,html body .card,html body .agent-box,html body .check-punkt{transition:transform .7s var(--ruhe),box-shadow .7s var(--ruhe),border-color .4s}
+@media(hover:hover){
+  html body .mini:hover,html body .alltag-fall:hover,html body .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(16,24,40,.28)}
+  html body .mini:hover .weg-pfeil{transform:translateX(5px)}
+  html body .btn-primary:hover::after{transform:translateX(4px)}
+}
+html body .weg-pfeil{display:inline-block;transition:transform .6s var(--ruhe)}
+html body .btn-primary::after{content:"→";display:inline-block;transition:transform .6s var(--ruhe)}
+/* Die eine Dauerschleife: der Pfeil am Termin-Knopf unten stupst alle paar Sekunden an */
+html body .cta-box .btn-primary::after{animation:stups 5s var(--ruhe) 2s infinite}
+@media(hover:hover){html body .cta-box .btn-primary:hover::after{animation-play-state:paused}}
+@keyframes stups{0%,72%,100%{transform:none}86%{transform:translateX(6px)}}
+
+/* Hero-Bot: atmet nur noch leicht. Ring, schwebende Chips, Antenne und Lämpchen ohne Dauerschleife */
+html body .held-bot.laeuft .hb-figur{animation:hbAtem 6s ease-in-out infinite}
+@keyframes hbAtem{50%{transform:translateY(-4px)}}
+html body .held-bot .hb-boden{animation:none!important}
+html body .held-bot.laeuft .hb-chip,html body .held-bot .hb-chip{animation:hbChipEin .9s var(--ruhe) both;opacity:1}
+html body .held-bot.laeuft .hb-c2{animation-delay:.25s}html body .held-bot.laeuft .hb-c3{animation-delay:.5s}
+@keyframes hbChipEin{from{opacity:0;transform:translateY(8px)}}
+html body .b-ant,html body .b-licht{animation:none!important}
+
+/* Erde: Beschriftungen pulsieren nicht mehr, Sterne funkeln langsamer */
+html body .stage .tag i::after{animation:none!important;display:none}
+html body .sky-stars circle{animation-duration:7s}
+
+/* Ablauf-Schritte in der Fokus-Karte: leuchten EINMAL nacheinander auf, der letzte bleibt an */
+html body .fokus-ablauf span::before{animation:schrittEin 1.2s var(--ruhe) both}
+html body .fokus-ablauf span:nth-child(3)::before{animation-delay:1.2s}
+html body .fokus-ablauf span:nth-child(5)::before{animation:schrittEnde .6s var(--ruhe) 2.4s both}
+html body .fokus:not(.an) .fokus-ablauf span::before{animation:none}
+@keyframes schrittEin{0%,60%{opacity:1}100%{opacity:0}}
+@keyframes schrittEnde{from{opacity:0}to{opacity:1}}
+
+/* Dashboard: spielt den Ablauf EINMAL vor (Klasse .spielt), dann bleibt das Ergebnis stehen.
+   Grundzustand ist das Endbild, die Animationen laufen von "vorher" dorthin. */
+html body .dv .dv-feed ul,html body .dv .sw::after,html body .dv .sw::before,html body .dv .dv-ton span,html body .dv .dv-zeile,html body .dv .dv-ok em,html body .dv .dv-apps i,html body .dv .dv-apps i::after,html body .dv .dv-chart path{animation-iteration-count:1;animation-fill-mode:both;animation-play-state:paused}
+html body .dv.spielt .dv-feed ul,html body .dv.spielt .sw::after,html body .dv.spielt .sw::before,html body .dv.spielt .dv-ton span,html body .dv.spielt .dv-zeile,html body .dv.spielt .dv-ok em,html body .dv.spielt .dv-apps i,html body .dv.spielt .dv-apps i::after,html body .dv.spielt .dv-chart path{animation-play-state:running}
+html body .dv .dv-feed ul{animation-name:dvAnFeed;animation-duration:2.6s;animation-timing-function:var(--ruhe);animation-delay:.2s}
+html body .dv .sw::before{opacity:1;animation:dvAnAus .5s var(--ruhe) .6s both paused}
+html body .dv .sw::after{transform:translateX(1.2em);animation:dvAnKnopf .5s var(--ruhe) .6s both paused}
+html body .dv .sw.s2::before,html body .dv .sw.s2::after{animation-delay:1s}
+html body .dv .sw.s3::before,html body .dv .sw.s3::after{animation-delay:1.4s}
+html body .dv .dv-ton span{animation:none}
+html body .dv .dv-ton .t2{background:var(--lime,#d9f43b);color:#111;border-color:transparent;animation:dvAnTon .5s var(--ruhe) 1.8s both paused}
+html body .dv .dv-zeile{animation:dvAnZeile .9s var(--ruhe) .3s both paused}
+html body .dv .dv-zeile.z2{animation-delay:.6s}html body .dv .dv-zeile.z3{animation-delay:.9s}
+html body .dv .dv-ok .a{opacity:0;animation:dvAnAus .35s ease 2.3s both paused}
+html body .dv .dv-ok .b{opacity:1;animation:dvAnEin .35s ease 2.3s both paused}
+html body .dv .dv-apps i{animation:dvapp 3s ease-in-out .4s 1 both paused}
+html body .dv .dv-apps i::after{animation:dvring 1.6s ease-out .4s 1 both paused}
+html body .dv .dv-apps .a2,html body .dv .dv-apps .a2::after{animation-delay:.6s}
+html body .dv .dv-apps .a3,html body .dv .dv-apps .a3::after{animation-delay:.8s}
+html body .dv .dv-apps .a4,html body .dv .dv-apps .a4::after{animation-delay:1s}
+html body .dv .dv-apps .a5,html body .dv .dv-apps .a5::after{animation-delay:1.2s}
+html body .dv .dv-chart .ln{stroke-dashoffset:0;animation:dvAnLinie 1.8s var(--ruhe) .6s both paused}
+html body .dv .dv-chart .fl{opacity:1;animation:dvAnEin 1.2s ease 1.4s both paused}
+@keyframes dvAnFeed{from{transform:translateY(-50%)}}
+@keyframes dvAnAus{from{opacity:1}to{opacity:0}}
+html body .dv .sw::before{animation-name:dvAnEin}
+@keyframes dvAnEin{from{opacity:0}to{opacity:1}}
+@keyframes dvAnKnopf{from{transform:none}}
+@keyframes dvAnTon{from{background:transparent;color:#fff;border-color:rgba(255,255,255,.2)}}
+@keyframes dvAnZeile{from{transform:scaleX(0)}}
+@keyframes dvAnLinie{from{stroke-dashoffset:100}}
+html body .dv.spielt .sw::before,html body .dv.spielt .sw::after,html body .dv.spielt .dv-ton .t2,html body .dv.spielt .dv-zeile,html body .dv.spielt .dv-ok em,html body .dv.spielt .dv-apps i,html body .dv.spielt .dv-apps i::after,html body .dv.spielt .dv-chart path{animation-play-state:running}
+/* Rücksicht auf "weniger Bewegung" und Daten-Sparmodus: gleich das Endbild */
+@media(prefers-reduced-motion:reduce){html body .dv *,html body .dv *::before,html body .dv *::after,html body .cta-box .btn-primary::after{animation:none!important}}
