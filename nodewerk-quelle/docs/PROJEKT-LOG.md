@@ -1,6 +1,215 @@
 # Projekt-Log: nodewerk-website
 
-## 2026-12-09 – Runde 10: Logos, Erde mit Standorten, KI-Chat (lokal, nicht live)
+## 2026-12-22 – Runde 29: Animationen passen zum Inhalt
+
+**Was:** Das Einblenden kennt nur noch eine Art: sanft von unten, eine Kurve (`--ruhe`), Geschwister leicht gestaffelt. Vorher wechselten sechs Arten plus Wischen ohne Bezug zum Inhalt.
+- Das Dashboard spielt seinen Ablauf einmal vor, sobald es ins Bild kommt: Feed, Schalter, Tonfall, Entwurf mit Freigabe, Apps, Linie. Danach bleibt das Ergebnis stehen. Vorher liefen dort rund 30 Schleifen.
+- Der Hero-Bot atmet nur noch leicht. Ring, schwebende Chips, Antenne und Lämpchen laufen nicht mehr dauernd, die Chips blenden einmal ein.
+- An der Erde pulsieren die Beschriftungen nicht mehr, und die Sterne funkeln langsamer.
+- Die Ablauf-Schritte der Fokus-Karte leuchten einmal nacheinander auf. Der letzte Schritt bleibt an.
+- Hover ist einheitlich: Karten heben sich langsam an, Pfeile rutschen, und Knöpfe geben beim Drücken nach. Primärknöpfe tragen einen Pfeil.
+- Die einzige Dauerschleife mit Ziel ist der Pfeil am Termin-Knopf unten: Er stupst alle 5 s kurz an.
+
+**Warum:** Wunsch des Nutzers. Er nannte eine Referenzseite, deren Animationen zum Inhalt passen. Seine eigene Seite hatte einfach viele. Übernommen wurden nur Prinzipien, kein Code und kein Design.
+
+**Gemessen (Testbrowser, emuliert):** Gleichzeitig laufende Endlos-Animationen auf der Startseite: früher bis 40, jetzt höchstens 4 (Bot atmet, Augen blinzeln, Cursor in der Sprechblase, Live-Punkt, Termin-Pfeil). Es gibt nur noch eine Einblendart. Keine Konsolenfehler, keine Verbreiterung. Alle 8 Unterseiten wurden geprüft.
+
+**Entscheidungen:** Erde, Prisma und Laufbänder bleiben, weil sie Inhalt zeigen: wohin die Daten gehen, die drei Agenten, die Anbindungen. Der Live-Punkt bleibt, weil er „live“ bedeutet. Bei „weniger Bewegung“ zeigt das Dashboard sofort das Endbild.
+
+**Offen:** Prüfung auf dem echten iPhone. Ob das auch auf nodework-agent.com live gehen soll, entscheidet der Nutzer.
+
+## 2026-12-19 – Runde 28: Leistungs-Durchgang (gemessen, alt gegen neu)
+
+**Was:** Messung mit Playwright (Chromium, Handy 390×844, CPU vierfach gedrosselt, CDP-Metriken und Trace mit Invalidierungs-Gründen) gegen den Stand vor der Runde. Dann diese Änderungen:
+- Die 24 Erd-Beschriftungen pulsierten per `box-shadow`. Jetzt pulsiert ein Ring mit transform/opacity, und nur bei sichtbaren Beschriftungen (Klasse `sicht`).
+- Die Schritt-Punkte im Fokus-Kasten, die Dashboard-Schalter und der Live-Punkt laufen jetzt über eine Ebene mit opacity statt über Farbe/Hintergrund/Schatten.
+- Der Bot im Hero hält an, sobald der Vorhang weg ist (`data-ruhe`). Der geschlossene Chat animiert nicht mehr unsichtbar.
+- Der Vorhang setzt die opacity direkt an zwei leeren Nebel-Elementen (`.nebel-a/b`) und an der Zeichenfläche. Vorher hing die geerbte Variable `--vorhang` an der ganzen Bühne.
+- Bild-Kacheln, Prisma, Kartenstapel und Ablauf-Linie rechnen nur noch, wenn sie im Bild sind, und höchstens einmal pro Bild. Lesen und Schreiben sind getrennt (vorher Layout-Thrashing beim Stapel, der Linie und den Wende-Karten).
+- Der Lesebalken misst die Seitenhöhe nur noch bei Größenänderung (ResizeObserver).
+- Die Laufbänder konnten zwei Schleifen gleichzeitig starten. Das ist behoben.
+- Die Erde zeichnet im Stillstand (1,5 s ohne Scrollen und Maus) nur jedes zweite Bild. Die Hauptschleife ruht auf dem Handy, wenn die Bühne nicht im Bild ist.
+- Pixeldichte auf Touch: 1,5 → 1,25.
+- three.js wird erst nach dem Seitenstart geladen (erstes Scrollen/Tippen oder Leerlauf). Der Vorhang läuft auch ohne geladene Erde.
+- Die drei Schriften der ersten Ansicht werden vorgeladen (`partials/head.html`).
+- In der Vorschau-Kopie (`vercel.json` im Dashboard-Repo, Branch vorschau-steuerberater) gilt jetzt für `/nodewerk/assets/*` „immutable“.
+
+**Warum:** Nutzer wünscht „so flüssig wie noch nie“ und eine Stunde Dauer-Optimierung.
+
+**Messwerte (Emulation, kein echtes Gerät):**
+- Stil-Arbeit im Stillstand am Seitenanfang: 335 → 66 ms pro 2 s.
+- Scrollen über die ganze Startseite: Layout-Durchläufe 184 → 46, Layout-Zeit 360 → 107 ms, Bildzeit-Median 50 → 33 ms.
+- Hero-Abschnitt: Bilder 44 → 85.
+- Seitenstart (langsames Netz): Hauptthread blockiert 3,4–4,0 → 2,75 s, LCP im Mittel 4,1 → 3,4 s.
+
+**Nachtrag 28c:**
+- Erde und Prisma schreiben Stile nur noch bei Änderung (Himmel, Hinweis, Beschriftungen, Fortschrittsbalken, Hero-Verschiebung).
+- Die Lichtpunkte auf den Bögen werden nur gerechnet und hochgeladen, wenn sie sichtbar sind.
+- Die Prisma-Abschattung ist ein leeres Element `.kk-dunkel` mit direkter opacity statt der geerbten Variable `--d`.
+- Hero-Abschnitt beim Scrollen danach: 97–109 Bilder statt 36–48 je 3 s, Median 17–33 ms statt 50 ms.
+- Die Selektor-Statistik zeigt: Das Abgleichen der CSS-Selektoren kostet nur etwa 1 ms. Ein CSS-Aufräumen bringt für die Flüssigkeit also nichts.
+
+**Entscheidungen:** Kein `content-visibility:auto`, weil das Risiko von Scroll-Sprüngen mit Sticky-Bereichen zu hoch ist. Kein Umbau der SVG-Bot-Animationen (kleine Flächen, laufen nur sichtbar).
+
+**Stand danach:** Handy und Desktop per Screenshot geprüft (Hero, Vorhang, Erde, Prisma, Dashboard), keine Konsolenfehler, keine Verbreiterung, alle 8 Unterseiten ohne Fehler. Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „Attribut-Selektor auf style“, „Animierter box-shadow/Hintergrund in Dauerschleife“.
+
+## 2026-12-19 – Runde 27: Prisma-Fehler behoben, flüssiger
+
+**Was:** Das Einblend-System aus Runde 26 hatte die Prisma-Karten (`.kk`) erfasst. Es überschrieb ihre 3D-Drehung mit `transform:none`, und seine Verzögerungs-Variable `--d` kollidierte mit der Abschattungs-Variable des Prismas. Ergebnis: Die Karten lagen flach übereinander, das Dreieck war kaputt. Jetzt sind `.kk` und `.kar` ausgenommen, und die Verzögerung heißt `--rd`. Nach dem Einblenden entfernt main.js alle Einblend-Regeln wieder (Klasse, data-art, will-change). Damit gelten wieder die eigenen Hover-Bewegungen der Karten, und die Grafikkarten-Ebenen werden freigegeben. Gewischt wird nur noch bei h1/h2 (clip-path läuft nicht auf der Grafikkarte). Der Weichzeichner (backdrop-filter) ist aus der Navigation, aus allen Bühnen-Elementen und aus dem Menü-Hintergrund entfernt. Dauer-Animationen in Abschnitten außerhalb des Bildes werden per `data-ruhe` angehalten.
+
+**Warum:** Nutzer meldet einen Fehler am Dreieck und wünscht „so flüssig wie noch nie“.
+
+**Stand danach:** Build grün. Prisma-Karten haben wieder ihre Winkel 0/120/240° (gemessen), der Screenshot zeigt das Prisma mit Deckfläche. Einblendungen und Pausen ließen sich im ausgeblendeten Browser-Pane nicht live prüfen. Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „Einblend-System erfasst 3D-Flächen“.
+
+**Offene Punkte:** Prüfung auf dem iPhone durch den Nutzer.
+
+## 2026-12-17 – Runde 26: Alles blendet ein, langsamer, weniger Ruckeln
+
+**Was:** Wirklich alles in Inhalt und Fußzeile blendet jetzt beim Scrollen ein: Bausteine (Karten, Schritte, Bänder, FAQ, Kalender) als Ganzes, sonst jede Überschrift, jeder Absatz, Listenpunkt, Knopf und jedes Bild einzeln, mit sieben Arten (links, rechts, hoch, Zoom, Wischen, Kippen, Drehen) und 140 ms Staffelung. Dauer etwa 1,3–1,5 s statt 0,9 s. Gegen Ruckeln: --vorhang wird nur noch an der Bühne gesetzt (nicht an <html>), backdrop-filter im Nebel und Unschärfe-Einblendung entfernt, Erde wird nicht mehr skaliert. Wisch-Elemente lösen über ihren Elternblock aus. main und Fußzeile schneiden seitliches Überstehen ab.
+
+**Warum:** Mark: langsamer, wirklich alles mit Effekt, vieles ruckelte.
+
+**Stand danach:** Build grün; auf allen 9 Seiten bei 375 px keine Verbreiterung, Einblendungen vorhanden. Optischer Test diesmal nur eingeschränkt (Browser-Pane war ausgeblendet). Echtes iPhone nicht geprüft. Fehlerkatalog ergänzt: „CSS-Variable pro Bild an <html>“, „Einblendung mit clip-path startet nie“.
+
+## 2026-12-17 – Runde 25: Vorhang-Hero und abwechslungsreiche Einblendungen
+
+**Was:** (1) Startseite: Der Hero (Überschrift, Roboter) ist jetzt ein Vorhang mit Seitenhintergrund, der 1:1 mit dem Scrollen hochfährt. An seiner Unterkante liegt ein grauer, weichgezeichneter Nebelrand (Verlauf + backdrop-filter), darunter erscheint die Erde, die dabei von leicht verkleinert/blass auf voll wächst (CSS-Variable --vorhang aus main.js). Das alte Wegfliegen der Wörter ist aus. (2) Einblendungen: main.js gibt Köpfen, Schritten, Karten, Listenpunkten, FAQ usw. auf allen Seiten je eine eigene Art (von links, von rechts, Zoom, unscharf, Wischen, Kippen, hoch) und staffelt Geschwister um 90 ms. Bühne, Kartenspiel, Stapel, Agenten-Leisten und Dashboard sind ausgenommen.
+
+**Warum:** Mark wollte den Aufdeck-Effekt einer Agentur-Seite (nur die Animation, nicht das Design), am liebsten so, dass die Erde daraus erscheint, und dass nicht alles gleich einblendet.
+
+**Entscheidungen:** Nur das Prinzip nachgebaut (eigener Code, kein fremder Code/Design übernommen). Reduzierte Bewegung: alles sofort sichtbar, kein Nebel.
+
+**Stand danach:** Build grün, 375 und 1280 angesehen, keine Seitenverbreiterung. Risiko: backdrop-filter über der WebGL-Erde kann auf älteren iPhones ruckeln, nicht auf echtem Gerät gemessen; Abhilfe wäre, den Weichzeichner zu entfernen und nur den Verlauf zu behalten.
+
+## 2026-12-17 – Runde 24: Wende-Karten neu gestaltet
+
+**Was:** Die Grundsatz-Karten auf datenschutz.html sind jetzt hell (weiß, feiner Rand, Schatten) mit Nummer in Lime-Pille und rundem Dreh-Symbol; die Rückseite ist dunkelblau mit Lime-Titel und weißem Text. Auf dem Handy flache Zeilen (128 px) statt großer schwarzer Blöcke; am Rechner 3×2-Raster. Nur CSS (Block „Runde 24“ am Ende von src/style.css).
+
+**Warum:** Mark: Design der Karten (große schwarze Flächen, grelle Lime-Rückseite) gefiel nicht.
+
+**Stand danach:** Build grün, bei 375 und 1280 angesehen, längste Rückseite passt. Nicht auf echtem iPhone geprüft.
+
+## 2026-12-17 – Runde 23: Ablauf zuerst, Termin am Ende
+
+**Was:** Auf ablauf.html stehen die drei Schritte wieder direkt unter dem Kopf, der Buchungsbereich kommt danach mit der schlichten Überschrift „Termin buchen“. Der Link im Kopf heißt „Direkt zum Termin ↓“. Zeitangabe auf „Termine zwischen 15 und 21 Uhr“ geändert, auch im Wissen des Chat-Assistenten (server/api/nodework-wissen.js).
+
+**Warum:** Mark: erst der Ablauf, am Ende „Termin buchen“; er hat nur von 15 bis 21 Uhr Zeit.
+
+**Entscheidungen:** Wochentage weggelassen, weil nur die Uhrzeit genannt wurde. Die buchbaren Zeiten im Google-Terminplan selbst muss Mark in Google Kalender umstellen, die Website zeigt nur, was dort eingestellt ist.
+
+**Stand danach:** Build grün, bei 375 px angesehen. Nicht auf echtem iPhone geprüft.
+
+## 2026-12-15 – Runde 22: Erde in Markenfarben
+
+**Was:** Erde und Netz auf der Startseite (src/netz.js) einfarbig in Dunkelblau/Grau statt Orange: Netzlinien, Knoten, Stadt-Lichter, Bögen, Rand und Schein der Kugel. Schilder als dunkelblaue Pillen mit weißem Punkt statt weiß mit grünem Punkt. Schilder überdecken sich nicht mehr (Abstand nach echter Schildbreite, auch bei halb eingeblendeten).
+
+**Warum:** Mark: die Erde sah mit dem Grün (und Orange) schlecht aus; Schilder lagen übereinander.
+
+**Stand danach:** Build grün, bei 375 und 1280 angesehen. Nur Farben/Schilder geändert, keine Leistungsänderung. Nicht auf echtem iPhone geprüft.
+
+## 2026-12-15 – Runde 21: Kartenspiel am Handy volle Breite
+
+**Was:** Am Handy ist die oberste Karte so breit wie der Bildschirm (14 px Rand), Höhe passt zum Platz. Abgelegte Karten liegen nicht mehr auf einem Haufen, sondern unten nebeneinander in einer Reihe über die ganze Breite (4 Plätze, leicht gedreht), wie in der ersten Fassung.
+
+**Warum:** Mark: Karten sollen nebeneinander liegen wie am Anfang, größer und volle Handybreite; die schmale Karte schnitt Text ab.
+
+**Stand danach:** Build grün, bei 375 geprüft (Mitte und Ende, kein seitliches Scrollen). Nicht auf echtem iPhone geprüft.
+
+## 2026-12-15 – Runde 20: Kartenspiel auch am Handy
+
+**Was:** Der Handy-Stapel aus Runde 16 ist zurückgenommen. Das Zusammenspiel läuft auch unter 900 px als Kartenspiel: Die oberste Karte liegt in der Mitte, beim Scrollen fliegt sie in einem flachen Bogen auf einen Ablagestapel unten in der Mitte (verkleinert, leicht versetzt und gedreht). Die letzte Karte bleibt liegen.
+
+**Warum:** Mark wollte am Handy ausdrücklich das Ablegen der Karten, keinen Scroll-Stapel.
+
+**Stand danach:** Build grün, bei 375 am Anfang, in der Mitte und am Ende geprüft, kein seitliches Scrollen. Nicht auf echtem iPhone geprüft.
+
+## 2026-12-15 – Runde 19: Texte gekürzt, Wendekarten iOS-sicher
+
+**Was:** Fließtext auf Start, Agenten, Datenschutz, Ablauf, Leistungen, Checkliste, Pilot und CTA etwa halbiert (Bau-Agent Sonnet, 1 Start; Struktur, Klassen und Datenschutz-Kernaussagen unverändert; gestrichen u. a. Nennung des Cloud-Anbieters beim KI-Modell). Wendekarten: Seiten wieder absolut positioniert (die Grid-Variante aus Runde 17 zeigte auf dem iPhone leere schwarze Vorderseiten), Höhe per JS nach dem längeren Text, Umdrehen mit Rückfeder-Kurve, immer nur eine Karte umgedreht.
+
+**Warum:** Mark: weniger Text; auf dem iPhone waren die Wendekarten „weg“; beim Öffnen einer zweiten soll die erste zurückfedern.
+
+**Stand danach:** Build grün, bei 375 geprüft. Nicht gekürzt: Tooltip-Texte in data-Attributen der Startseite. Nicht auf echtem iPhone nachgeprüft.
+
+## 2026-12-15 – Runde 18: Lesebalken und Dashboard am Handy
+
+**Was:** Lesebalken: 4 px hoher grüner Balken ganz oben, füllt sich mit dem Scrollfortschritt (alle Seiten, main.js, nur bei Scroll per rAF). Dashboard-Grafik der Startseite am Handy (bis 820 px): volle Höhe statt abgeschnitten, Erklärung steht direkt im jeweiligen Bereich (dv.js kopiert sie aus dem Popup), Popup und Maus-Hinweis am Handy ausgeblendet, Pillen nicht mehr über dem Inhalt.
+
+**Warum:** Marks iPhone-Test: Dashboard zeigte kaum etwas, Hinweis „Maus“ passt am Handy nicht; Wunsch nach Fortschrittsbalken.
+
+**Stand danach:** Build grün, bei 375 geprüft (alles sichtbar, kein seitliches Scrollen). Desktop-Dashboard unverändert. Nicht auf echtem iPhone nachgeprüft.
+
+## 2026-12-15 – Runde 17: Wendekarten und abgeschnittene Texte
+
+**Was:** Datenschutz-Wendekarten: immer nur eine umgedreht (Antippen einer zweiten dreht die erste zurück), Kartenhöhe richtet sich nach dem längeren Text (Vorder- und Rückseite liegen per Grid in derselben Zelle statt absolut). Überall Silbentrennung und Umbruch langer Wörter, Knöpfe dürfen umbrechen. Startseite: Erklärtext der 3D-Karte am Handy nicht mehr auf 3 Zeilen gekürzt, Dashboard-Popup nicht mehr abgeschnitten.
+
+**Warum:** Marks iPhone-Test: Text passte nicht auf Karten und Knöpfe, Wendekarten blieben alle umgedreht.
+
+**Stand danach:** Build grün. Prüfskript (alle 9 Seiten bei 375 px in iframes) findet keine abgeschnittenen Texte mehr außer Kleinkram in der Dashboard-Attrappe und kursivem Überhang der Hero-Zeile (sichtbar ok). Nicht auf echtem iPhone nachgeprüft.
+
+## 2026-12-15 – Runde 16: Handy-Feinschliff nach iPhone-Test
+
+**Was:** FAQ-Antworten gleiten weich auf und zu, immer nur eine offen. Alle Links „Erstgespräch/Termin buchen“ gehen auf ablauf.html ohne Sprungmarke, der Terminblock steht dort direkt unter dem Seitenkopf. Sprungziele haben Abstand zur Kopfleiste. Datenschutz-Kartenstapel: alle Karten gleich hoch (JS), kleiner Versatz, keine durchscheinende Vorkarte mehr. Zusammenspiel-Kartenspiel nur ab 900 px; darunter derselbe saubere Stapel. Agenten am Handy: starten zugeklappt, Antippen öffnet und scrollt die Leiste an den oberen Rand, erneutes Antippen schließt; kompaktere Abstände.
+
+**Warum:** Mark hat auf dem iPhone getestet: Karten lagen nicht sauber übereinander, Agenten-Seite am Handy unübersichtlich, Sprünge landeten an unpassenden Stellen.
+
+**Stand danach:** Build grün. Bei 375 geprüft: Agenten öffnen und landen oben, Stapelkarten 5× gleiche Höhe, FAQ nur eine offen, Ablauf mit Termin oben. Desktop unverändert (Kartenspiel aktiv). Nicht auf echtem iPhone nachgeprüft. Fehlerkatalog ergänzt: Sticky-Kartenstapel.
+
+## 2026-12-15 – Runde 15: Überschriften-Schrift und Handy-Feinschliff
+
+**Was:** Überschriften (h1, h2, Karten-, Agenten- und Kartentitel, FAQ-Fragen) in Fraunces (Serifenschrift, lokal über @fontsource, opsz + kursiv), Fließtext bleibt Red Hat Display. Zweite Hero-Zeile kursiv. Zu kleine Beschriftungen (10–12 px) auf mindestens 13 px, Fußzeilen-Links und kleine Textlinks mit größerer Tippfläche, Überschriftengrößen am Handy angepasst.
+
+**Warum:** Mark fand die Schriften langweilig und wollte alles handyoptimiert.
+
+**Stand danach:** Build grün. Prüfskript bei 375 auf Start, Agenten, Ablauf, Datenschutz: kein seitliches Scrollen. Sichtprüfung Start und Agenten (Handy) und Start und Datenschutz (Desktop). Nicht auf echtem Gerät geprüft. Vorschau-Branch aktualisiert, nicht live.
+
+## 2026-12-14 – Runde 14 (WIP): Agenten untereinander, Zusammenspiel als Kartenspiel
+
+**Was:** Agenten öffnen jetzt von oben nach unten (Höhe weich animiert über grid-template-rows, Absichtsverzögerung 140 ms, Sperre 720 ms während der Bewegung gegen Flackern), Schriften an die übrige Seite angeglichen. Zusammenspiel neu als 5 Spielkarten (Mantel, liest die Post, sortiert, erinnert, Team sagt Ja), die beim Scrollen nacheinander vom Stapel abgelegt werden (sticky Bühne, weich nachgeführt). Einfache Sprache.
+
+**Stand danach:** Build grün. Agenten bei 1280 geprüft (Öffnen per Klick sauber). Kartenspiel noch NICHT im Browser geprüft (Nutzungslimit), Handy nicht geprüft. Nur lokal.
+
+**Vorschau (2026-12-15):** Kartenspiel bei 1280 und 375 kurz geprüft (läuft). Auf Marks Wunsch als Vercel-Vorschau hochgeladen: Branch `vorschau-steuerberater` im Repo mein-dashboard (nicht gemergt, nodework-agent.com unverändert). Vorschau ist durch Vercel-Anmeldung geschützt.
+
+**Offene Punkte / Nächste Schritte:** Feinschliff Kartenspiel; Hover-Wechsel der Agenten mit echter Maus testen.
+
+## 2026-12-14 – Runde 13: Animationen auf Agenten, Ablauf, Datenschutz (Branch steuerberater, nur lokal)
+
+**Was:** Agenten-Seite: die drei Agenten als bildschirmhohe Streifen; mit der Maus (110 ms Absichtsverzögerung, damit nichts flackert) wird ein Agent fast bildschirmbreit, die anderen werden dunkle Leisten mit Nummer; ein grüner Balken nur am offenen Agenten; Hinweis mit Pfeil nach unten. Tastatur, Tippen und Sprunglinks öffnen ebenfalls; auf dem Handy und ohne Maus ein Akkordeon. Zusammenspiel als Scroll-Geschichte: eine Demo-Mail (Mandant M-1042) verändert sich in vier Schritten bis zum Freigabe-Stempel. Ablauf: Linie füllt sich beim Scrollen, erreichte Schritte werden markiert. Datenschutz: Weg einer Mandanten-Mail als gestapelte, farbige Karten (sticky), Text blendet wortweise ein, verdeckte Karten treten zurück; Grundsätze als schwarze Wendekarten mit grüner Schrift (Maus dreht, Tippen schaltet um); Website-Teil auf drei kurze Bausteine plus aufklappbare technische Hinweise reduziert (keine Tabelle mehr, Fokus auf die Agenten).
+
+**Warum:** Mark wollte mehr und sauberere Bewegung und beim Datenschutz den Fokus auf die KI-Agenten statt auf die Website.
+
+**Entscheidungen:** Variante A (Hover-Streifen) statt Scroll-Vollbild. Hosting der Website bleibt unverändert; Vercel steht nur noch in den aufklappbaren technischen Hinweisen. Keine Dauer-Animationen: Scroll-Rechnungen nur per requestAnimationFrame und nur solange sichtbar; prefers-reduced-motion zeigt Endzustände.
+
+**Stand danach:** Build grün; lokal geprüft bei 1280 (Wechsel zwischen den drei Agenten per Maus, Zusammenspiel-Schritte, Linie, Stapel, Wendekarten) und 375 (Akkordeon, kein seitliches Scrollen). Nicht auf echtem iPhone/iPad geprüft. Nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Test auf echten Geräten (Safari); Livegang nur nach OK; weiter offen wie in Runde 12.
+
+## 2026-12-14 – Runde 12: echte Unterseiten, Terminbuchung, Datenschutz, Chat auf EU-Modell (Branch steuerberater, nur lokal)
+
+**Was:** Neue Seiten `agenten.html` (drei Agenten ausführlich: was er tut, Beispiel, was bei der Kanzlei bleibt, welcher Zugriff nötig ist; Zusammenspiel; „Wer dahintersteht“ mit Mark), `datenschutz.html` (Weg einer Mandanten-Mail in fünf Schritten, Grundsätze, Tabelle der Datenflüsse der Website) und `checkliste.html` (7 Routinen zum Abhaken, Auswertung nur im Browser). `ablauf.html` mit Google-Terminbuchung (Buchungsseite in Marks Google-Kalender, 30 Min., Mo–Fr 9–17, Google Meet); der Kalender lädt erst nach Klick. Block „Pilotkanzlei gesucht“ als Partial auf Start, Agenten, Ablauf, Checkliste. Menü: Start, Agenten, Ablauf, Datenschutz, FAQ; alle CTAs führen zur Terminbuchung. `sicherheit.html` leitet auf `datenschutz.html` weiter. Website-Chat von DeepSeek/OpenRouter/AI Gateway auf Mistral (direkte API, EU) umgestellt; Chat-Wissen um Termin, Pilot, Datenweg ergänzt.
+
+**Warum:** Mark wollte keine One-Page-Wirkung, sondern echte Seiten, eine direkte Buchung mit Einsicht im eigenen Kalender und eine ehrliche Datenschutzseite statt „Sicherheit“. Entscheidung „EU-Variante“: Agenten und Chat nur mit KI-Modellen mit Verarbeitung in der EU.
+
+**Entscheidungen:** Über-uns nur mit Mark, mit Foto von Mark (`src/assets/mark.webp`, quadratisch, 480 px, ohne Metadaten); keine erfundenen Lebenslauf-Angaben. Aussagen zu Training/Speicherung bewusst vorsichtig formuliert („vertraglich zusichern“, „wo der Anbieter es anbietet“). Google-Kalender nicht automatisch eingebettet (keine Anfrage an Google ohne Klick). Keine Kanzleinamen aus der Akquise-Datenbank.
+
+**Stand danach:** Build grün, lokal geprüft bei 1280 und 375 (kein seitliches Scrollen, Kalender lädt nach Klick, Checkliste wertet aus). Nicht veröffentlicht.
+
+**Offene Punkte / Nächste Schritte:** Eigener kurzer Text von Mark für „Wer dahintersteht“ (jetzt Entwurf); `MISTRAL_API_KEY` in Vercel anlegen (Mark selbst, mit Ausgabenlimit); rechtlich geprüfte Datenschutzerklärung (die Seite ersetzt sie nicht) und AVV-Vorlage; Pilot-Konditionen festlegen; danach Livegang nur nach OK.
+
+## 2026-12-14 – Runde 11: Ausrichtung auf Steuerkanzleien, helles Design, Sie-Form (Branch steuerberater)
+
+**Was:** Die ganze Website richtet sich jetzt an Steuerkanzleien in Ostwestfalen-Lippe. Hero „Weniger Postfach. Mehr Zeit für Mandanten.“, 24 Kanzlei-Beispiele auf der Erde, drei Stationen (liest mit / arbeitet mit Ihren Programmen, Mantel-Satz mit DATEV, Lexware, Outlook / Kanzlei behält das letzte Wort), drei Alltagsmomente, das Prisma zeigt die drei Agenten aus dem Akquise-Plan (E-Mail und Mandanten, Belege und Dokumente, Workflow), Laufbänder mit Kanzleiprogrammen vorn, Kanzlei-Dashboard. Unterseiten (Ablauf, FAQ mit DATEV/Berufsgeheimnis/steuerliche Entscheidungen, Sicherheit, Beispiele), Menü, CTA, Chat-Wissen, Systemtext und Ersatzantworten umgestellt. Durchgehend „Sie“. Design komplett hell (Off-White, weiße Flächen, Lime nur als Fläche, Akzent-Text dunkles Oliv); Erde mit normalem statt additivem Blending, damit sie auf hellem Grund sichtbar ist.
+
+**Warum:** Marks Plan in Obsidian (`Nodework-Agent/Akquise/Steuerkanzleien-Kaltakquise.md`): Kaltakquise bei Steuerkanzleien in OWL, Ziel Erstgespräch von 15 bis 20 Minuten. Mark wünschte das helle Design.
+
+**Entscheidungen:** Sie-Form, komplett hell, nur Steuerkanzleien (Mark, 2026-12-14). Keine Kanzleinamen, Ansprechpartner oder Telefonnummern aus der Akquise-Datenbank auf die Seite oder ins Chat-Wissen. Keine Versprechen fertiger DATEV-/Lexware-Schnittstellen, keine Aussagen zu Berufsrecht; Chat gibt keine Steuerberatung. Design-Umbau von einem Bau-Agenten (Sonnet) in `src/style.css`/`src/netz.js`, Texte parallel in den übrigen Dateien.
+
+**Stand danach:** Lokal auf Branch `steuerberater` committet, Build grün. Noch nicht live.
+
+**Offene Punkte / Nächste Schritte:** Live stellen nach OK; Handy und Laptop prüfen; Chat braucht weiterhin `OPENROUTER_API_KEY` oder Karte im AI Gateway; Obsidian-Projektseite aktualisieren; Datenschutzerklärung fehlt weiterhin (für Kanzleien besonders wichtig).
+
+## 2026-12-09 – Runde 10: Logos, Erde mit Standorten, KI-Chat (live seit PR 92/93)
 
 **Was:** Laufbänder mit echten Logos (Simple Icons, lokal gebündelt; Marken ohne freies Logo behalten ein Buchstaben-Abzeichen, z. B. Microsoft, Slack, Salesforce). Prisma steht auf dem Handy fest mittig und dreht nur beim Scrollen. Die drei Stationskarten erklären jetzt „So funktioniert ein KI-Agent“; Karte 2 enthält den Mantel-Satz. Roboter-Sternbild entfernt, seine Stichworte plus neun weitere Einsätze sind Standorte auf der Erde (24 insgesamt). Die Erde bleibt am Ende größer, steht auf dem Handy über der Karte, Chips weichen einander aus, Antippen der Erde erklärt den nächsten Standort, mit Hinweis „Jede Lösung bauen wir individuell“. Der Chat fährt von rechts herein (max. 420 px, Handy 88 % Breite) und fragt die Serverfunktion `/api/nodework-chat` (Quelle `server/api/`, wird beim Veröffentlichen nach `mein-dashboard/api/` kopiert). Diese ruft OpenRouter mit dem Modell `deepseek/deepseek-chat` auf.
 
@@ -10,7 +219,9 @@
 
 **Stand danach:** Lokal gebaut, Handy 375 px im Browser-Pane geprüft (Erde, Karten, Chat, Prisma, Logos). Serverfunktion nur lokal geladen, nicht gegen OpenRouter getestet.
 
-**Offene Punkte:** `OPENROUTER_API_KEY` in Vercel setzen; Live-Test des Chats; Laptop-Ansicht der neuen Erde prüfen.
+**Nachtrag:** Standard ist jetzt Vercel AI Gateway (Modell `deepseek/deepseek-v3.2`), Anmeldung über das OIDC-Token der Funktion, also ohne gespeicherten Schlüssel; OpenRouter nur, falls `OPENROUTER_API_KEY` gesetzt ist. Claude legt keine API-Schlüssel an und trägt keine ein. Live-Test: Gateway antwortet 403 `customer_verification_required`, weil im Vercel-Team (mkunau-ctrls-projects → AI Gateway) noch keine Kreditkarte hinterlegt ist. Bis dahin antwortet der Chat aus der lokalen Ersatzliste.
+
+**Offene Punkte:** Mark hinterlegt die Karte im Vercel-Dashboard (AI Gateway), danach Chat live testen; Laptop-Ansicht der neuen Erde prüfen; Protokollzeile für Gateway-Fehler kann bleiben (enthält keine Nutzereingaben).
 
 ## 2026-12-09 – Runde 9: Roboter ins Hero-Bild, Handy-Lücke gefüllt (live seit PR 91)
 

@@ -4,6 +4,8 @@ if (dv) {
   const zonen = [...dv.querySelectorAll('.dv-z')];
   const pop = dv.querySelector('#dvPop');
   const texte = [...pop.querySelectorAll('article')];
+  // Handy: Erklärung steht direkt im jeweiligen Bereich (per CSS nur bis 820 px sichtbar)
+  zonen.forEach((z, i) => { const a = texte[i]; if (!a) return; const p = document.createElement('p'); p.className = 'dv-erkl'; p.textContent = a.querySelector('p').textContent; z.querySelector('.dv-pill').before(p); });
   let fest = -1;
   const NS = 'http://www.w3.org/2000/svg';
 

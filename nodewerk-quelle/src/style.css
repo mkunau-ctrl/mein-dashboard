@@ -1,5 +1,7 @@
 @import "@fontsource-variable/red-hat-display";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
 
 :root{
   --bg:#000;
@@ -893,3 +895,663 @@ h1,h2,h3{font-weight:500;letter-spacing:-.03em}
 .bc-form button:disabled{opacity:.4}
 .bc-fuss{font-size:.68rem;color:#777;text-align:center;padding:.5rem 1rem .8rem;margin:0}
 .bc-log{max-height:none!important;min-height:0!important}.bc-zu{grid-row:auto;grid-column:auto}
+
+/* ======================= Runde 11: helles, serioeses Kanzlei-Design (Steuerberater) =======================
+   Ueberschreibt die dunkle Hero-Buehne und alle dunklen Fenster. Lime nur als Flaeche, als Textfarbe dunkles Oliv. */
+:root{--bg:#f6f5f1;--surface:#fff;--surface-2:#f1efe9;--line:rgba(15,23,42,.1);--line-2:rgba(15,23,42,.16);--text:#101828;--muted:#475467;--accent:#101828;--accent-2:#101828;--ink:#101828;--lime-t:#4f5f00;--navy:#1e2b45;--schatten:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.07)}
+body{background:var(--bg);color:var(--text)}
+:focus-visible{outline-color:#1e2b45}
+.card,.mini,.step,.alltag-fall,.faq details,.faq details[open],.impressum-text{background:#fff;border:1px solid var(--line);box-shadow:var(--schatten)}
+.alltag-fall{border-top-color:var(--line)}
+.tabs{background:#fff;border-color:var(--line);box-shadow:var(--schatten)}
+.tablist{background:var(--surface-2)}
+.tablist button[aria-selected="true"]{background:#fff;color:var(--text)}
+.tablist button:hover{color:var(--text)}
+.panel-vis{background:var(--surface-2)}
+.chat .in{background:#fff}.chat .out{background:rgba(217,244,59,.35)}
+.flow span{background:#fff}
+.marquee-track{color:rgba(16,24,40,.55)}
+.alltag-hinweis,.fine{color:var(--muted)}
+.alltag-kontext{color:#101828}
+.eyebrow,.pill{color:#101828!important}
+.sec-head h2,.step-no,.dienst-head h2,.kar-info h3,.baender-kopf h2,.cta-box h2,.seite-kopf h1{color:var(--text)!important;-webkit-text-fill-color:var(--text)}
+.dienst-head em{color:rgba(16,24,40,.58)!important;-webkit-text-fill-color:rgba(16,24,40,.58)}
+.footer{background:#fff;border-top:1px solid var(--line)}
+.footer-in{color:var(--muted)}
+.footer nav a:hover{color:var(--text)}
+.nav-links a:hover{color:var(--text)}
+
+/* Navigation: helles Glas */
+html body .nav{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;border:1px solid var(--line)!important;box-shadow:0 6px 24px rgba(16,24,40,.08)!important}
+html body .nav.open{background:rgba(255,255,255,.94)!important}
+html body .nav-links,html body .nav-links a{color:#344054}
+html body .nav-links a:hover,html body .nav-links a[aria-current=page]{color:#101828}
+.menue-offen:before{background:rgba(16,24,40,.28)}
+@media(max-width:899px){html body .nav-links{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 18px 50px rgba(16,24,40,.16)!important}}
+.nav-mobil{color:#101828!important;background:var(--lime)!important;border:0!important;box-shadow:none!important}
+html body .btn-primary,html body .nav-cta{background:var(--lime)!important;color:#101828!important;box-shadow:0 1px 2px rgba(16,24,40,.14)!important}
+html body .btn-primary:hover,html body .nav-cta:hover{background:#cde72c!important;filter:none}
+.btn-ghost{color:#101828;background:#fff;border:1px solid var(--line-2)}
+.btn-ghost:hover{background:#101828;color:#fff}
+
+/* Hero-Buehne hell */
+.stage-sticky{background:var(--bg)!important}
+html body .stage .stage-vignette{background:radial-gradient(110% 85% at 50% 50%,transparent 62%,rgba(246,245,241,.9) 100%)!important}
+html body .stage .aurora{background:radial-gradient(60% 45% at 50% 100%,rgba(217,244,59,.16),transparent 72%),radial-gradient(40% 35% at 88% 8%,rgba(30,43,69,.06),transparent 70%)!important}
+html body .stage .aurora .beams,html body .stage .aurora .horizon,html body .stage .aurora .stars,html body .stage .aurora .grain{display:none!important}
+html body .stage .hero-copy h1{color:#101828!important;text-shadow:none!important}
+html body .stage .hero-copy h1 .nb{background:none!important;color:#101828!important;-webkit-text-fill-color:#101828!important}
+html body .nb::after{border-color:var(--lime-d)!important;filter:none!important}
+html body .stage .pill{background:#fff!important;border:1px solid var(--line-2)!important;color:#101828!important;backdrop-filter:none}
+html body .stage .lead{color:#344054!important;text-shadow:none!important}
+html body .stage .scroll-hint{color:var(--muted);text-shadow:none}
+html body .stage .hud{background:rgba(16,24,40,.12)}
+.hud i{background:#1e2b45}
+.scroll-hint span{background:linear-gradient(#1e2b45,transparent)}
+html body .stage .station{background:rgba(255,255,255,.94)!important;border:1px solid var(--line)!important;box-shadow:0 18px 50px rgba(16,24,40,.12)!important}
+html body .stage .station h2{background:none!important;background-image:none!important;color:#101828!important;-webkit-text-fill-color:#101828!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+html body .stage .station p{color:#344054}
+html body .stage .station-no{color:#101828;background:var(--lime);border-color:transparent}
+html body .stage .tag{background:#fff!important;color:#101828!important;border:1px solid var(--line-2)!important;box-shadow:0 4px 14px rgba(16,24,40,.12)}
+html body .stage .tag i{background:var(--lime-d);box-shadow:0 0 0 3px rgba(185,210,31,.3)}
+html body .stage .tag::after{background:linear-gradient(rgba(16,24,40,.4),transparent)}
+.tag:hover{border-color:#1e2b45!important;box-shadow:0 6px 20px rgba(16,24,40,.2)!important}
+@keyframes tagpuls{0%,100%{box-shadow:0 4px 14px rgba(16,24,40,.12)}50%{box-shadow:0 0 0 5px rgba(217,244,59,.45),0 4px 14px rgba(16,24,40,.14)}}
+html body .stage .fokus{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 20px 60px rgba(16,24,40,.16)!important;backdrop-filter:none}
+.fokus h3{color:#101828}.fokus p{color:#344054}
+.fokus-no,.fokus-indiv{color:var(--lime-t)}
+.fokus-ablauf{color:var(--muted)}
+.fokus-ablauf span{border-color:var(--line-2)}
+.fokus-ablauf i{background:linear-gradient(90deg,rgba(15,23,42,.25),rgba(15,23,42,.08))}
+@keyframes schritt{0%,28%{color:#101828;border-color:var(--lime-d);background:rgba(217,244,59,.45);box-shadow:none}40%,100%{color:var(--muted);border-color:rgba(15,23,42,.16);background:none;box-shadow:none}}
+html body .stage .hinweis-welt{background:#fff;color:#101828;border:1px solid var(--line-2);box-shadow:0 4px 14px rgba(16,24,40,.1)}
+html body .stage .sky svg{color:#1e2b45;filter:none}
+
+/* Held-Bot im Hero */
+.hb-figur{filter:drop-shadow(0 12px 14px rgba(16,24,40,.2))}
+.hb-boden{border-color:rgba(15,23,42,.18);background:radial-gradient(closest-side,rgba(217,244,59,.4),rgba(217,244,59,.1) 60%,transparent);box-shadow:none}
+.hb-blase{background:#fff;border:1px solid var(--line-2);box-shadow:0 8px 24px rgba(16,24,40,.12);color:#101828}
+.hb-blase:after{background:#fff;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.hb-blase span:after,.bot-blase span:after{color:#1e2b45}
+.hb-chip{background:#fff;color:#101828;border:1px solid var(--line-2);box-shadow:0 4px 12px rgba(16,24,40,.1)}
+.hb-hinweis{color:var(--lime-t);opacity:1}
+.bot-blase{background:#fff;border:1px solid var(--line-2);color:#101828;box-shadow:0 8px 24px rgba(16,24,40,.14)}
+.bot-figur{filter:drop-shadow(0 8px 10px rgba(16,24,40,.2))}
+#bot .bot-figur:focus-visible,.hb-figur:focus-visible{outline-color:#1e2b45}
+
+/* Mock im Hero (aktuell ausgeblendet, trotzdem hell) */
+.mock,.dash-fenster{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--schatten)!important;color:var(--text)}
+.mock-side{background:var(--surface-2)}.mock-side span{color:var(--muted)}.mock-side .on{background:var(--lime);color:#101828}
+.mock-title,.mock-stats b,.mock-logo{color:#101828}.mock-stats small,.mock-card small,.mock-search{color:var(--muted)}
+.mock-stats>div,.mock-card{background:var(--surface-2);border-color:var(--line)}.mock-list{color:#344054}
+.mock-logo-mark{color:#101828;border-color:var(--line-2)}
+.mock-badge{background:rgba(217,244,59,.4);color:#101828;border-color:transparent}
+.mock-stats i{color:#2f7d4f}
+
+/* Dashboard (alltag.js) */
+.dash-leiste i{background:rgba(15,23,42,.16)}.dash-leiste span{color:#101828}
+.dash-leiste em{background:var(--lime);color:#101828}
+.dash-kachel,.dash-feld{background:var(--surface-2);border-color:var(--line)}
+.dash-kacheln:hover .dash-kachel,.dash-feld:hover,.dash-feld:focus-visible{background:#fff;border-color:var(--lime-d)}
+.dash small{color:var(--muted)}.dash-kachel b{color:#101828}.dash-kachel i{color:#2f7d4f}
+.dash-feed li{color:#344054}
+.dash-info{background:rgba(217,244,59,.22);border-color:var(--line)}
+.dash-info b{color:#101828}.dash-info p{color:#344054}
+.dash-status #dashStatus>div{color:#344054}
+.dash-tabs button{border:1px solid var(--line);box-shadow:var(--schatten)}
+.dash-tabs button[aria-selected=true]{background:#101828;color:#fff}
+
+/* Dashboard-Bild (#vorteile .dv) */
+html body .dv-screen{background:#fff;color:#101828;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05),0 24px 60px rgba(16,24,40,.1)}
+html body .dv-bar{border-bottom-color:var(--line);color:var(--muted)}
+html body .dv-bar i{background:rgba(15,23,42,.16)}
+html body .dv-bar em{color:#2f7d4f}html body .dv-bar em u{background:#2f7d4f}
+html body .dv-z{border-color:rgba(15,23,42,.08)}
+html body .dv-k{color:var(--lime-t)}
+html body .dv-feed small{color:var(--muted)}
+html body .dv-ton b{color:var(--muted)}
+html body .dv-ton span{border-color:var(--line-2)}
+@keyframes dvton{0%{background:var(--lime);color:#101828;border-color:transparent}33.3%,100%{background:transparent;color:#101828;border-color:rgba(15,23,42,.16)}}
+html body .sw{background:rgba(15,23,42,.16)}
+html body .sw::after{box-shadow:0 1px 3px rgba(16,24,40,.3)}
+@keyframes dvsw{0%,12%{background:rgba(15,23,42,.16)}22%,62%{background:var(--lime)}72%,100%{background:rgba(15,23,42,.16)}}
+html body .dv-entwurf{background:var(--surface-2);border-color:var(--line)}
+html body .dv-zeile{background:rgba(15,23,42,.16)}
+html body .dv-ok .a{background:rgba(15,23,42,.08)}
+html body .dv-ring path{stroke:#7f9400;filter:none}
+.dv-pop{border:1px solid var(--line)}
+
+/* Prisma */
+.dienst,.dienst-sticky,html body .dienst-sticky{background:var(--bg)}
+.kar-ring-no::before{background:var(--bg)}
+.kar-nav button{background:var(--surface-2)}
+.kar-nav button:disabled{background:var(--surface-2)}
+.kar-nav{border:1px solid var(--line)}
+html body .kar-ring::before{background:linear-gradient(0deg,#cfd4de,#eceff4 70%)!important;box-shadow:inset 0 0 0 2px var(--lime-d)}
+html body .kk{background:#fff!important;border:1px solid rgba(15,23,42,.14);box-shadow:inset 0 0 0 1px rgba(15,23,42,.04)!important}
+.kk::after{background:#1e2b45}
+.kk-art b{color:#101828}
+.kk-art i,html body .kk .kk-art i{color:#101828;background:var(--surface-2);border-color:var(--line)}
+.kk-art i::after{color:var(--muted);border-color:var(--line-2)}
+.kk-art i[data-tip]:hover,.kk-art i[data-tip]:focus-visible,.kk-art i[data-tip].offen{background:rgba(217,244,59,.3);border-color:var(--lime-d)}
+.kk-art i[data-tip]:hover::after,.kk-art i[data-tip]:focus-visible::after,.kk-art i[data-tip].offen::after{color:#101828}
+.ruhig .kk-text{color:#344054}
+.kar-info>p.kar-hinweis,.kar-hinweis{color:var(--muted)!important}
+html body .tipp{background:#fff;color:#101828;border:1px solid var(--line-2);border-top:3px solid var(--lime-d);box-shadow:0 14px 40px rgba(16,24,40,.18)}
+.kar-dots i{background:rgba(15,23,42,.22)}.kar-dots i.on{background:#101828}
+
+/* Laufbaender */
+.band-item{color:#101828!important;border:1px solid var(--line)!important;box-shadow:var(--schatten)!important}
+.band-item.an{box-shadow:0 12px 34px rgba(16,24,40,.18),0 0 0 3px var(--lime)!important}
+.band-info{background:#fff!important;border:1px solid var(--line-2)!important;box-shadow:0 16px 50px rgba(16,24,40,.16)!important;backdrop-filter:none}
+.band-info b{color:#101828}.band-info span{color:#344054}
+
+/* Unterseiten, CTA */
+html body .seite-kopf:before{background:radial-gradient(50% 80% at 15% 100%,rgba(217,244,59,.28),transparent 70%),var(--bg)!important}
+.seite-kopf h1{color:#101828}.seite-kopf p:last-child{color:var(--muted)}
+.impressum-text a{color:#1e2b45}.impressum-text a:hover{color:#101828}
+.badge-frei{color:#101828;border-color:transparent;background:var(--lime)}
+.cta-box{background:#fff;border:1px solid var(--line);box-shadow:var(--schatten)}
+.cta-box h2{color:var(--text)}.cta-box p{color:var(--muted)}
+
+/* Chat-Panel */
+.bot-chat{background:#fff!important;box-shadow:0 24px 80px rgba(16,24,40,.22),0 0 0 1px rgba(15,23,42,.08)!important}
+html body .bc-kopf{background:#fff!important;color:#101828;border-bottom:1px solid var(--line)!important}
+html body .bc-kopf span{color:var(--muted)}
+html body .bc-kopf span i{background:#2f7d4f}
+html body .bc-zu{border:1px solid var(--line-2)!important;color:#101828!important}
+html body .bc-ich{background:var(--lime)!important;color:#101828!important}
+.bc-bot{background:var(--surface-2);border-color:var(--line)}
+.bc-bot.denkt{background:var(--surface-2) radial-gradient(circle,#667085 2.5px,transparent 3px) 0 50%/14px 8px repeat-x}
+.bc-fuss{color:#667085}
+@media(max-width:700px){
+  html body .stage .hero-copy h1{font-size:clamp(1.9rem,8.2vw,3rem);max-width:none;line-height:1.1;letter-spacing:-.04em}
+  html body .stage .hero-copy h1 .nb{white-space:normal}
+  html body .stage .pill{width:auto;max-width:92%}
+}
+
+/* ======================= Runde 12: Unterseiten Agenten, Termin, Datenschutz, Checkliste, Pilot ======================= */
+.haken{list-style:none;display:grid;gap:.6rem;margin:0;padding:0}
+.haken li{position:relative;padding-left:1.7rem;color:#344054}
+.haken li:before{content:"";position:absolute;left:0;top:.45em;width:1rem;height:1rem;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23101828' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.seite-kopf .btn{margin-top:1.4rem}
+.agent-sprung{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.agent-sprung a{padding:.5rem 1rem;border:1px solid var(--line-2);border-radius:99px;background:#fff;font-size:.9rem;color:#101828;transition:background .2s,border-color .2s}
+.agent-sprung a:hover{background:var(--lime);border-color:transparent}
+.agent-liste{display:grid;gap:22px}
+.agent-detail{scroll-margin-top:96px;padding:clamp(22px,4vw,44px);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--schatten)}
+.agent-kopf{display:flex;gap:1.2rem;align-items:flex-start;margin-bottom:1.8rem}
+.agent-nr{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--lime);font-weight:700;font-size:1.25rem;color:#101828}
+.agent-art{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#4f5f00;margin-bottom:.35rem}
+.agent-kopf h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.02em;color:#101828}
+.agent-spalten{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,48px)}
+.agent-spalten h3{font-size:1rem;margin-bottom:.8rem;color:#101828}
+.agent-seite{display:grid;gap:14px;align-content:start}
+.agent-box{padding:20px 22px;border-radius:18px;background:#f6f5f1;border:1px solid var(--line)}
+.agent-box p{color:#344054;font-size:.95rem}
+.agent-box.ruhig{background:#fff}
+.agent-braucht{font-size:.88rem;color:var(--muted)}.agent-braucht b{color:#101828}
+.fluss{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0;margin:0 0 1.6rem;counter-reset:f}
+.fluss li{position:relative;padding:22px;background:#fff;border:1px solid var(--line);border-radius:20px;counter-increment:f}
+.fluss li:before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#101828;color:#fff;font-size:.85rem;margin-bottom:.9rem}
+.fluss b{display:block;color:#101828;margin-bottom:.3rem}.fluss span{color:var(--muted);font-size:.92rem}
+.alltag-hinweis a,.fine a,.faq a,.termin a,.ds-tabelle a{color:#4f5f00;text-decoration:underline;text-underline-offset:3px}
+.ueber-karte{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,48px);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--schatten)}
+.ueber-bild{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;background:#eceae3}
+.ueber-karte h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.8rem;color:#101828}
+.ueber-karte p{color:#344054;margin-bottom:.8rem;max-width:60ch}
+.ueber-karte .btn{margin-top:.6rem}
+.pilot-box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(26px,4vw,52px);border-radius:28px;background:#101828;color:#fff}
+.pilot-box h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;margin-bottom:.8rem;color:#fff}
+.pilot-box p{color:rgba(255,255,255,.75)}
+.pilot-box .eyebrow{color:var(--lime);border-color:rgba(217,244,59,.4)}
+.pilot-liste{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+.pilot-liste li{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.pilot-liste b{display:block;color:var(--lime)}.pilot-liste span{color:rgba(255,255,255,.75);font-size:.92rem}
+.pilot-box .btn{grid-column:1/-1;justify-self:start}
+.termin{scroll-margin-top:90px}
+.termin-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,40px);padding:clamp(22px,4vw,44px);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--schatten)}
+.termin-text h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.2rem;color:#101828}
+.termin-text .haken{margin-bottom:1.2rem}
+.termin-kalender{min-height:420px;border-radius:20px;background:#f6f5f1;border:1px dashed var(--line-2);display:grid;place-items:center;overflow:hidden}
+.termin-kalender.geladen{border-style:solid;background:#fff;place-items:stretch}
+.termin-kalender iframe{width:100%;height:640px;border:0}
+.termin-zu{max-width:380px;padding:28px;text-align:center;display:grid;gap:.9rem;justify-items:center}
+.termin-zu b{font-size:1.15rem;color:#101828}.termin-zu p{color:var(--muted);font-size:.9rem}
+.termin-neu{font-size:.88rem;color:#4f5f00}
+.datenweg{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0;margin:0 0 1.2rem}
+.datenweg li{position:relative;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.datenweg li:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:1;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--lime);font-size:.8rem;color:#101828}
+.dw-ort{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#4f5f00;margin-bottom:.6rem}
+.datenweg b{display:block;color:#101828;margin-bottom:.3rem}.datenweg p{color:var(--muted);font-size:.9rem}
+.ds-tabelle{display:grid;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:1.2rem}
+.ds-tabelle>div{display:grid;grid-template-columns:.8fr 1.4fr 1.4fr;gap:16px;padding:16px 20px;border-top:1px solid var(--line);font-size:.92rem;color:#344054;scroll-margin-top:90px}
+.ds-tabelle>.ds-kopf{border-top:0;background:#f6f5f1;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ds-tabelle b{color:#101828}
+.check{display:grid;gap:10px;max-width:820px;margin:0 auto 22px}
+.check-punkt{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .2s,background .2s}
+.check-punkt:has(input:checked){border-color:#b9d21f;background:#fbfde9}
+.check-punkt input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:#4f5f00}
+.check-punkt b{display:block;color:#101828}.check-punkt small{color:var(--muted);font-size:.9rem}
+.check-ergebnis{max-width:820px;margin:0 auto;padding:26px;border-radius:22px;background:#101828;color:#fff;display:grid;gap:.8rem;justify-items:start}
+.check-zahl{font-size:1rem;color:rgba(255,255,255,.7)}.check-zahl b{font-size:2.4rem;color:var(--lime);margin-right:.3rem}
+.check-ergebnis p{color:rgba(255,255,255,.85)}
+.weg{display:flex;flex-direction:column;color:inherit;background:#fff}
+.weg-pfeil{margin-top:auto;padding-top:1rem;font-weight:500;color:#4f5f00}
+@media(max-width:900px){
+  .agent-spalten,.ueber-karte,.pilot-box,.termin-box{grid-template-columns:1fr}
+  .ueber-bild{width:120px}
+  .fluss{grid-template-columns:1fr 1fr}
+  .datenweg{grid-template-columns:1fr}
+  .datenweg li:not(:last-child):after{content:"↓";right:auto;left:24px;top:auto;bottom:-13px;transform:none}
+  .ds-tabelle>div{grid-template-columns:1fr;gap:4px}
+  .ds-tabelle>.ds-kopf{display:none}
+}
+@media(max-width:560px){.fluss{grid-template-columns:1fr}.agent-kopf{flex-direction:column}}
+
+/* ======================= Runde 13: Animationen Agenten, Zusammenspiel, Ablauf, Datenschutz ======================= */
+/* Agenten untereinander (Runde 14) */
+.ag-band{display:flex;flex-direction:column;gap:12px;max-width:1180px;margin:24px auto 40px;padding:0 24px;overflow-anchor:none}
+.ag-str{position:relative;display:grid;grid-template-rows:1fr 0fr;border-radius:28px;background:#101828;color:#fff;overflow:hidden;scroll-margin-top:96px;transition:grid-template-rows .72s cubic-bezier(.65,0,.35,1),background-color .5s,box-shadow .5s}
+.ag-str.offen{grid-template-rows:0fr 1fr;background:#fff;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(16,24,40,.1)}
+.ag-str.offen:before{content:"";position:absolute;left:0;top:40px;width:6px;height:64px;border-radius:0 6px 6px 0;background:var(--lime);z-index:2}
+.ag-leiste,.ag-inhalt{min-height:0;overflow:hidden}
+.ag-leiste{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ag-leiste-in{display:flex;align-items:center;gap:20px;padding:20px 28px;transition:opacity .35s}
+.ag-str.offen .ag-leiste-in{opacity:0}
+.ag-leiste:hover .ag-mehr{background:var(--lime);color:#101828;border-color:transparent}
+.ag-name{flex:1;font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.03em}
+.ag-mehr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:1.3rem;transition:background .3s,color .3s}
+.ag-leiste .agent-nr{width:52px;height:52px;font-size:1.05rem}
+.ag-inhalt{color:#101828}
+.ag-inhalt>*{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .6s cubic-bezier(.22,.8,.2,1)}
+.ag-str.offen .ag-inhalt>*{opacity:1;transform:none;transition-delay:.22s}
+.ag-inhalt>.agent-kopf{padding:clamp(28px,3.6vw,48px) clamp(26px,4vw,56px) 0;margin-bottom:1.6rem}
+.ag-inhalt>.agent-spalten{padding:0 clamp(26px,4vw,56px) clamp(28px,3.6vw,48px)}
+.ag-inhalt .agent-art{font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:600;color:#4f5f00}
+.ag-inhalt .agent-kopf h2{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.ag-inhalt .agent-spalten h3{font-weight:600;letter-spacing:-.02em}
+.ag-tipp{align-self:center;display:flex;align-items:center;gap:.7rem;margin-top:14px;font-size:.92rem;color:var(--muted)}
+.ag-tipp i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#101828;color:var(--lime);font-style:normal;animation:tipp 1.6s ease-in-out 3}
+@keyframes tipp{50%{transform:translateY(6px)}}
+@media(max-width:700px){.ag-leiste-in{padding:16px 18px;gap:14px}.ag-leiste .agent-nr{width:44px;height:44px}.ag-tipp{text-align:center}}
+
+/* Zusammenspiel: Kartenspiel (Runde 14) */
+.spiel{max-width:none;padding:60px 0 0}
+.spiel-kopf{max-width:640px;padding:0 24px;margin:0 auto 40px;text-align:center}
+.spiel-kopf h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;margin:.6rem 0 .8rem;color:#101828}
+.spiel-kopf p{color:var(--muted);font-size:1.05rem}
+.spiel-tisch{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1180px;margin:0 auto;padding:0 24px}
+.karte{position:relative;display:flex;flex-direction:column;padding:26px 26px 30px;border-radius:26px;background:#fff;color:#101828;box-shadow:0 1px 0 rgba(16,24,40,.06),0 18px 50px rgba(16,24,40,.16);border:1px solid rgba(16,24,40,.08);overflow:hidden}
+.karte h3{font-size:1.7rem;font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:auto 0 .55rem}
+.karte p{font-size:1.02rem;line-height:1.5;opacity:.85}
+.k-ecke{font-size:.95rem;font-weight:700;letter-spacing:-.02em}
+.k-ecke.unten{position:absolute;right:22px;bottom:16px;transform:rotate(180deg);opacity:.35}
+.k-bild{display:grid;place-items:center;min-height:42%;margin:14px 0 18px;border-radius:18px}
+.k1{background:#101828;color:#fff}.k1 .k-ecke{color:var(--lime)}
+.k-ring{position:relative;display:grid;gap:7px;justify-items:center;padding:34px 30px;border:3px solid var(--lime);border-radius:50%;box-shadow:0 0 0 10px rgba(217,244,59,.12)}
+.k-ring b{padding:5px 12px;border-radius:9px;background:#fff;color:#101828;font-size:.85rem}
+.k-ring-name{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:2px 10px;border-radius:99px;background:var(--lime);color:#101828;font-size:.72rem;font-weight:700}
+.k2 .k-bild{background:#f1efe9;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.k-pfeil{font-size:1.6rem;color:#4f5f00}.k-schild{padding:8px 14px;border-radius:99px;background:var(--lime);font-weight:700;font-size:.9rem}
+.k3{background:var(--lime)}
+.k-mappen{position:relative;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;background:rgba(255,255,255,.35);padding:30px 14px 16px}
+.k-mappen i{position:relative;display:grid;place-items:end center;height:62px;padding-bottom:8px;border-radius:4px 10px 10px 10px;background:#101828;color:#fff;font-style:normal;font-size:.68rem;font-weight:600}
+.k-mappen i:before{content:"";position:absolute;left:0;top:-9px;width:46%;height:10px;border-radius:5px 5px 0 0;background:#101828}
+.k-zettel{position:absolute;left:12%;top:4px;width:30px;height:38px;border-radius:3px;background:#fff;box-shadow:0 4px 10px rgba(16,24,40,.2);transform:rotate(-8deg)}
+.k4{background:#1e2b45;color:#fff}.k4 .k-ecke{color:var(--lime)}
+.k-liste{display:grid;gap:8px;justify-items:stretch;background:rgba(255,255,255,.06);padding:18px}
+.k-liste span{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:600;font-size:.92rem}
+.k-liste span:before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);color:#101828;font-size:.75rem}
+.k-liste .fehlt{background:rgba(226,112,42,.18);outline:1.5px dashed #e2702a}
+.k-liste .fehlt:before{content:"!";background:#e2702a;color:#fff}
+.k5 .k-bild{background:#f1efe9;display:flex;justify-content:center;gap:12px}
+.k-jn span{padding:14px 28px;border-radius:16px;font-size:1.3rem;font-weight:700}
+.k-jn .ja{background:var(--lime);color:#101828;box-shadow:0 8px 20px rgba(185,210,31,.45)}
+.k-jn .nein{border:2px solid rgba(16,24,40,.2);color:#667085}
+/* Spielmodus (mit JS) */
+.spiel-buehne.an{height:calc(100svh + 4 * 75svh)}
+.spiel-buehne.an .spiel-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding-top:86px;overflow:hidden}
+.spiel-buehne.an .spiel-kopf{margin:0 auto 0;position:relative;z-index:400;pointer-events:none}
+.spiel-buehne.an .spiel-tisch{display:block;position:relative;flex:1;max-width:1280px;width:100%;padding:0}
+.spiel-buehne.an .karte{position:absolute;left:0;top:0;will-change:transform;transform-origin:center;transition:box-shadow .4s}
+.spiel-buehne.an .karte.oben{box-shadow:0 30px 80px rgba(16,24,40,.28)}
+@media(min-width:900px){
+  .spiel-buehne.an .spiel-kopf{position:absolute;left:max(24px,calc(50% - 616px));top:120px;text-align:left;max-width:min(480px,40vw);padding:0}
+  .spiel-buehne.an .spiel-tisch{margin-top:0}
+}
+@media(max-width:899px){.spiel-buehne.an .spiel-kopf h2{font-size:1.6rem;margin:.3rem 0 0}.spiel-buehne.an .spiel-kopf p{display:none}}
+.spiel>.alltag-hinweis{max-width:1180px;margin:40px auto 0;padding:0 24px;text-align:center}
+
+/* Ablauf: Scroll-Linie */
+.ablauf-zeit{position:relative;padding-left:58px}
+.az-linie{position:absolute;left:20px;top:34px;bottom:34px;width:4px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.az-linie i{display:block;height:100%;background:#101828;transform-origin:top;transform:scaleY(0)}
+.ablauf-zeit .step{position:relative;transition:box-shadow .5s,transform .5s}
+.ablauf-zeit .step:before{content:"";position:absolute;left:-47px;top:36px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--line-2);transition:background .4s,border-color .4s,transform .4s}
+.ablauf-zeit .step.dran:before{background:var(--lime);border-color:#101828;transform:scale(1.15)}
+.ablauf-zeit .step.dran{box-shadow:0 0 0 1px rgba(16,24,40,.14),0 18px 44px rgba(16,24,40,.1)}
+.ablauf-zeit .step.dran .step-no{color:#4f5f00!important;-webkit-text-fill-color:#4f5f00}
+@media(max-width:560px){.ablauf-zeit{padding-left:40px}.az-linie{left:12px}.ablauf-zeit .step:before{left:-37px}}
+
+/* Datenschutz: Kartenstapel */
+.datenweg.stapel{display:block;margin-bottom:2rem}
+.stapel li{position:sticky;top:calc(96px + var(--i,0) * 16px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(18px,4vw,56px);align-items:center;min-height:min(360px,62vh);margin:0 0 22vh;padding:clamp(28px,4.4vw,60px);border-radius:30px;border:0;transform-origin:top center;transform:scale(calc(1 - var(--zurueck,0) * .05));box-shadow:0 24px 60px rgba(16,24,40,.16)}
+.stapel li:last-child{margin-bottom:0}
+.stapel li:after{display:none!important}
+.stapel li:nth-child(1){--i:0;background:#101828;color:#fff}
+.stapel li:nth-child(2){--i:1;background:#fff;color:#101828}
+.stapel li:nth-child(3){--i:2;background:var(--lime);color:#101828}
+.stapel li:nth-child(4){--i:3;background:#1e2b45;color:#fff}
+.stapel li:nth-child(5){--i:4;background:#fff;color:#101828}
+.stapel .dw-ort{grid-column:1;align-self:end;margin:0;font-size:.8rem;letter-spacing:.12em;color:inherit;opacity:.7}
+.stapel li:nth-child(1) .dw-ort,.stapel li:nth-child(4) .dw-ort{color:var(--lime);opacity:1}
+.stapel b{grid-column:1;grid-row:2;align-self:start;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.035em;color:inherit;margin:0}
+.stapel p{grid-column:2;grid-row:1/3;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55;color:inherit;opacity:.92}
+.stapel p span{display:inline;opacity:0;transition:opacity .5s}
+.stapel li.da p span{opacity:1}
+@media(max-width:700px){.stapel li{grid-template-columns:1fr;top:calc(76px + var(--i,0) * 10px);margin-bottom:14vh;min-height:0}.stapel b,.stapel p{grid-column:1;grid-row:auto}.stapel .dw-ort{grid-row:auto}}
+
+/* Datenschutz: Wendekarten */
+.wende-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wende{display:block;height:250px;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;perspective:1100px}
+.wende-in{position:relative;display:block;height:100%;transition:transform .75s cubic-bezier(.22,.8,.2,1);transform-style:preserve-3d}
+.wende-vorn,.wende-hinten{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wende-vorn{background:#0b0f17;color:var(--lime)}
+.wende-vorn b{font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.05;letter-spacing:-.03em}
+.wende-vorn i{align-self:flex-end;font-style:normal;color:rgba(255,255,255,.45);font-size:1.3rem}
+.wende-hinten{background:var(--lime);color:#101828;transform:rotateY(180deg);justify-content:flex-start;gap:.8rem}
+.wende-hinten b{font-size:1.15rem}.wende-hinten span{font-size:1rem;line-height:1.5}
+.wende[aria-pressed="true"] .wende-in,.wende:focus-visible .wende-in{transform:rotateY(180deg)}
+@media(hover:hover){.wende:hover .wende-in{transform:rotateY(180deg)}}
+@media(max-width:900px){.wende-raster{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wende-raster{grid-template-columns:1fr}.wende{height:200px}}
+@media(prefers-reduced-motion:reduce){.wende-in{transition:none}}
+
+/* Datenschutz: Website kompakt */
+.ds-bausteine{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:1rem}
+.ds-bausteine>div{padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);scroll-margin-top:96px}
+.ds-bausteine b{display:block;font-size:1.2rem;color:#101828;margin-bottom:.4rem}
+.ds-bausteine span{color:var(--muted);font-size:.93rem}
+.ds-technik{margin:0 0 1rem;padding:14px 18px;border-radius:16px;background:#f1efe9}
+.ds-technik summary{cursor:pointer;font-weight:600;color:#101828}
+.ds-technik p{margin-top:.6rem;color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.ds-bausteine{grid-template-columns:1fr}}
+
+/* ======================= Runde 15: Überschriften-Schrift Fraunces, Handy-Feinschliff ======================= */
+:root{--serif:"Fraunces Variable",Georgia,"Times New Roman",serif}
+html body h1,html body h2,html body .sec-head h2,html body .seite-kopf h1,html body .hero-copy h1,
+.karte h3,.stapel b,.wende-vorn b,.ag-name,.agent-kopf h2,.ueber-karte h2,.pilot-box h2,.termin-text h2,.cta-box h2,.spiel-kopf h2,
+.step h3,.check-punkt b,.ds-bausteine b,.zs-schritte h3,.kar-info h3,.station h2,.dienst-head h2,.baender-kopf h2,.mini h3,.faq summary{
+  font-family:var(--serif)!important;font-optical-sizing:auto;font-weight:560;letter-spacing:-.02em}
+html body h1,html body .hero-copy h1,html body .seite-kopf h1{font-weight:520;letter-spacing:-.03em;line-height:1.05}
+html body .hero-copy h1 .nb,html body .seite-kopf h1 em,html body .sec-head h2 em{font-style:italic;font-weight:440}
+.step-no,.agent-nr,.k-ecke,.check-zahl b,.stapel .dw-ort+b{font-family:var(--serif);font-weight:600}
+.faq summary,.mini h3,.check-punkt b,.ds-bausteine b,.step h3{font-weight:600;letter-spacing:-.01em}
+/* Kleine Beschriftungen lesbar machen */
+.eyebrow,.tag,.fokus-no,.station-no,.hinweis-welt,.fokus-indiv,.kk-pill,.badge-frei,.dw-ort,.alltag-hinweis{font-size:max(.8rem,13px)!important}
+/* Fußzeile: größere Tippflächen */
+.footer nav a{display:inline-block;padding:10px 2px}
+@media(max-width:700px){
+  html body .seite-kopf h1{font-size:clamp(2.1rem,9.5vw,3rem)}
+  html body .sec-head h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .termin-neu,.fine a,.alltag-hinweis a{display:inline-block;padding:8px 0}
+}
+html body .stage .hero-copy h1,html body .hero-copy h1{letter-spacing:-.012em!important;font-weight:470!important;line-height:1.08}
+html body .seite-kopf h1{letter-spacing:-.018em;font-weight:480}
+
+/* ======================= Runde 16: Handy-Stapel, FAQ, Sprungziele ======================= */
+[id]{scroll-margin-top:96px}
+.faq details p{box-sizing:border-box;overflow:hidden}
+.ab-weiter{display:inline-block;margin-top:1rem;padding:10px 0;font-weight:600;color:#4f5f00;text-decoration:underline;text-underline-offset:4px}
+#termin{padding-top:12px}
+/* Datenschutz-Stapel: alle Karten gleich hoch (JS), Inhalt oben, nächste Karte deckt die vorige ganz ab */
+.stapel li{align-content:start}
+@media(max-width:700px){
+  .stapel li{top:calc(84px + var(--i,0) * 12px);margin-bottom:10vh;padding:26px 24px 30px;border-radius:24px;align-content:start;gap:10px}
+  .stapel b{font-size:2.1rem}
+  .stapel p{font-size:1.02rem;line-height:1.5;margin-top:6px}
+}
+/* Zusammenspiel am Handy: Karten legen sich sauber übereinander */
+.spiel-buehne.stapel-mobil .spiel-tisch{display:block;padding:0 20px}
+.spiel-buehne.stapel-mobil .karte{position:sticky;top:calc(84px + var(--i,0) * 12px);margin:0 auto 12vh;max-width:420px;transform-origin:top center}
+.spiel-buehne.stapel-mobil .karte:last-child{margin-bottom:0}
+.spiel-buehne.stapel-mobil .karte:nth-child(1){--i:0}.spiel-buehne.stapel-mobil .karte:nth-child(2){--i:1}.spiel-buehne.stapel-mobil .karte:nth-child(3){--i:2}.spiel-buehne.stapel-mobil .karte:nth-child(4){--i:3}.spiel-buehne.stapel-mobil .karte:nth-child(5){--i:4}
+.spiel-buehne.stapel-mobil .k-bild{min-height:150px}
+.spiel-buehne.stapel-mobil .karte h3{margin-top:0}
+/* Agenten am Handy: kompakt, klare Leisten */
+@media(max-width:700px){
+  .ag-band{padding:0 16px;gap:10px}
+  .ag-str{border-radius:22px}
+  .ag-name{font-size:1.2rem;line-height:1.2}
+  .ag-inhalt>.agent-kopf{padding:24px 22px 0;margin-bottom:1rem}
+  .ag-inhalt>.agent-spalten{padding:0 22px 26px}
+  .ag-inhalt .agent-kopf h2{font-size:1.65rem}
+  .ag-inhalt .agent-kopf .agent-nr{display:none}
+  .ag-inhalt .agent-spalten li{font-size:.98rem;line-height:1.45;margin-bottom:.5rem}
+  .ag-str.offen:before{top:26px;height:44px}
+}
+
+/* ======================= Runde 17: Wendekarten passen sich dem Text an ======================= */
+/* Seiten liegen absolut (iOS-sicher), Höhe setzt JS nach dem längeren Text */
+.wende-vorn,.wende-hinten{-webkit-transform-style:flat;will-change:transform}
+.wende-vorn{-webkit-transform:rotateY(0deg) translateZ(1px);transform:rotateY(0deg) translateZ(1px)}
+.wende-hinten{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.wende-in{-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.34,1.45,.5,1)}
+@media(max-width:560px){.wende-vorn,.wende-hinten{padding:24px}.wende-vorn b{font-size:1.9rem}}
+/* Handy: kein Text wird abgeschnitten oder ragt heraus */
+h1,h2,h3,h4,p,li,b,summary,.btn,button,a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.btn,button{white-space:normal;text-align:center}
+@media(max-width:700px){
+  html body .kar-info #karText{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:.98rem}
+  .dv-pop{height:auto!important;overflow:visible}
+}
+@media(max-width:420px){html body .hero-copy h1 .nb{white-space:normal}}
+
+/* ======================= Runde 18: Lesebalken, Dashboard am Handy ======================= */
+.lesebalken{position:fixed;left:0;right:0;top:0;height:4px;z-index:9999;pointer-events:none;background:rgba(16,24,40,.06)}
+.lesebalken i{display:block;height:100%;background:linear-gradient(90deg,#d9f43b,#9fbf1a);box-shadow:0 0 10px rgba(185,210,31,.6);transform:scaleX(0);transform-origin:left;border-radius:0 4px 4px 0}
+.dv-erkl{display:none}
+@media(hover:none){.nur-maus{display:none}}
+@media(max-width:820px){
+  html body .dv-grid{height:auto!important}
+  html body .dv-z{min-height:0;padding:1.4em 1.3em 1.5em;overflow:visible}
+  .dv-feed{height:9em}
+  .dv-erkl{display:block;margin:1em 0 .9em;font-size:1.02em;line-height:1.45;color:#475467}
+  html body .dv-pill{position:static;max-width:100%}
+  .dv-chart{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:4.5em}
+  .dv-pop{display:none}
+}
+
+/* ======================= Runde 22: Erde in Markenfarben ======================= */
+html body .stage .tag{background:#101828!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(16,24,40,.25)!important}
+html body .stage .tag i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+html body .stage .tag::after{background:linear-gradient(rgba(16,24,40,.55),transparent)}
+html body .stage .tag:hover{background:#1e2b45!important}
+
+/* ======================= Runde 24: Wende-Karten hell und kompakt ======================= */
+.wende-raster{counter-reset:wende;gap:14px}
+.wende{counter-increment:wende;height:190px}
+html body .wende-vorn,html body .wende-hinten{padding:24px 26px;border-radius:22px}
+html body .wende-vorn{background:#fff;color:#101828;border:1px solid rgba(16,24,40,.1);box-shadow:0 10px 30px -18px rgba(16,24,40,.35);justify-content:space-between}
+.wende-vorn::before{content:counter(wende,decimal-leading-zero);align-self:flex-start;font:600 .8rem/1 var(--sans,inherit);letter-spacing:.08em;color:#101828;background:var(--lime);padding:.45em .75em;border-radius:99px}
+html body .wende-vorn b{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.2vw,1.9rem);line-height:1.1;letter-spacing:-.015em;color:#101828}
+html body .wende-vorn i{position:absolute;right:20px;top:20px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f3f4f1;color:#101828;font-size:1rem}
+html body .wende-hinten{background:#101828;color:#fff;border:1px solid #101828;justify-content:center;gap:.55rem}
+html body .wende-hinten b{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--lime)}
+html body .wende-hinten span{font-size:1rem;line-height:1.5;color:rgba(255,255,255,.85)}
+@media(max-width:560px){
+  .wende{height:128px}
+  html body .wende-vorn{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:20px 64px 20px 20px}
+  .wende-vorn::before{align-self:center;flex:none}
+  html body .wende-vorn b{font-size:1.4rem}
+  html body .wende-vorn i{top:50%;margin-top:-17px;right:18px}
+  html body .wende-hinten{padding:20px 22px}
+  html body .wende-hinten b{font-size:1.1rem}
+  html body .wende-hinten span{font-size:.95rem}
+}
+
+/* ======================= Runde 25: Vorhang-Hero und abwechslungsreiche Einblendungen ======================= */
+/* Hero als Vorhang: deckt die Erde zu und fährt beim Scrollen hoch (main.js setzt transform und --vorhang) */
+html body .stage .hero-copy{background:var(--bg);min-height:100svh}
+html body .stage .hero-copy::after{content:"";position:absolute;left:0;right:0;top:100%;height:45vh;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(16,24,40,.38),rgba(16,24,40,.16) 45%,rgba(16,24,40,0));
+  -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);
+  opacity:calc(1 - var(--vorhang,1))}
+html body .stage #netz{opacity:calc(.3 + var(--vorhang,1) * .7);transform:scale(calc(.9 + var(--vorhang,1) * .1));transform-origin:50% 60%}
+.ruhig .stage .hero-copy::after{display:none}
+
+/* Jede Einblendung anders (data-art setzt main.js), mit kleiner Staffelung --d */
+.reveal[data-art]{transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform 1s cubic-bezier(.2,.75,.2,1) var(--d,0ms),filter .9s ease var(--d,0ms),clip-path 1s cubic-bezier(.65,0,.25,1) var(--d,0ms)}
+.reveal[data-art="von-links"]{transform:translate3d(-56px,0,0)}
+.reveal[data-art="von-rechts"]{transform:translate3d(56px,0,0)}
+.reveal[data-art="zoom"]{transform:scale(.88)}
+.reveal[data-art="unscharf"]{transform:translate3d(0,14px,0);filter:blur(12px)}
+.reveal[data-art="wisch"]{opacity:1;transform:translate3d(0,18px,0);clip-path:inset(0 0 100% 0)}
+.reveal[data-art="kipp"]{transform:perspective(900px) rotateX(22deg) translate3d(0,36px,0);transform-origin:50% 0}
+.reveal[data-art="hoch"]{transform:translate3d(0,48px,0)}
+.reveal[data-art].in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.reveal[data-art]{opacity:1;transform:none;filter:none;clip-path:none;transition:none}}
+html body .stage .hero-copy::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38vh;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(16,24,40,0),rgba(16,24,40,.18) 50%,rgba(16,24,40,.42));
+  -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%);
+  opacity:min(1,calc(var(--vorhang,0) * 6))}
+.ruhig .stage .hero-copy::before{display:none}
+
+/* ======================= Runde 26: ruhiger und langsamer ======================= */
+.reveal[data-art]{transition:opacity 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform 1.5s cubic-bezier(.16,.8,.2,1) var(--d,0ms),clip-path 1.4s cubic-bezier(.65,0,.25,1) var(--d,0ms)}
+.reveal[data-art="unscharf"],.reveal[data-art="dreh"]{filter:none;transform:rotate(-3deg) translate3d(0,40px,0);transform-origin:0 100%}
+.reveal[data-art].in{will-change:auto}
+html body .stage #netz{transform:none}
+main,.footer{overflow-x:clip}
+.reveal[data-art="von-links"]{transform:translate3d(-36px,0,0)}
+.reveal[data-art="von-rechts"]{transform:translate3d(36px,0,0)}
+
+/* ===== Runde 27: Prisma-Fehler, flüssiger ===== */
+/* Verzögerung eigene Variable (--rd), --d gehört dem Prisma */
+.reveal[data-art]{transition:opacity 1.3s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform 1.5s cubic-bezier(.16,.8,.2,1) var(--rd,0ms),clip-path 1.4s cubic-bezier(.65,0,.25,1) var(--rd,0ms)}
+/* Weichzeichner hinter Leiste und Bühnen-Elementen kostet bei jedem Scrollbild Rechenzeit: weg, Flächen fast deckend */
+html body .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.97)!important}
+html body .stage,html body .stage *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.menue-offen:before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(16,24,40,.6)!important}
+/* Dauer-Animationen außerhalb des Bildes anhalten (main.js setzt data-ruhe) */
+[data-ruhe],[data-ruhe] *,[data-ruhe] *::before,[data-ruhe] *::after{animation-play-state:paused!important}
+/* Animationen nur noch über transform/opacity (laufen auf der Grafikkarte, keine Stil-Neuberechnung pro Bild).
+   Gemessen vorher: 24 Beschriftungen pulsierten per box-shadow, Schritt-Punkte per Farbe/Rahmen/Schatten. */
+html body .stage .tag,html body .stage .hinweis-welt{animation:none!important}
+html body .stage .tag i{position:relative}
+html body .stage .tag i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--lime);opacity:0;transform:scale(.5);animation:tagRing 2.8s ease-out infinite;will-change:transform,opacity}
+@keyframes tagRing{0%{opacity:.9;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.6)}}
+/* unsichtbare Beschriftung: Ring aus. Klasse statt [style*=…]: ein Attribut-Selektor auf "style" lässt Chrome bei jeder Inline-Stil-Änderung alle <i>-Nachfahren neu rechnen */
+html body .stage .tag:not(.sicht) i::after{animation:none}
+html body .fokus-ablauf span{animation:none!important;position:relative;isolation:isolate}
+html body .fokus-ablauf span::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:rgba(217,244,59,.45);border:1px solid var(--lime-d,#b9d21f);opacity:0;animation:schrittL 3.6s infinite}
+html body .fokus-ablauf span:nth-child(3)::before{animation-delay:1.2s}
+html body .fokus-ablauf span:nth-child(5)::before{animation-delay:2.4s}
+@keyframes schrittL{0%,28%{opacity:1}40%,100%{opacity:0}}
+.fokus:not(.an) .fokus-ablauf span::before{animation-play-state:paused}
+/* geschlossener Chat: Avatar-Animationen anhalten (liefen vorher dauernd unsichtbar mit) */
+.bot-chat[aria-hidden="true"] *{animation-play-state:paused!important}
+/* Vorhang-Nebel als echte, leere Elemente: main.js setzt ihre opacity direkt. Vorher hing eine geerbte
+   Variable (--vorhang) an der ganzen Bühne, jede Änderung rechnete alle Bühnen-Elemente neu. */
+html body .stage .hero-copy::after,html body .stage .hero-copy::before{content:none!important}
+.nebel-a,.nebel-b{position:absolute;left:0;right:0;pointer-events:none;opacity:0;will-change:opacity}
+.nebel-a{top:100%;height:45vh;background:linear-gradient(to bottom,rgba(16,24,40,.38),rgba(16,24,40,.16) 45%,rgba(16,24,40,0));-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);opacity:1}
+.nebel-b{bottom:0;height:38vh;z-index:3;background:linear-gradient(to bottom,rgba(16,24,40,0),rgba(16,24,40,.18) 50%,rgba(16,24,40,.42));-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.ruhig .nebel-a,.ruhig .nebel-b{display:none}
+html body .stage #netz{opacity:1}
+/* Dashboard-Schalter: Farbwechsel über eine deckende Ebene mit opacity statt background-Animation (Grafikkarte statt Stil pro Bild) */
+html body .dv .sw{animation:none!important}
+html body .dv .sw::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--lime,#d9f43b);opacity:0;animation:dvswO 9s ease-in-out infinite}
+html body .dv .sw.s2::before{animation-delay:-3s}html body .dv .sw.s3::before{animation-delay:-6s}
+@keyframes dvswO{0%,12%{opacity:0}22%,62%{opacity:1}72%,100%{opacity:0}}
+/* Live-Punkt im Dashboard: Puls über Ring mit transform/opacity statt box-shadow-Animation */
+html body .dash-status .lebt u{animation:none!important;box-shadow:none!important;position:relative}
+html body .dash-status .lebt u::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(111,211,154,.7);animation:puls2r 2s ease-out infinite}
+@keyframes puls2r{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.6);opacity:0}}
+/* Prisma-Abschattung als leeres Element mit direkter opacity (vorher geerbte Variable --d an der ganzen Karte, pro Bild) */
+html body .kk::after{content:none!important}
+.kk-dunkel{position:absolute;inset:0;z-index:5;background:#1e2b45;opacity:0;pointer-events:none}
+.ruhig .kk-dunkel{display:none}
+
+/* =====================================================================
+   Runde 29: Animationen passen zum Inhalt. Eine Kurve, eine Einblendart,
+   Dauerschleifen nur, wo sie etwas erklären. Ruhe statt Effekt.
+   ===================================================================== */
+:root{--ruhe:cubic-bezier(.2,.8,.2,1)}
+/* Einblenden: nur noch sanft von unten (main.js setzt überall data-art="hoch") */
+html body .reveal[data-art]{transform:translate3d(0,22px,0);filter:none;clip-path:none;transition:opacity 1s var(--ruhe) var(--rd,0ms),transform 1.1s var(--ruhe) var(--rd,0ms)}
+html body .reveal[data-art].in{opacity:1;transform:none}
+
+/* Hover: alles Klickbare hebt sich gleich langsam an, Pfeile rutschen nach rechts */
+html body .btn{transition:transform .5s var(--ruhe),background-color .4s,color .4s,border-color .4s,box-shadow .5s var(--ruhe)}
+html body .btn:active{transform:scale(.97);transition-duration:.12s}
+html body .mini,html body .alltag-fall,html body .card,html body .agent-box,html body .check-punkt{transition:transform .7s var(--ruhe),box-shadow .7s var(--ruhe),border-color .4s}
+@media(hover:hover){
+  html body .mini:hover,html body .alltag-fall:hover,html body .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(16,24,40,.28)}
+  html body .mini:hover .weg-pfeil{transform:translateX(5px)}
+  html body .btn-primary:hover::after{transform:translateX(4px)}
+}
+html body .weg-pfeil{display:inline-block;transition:transform .6s var(--ruhe)}
+html body .btn-primary::after{content:"→";display:inline-block;transition:transform .6s var(--ruhe)}
+/* Die eine Dauerschleife: der Pfeil am Termin-Knopf unten stupst alle paar Sekunden an */
+html body .cta-box .btn-primary::after{animation:stups 5s var(--ruhe) 2s infinite}
+@media(hover:hover){html body .cta-box .btn-primary:hover::after{animation-play-state:paused}}
+@keyframes stups{0%,72%,100%{transform:none}86%{transform:translateX(6px)}}
+
+/* Hero-Bot: atmet nur noch leicht. Ring, schwebende Chips, Antenne und Lämpchen ohne Dauerschleife */
+html body .held-bot.laeuft .hb-figur{animation:hbAtem 6s ease-in-out infinite}
+@keyframes hbAtem{50%{transform:translateY(-4px)}}
+html body .held-bot .hb-boden{animation:none!important}
+html body .held-bot.laeuft .hb-chip,html body .held-bot .hb-chip{animation:hbChipEin .9s var(--ruhe) both;opacity:1}
+html body .held-bot.laeuft .hb-c2{animation-delay:.25s}html body .held-bot.laeuft .hb-c3{animation-delay:.5s}
+@keyframes hbChipEin{from{opacity:0;transform:translateY(8px)}}
+html body .b-ant,html body .b-licht{animation:none!important}
+
+/* Erde: Beschriftungen pulsieren nicht mehr, Sterne funkeln langsamer */
+html body .stage .tag i::after{animation:none!important;display:none}
+html body .sky-stars circle{animation-duration:7s}
+
+/* Ablauf-Schritte in der Fokus-Karte: leuchten EINMAL nacheinander auf, der letzte bleibt an */
+html body .fokus-ablauf span::before{animation:schrittEin 1.2s var(--ruhe) both}
+html body .fokus-ablauf span:nth-child(3)::before{animation-delay:1.2s}
+html body .fokus-ablauf span:nth-child(5)::before{animation:schrittEnde .6s var(--ruhe) 2.4s both}
+html body .fokus:not(.an) .fokus-ablauf span::before{animation:none}
+@keyframes schrittEin{0%,60%{opacity:1}100%{opacity:0}}
+@keyframes schrittEnde{from{opacity:0}to{opacity:1}}
+
+/* Dashboard: spielt den Ablauf EINMAL vor (Klasse .spielt), dann bleibt das Ergebnis stehen.
+   Grundzustand ist das Endbild, die Animationen laufen von "vorher" dorthin. */
+html body .dv .dv-feed ul,html body .dv .sw::after,html body .dv .sw::before,html body .dv .dv-ton span,html body .dv .dv-zeile,html body .dv .dv-ok em,html body .dv .dv-apps i,html body .dv .dv-apps i::after,html body .dv .dv-chart path{animation-iteration-count:1;animation-fill-mode:both;animation-play-state:paused}
+html body .dv.spielt .dv-feed ul,html body .dv.spielt .sw::after,html body .dv.spielt .sw::before,html body .dv.spielt .dv-ton span,html body .dv.spielt .dv-zeile,html body .dv.spielt .dv-ok em,html body .dv.spielt .dv-apps i,html body .dv.spielt .dv-apps i::after,html body .dv.spielt .dv-chart path{animation-play-state:running}
+html body .dv .dv-feed ul{animation-name:dvAnFeed;animation-duration:2.6s;animation-timing-function:var(--ruhe);animation-delay:.2s}
+html body .dv .sw::before{opacity:1;animation:dvAnAus .5s var(--ruhe) .6s both paused}
+html body .dv .sw::after{transform:translateX(1.2em);animation:dvAnKnopf .5s var(--ruhe) .6s both paused}
+html body .dv .sw.s2::before,html body .dv .sw.s2::after{animation-delay:1s}
+html body .dv .sw.s3::before,html body .dv .sw.s3::after{animation-delay:1.4s}
+html body .dv .dv-ton span{animation:none}
+html body .dv .dv-ton .t2{background:var(--lime,#d9f43b);color:#111;border-color:transparent;animation:dvAnTon .5s var(--ruhe) 1.8s both paused}
+html body .dv .dv-zeile{animation:dvAnZeile .9s var(--ruhe) .3s both paused}
+html body .dv .dv-zeile.z2{animation-delay:.6s}html body .dv .dv-zeile.z3{animation-delay:.9s}
+html body .dv .dv-ok .a{opacity:0;animation:dvAnAus .35s ease 2.3s both paused}
+html body .dv .dv-ok .b{opacity:1;animation:dvAnEin .35s ease 2.3s both paused}
+html body .dv .dv-apps i{animation:dvapp 3s ease-in-out .4s 1 both paused}
+html body .dv .dv-apps i::after{animation:dvring 1.6s ease-out .4s 1 both paused}
+html body .dv .dv-apps .a2,html body .dv .dv-apps .a2::after{animation-delay:.6s}
+html body .dv .dv-apps .a3,html body .dv .dv-apps .a3::after{animation-delay:.8s}
+html body .dv .dv-apps .a4,html body .dv .dv-apps .a4::after{animation-delay:1s}
+html body .dv .dv-apps .a5,html body .dv .dv-apps .a5::after{animation-delay:1.2s}
+html body .dv .dv-chart .ln{stroke-dashoffset:0;animation:dvAnLinie 1.8s var(--ruhe) .6s both paused}
+html body .dv .dv-chart .fl{opacity:1;animation:dvAnEin 1.2s ease 1.4s both paused}
+@keyframes dvAnFeed{from{transform:translateY(-50%)}}
+@keyframes dvAnAus{from{opacity:1}to{opacity:0}}
+html body .dv .sw::before{animation-name:dvAnEin}
+@keyframes dvAnEin{from{opacity:0}to{opacity:1}}
+@keyframes dvAnKnopf{from{transform:none}}
+@keyframes dvAnTon{from{background:transparent;color:#fff;border-color:rgba(255,255,255,.2)}}
+@keyframes dvAnZeile{from{transform:scaleX(0)}}
+@keyframes dvAnLinie{from{stroke-dashoffset:100}}
+html body .dv.spielt .sw::before,html body .dv.spielt .sw::after,html body .dv.spielt .dv-ton .t2,html body .dv.spielt .dv-zeile,html body .dv.spielt .dv-ok em,html body .dv.spielt .dv-apps i,html body .dv.spielt .dv-apps i::after,html body .dv.spielt .dv-chart path{animation-play-state:running}
+/* Rücksicht auf "weniger Bewegung" und Daten-Sparmodus: gleich das Endbild */
+@media(prefers-reduced-motion:reduce){html body .dv *,html body .dv *::before,html body .dv *::after,html body .cta-box .btn-primary::after{animation:none!important}}

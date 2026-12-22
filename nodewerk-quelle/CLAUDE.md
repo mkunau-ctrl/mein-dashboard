@@ -8,7 +8,9 @@ Mehrseitige Website für die Marke **Nodework Agent**. Anbieter laut Impressum i
 
 ## Aufbau
 - `index.html` – Startseite mit 3D-Hero, Alltagsbeispielen, drei Prozessbeispielen, Laufbändern und Vorteilen.
-- `leistungen.html` – interaktive Demo der drei Alltagsbeispiele; `impressum.html`, `ablauf.html`, `sicherheit.html`, `faq.html` und `kontakt.html` sind die weiteren Seiten.
+- `leistungen.html` – interaktive Demo der drei Alltagsbeispiele. Weitere Seiten: `agenten.html` (drei Agenten im Detail + Über Mark), `ablauf.html` (Schritte + Google-Terminbuchung, Kalender lädt erst nach Klick), `datenschutz.html` (Datenwege, EU-Modelle, Website-Datenflüsse), `checkliste.html` (7-Routinen-Check, nur im Browser), `faq.html`, `kontakt.html`, `impressum.html`; `sicherheit.html` leitet nur auf `datenschutz.html` weiter. Neue Seiten immer in `seiten` in `vite.config.js` eintragen.
+- `partials/pilot.html` – Block „Pilotkanzlei gesucht“ (`<!--@pilot-->`). `src/extras.js` – Termin-Klick-Laden und Checkliste.
+- `server/api/nodework-chat.js` – Website-Chat über Mistral (EU), braucht Umgebungsvariable `MISTRAL_API_KEY` in Vercel; ohne Schlüssel antwortet der Chat nur mit festen Antworten.
 - `partials/` – gemeinsamer Kopf, Navigation, CTA und Footer; per Plugin in vite.config.js eingesetzt.
 - `src/baender.js` (Laufbänder), `src/alltag.js` (Beispiel-Dashboard), `src/netz.js` (Erde).
 - `src/main.js` – Navigation, Tabs, Einblenden, Scroll-Steuerung der Bühne (eine `requestAnimationFrame`-Schleife für Lenis und 3D), Rückfall `.ruhig`

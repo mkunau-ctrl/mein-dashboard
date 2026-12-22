@@ -1,10 +1,10 @@
 // Beispiel-Agent: steht als Bild im Hero, tippt Statusmeldungen und öffnet einen kleinen Chat.
 const ZEILEN = [
-  'Neue Anfrage erkannt …',
-  'Antwort wird verfasst …',
-  'Termin im Kalender gebucht ✓',
-  'Rechnung gelesen und abgelegt ✓',
-  'Kontakt im CRM angelegt ✓',
+  'Mandanten-Mail erkannt …',
+  'Mandant zugeordnet ✓',
+  'Fehlender Beleg markiert ✓',
+  'Erinnerung vorbereitet ✓',
+  'Frist vorgemerkt ✓',
   'Zur Freigabe vorgelegt ✓',
 ];
 
@@ -30,10 +30,10 @@ export function starteBot() {
   const el = document.createElement('div');
   el.id = 'heldBot'; el.className = 'held-bot';
   el.innerHTML = `<div class="hb-blase" aria-hidden="true"><span></span></div>
-    <span class="hb-chip hb-c1" aria-hidden="true">E-Mail</span><span class="hb-chip hb-c2" aria-hidden="true">Termin</span><span class="hb-chip hb-c3" aria-hidden="true">Beleg</span>
+    <span class="hb-chip hb-c1" aria-hidden="true">Mandanten-Mail</span><span class="hb-chip hb-c2" aria-hidden="true">Beleg</span><span class="hb-chip hb-c3" aria-hidden="true">Frist</span>
     <button type="button" class="hb-figur" aria-label="Fragen an den Beispiel-Agenten stellen" aria-expanded="false">${SVG}</button>
     <i class="hb-boden" aria-hidden="true"></i>
-    <small class="hb-hinweis">Tipp mich an</small>`;
+    <small class="hb-hinweis">Fragen Sie mich</small>`;
   host.appendChild(el);
   const figur = el.querySelector('.hb-figur'), txt = el.querySelector('.hb-blase span');
   let chatOffen = false;
@@ -63,20 +63,22 @@ export function starteBot() {
 
 /* ---------- Ersatzantworten, falls die Serverfunktion nicht erreichbar ist ---------- */
 const WISSEN = [
-  [/kost|preis|teuer|angebot|bezahl|euro|\u20ac/, 'Der Preis hängt von Umfang und Systemen ab. Nach dem ersten Gespräch bekommst du ein klares Angebot, bevor irgendetwas gebaut wird.'],
-  [/dauer|lange|wann|schnell|zeit/, 'Das hängt vom Ablauf ab. Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit. Nach dem ersten Gespräch nennen wir dir eine realistische Einschätzung.'],
-  [/erstgespr|kostenlos|gratis|unverbindlich|ablauf|wie l\u00e4uft|zweit/, 'Das erste Gespräch ist kostenlos. Danach gibt es ein zweites, ebenfalls kostenloses Gespräch mit einem Entwurf. Erst wenn dir der gefällt, setzen wir um. Mehr dazu auf der Seite „Ablauf“.'],
-  [/datenschutz|dsgvo|sicher|daten|server/, 'Datenschutz hat Priorität. Welche Daten verarbeitet werden und wo sie liegen, klären wir vorab im Gespräch. Die Grundsätze findest du auf der Seite „Sicherheit“.'],
-  [/software|wechseln|tool|programm|system|anbind|outlook|excel|crm/, 'Du musst nichts wechseln. Wir binden den Agenten in die Werkzeuge ein, die du schon nutzt. Was angebunden werden kann, klären wir im ersten Gespräch.'],
-  [/mitarbeit|ersetz|jobs|personal/, 'Das ist nicht das Ziel. Agenten nehmen Routine ab, damit dein Team Zeit für Aufgaben hat, die Urteilsvermögen und persönlichen Kontakt brauchen.'],
-  [/agent|ki\b|k\u00fcnstlich|was ist|was macht|was kann/, 'Ein KI-Agent ist ein Programm, das Aufgaben selbstständig erledigt: Es versteht Texte und Daten, entscheidet nach deinen Regeln und stößt Aktionen an, etwa eine Antwort vorbereiten oder einen Eintrag anlegen. Bei Unklarheit fragt er dich.'],
-  [/e-?mail|mail|post|anfrage/, 'E-Mails kann der Agent lesen, das Anliegen erkennen, fehlende Angaben markieren und einen Antwortentwurf vorbereiten. Du prüfst und gibst frei.'],
-  [/telefon|anruf|r\u00fcckruf|termin/, 'Bei Anrufen kann der Agent Standardfragen beantworten, Rückrufwünsche notieren und Termine vorschlagen. Was genau geht, hängt von deinen Programmen ab.'],
-  [/beleg|rechnung|dokument/, 'Der Agent kann Beträge, Datum und Absender aus Belegen auslesen, dem passenden Vorgang zuordnen und Abweichungen markieren.'],
-  [/kontakt|erreich|sprechen|anrufen|melden|gespr/, 'Am einfachsten über die Seite „Kontakt“. Dort kannst du ein Gespräch anfragen.'],
-  [/hallo|hi\b|guten|moin|servus/, 'Hallo! Ich bin ein kleiner Beispiel-Agent. Frag mich zum Beispiel, wie ein Gespräch abläuft, was ein Agent kann oder wie es mit dem Datenschutz aussieht.'],
+  [/kost|preis|teuer|angebot|bezahl|euro|\u20ac/, 'Der Preis hängt von Umfang und Programmen ab. Nach dem Zweitgespräch erhalten Sie ein klares Angebot, bevor irgendetwas gebaut wird.'],
+  [/dauer|lange|wann|schnell|zeit/, 'Das hängt vom Ablauf ab. Kleine, klar umrissene Abläufe sind oft nach wenigen Tagen einsatzbereit. Nach dem ersten Gespräch nennen wir Ihnen eine realistische Einschätzung.'],
+  [/erstgespr|kostenlos|gratis|unverbindlich|ablauf|wie l\u00e4uft|zweit/, 'Das Erstgespräch dauert 15 bis 20 Minuten und ist kostenlos. Danach gibt es ein zweites, ebenfalls kostenloses Gespräch mit einem Entwurf. Erst wenn er Sie überzeugt, wird gebaut.'],
+  [/datev|lexware|ersetz.*software|kanzleisoftware/, 'DATEV, Lexware und Ihre übrigen Programme bleiben Ihre Kernsysteme. Der Agent ist eine zusätzliche Schicht darüber. Welche Anbindung im Einzelfall möglich ist, klären wir vorab.'],
+  [/datenschutz|dsgvo|sicher|daten|server|geheim|verschwieg/, 'Mandantendaten verdienen besondere Sorgfalt. Welche Daten verarbeitet werden, wo sie liegen und wer Zugriff hat, legen wir vor dem Start schriftlich mit Ihnen fest. Mehr dazu auf der Seite „Sicherheit“.'],
+  [/steuer|buchung|entscheid/, 'Steuerliche Entscheidungen und Buchungen bleiben bei Ihren Fachleuten. Der Agent übernimmt administrative Routine und legt Wichtiges zur Freigabe vor.'],
+  [/software|wechseln|tool|programm|system|anbind|outlook|excel/, 'Sie müssen nichts wechseln. Wir binden den Agenten an die Programme an, die Ihre Kanzlei schon nutzt. Was angebunden werden kann, klären wir im ersten Gespräch.'],
+  [/mitarbeit|jobs|personal|fachkr/, 'Das ist nicht das Ziel. Der Agent nimmt Routine ab, damit Ihr Team mehr Zeit für Beratung und anspruchsvolle Aufgaben hat.'],
+  [/agent|ki\b|k\u00fcnstlich|was ist|was macht|was kann/, 'Ein KI-Agent ist ein Programm, das wiederkehrende Aufgaben vorbereitet: Er liest Mails und Dokumente, erkennt Mandant und Anliegen und stößt nach Ihren Regeln den nächsten Schritt an. In Kanzleien vor allem bei Mandanten-E-Mails, Belegen und fehlenden Unterlagen.'],
+  [/e-?mail|mail|post|anfrage|mandant/, 'Der E-Mail- und Mandanten-Agent ordnet Mails dem richtigen Mandanten zu, erkennt fehlende Angaben und bereitet Rückfragen und Antwortentwürfe vor. Ihr Team prüft und gibt frei.'],
+  [/unterlag|fehl|frist|erinner/, 'Der Workflow-Agent behält offene Vorgänge und fehlende Unterlagen im Blick, bereitet Erinnerungen an Mandanten vor und zeigt Fristen der zuständigen Person an.'],
+  [/beleg|rechnung|dokument|bescheid|kontoauszug/, 'Der Beleg- und Dokumenten-Agent erkennt Dokumente, liest die wichtigsten Angaben aus, ordnet sie Mandant und Vorgang zu und markiert doppelte oder unvollständige.'],
+  [/kontakt|erreich|sprechen|anrufen|melden|gespr/, 'Am einfachsten über die Seite „Kontakt“. Dort können Sie ein kostenloses Erstgespräch anfragen.'],
+  [/hallo|hi\b|guten|moin|servus/, 'Guten Tag! Ich bin der Nodework Agent. Fragen Sie mich zum Beispiel, was ein Agent in Ihrer Kanzlei tun kann, wie ein Projekt abläuft oder wie es mit dem Datenschutz aussieht.'],
 ];
-const VORSCHLAEGE = ['Was ist ein KI-Agent?', 'Was kann er in meinem Betrieb tun?', 'Wie läuft ein Projekt ab?', 'Wie sicher sind meine Daten?'];
+const VORSCHLAEGE = ['Was ist ein KI-Agent?', 'Was kann er in meiner Kanzlei tun?', 'Bleiben DATEV und Lexware?', 'Wie sicher sind Mandantendaten?'];
 
 // Runde 10: Chat fährt von rechts herein (bedeckt nicht den ganzen Bildschirm). Antworten kommen von der
 // Serverfunktion /api/nodework-chat (OpenRouter, DeepSeek). Fällt sie aus, antwortet die lokale Wissensliste oben.
@@ -88,8 +90,8 @@ function baueChat(host) {
   box.innerHTML = `<header class="bc-kopf"><span class="bc-avatar" aria-hidden="true">${SVG}</span><div><b>Nodework Agent</b><span><i></i>Frag mich alles rund um KI-Agenten</span></div><button type="button" class="bc-zu" aria-label="Chat schließen">×</button></header>
     <div class="bc-log" aria-live="polite"></div>
     <div class="bc-tipps"></div>
-    <form class="bc-form"><input type="text" name="frage" autocomplete="off" maxlength="600" placeholder="Deine Frage …" aria-label="Deine Frage"><button type="submit" aria-label="Senden">↑</button></form>
-    <p class="bc-fuss">Bitte keine persönlichen Daten eingeben. Antworten können Fehler enthalten.</p>`;
+    <form class="bc-form"><input type="text" name="frage" autocomplete="off" maxlength="600" placeholder="Ihre Frage …" aria-label="Ihre Frage"><button type="submit" aria-label="Senden">↑</button></form>
+    <p class="bc-fuss">Bitte keine Mandanten- oder persönlichen Daten eingeben. Antworten können Fehler enthalten.</p>`;
   document.body.appendChild(box);
   const log = box.querySelector('.bc-log'), tipps = box.querySelector('.bc-tipps'), form = box.querySelector('form'), eingabe = form.frage, senden = form.querySelector('button');
   let schliessen = () => {}, offen = false, busy = false;
@@ -98,7 +100,7 @@ function baueChat(host) {
   const lokal = (frage) => {
     const q = frage.toLowerCase();
     const t = WISSEN.find(([re]) => re.test(q));
-    return t ? t[1] : 'Das beantworte ich dir lieber persönlich. Schreib uns über die Seite „Kontakt“, dann melden wir uns.';
+    return t ? t[1] : 'Das beantworten wir Ihnen lieber persönlich. Schreiben Sie uns über die Seite „Kontakt“, dann melden wir uns.';
   };
   const frageStellen = async (f) => {
     f = f.trim(); if (!f || busy) return;
@@ -123,7 +125,7 @@ function baueChat(host) {
   box.querySelector('.bc-zu').addEventListener('click', zu);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) zu(); });
   return {
-    toggle(an) { setze(an); if (an) { if (!log.children.length) zeile('Hallo! Ich bin der Nodework Agent. Frag mich, was ein KI-Agent für deinen Betrieb tun kann, wie ein Projekt abläuft oder wie es mit dem Datenschutz aussieht.', 'bot'); if (matchMedia('(pointer:fine)').matches) eingabe.focus({ preventScroll: true }); } },
+    toggle(an) { setze(an); if (an) { if (!log.children.length) zeile('Guten Tag! Ich bin der Nodework Agent. Fragen Sie mich, was ein KI-Agent in Ihrer Kanzlei tun kann, wie ein Projekt abläuft oder wie es mit dem Datenschutz aussieht.', 'bot'); if (matchMedia('(pointer:fine)').matches) eingabe.focus({ preventScroll: true }); } },
     onClose(fn) { schliessen = fn; },
   };
 }
