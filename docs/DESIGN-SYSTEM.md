@@ -31,3 +31,7 @@ Desktop ab 900 px: schwebende Seitenleiste mit Gruppen (`NAV_GRUPPEN` in `js/ico
 
 ## Historie
 v1 SaaS-Anstrich (verworfen) → v2 „Ledger“ (verworfen, zu kastig) → v3 Liquid Glass (aktuell). Details: `docs/PROJEKT-LOG.md`.
+
+## Nodework-Look (seit 2026-12-22, Standard)
+Vorbild: nodework-agent.com. Hell: Papier `#f6f5f1`, Marineblau `#101828`, Lime `#d9f43b` nur für die Hauptaktion und die aktive Navigation, Auswahlfelder als dunkle Kapsel, Überschriften Fraunces, Text Red Hat Display, weiße Karten mit weichem Schatten, kein Glas, keine Farbfelder außer einem zarten Lime-Schein. Der dunkle Modus behält das Liquid-Glass-Design von oben. Regeln stehen in Abschnitt 11 von `app.css`.
+

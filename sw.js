@@ -1,10 +1,12 @@
-const CACHE_NAME = 'mein-dashboard-v35';
+const CACHE_NAME = 'mein-dashboard-v36';
 const APP_SHELL = [
   './',
   './index.html',
   './app.css',
   './fonts/geist-latin-wght-normal.woff2',
   './fonts/geist-latin-ext-wght-normal.woff2',
+  './fonts/red-hat-display-latin.woff2',
+  './fonts/fraunces-latin.woff2',
   './manifest.webmanifest',
   './icon.svg',
 ];

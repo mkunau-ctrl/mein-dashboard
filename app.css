@@ -1080,3 +1080,95 @@ body.akq-gespraech-offen { overflow: hidden; }
 .akq-vertrag-felder .akq-feld:nth-child(1), .akq-vertrag-felder .akq-feld:nth-child(3) { grid-column: 1 / -1; }
 .akq-vertrag-text pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .9rem; margin: 8px 0 0; }
 @media (max-width: 520px) { .akq-vertrag-felder { grid-template-columns: minmax(0, 1fr); } .akq-vertrag-svg { width: 100%; max-width: 260px; } }
+
+/* ==========================================================================
+   11  Nodework-Look (2026-12-22): Marks Website nodework-agent.com als Vorbild.
+   Warmes Papier, Marineblau, Lime für die Hauptaktion, Fraunces für Überschriften.
+   Gilt für "hell" (Standard); der dunkle Modus bleibt das alte Glas-Design.
+   :where() hat keine Gewichtung, so entscheidet nur die Reihenfolge.
+   ========================================================================== */
+@font-face { font-family: "Red Hat Display"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/red-hat-display-latin.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Red Hat Display"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/red-hat-display-latin-ext.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/fraunces-latin.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/fraunces-latin-ext.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --text: #101828; --text-2: #475467; --gedaempft: #667085;
+  --glas: #ffffff; --glas-stark: #ffffff; --glas-feld: #f1efe9; --glas-hover: #ebe9e2;
+  --glas-linie: rgba(16, 24, 40, .10); --glas-rand: rgba(16, 24, 40, .12);
+  --glas-blur: none;
+  --glas-schatten: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 30px rgba(16, 24, 40, .07);
+  --akzent: #4f5f00; --akzent-fill: #d9f43b; --akzent-fill-hover: #c8e42c; --akzent-text: #101828; --akzent-bg: rgba(217, 244, 59, .35);
+  --navy: #101828; --lime: #d9f43b;
+  --karte-getoent: #f1efe9; --karte-hover: #ebe9e2;
+  --ueberfaellig-bg: #101828; --ueberfaellig-text: #ffffff;
+  --icon-bg: #f1efe9; --icon-farbe: #101828;
+  --pille-bg: #f1efe9; --pille-text: #101828;
+  --fokus: 0 0 0 3px rgba(79, 95, 0, .45);
+  --schatten-hoch: 0 30px 70px -20px rgba(16, 24, 40, .28);
+  --r-s: 14px; --r-m: 22px; --r-l: 28px;
+  --serie-1: #101828; --serie-2: #4f5f00; --serie-3: #b9d21f; --serie-4: #475467; --serie-5: #98a2b3;
+  --feld-1: rgba(217, 244, 59, .22); --feld-2: transparent; --feld-3: rgba(217, 244, 59, .12); --feld-4: transparent;
+}
+
+:where(:root:not([data-theme="dark"])) {
+  & body { font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; }
+  & body::before { animation: none; }
+  & h1, & h2 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.01em; }
+  & h3 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+  & .stat-karte::before, & .kachel::before, & .stat-grid .stat::before, & #login-ansicht::before { display: none; }
+
+  /* Eingaben: weiß mit ruhigem Rand */
+  & input, & select, & textarea { background-color: #fff; border-color: rgba(16, 24, 40, .16); box-shadow: none; }
+  & input:hover, & select:hover, & textarea:hover { background-color: #fff; border-color: rgba(16, 24, 40, .32); }
+  & input:focus, & select:focus, & textarea:focus { border-color: var(--akzent); box-shadow: var(--fokus); }
+  & textarea { border-radius: var(--r-s); }
+
+  /* Knöpfe: Hauptaktion lime, alles andere ruhig */
+  & button { background: var(--lime); color: var(--navy); border: 1px solid transparent; font-weight: 700; box-shadow: 0 1px 2px rgba(16, 24, 40, .14); }
+  & button:hover { background: var(--akzent-fill-hover); filter: none; }
+  & .knopf-neutral, & .punkt-aktionen button, & #passkey-login, & #passwort-login { background: #fff; color: var(--navy); border-color: rgba(16, 24, 40, .16); box-shadow: none; font-weight: 600; }
+  & .knopf-neutral:hover, & .punkt-aktionen button:hover { background: var(--glas-hover); }
+  & .akq-anrufen, & .akq-tel-mini, & .akq-gs-nummer { background: var(--lime); color: var(--navy); border-color: transparent; box-shadow: 0 1px 2px rgba(16, 24, 40, .14); font-weight: 700; }
+
+  /* Auswahl (Filter, Reiter): dunkle Kapsel */
+  & .chip { background: #fff; border-color: rgba(16, 24, 40, .12); color: var(--text-2); box-shadow: none; }
+  & .chip:hover { background: var(--glas-hover); color: var(--text); }
+  & .chip.aktiv, & .akq-wahl-chip:has(input:checked) { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: none; }
+  & .chip.aktiv .akq-anzahl { background: var(--lime); color: var(--navy); }
+  & .tab-leiste { box-shadow: var(--glas-schatten); border-color: var(--glas-linie); }
+  & .tab-leiste button { background: transparent; box-shadow: none; font-weight: 600; }
+  & .tab-leiste button:hover { background: var(--glas-feld); }
+  & .tab-leiste button.aktiv { background: var(--navy); color: #fff; border-color: transparent; box-shadow: none; }
+  & .range { background: transparent; box-shadow: none; }
+  & .range.aktiv { background: var(--navy); color: #fff; border-color: transparent; }
+
+  /* Navigation wie oben auf der Website: weiße Kapsel, aktiver Punkt lime */
+  & #tab-leiste-unten button { background: transparent; box-shadow: none; font-weight: 600; }
+  & #tab-leiste-unten button.aktiv { background: var(--lime); color: var(--navy); border-color: transparent; box-shadow: none; }
+  & .nav-punkt { background: transparent; box-shadow: none; font-weight: 600; }
+  & .nav-punkt.aktiv { background: var(--akzent-bg); border-color: transparent; box-shadow: none; }
+  & .nav-punkt.aktiv svg { color: var(--akzent); }
+  & .marke-zeichen { background: var(--navy); box-shadow: none; }
+  & .marke-zeichen svg { color: var(--lime); }
+  & .seite-suche, & .palette-trigger, & .nutzer-chip { background: var(--glas-feld); box-shadow: none; }
+  & .theme-toggle, & #neu-laden-global, & .palette-trigger-icon { background: transparent; box-shadow: none; }
+
+  /* Akquise-Karte auf Home: dunkler Block wie auf der Website */
+  & .akq-karte.akq-home {
+    --text: #ffffff; --text-2: rgba(255, 255, 255, .74); --gedaempft: rgba(255, 255, 255, .6);
+    --glas-linie: rgba(255, 255, 255, .14); --glas-rand: rgba(255, 255, 255, .18); --glas-feld: rgba(255, 255, 255, .09); --glas-hover: rgba(255, 255, 255, .15);
+    --akzent: #d9f43b; --akzent-bg: rgba(217, 244, 59, .22);
+    background: var(--navy); color: #fff; border-color: transparent;
+  }
+
+  /* Kleinigkeiten in der alten Akzentfarbe */
+  & .fortschritt-ring { filter: none; }
+  & .kategorie-balken-fuellung { background: var(--navy); box-shadow: none; }
+  & .dot.akzent { background: var(--akzent); box-shadow: none; }
+  & .status-bestellt, & .status-unterwegs { border-color: rgba(79, 95, 0, .35); }
+  & .akq-home .akq-rang { background: rgba(255, 255, 255, .12); color: #fff; }
+  & .akq-home .akq-anzahl { color: #fff; }
+}

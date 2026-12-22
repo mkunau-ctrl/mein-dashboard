@@ -12,7 +12,7 @@ function gespeicherteVorliebe() {
 export function aufgeloestesTheme() {
   const vorliebe = gespeicherteVorliebe();
   if (vorliebe) return vorliebe;
-  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'light'; // Standard ist der helle Nodework-Look; dunkel nur, wenn du es selbst wählst.
 }
 
 export function wendeThemeAn() {
