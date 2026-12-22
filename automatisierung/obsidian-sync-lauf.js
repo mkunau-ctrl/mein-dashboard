@@ -2,7 +2,7 @@
 // Löscht nie Dateien oder Datenbankzeilen. Konflikte werden nur gemeldet.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { planeSync, pfadFuer, hashText, baueNotiz, baueProfilNotiz, extrahiereLinks } from '../js/module/agenten/obsidian.js';
+import { planeSync, pfadFuer, hashText, baueNotiz, baueProfilNotiz, extrahiereLinks, GEMEINSAM } from '../js/module/agenten/obsidian.js';
 
 const ZUSTAND_DATEI = '.sync-zustand.json';
 const BERICHT_DATEI = '_Sync-Bericht.md';
@@ -12,7 +12,10 @@ function sammleDateien(wurzel, relativ = 'Agenten') {
   if (!existsSync(ordner)) return [];
   const ergebnis = [];
   for (const e of readdirSync(ordner, { withFileTypes: true })) {
-    if (e.name.startsWith('.') || e.name.startsWith('_')) continue;
+    if (e.name.startsWith('.')) continue;
+    // `_Profil.md`, `_Sync-Bericht.md` u. ä. auslassen, aber den Ordner `_gemeinsam` (Wissen für alle Agenten) einlesen.
+    // Fehler bis 2026-12-22: auch `_gemeinsam` wurde übersprungen, Änderungen dort kamen nie im Dashboard an.
+    if (e.name.startsWith('_') && !(e.isDirectory() && e.name === GEMEINSAM)) continue;
     const rel = `${relativ}/${e.name}`;
     if (e.isDirectory()) ergebnis.push(...sammleDateien(wurzel, rel));
     else if (e.isFile() && /\.md$/i.test(e.name)) {
