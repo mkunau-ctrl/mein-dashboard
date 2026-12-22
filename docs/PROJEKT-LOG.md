@@ -4,6 +4,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-22 – E-Mail-Versand eingerichtet, Autostart-Aufgabe
+
+**Was:** Google-Cloud-Projekt mit Calendar- und Gmail-API, OAuth-Client „Desktop-App“, Refresh-Token per `google-einrichten.mjs`; Schlüssel nur in `automatisierung/.env`. Testauftrag an die eigene Adresse wurde mit Meet-Link gesendet. `aufgaben-registrieren.ps1` legt zusätzlich die Aufgabe `MeinDashboard-MailSenden` (beim Anmelden) an, aber nur, wenn `GOOGLE_REFRESH_TOKEN` gesetzt ist.
+
+**Achtung:** Die Google-App steht auf „Test“, der Token läuft nach etwa 7 Tagen ab, dann `google-einrichten.mjs` erneut ausführen. Für „In Produktion“ braucht Google Startseite, Datenschutz und Nutzungsbedingungen auf einer eigenen Domain. Das Skript legt auch ObsidianSync/Telegram neu an und passt nicht zu den vorhandenen Aufgaben (Vault-Skripte): nicht komplett ausführen, nur die Mail-Aufgabe einzeln registrieren.
+
+---
+
 ## 2026-12-14 – Akquise: E-Mail mit Vorlage und Google-Meet-Link, ein Klick
 
 **Was:** Im Steckbrief und im Gesprächsmodus gibt es den Block „E-Mail senden“: Adresse (wird an der Firma gespeichert), Vorlage, bei Terminvorlagen Datum und Uhrzeit, änderbarer Betreff und Text, ein Klick auf Senden. Das Dashboard legt nur einen Auftrag in `mail_auftraege` an. Der lokale Dienst `automatisierung/mail-senden.mjs` holt ihn ab, erzeugt bei Terminvorlagen den Meet-Link (Google Calendar) und sendet über Gmail. Keine KI beim Senden. Vorlagen (`mail_1_kurz`, `mail_2_termin`, `mail_3_danke`) liegen privat in `akquise_texte` (Quelle: `kaltakquise/_technik/dashboard`), Platzhalter u. a. `{termin_datum}`, `{termin_uhrzeit}`, `{meet}`, `{zusammenfassung}` (letzter Recap der Firma).
