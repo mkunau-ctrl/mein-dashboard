@@ -183,3 +183,23 @@ export async function ladeMailAuftraege(firmaId, anzahl = 5) {
   if (error) return [];
   return data;
 }
+
+// ---------- Vertrag per QR-Code (Tabelle vertraege, Kundenseite liest über Funktionen, siehe vertrag-logik.js) ----------
+export async function ladeVertrag(firmaId) {
+  const { data, error } = await supabase.from('vertraege').select('*')
+    .eq('firma_id', firmaId).neq('status', 'zurueckgezogen').order('erstellt_am', { ascending: false }).limit(1);
+  if (error) throw fehler('Vertrag laden', error);
+  return data[0] || null;
+}
+
+export async function legeVertragAn(zeile) {
+  const { data, error } = await supabase.from('vertraege').insert(zeile).select('*').single();
+  if (error) throw fehler('Vertrag anlegen', error);
+  return data;
+}
+
+export async function aendereVertrag(id, aenderung) {
+  const { data, error } = await supabase.from('vertraege').update(aenderung).eq('id', id).select('*').single();
+  if (error) throw fehler('Vertrag speichern', error);
+  return data;
+}

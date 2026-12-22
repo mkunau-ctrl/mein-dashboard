@@ -14,6 +14,7 @@ const DEMO_TEXTE = [
   { schluessel: 'nicht_sagen', titel: 'Nicht sagen', inhalt: '| Nicht sagen | Besser |\n|---|---|\n| „Ich will Ihnen etwas verkaufen.“ | „Ich habe eine Frage.“ |', aktualisiert_am: '2026-12-01T10:00:00Z' },
   { schluessel: 'mail_1_kurz', titel: 'E-Mail: kurz vorab', inhalt: 'Betreff: Wie besprochen, {firma}\n\nGuten Tag {anrede},\n\nDemo-Text.\n{zusammenfassung}\n\nViele Grüße', aktualisiert_am: '2026-12-14T10:00:00Z' },
   { schluessel: 'mail_2_termin', titel: 'E-Mail: Termin mit Meet-Link', inhalt: 'Betreff: Unser Termin am {termin_datum}\nTermin: ja\n\nGuten Tag {anrede},\n\n{termin_datum}, {termin_uhrzeit} Uhr\nVideo: {meet}\n\nViele Grüße', aktualisiert_am: '2026-12-14T10:00:00Z' },
+  { schluessel: 'vertrag_1', titel: 'Vertrag: KI-Assistent', inhalt: 'Demo-Vertrag zwischen {anbieter_anschrift} und {firma}, {ansprechperson}\n\n{leistungen}\n\n{preise}\n\nLaufzeit {laufzeit} Monate, Kündigung {kuendigung} Monate, Start {start}, Stand {datum}.', aktualisiert_am: '2026-12-22T10:00:00Z' },
   { schluessel: 'angebot', titel: 'Mein Angebot', inhalt: '## Was ich verkaufe\nDemo-Text.\n## Bevor du loslegst\n- [ ] Preise festlegen', aktualisiert_am: '2026-12-01T10:00:00Z' },
 ];
 
@@ -71,7 +72,7 @@ function abfrage(tabelle) {
       zeilen.push(...neu);
       return { data: z.einzeln ? neu[0] : neu, error: null };
     }
-    if (z.art === 'update') { zeilen.filter(passt).forEach((zeile) => Object.assign(zeile, z.werte)); return { data: null, error: null }; }
+    if (z.art === 'update') { const treffer = zeilen.filter(passt); treffer.forEach((zeile) => Object.assign(zeile, z.werte)); return { data: z.einzeln ? ({ ...treffer[0] }) : null, error: null }; }
     if (z.art === 'delete') { tabellen[tabelle] = zeilen.filter((zeile) => !passt(zeile)); return { data: null, error: null }; }
     let daten = zeilen.filter(passt).map((zeile) => ({ ...zeile }));
     if (z.sortierung) {
@@ -87,6 +88,7 @@ function abfrage(tabelle) {
     order(spalte, opt = {}) { z.sortierung = [spalte, opt.ascending !== false]; return p; },
     limit(n) { z.grenze = n; return p; },
     eq(spalte, wert) { z.filter.push((zeile) => zeile[spalte] === wert); return p; },
+    neq(spalte, wert) { z.filter.push((zeile) => zeile[spalte] !== wert); return p; },
     gte(spalte, wert) { z.filter.push((zeile) => zeile[spalte] != null && zeile[spalte] >= wert); return p; },
     lte(spalte, wert) { z.filter.push((zeile) => zeile[spalte] != null && zeile[spalte] <= wert); return p; },
     insert(werte) { z.art = 'insert'; z.werte = werte; return p; },

@@ -8,6 +8,7 @@ import { oeffneGespraech } from './gespraech.js';
 import { esc, zuHtml } from './markdown.js';
 import { TEL_ICON } from './teile.js';
 import { mailHtml, verbindeMail } from './mail.js';
+import { vertragHtml, verbindeVertrag } from './vertrag.js';
 
 function sichereUrl(url) {
   return /^https?:\/\//i.test(String(url || '')) ? url : '';
@@ -80,6 +81,7 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
       </header>
       ${formularHtml(firma, heute)}
       ${mailHtml(firma, zustand)}
+      ${vertragHtml(firma, zustand)}
       <section class="akq-karte akq-kern">
         <h2>Das Problem</h2><p>${esc(firma.problem || '')}</p>
         <h3>Deine KI-Lösung</h3><p>${esc(firma.loesung || '')}</p>
@@ -121,6 +123,7 @@ export function zeigeSteckbrief(el, firma, zustand, neuLaden) {
   artikel.addEventListener('touchcancel', () => { wischStart = null; }, { passive: true });
 
   verbindeMail(el, firma, zustand);
+  verbindeVertrag(el, firma, zustand);
   const form = el.querySelector('#akq-formular');
   el.querySelector('[data-ergebnis-oeffnen]').addEventListener('click', () => {
     form.hidden = false;

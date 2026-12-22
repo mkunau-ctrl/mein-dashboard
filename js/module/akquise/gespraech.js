@@ -11,6 +11,7 @@ import { esc, zuHtml, abschnitte } from './markdown.js';
 import { formularHtml, verbindeFormular } from './formular.js';
 import { TEL_ICON } from './teile.js';
 import { mailHtml, verbindeMail } from './mail.js';
+import { vertragHtml, verbindeVertrag } from './vertrag.js';
 import { aufnahmeSeit, starteAufnahme, stoppeAufnahme, dauerText, gespeichertesToken, speichereToken } from './aufnahme.js';
 import { setzeKartenStatus } from './daten.js';
 import {
@@ -345,6 +346,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
         </div>
         ${formularHtml(firma, heute).replace(' id="akq-formular"', '')}
         ${mailHtml(firma, aktuellerZustand)}
+        ${vertragHtml(firma, aktuellerZustand)}
         <h2>Sein Problem</h2><p>${esc(firma.problem || '')}</p>
         ${firma.vorsicht ? `<div class="akq-gs-vorsicht"><h2>Vorsicht</h2><p>${esc(firma.vorsicht)}</p></div>` : ''}
         ${firma.loesung ? `<h3>Deine KI-Lösung</h3><p class="akq-klein">${esc(firma.loesung)}</p>` : ''}
@@ -423,6 +425,7 @@ function zeichne(firma, zustand, neuLaden, hinweis) {
   });
 
   verbindeMail(overlay, firma, zustand);
+  verbindeVertrag(overlay, firma, zustand);
   formSteuerung = verbindeFormular(form, firma, zustand, heute, async (eingabe, naechste) => {
     const neu = (await neuLaden(`#/akquise/firma/${naechste ? naechste.id : firma.id}`)) || zustand;
     const ziel = (naechste && neu.firmen.find((f) => f.id === naechste.id)) || neu.firmen.find((f) => f.id === firma.id) || firma;

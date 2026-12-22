@@ -47,7 +47,7 @@ Private Web-App für Mark (Handy: „Zum Home-Bildschirm“), Vanilla HTML/CSS/J
 | `agenten/` | Profile `agent_profile` + Wissen `agent_wissen`, Abgleich mit Vault `Agenten/`. |
 | weitere | `todos`, `flipping`, `projekte`, `rechnungen`, `handyreparatur`, `sendungen`, `berichtsheft` (Ausbildung), `ernaehrung`, `kalender`, `notizen`, `dateien`, `videos`, `webseiten`, `pc-hub`, `woche`, `suche`, `profil`, `einstellungen`. |
 
-Eigenständig, kein Modul: `ranglisten/` (neutrale Seite, ohne Login lesbar; Rollen über `rl_rollen`, Policy
+Eigenständig, kein Modul: `vertrag/` (Kundenseite zum Unterschreiben, ohne Login, nur über die Funktionen `vertrag_lesen`/`vertrag_unterschreiben`), `ranglisten/` (neutrale Seite, ohne Login lesbar; Rollen über `rl_rollen`, Policy
 `kein_ranglisten_konto` muss bei jeder neuen Tabelle selbst angelegt werden). `zeigen/` (Vorführung ohne Login).
 
 ## AURORA
