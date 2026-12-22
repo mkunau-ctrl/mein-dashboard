@@ -1559,3 +1559,7 @@ html body .dv.spielt .sw::before,html body .dv.spielt .sw::after,html body .dv.s
 /* Runde 29b: Bei breiten Bildschirmen (>1360px) zeigte der Agenten-Abschnitt graue Seitenstreifen,
    weil .dienst grau blieb und nur der 1360px breite Sticky-Inhalt die Seitenfarbe hatte. Beide gleich. */
 html body section.dienst,html body section.dienst .dienst-sticky{background:var(--bg)}
+/* Runde 29b: „Kanzleiprogramme“ brach mitten im Wort um (Kopf nur 672px breit, Silbentrennung/Zwangsumbruch).
+   Kopf breiter, keine Wort-Zerlegung, Schriftgröße so, dass das längste Wort auch am Handy passt. */
+html body .baender-kopf{max-width:min(1100px,92vw);margin-left:auto;margin-right:auto}
+html body .baender-kopf h2{overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual;text-wrap:balance;font-size:clamp(2rem,min(6.4vw,10.5vw),5.6rem)}
