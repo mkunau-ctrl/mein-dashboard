@@ -139,3 +139,16 @@ test('Trockenlauf schreibt nichts; Löschen auf einer Seite wird nur gemeldet; F
   assert.ok(b.hochgeladen.includes('Agenten/flipping/Zweite.md'));
   rmSync(v, { recursive: true, force: true });
 });
+
+test('Regression 2026-12-22: Ordner _gemeinsam wird eingelesen, _Profil.md und _Sync-Bericht.md nicht', async () => {
+  const v = vault();
+  datei(v, 'Agenten/_gemeinsam/Neue Regel.md', '---\ntitel: Neue Regel\nagent: _gemeinsam\ntags: [regel]\n---\nGilt für alle.');
+  datei(v, 'Agenten/flipping/_Profil.md', '---\ntitel: Profil\nagent: flipping\n---\nProfiltext');
+  datei(v, 'Agenten/_Sync-Bericht.md', '# Bericht');
+  const tabellen = { agent_wissen: [], agent_profile: [] };
+  const b = await fuehreSyncAus({ vault: v, client: fakeClient(tabellen), userId: USER });
+  assert.deepEqual(b.fehler, []);
+  assert.equal(b.hochgeladen.length, 1);
+  assert.equal(tabellen.agent_wissen[0].agent, '_gemeinsam');
+  assert.equal(tabellen.agent_wissen[0].titel, 'Neue Regel');
+});
