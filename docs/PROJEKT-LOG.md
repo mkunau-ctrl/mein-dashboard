@@ -4,6 +4,14 @@ Chronologisches Logbuch, neueste Einträge oben. Prosa, kein Code-Dump.
 
 ---
 
+## 2026-12-22 – Design wie die Website (Nodework-Look)
+
+**Was:** Heller Standard-Look wie nodework-agent.com: warmes Papier (#f6f5f1), Marineblau, Lime nur für die Hauptaktion, Fraunces für Überschriften, Red Hat Display für Text (lokal in `fonts/`), weiße Karten, die Akquise-Karte auf Home als dunkler Block. Auswahl (Filter, Reiter) ist eine dunkle Kapsel, die aktive Navigation lime. Regeln in Abschnitt 11 am Ende von `app.css`. Dunkler Modus bleibt das alte Glas-Design; ohne eigene Wahl ist jetzt hell (statt Systemeinstellung).
+
+**Ungeprüft:** Module hinter der Anmeldung (Finanzen, KI, Seitenleiste am Desktop) nur über die gemeinsamen Regeln gestaltet, nicht angesehen.
+
+---
+
 ## 2026-12-22 – Akquise: Suche, Liste „Steuerberater“, Anrufe merken
 
 **Was:** In der Anrufliste sucht ein Feld live über Name, Ort, Chef, Telefon und Rang (statt „Direkt zu Person“). Umschalter „Alle / Steuerberater“ (Branche oder Name enthält Steuer/Kanzlei). Ein Tipp auf eine Telefonnummer (Steckbrief, Gesprächsmodus, Home, Kanzleien) wird gemerkt (`gewaehlt_am`) und als „Gewählt: Datum, Uhrzeit“ angezeigt. Das zählt nicht als Anruf in den Statistiken; das Ergebnis trägt weiter der Recap oder das Formular ein.
