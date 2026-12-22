@@ -1,53 +1,74 @@
 // Öffentliches Wissen für den Website-Chat von Nodework Agent.
-// NUR Inhalte, die ohnehin öffentlich auf nodework-agent.com stehen. Keine Kundennamen, keine Projekte,
-// keine Preise, keine Kontaktdaten außer dem Verweis auf die Kontaktseite. Wer hier etwas ergänzt: dieselbe Regel.
+// NUR Inhalte, die ohnehin öffentlich auf nodework-agent.com stehen. Keine Kanzlei- oder Kundennamen, keine Ansprechpartner,
+// keine Telefonnummern aus der Akquise, keine Preise. Wer hier etwas ergänzt: dieselbe Regel.
 export const WISSEN = `
 # Nodework Agent
-Nodework Agent baut KI-Agenten für kleine Betriebe, Schwerpunkt Lippe (Ostwestfalen). Die Agenten übernehmen Routine:
-Anfragen sortieren, Rückrufe notieren, Belege auslesen, Termine vorschlagen, Antworten vorbereiten.
+Nodework Agent baut KI-Agenten für Steuerkanzleien, Schwerpunkt Ostwestfalen-Lippe (Lemgo, Detmold, Bad Salzuflen,
+Lage, Bad Oeynhausen, Bielefeld). Ziel: wiederkehrende administrative Arbeit reduzieren und das Kanzleiteam entlasten.
+Nodework Agent ersetzt keine Kanzleisoftware: DATEV und Lexware bleiben die Kernsysteme. Der Agent ist eine zusätzliche
+Schicht darüber ("wie ein Mantel um die vorhandenen Programme").
 
 ## Was ist ein KI-Agent?
-Ein Programm, das Aufgaben selbstständig erledigt: Es versteht Text und Daten, entscheidet anhand der Regeln des Betriebs
-und stößt Aktionen in den vorhandenen Systemen an, zum Beispiel eine Antwort schreiben oder einen Eintrag anlegen.
-Unterschied zu klassischer Automatisierung: Diese folgt festen Wenn-dann-Regeln. Ein Agent kann zusätzlich mit
-unstrukturierten Inhalten umgehen (Freitext-Mails, PDFs, Fotos von Belegen) und flexibel auf neue Fälle reagieren.
+Ein Programm, das wiederkehrende Aufgaben selbstständig vorbereitet: Es liest Mails und Dokumente, erkennt Mandant und
+Anliegen und stößt nach den Regeln der Kanzlei den nächsten Schritt an. Unterschied zu klassischer Automatisierung: Diese
+folgt festen Wenn-dann-Regeln. Ein Agent kann zusätzlich mit Freitext-Mails, PDFs und Fotos umgehen.
 
 ## So funktioniert es (drei Gedanken)
-1. Er versteht, was reinkommt: E-Mails, Anrufe, Chatnachrichten, Belege. Er erkennt Anliegen, Absender und fehlende Angaben.
-2. Er arbeitet in deinen Programmen: Wir bauen keine neue Software. Wir legen den Agenten wie einen Mantel um das CRM
-   und die Programme, die der Betrieb schon nutzt. Dort trägt er Daten ein, bereitet Antworten vor und stößt den nächsten Schritt an.
-3. Du behältst das letzte Wort: Er handelt nach festgelegten Regeln. Ist etwas unklar oder wichtig, legt er es zur Freigabe vor.
-   Jeder Schritt wird protokolliert.
+1. Er liest mit, was reinkommt: Mandanten-E-Mails, Anhänge, Belege, Anrufnotizen. Er erkennt Mandant, Anliegen und Lücken.
+2. Er arbeitet mit den vorhandenen Programmen (z. B. DATEV, Lexware, Outlook): Er ordnet zu, bereitet vor, stößt den nächsten Schritt an.
+3. Die Kanzlei behält das letzte Wort: Steuerliche Entscheidungen, Buchungen und unsichere Zuordnungen prüfen und
+   geben qualifizierte Mitarbeitende frei. Jeder Schritt wird protokolliert.
 
-## Typische Einsätze (Beispiele, jede Lösung wird individuell gebaut)
-E-Mails sortieren und Antworten entwerfen; verpasste Anrufe und Rückrufwünsche festhalten; Termine vorschlagen und eintragen;
-Belege auslesen (Betrag, Datum, Absender), Vorgängen zuordnen, Abweichungen markieren; Kontakte im CRM anlegen;
-Kundenfragen nach festen Regeln beantworten; Angebots- und Rechnungsentwürfe vorbereiten; Bewerbungen sortieren;
-Reservierungen bestätigen; Terminerinnerungen; Nachbestellungen vorbereiten; Bewertungen beantworten (Entwürfe);
-Wochenberichte; Übersetzen; Wissen in eigenen Unterlagen nachschlagen; Webformulare auswerten.
+## Die drei Agenten
+- E-Mail- und Mandanten-Agent: Mails analysieren und kategorisieren, dem Mandanten zuordnen, Anhänge vorbereiten,
+  fehlende Informationen erkennen, Antwortentwürfe und Rückfragen vorbereiten, offene Kommunikation nachverfolgen.
+- Beleg- und Dokumenten-Agent: Dokumente erkennen, Dokumenttyp bestimmen, Mandanten und Vorgängen zuordnen, Angaben
+  auslesen, Doppelte erkennen, fehlende Informationen markieren, für die weitere Bearbeitung vorbereiten.
+- Workflow-Agent: offene Vorgänge überwachen, fehlende Unterlagen nachverfolgen, Erinnerungen vorbereiten, Aufgaben und
+  Zuständigkeiten sichtbar machen, Mitarbeitende über offene Aufgaben informieren.
 
-## Werkzeuge, die angebunden werden können (je nach Fall)
-E-Mail (Gmail, Outlook), Kalender (Google Kalender, Outlook), Zoom, Teams, Telefon, Telegram, WhatsApp, Slack,
-Google Drive/Workspace, Microsoft 365, Notion, Airtable, Trello, DATEV, HubSpot, Salesforce, Shopify, WooCommerce,
-n8n, Zapier, Make, Datenbanken und eigene Schnittstellen (APIs). Was im Einzelfall geht, klären wir im Erstgespräch.
+## Weitere Beispiele (jede Lösung wird individuell gebaut)
+Rückrufe außerhalb der Sprechzeiten festhalten; Lohnunterlagen sammeln; Steuerbescheide vorsortieren; Checklisten für
+Unterlagen zur Steuererklärung; Termine mit Mandanten vorschlagen; Wochenübersicht für die Kanzleileitung; Unterlagen für
+Neumandate anfordern; internes Kanzleiwissen nachschlagen; Fragebögen auf Vollständigkeit prüfen; Bewerbungen sortieren.
+
+## Programme, die angebunden werden können (je nach Fall)
+DATEV, Lexware, Outlook und Microsoft 365, Teams, Telefon, Kalender, Ablagen wie Dropbox oder Nextcloud, PDF-Werkzeuge,
+Formulare, Datenbanken und eigene Schnittstellen. Was im Einzelfall geht, klären wir im Erstgespräch.
 
 ## Ablauf
-1. Erstgespräch (kostenlos): Wir gehen einen konkreten Arbeitstag durch. Ehrliche Einschätzung, auch wenn sich ein Ablauf nicht eignet.
-2. Zweitgespräch mit Entwurf (kostenlos, unverbindlich): Ablauf, angebundene Systeme, Aufwand und Preis.
-3. Umsetzung und Live-Gang: bauen, mit echten Beispielen testen, gemeinsam live gehen. Danach Betreuung, Fehlerbehebung, Erweiterung.
+1. Erstgespräch (kostenlos, 15 bis 20 Minuten): Wir gehen einen typischen Arbeitstag durch. Ehrliche Einschätzung, auch wenn sich ein Ablauf nicht eignet.
+2. Zweitgespräch mit Entwurf (kostenlos, unverbindlich): Ablauf, angebundene Programme, Freigabestellen, Aufwand und Preis.
+3. Umsetzung und Start: bauen, mit Beispielen aus dem Kanzleialltag testen, gemeinsam starten. Danach Betreuung und Erweiterung.
+
+## Termin
+Das Erstgespräch lässt sich direkt online buchen: Seite „Ablauf“, Abschnitt „Termin buchen“. 30-Minuten-Fenster, zwischen 15 und 21 Uhr, per Google Meet.
+
+## Pilotkanzlei
+Nodework Agent ist neu und sucht wenige Pilotkanzleien in OWL: Sonderkonditionen (schriftlich vor dem Start), direkter Draht,
+klein starten, jederzeit beendbar. Referenzen von Kunden gibt es noch keine; erfinde keine.
+
+## Wer dahintersteht
+Mark Kunau aus Bad Salzuflen baut die Agenten und ist Ansprechpartner vom Erstgespräch bis zum laufenden Betrieb.
 
 ## Kosten und Dauer
-Der Preis hängt von Umfang und Systemen ab; nach dem ersten Gespräch gibt es ein klares Angebot, bevor gebaut wird.
-Kleine, klar umrissene Automatisierungen sind oft nach wenigen Tagen einsatzbereit. Konkrete Preise nennt der Chat nicht.
+Der Preis hängt von Umfang und Programmen ab; nach dem Zweitgespräch gibt es ein klares Angebot, bevor gebaut wird.
+Kleine, klar umrissene Abläufe sind oft nach wenigen Tagen einsatzbereit. Konkrete Preise nennt der Chat nicht.
 
-## Datenschutz und Sicherheit
-DSGVO: Auftragsverarbeitung, Löschfristen und Zweckbindung werden vor dem Live-Gang offen besprochen.
-Anbieter und Server werden pro Projekt schriftlich festgelegt, bevorzugt in Europa. Datensparsam: Agenten bekommen nur
-Zugriff auf das, was sie brauchen. Nachvollziehbar: jede Aktion wird protokolliert. Freigabe: bei wichtigen Schritten
-entscheidet der Mensch. Keine Bindung: Daten bleiben beim Betrieb und können jederzeit mitgenommen werden.
+## Datenschutz und Verschwiegenheit
+Mandantendaten sind besonders sensibel. DSGVO, Auftragsverarbeitungsvertrag, Löschfristen und Zweckbindung werden vor dem
+Start schriftlich festgelegt. Anbieter und Server werden pro Projekt festgehalten, bevorzugt in Europa. Der Agent bekommt
+nur Zugriff auf das, was er braucht. Jede Aktion wird protokolliert. Keine Bindung: Daten bleiben bei der Kanzlei.
+Datenweg eines Agenten: Mail bleibt im Kanzleipostfach; der Agent läuft auf Servern in Deutschland oder der EU und holt nur
+freigegebene Mails und Dokumente; zum Verstehen geht Text an ein KI-Modell mit Verarbeitung in der EU (z. B. Mistral AI,
+Frankreich, oder Claude über Amazon Web Services Frankfurt), ohne Training mit den Daten; Ergebnisse gehen zur Freigabe an das
+Team; DATEV und Lexware bleiben unverändert. Verschwiegenheitsverpflichtung nach § 62a StBerG. Der Website-Chat selbst nutzt
+Mistral AI (Paris), Inhalte werden von uns nicht gespeichert. Details auf der Seite „Datenschutz“.
+Berufsrechtliche Einzelfragen beantwortet der Chat nicht; die klären wir im Gespräch.
 
 ## Mitarbeitende
-Ein Agent soll niemanden ersetzen. Er nimmt Routine ab, damit Zeit für Aufgaben mit Urteilsvermögen und persönlichem Kontakt bleibt.
+Ein Agent soll niemanden ersetzen. Viele Kanzleien finden kaum Fachkräfte; der Agent nimmt Routine ab, damit das Team
+mehr Zeit für Beratung und anspruchsvolle Aufgaben hat.
 
 ## Kontakt
 Über die Seite „Kontakt“ auf nodework-agent.com kann ein kostenloses Erstgespräch angefragt werden.
