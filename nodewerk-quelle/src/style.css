@@ -1555,3 +1555,7 @@ html body .dv .sw::before{animation-name:dvAnEin}
 html body .dv.spielt .sw::before,html body .dv.spielt .sw::after,html body .dv.spielt .dv-ton .t2,html body .dv.spielt .dv-zeile,html body .dv.spielt .dv-ok em,html body .dv.spielt .dv-apps i,html body .dv.spielt .dv-apps i::after,html body .dv.spielt .dv-chart path{animation-play-state:running}
 /* Rücksicht auf "weniger Bewegung" und Daten-Sparmodus: gleich das Endbild */
 @media(prefers-reduced-motion:reduce){html body .dv *,html body .dv *::before,html body .dv *::after,html body .cta-box .btn-primary::after{animation:none!important}}
+
+/* Runde 29b: Bei breiten Bildschirmen (>1360px) zeigte der Agenten-Abschnitt graue Seitenstreifen,
+   weil .dienst grau blieb und nur der 1360px breite Sticky-Inhalt die Seitenfarbe hatte. Beide gleich. */
+html body section.dienst,html body section.dienst .dienst-sticky{background:var(--bg)}
