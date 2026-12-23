@@ -31,8 +31,10 @@ if ($PSCmdlet.ShouldProcess('MeinDashboard-Telegram', 'Aufgabe anlegen')) {
 if (Select-String -Path (Join-Path $basis 'automatisierung\.env') -Pattern '^GOOGLE_REFRESH_TOKEN=.+' -Quiet) {
   $mailBefehl = "Set-Location '$basis'; & '$node' automatisierung\mail-senden.mjs"
   $mailAktion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -Command `"$mailBefehl`""
+  # Auch im Akkubetrieb laufen lassen, sonst bleiben Mails liegen, sobald der Stecker gezogen ist.
+  $mailEinst = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit ([TimeSpan]::Zero)
   if ($PSCmdlet.ShouldProcess('MeinDashboard-MailSenden', 'Aufgabe anlegen')) {
-    Register-ScheduledTask -TaskName 'MeinDashboard-MailSenden' -Action $mailAktion -Trigger $tgTrigger -Settings $tgEinst -Force | Out-Null
+    Register-ScheduledTask -TaskName 'MeinDashboard-MailSenden' -Action $mailAktion -Trigger $tgTrigger -Settings $mailEinst -Force | Out-Null
   }
 }
 Write-Host "Fertig. Basis: $basis"
