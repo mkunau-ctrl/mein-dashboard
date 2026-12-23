@@ -21,18 +21,45 @@ export function kopfWert(text) {
   return String(text).replace(/[\r\n]+/g, ' ').trim();
 }
 
-export function mimeNachricht({ an, betreff, text, kopie }) {
+export const VERTRAGS_VORLAGE = 'vertrag_unterschrieben';
+
+export function istVertragsMail(auftrag) {
+  return auftrag.vorlage === VERTRAGS_VORLAGE;
+}
+
+// Die Meldung über einen unterschriebenen Vertrag ist für Mark selbst: eigene Adresse aus .env hat Vorrang.
+export function mailEmpfaenger(auftrag, eigene) {
+  return istVertragsMail(auftrag) && eigene && istEmail(eigene) ? eigene : auftrag.empfaenger;
+}
+
+const base64Zeilen = (daten) => Buffer.from(daten).toString('base64').replace(/(.{76})/g, '$1\r\n');
+
+export function mimeNachricht({ an, betreff, text, kopie, anhang }) {
   const betreffCodiert = `=?UTF-8?B?${Buffer.from(kopfWert(betreff), 'utf8').toString('base64')}?=`;
-  const koerper = Buffer.from(String(text).replace(/\r?\n/g, '\r\n'), 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n');
-  return [
+  const koerper = base64Zeilen(Buffer.from(String(text).replace(/\r?\n/g, '\r\n'), 'utf8'));
+  const textKopf = ['Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64'];
+  const bcc = kopie && istEmail(kopie) && kopie.toLowerCase() !== kopfWert(an).toLowerCase();
+  const kopf = [
     `To: ${kopfWert(an)}`,
-    ...(kopie && istEmail(kopie) ? [`Bcc: ${kopfWert(kopie)}`] : []),
+    ...(bcc ? [`Bcc: ${kopfWert(kopie)}`] : []),
     `Subject: ${betreffCodiert}`,
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
+  ];
+  if (!anhang) return [...kopf, ...textKopf, '', koerper].join('\r\n');
+  const grenze = 'teil_md_anhang_8f3a1c';
+  const dateiName = kopfWert(anhang.name).replace(/"/g, '');
+  return [
+    ...kopf,
+    `Content-Type: multipart/mixed; boundary="${grenze}"`,
+    '',
+    `--${grenze}`, ...textKopf, '', koerper,
+    `--${grenze}`,
+    `Content-Type: ${anhang.typ}; name="${dateiName}"`,
+    `Content-Disposition: attachment; filename="${dateiName}"`,
     'Content-Transfer-Encoding: base64',
     '',
-    koerper,
+    base64Zeilen(anhang.daten),
+    `--${grenze}--`,
   ].join('\r\n');
 }
 

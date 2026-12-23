@@ -34,3 +34,9 @@ Qualifizierte Signatur über Anbieter, Zahlungsabwicklung, mehrere Unterzeichner
 1. Inhalte des Vertrags: Leistungsumfang, Preismodell (einmalig, monatlich oder beides), Laufzeit und Kündigung, Haftung, Datenschutz/AV-Vertrag. Ich schreibe einen Entwurf, Mark prüft.
 2. Welche Felder sollen live änderbar sein, außer Preis und Laufzeit?
 3. Wie lange gilt ein Link (Vorschlag: 7 Tage, nach Unterschrift nur noch lesen)?
+
+## Nachtrag 2026-12-23: Mail mit PDF
+
+Nach jeder Unterschrift legt `vertrag_unterschreiben` immer einen Mail-Auftrag mit `vertrag_id` an. Der Versand-Dienst
+baut daraus das PDF (Vertragstext, Unterschrift, Name, Zeitpunkt, Prüfsumme; `automatisierung/vertrag-pdf.mjs`) und
+schickt es an `MAIL_KOPIE_AN`. Diese Mail wird nie wegen Alters verworfen. Der Kunde bekommt nichts automatisch.

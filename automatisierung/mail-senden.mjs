@@ -10,7 +10,8 @@ import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { base64url, ersetzeMeet, istZuAlt, mimeNachricht, kalenderEreignis } from './mail-senden-logik.js';
+import { base64url, ersetzeMeet, istZuAlt, istVertragsMail, mailEmpfaenger, mimeNachricht, kalenderEreignis } from './mail-senden-logik.js';
+import { baueVertragPdf, pdfDateiName } from './vertrag-pdf.mjs';
 import { istEmail } from '../js/module/akquise/mail-logik.js';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -51,8 +52,19 @@ async function google(url, opt = {}) {
   return j;
 }
 
+// Der Dienst liest mit dem Hauptschlüssel, deshalb hier ausdrücklich nur eigene, unterschriebene Verträge.
+async function vertragsAnhang(vertragId) {
+  if (!vertragId) throw new Error('Zum Auftrag fehlt der Vertrag, deshalb kein PDF.');
+  const { data: v, error } = await supabase.from('vertraege').select('*')
+    .eq('id', vertragId).eq('user_id', DASHBOARD_USER_ID).eq('status', 'unterschrieben').maybeSingle();
+  if (error || !v) throw new Error(`Unterschriebener Vertrag nicht gefunden${error ? `: ${error.message}` : ''}.`);
+  const daten = await baueVertragPdf({ text: v.text_final, name: v.unterschrift_name, bild: v.unterschrift_bild, unterschriebenAm: v.unterschrieben_am, pruefsumme: v.pruefsumme });
+  return { name: pdfDateiName(v.felder?.firma), typ: 'application/pdf', daten };
+}
+
 async function bearbeite(a) {
-  if (!istEmail(a.empfaenger)) throw new Error('Ungültige E-Mail-Adresse.');
+  const an = mailEmpfaenger(a, process.env.MAIL_KOPIE_AN);
+  if (!istEmail(an)) throw new Error('Ungültige E-Mail-Adresse.');
   let text = a.text;
   let meet = null;
   if (a.termin_start) {
@@ -63,8 +75,9 @@ async function bearbeite(a) {
     text = ersetzeMeet(text, meet);
   }
   if (/\{meet\}/.test(text)) throw new Error('Der Text enthält {meet}, aber die Vorlage hat keinen Termin.');
+  const anhang = istVertragsMail(a) ? await vertragsAnhang(a.vertrag_id) : null;
   await google('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',
-    { method: 'POST', body: JSON.stringify({ raw: base64url(mimeNachricht({ an: a.empfaenger, betreff: a.betreff, text, kopie: process.env.MAIL_KOPIE_AN })) }) });
+    { method: 'POST', body: JSON.stringify({ raw: base64url(mimeNachricht({ an, betreff: a.betreff, text, anhang, kopie: process.env.MAIL_KOPIE_AN })) }) });
   return meet;
 }
 
@@ -78,7 +91,8 @@ async function durchgang() {
       .eq('id', a.id).eq('status', 'bereit').select('id');
     if (!beansprucht?.length) continue;
     try {
-      if (istZuAlt(a)) throw new Error('Auftrag war zu alt und wurde nicht gesendet. Bitte neu senden.');
+      // Die eigene Vertragsmeldung wird auch spät noch gesendet (z. B. wenn der PC beim Unterschreiben aus war).
+      if (!istVertragsMail(a) && istZuAlt(a)) throw new Error('Auftrag war zu alt und wurde nicht gesendet. Bitte neu senden.');
       const meet = await bearbeite(a);
       await supabase.from('mail_auftraege').update({ status: 'gesendet', gesendet_am: new Date().toISOString(), meet_link: meet }).eq('id', a.id);
       log(`Auftrag ${a.id.slice(0, 8)} gesendet${meet ? ' (mit Meet-Link)' : ''}`);
