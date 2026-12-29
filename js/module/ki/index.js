@@ -215,23 +215,56 @@ function baueRahmen(container) {
   container.appendChild(inhalt);
 }
 
+// AURORA läuft auf dem eigenen PC (Projekt "orchester"). Die Adresse gilt nur im eigenen Tailscale-Netz.
+const AURORA_ADRESSE = 'https://desktop-mi4r359.tail00440c.ts.net/';
+
+function baueEingang(container) {
+  container.innerHTML = '';
+  const kasten = document.createElement('div');
+  kasten.style.cssText = 'display:flex;flex-direction:column;gap:14px;max-width:28rem;margin:8vh auto;text-align:center';
+  const titel = document.createElement('h2');
+  titel.textContent = 'AURORA';
+  const text = document.createElement('p');
+  text.textContent = 'Läuft auf deinem PC. Der PC muss an sein, am Handy auch Tailscale.';
+  const oeffnen = document.createElement('a');
+  oeffnen.href = AURORA_ADRESSE;
+  oeffnen.textContent = 'AURORA öffnen';
+  oeffnen.style.cssText = 'display:block;padding:14px;border-radius:999px;background:#006c9c;color:#fff;text-decoration:none;font-weight:600';
+  const alt = document.createElement('button');
+  alt.type = 'button';
+  alt.className = 'link-muted';
+  alt.textContent = 'Alte Ansicht';
+  alt.addEventListener('click', () => { baueRahmen(container); void starteAlteAnsicht(); });
+  kasten.append(titel, text, oeffnen, alt);
+  container.appendChild(kasten);
+}
+
+async function starteAlteAnsicht() {
+  await ladeUndZeichne();
+  abonniere(() => { void ladeUndZeichne(); }).catch((e) => {
+    // Realtime ist optional; Polling/Neu-laden funktioniert weiter.
+    if (e?.message) zeigeFehler(`Live-Verbindung fehlgeschlagen: ${e.message}`);
+  });
+}
+
 registriere({
   id: 'ki',
-  titel: 'KI',
+  titel: 'AURORA',
   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg>',
   async init(container) {
     beende();
     containerRef = container;
-    baueRahmen(container);
     if (!listenerAktiv) {
       listenerAktiv = true;
       window.addEventListener('hashchange', beiHashwechsel);
     }
-    await ladeUndZeichne();
-    abonniere(() => { void ladeUndZeichne(); }).catch((e) => {
-      // Realtime ist optional; Polling/Neu-laden funktioniert weiter.
-      if (e?.message) zeigeFehler(`Live-Verbindung fehlgeschlagen: ${e.message}`);
-    });
+    // Unterseiten der alten Ansicht (z. B. #/ki/verteilung) direkt dorthin, sonst der Eingang zu AURORA
+    if (parseHash(location.hash).unterseite) {
+      baueRahmen(container);
+      await starteAlteAnsicht();
+    } else {
+      baueEingang(container);
+    }
   },
   async aktualisieren() {
     await ladeUndZeichne();
